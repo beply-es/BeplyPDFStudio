@@ -218,7 +218,7 @@
     "beplypdf-arg-line-id": "Line ID",
     "beplypdf-arg-relation-id": "Document attachment relation ID",
     "beplypdf-arg-rich-text": "Rich text",
-    "beplypdf-arg-rich-text-desc": "Supports plain text, **bold**, *italic*, headings and lists. An empty string clears the text.",
+    "beplypdf-arg-rich-text-desc": "Supports plain text, **bold**, *italic*, headings and lists.",
     "beplypdf-tool-error-bridge-forbidden": "You need permission in PDF Studio and on the record page to perform this action.",
     "beplypdf-tool-error-product-not-found": "The product does not exist.",
     "beplypdf-tool-error-document-locked": "The document is locked for editing.",

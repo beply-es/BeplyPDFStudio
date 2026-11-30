@@ -218,7 +218,7 @@
     "beplypdf-arg-line-id": "ID da liña",
     "beplypdf-arg-relation-id": "ID do anexo no documento",
     "beplypdf-arg-rich-text": "Texto enriquecido",
-    "beplypdf-arg-rich-text-desc": "Admite texto simple, **negra**, *cursiva*, encabezamentos e listas. Unha cadea baleira borra o texto.",
+    "beplypdf-arg-rich-text-desc": "Admite texto simple, **negra**, *cursiva*, encabezamentos e listas.",
     "beplypdf-tool-error-bridge-forbidden": "Cómpre ter permiso en PDF Studio e na ficha para realizar esta acción.",
     "beplypdf-tool-error-product-not-found": "O produto non existe.",
     "beplypdf-tool-error-document-locked": "O documento está bloqueado para edición.",

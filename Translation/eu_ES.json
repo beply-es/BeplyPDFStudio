@@ -218,7 +218,7 @@
     "beplypdf-arg-line-id": "Lerroaren IDa",
     "beplypdf-arg-relation-id": "Dokumentuko eranskinaren IDa",
     "beplypdf-arg-rich-text": "Testu aberastua",
-    "beplypdf-arg-rich-text-desc": "Testu arrunta, **lodia**, *etzana*, goiburuak eta zerrendak onartzen ditu. Kate hutsak testua ezabatzen du.",
+    "beplypdf-arg-rich-text-desc": "Testu arrunta, **lodia**, *etzana*, goiburuak eta zerrendak onartzen ditu.",
     "beplypdf-tool-error-bridge-forbidden": "Ekintza hau egiteko baimena behar da PDF Studion eta fitxan.",
     "beplypdf-tool-error-product-not-found": "Produktua ez da existitzen.",
     "beplypdf-tool-error-document-locked": "Dokumentua blokeatuta dago eta ezin da editatu.",

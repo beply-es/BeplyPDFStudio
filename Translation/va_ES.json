@@ -218,7 +218,7 @@
     "beplypdf-arg-line-id": "ID de la línia",
     "beplypdf-arg-relation-id": "ID de l’adjunt en el document",
     "beplypdf-arg-rich-text": "Text enriquit",
-    "beplypdf-arg-rich-text-desc": "Admet text pla, **negreta**, *cursiva*, encapçalaments i llistes. Una cadena buida esborra el text.",
+    "beplypdf-arg-rich-text-desc": "Admet text pla, **negreta**, *cursiva*, encapçalaments i llistes.",
     "beplypdf-tool-error-bridge-forbidden": "Cal tindre permís en PDF Studio i en la fitxa per a fer esta acció.",
     "beplypdf-tool-error-product-not-found": "El producte no existix.",
     "beplypdf-tool-error-document-locked": "El document està bloquejat per a l’edició.",
