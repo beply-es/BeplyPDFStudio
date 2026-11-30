@@ -406,6 +406,9 @@ final class BeplyPdfDocumentCacheService
             }
 
             $out[] = [
+                // The bounded snapshot drops nested fields at this depth. Keep the
+                // flag used by PDFExport visible to the hash.
+                'print_in_document' => !empty($relation->beply_pdf_print),
                 'relation' => $this->modelSnapshot($relation),
                 'file' => $file === null ? null : $this->modelSnapshot($file),
                 'content' => $this->fileSignature($path),

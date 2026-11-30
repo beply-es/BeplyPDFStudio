@@ -99,3 +99,28 @@ de catálogo: el asistente informa del archivo; la tarjeta queda pendiente de Ch
 ## 6. Fuera de alcance
 
 Tableros, Biblioteca, portal y onboarding: sin cambios en esta versión.
+
+## Pasada de puentes desde 5.6 (TASK-269, 30-11-2026)
+
+Base publicada: `v5.6` = `origin/main` (`1a58125`). Se conserva el checkout de trabajo
+del workspace, que tiene cambios ajenos. Las pruebas usarán FacturaScripts 2025.71 y
+PostgreSQL en una raíz sintética aislada, con el código de esta rama y sin datos previos.
+
+| Extensión | Operación de la pantalla y cobertura de ChatAI |
+| --- | --- |
+| `AttachedFileRelation`, `Extension/Table/attached_files_rel.xml`, pestaña Archivos | Consultar y cambiar «Imprimir en el documento» en adjuntos existentes de facturas, albaranes, pedidos y presupuestos, de venta y de compra. Añadir lectura paginada y escritura revisada. Compartir la validación PDF/imagen con la pantalla. La carga del archivo y su vinculación general pertenecen al core. |
+| `EditProducto`, XML y widgets de texto | Leer y actualizar la descripción enriquecida en el mismo campo `descripcion` del producto, con el formato que usa el editor. El widget general solo cambia la representación en listados. |
+| Mod de observaciones de venta y compra | Leer y editar `observaciones` enriquecidas en los ocho modelos de documento. Mantener el bloqueo de edición del documento. |
+| Mod de líneas de venta | Enumerar y editar la descripción enriquecida de líneas de la ficha de venta. Verificar que la línea pertenece al documento y que este es editable. |
+| `BeplyPdfCertificationExtension` | El selector de liquidación de BeplyObras ya existe en los editores de plantilla y formato, y faltaba en `visible_data`. Añadirlo a las tools actuales con la misma disponibilidad que en la pantalla. El cálculo es propiedad de BeplyObras. La impresión usa el exportador existente. |
+| `EditSettings`, `ExportManager::addTool`, wrapper de `FormatoDocumento` | La pestaña y el acceso rápido llevan a los mismos formatos nativos. Cubiertos por las tools de listar, leer, crear, editar, resolver el formato aplicable y borrar. |
+| Opción de PDF, veto de exportación, sustitución de PDFExport y API de extensiones | La impresión comercial ya usa `generate_document_pdf` y su permiso nativo de exportación. Los listados e informes genéricos conservan su acción nativa y el exportador cambia su presentación. Los registros de extensiones son del plugin que aporta los datos de cada documento. |
+| `Init::update()`, sincronización BeplyTicketBAI, tablas propias | Siembra y migraciones internas, caché de firma de previsualización y tablas de diseños y documentos del chat. La sincronización es automática al actualizar, sin acción en la ficha. La gestión de diseños y artefactos ya tiene tools. |
+
+Las nuevas tools requieren `AdminBeplyPdf` y la ficha correspondiente. En documentos se
+resuelve la página desde un tipo permitido, con permiso de edición en ambas páginas
+para writes. Un usuario no administrador queda limitado a su empresa y se aplica
+«solo sus datos» del core en la ficha. Producto conserva su catálogo compartido.
+La huella incluye el registro padre y el dato editable o adjunto correspondiente.
+Se prueban cambios de estado con el gateway de ChatAI, persistencia de los modelos,
+permisos, otra empresa, documentos bloqueados y regresiones. Sin cambios de esquema.

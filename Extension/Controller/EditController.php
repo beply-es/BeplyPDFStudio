@@ -15,6 +15,7 @@ use Closure;
 use FacturaScripts\Core\Lib\AjaxForms\PurchasesController;
 use FacturaScripts\Core\Lib\AjaxForms\SalesController;
 use FacturaScripts\Core\Response;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfAttachmentPrint;
 
 class EditController
 {
@@ -46,74 +47,15 @@ class EditController
         };
     }
 
-    private const DOCUMENT_MODELS = [
-        'PresupuestoCliente',
-        'PedidoCliente',
-        'AlbaranCliente',
-        'FacturaCliente',
-        'PresupuestoProveedor',
-        'PedidoProveedor',
-        'AlbaranProveedor',
-        'FacturaProveedor',
-    ];
-
     public function addFileAction(): Closure
     {
-        $models = self::DOCUMENT_MODELS;
-
-        return function ($fileRelation, $request) use ($models): void {
-            if (!isset($fileRelation->model) || !in_array((string) $fileRelation->model, $models, true)) {
-                return;
-            }
-            try {
-                $file = method_exists($fileRelation, 'getFile') ? $fileRelation->getFile() : null;
-                if (!is_object($file) || (!$file->isPdf() && !$file->isImage())) {
-                    $fileRelation->beply_pdf_print = false;
-                    return;
-                }
-            } catch (\Throwable $e) {
-                $fileRelation->beply_pdf_print = false;
-                return;
-            }
-
-            $value = null;
-            if (is_object($request) && method_exists($request, 'input')) {
-                $value = $request->input('beply_pdf_print', null);
-            }
-            if ($value === null && is_object($request) && isset($request->request) && method_exists($request->request, 'get')) {
-                $value = $request->request->get('beply_pdf_print', null);
-            }
-            $fileRelation->beply_pdf_print = in_array(strtolower((string) $value), ['1', 'true', 'yes', 'on'], true);
+        return function ($fileRelation, $request): void {
+            BeplyPdfAttachmentPrint::applyForm($fileRelation, $request);
         };
     }
 
     public function editFileAction(): Closure
     {
-        $models = self::DOCUMENT_MODELS;
-
-        return function ($fileRelation, $request) use ($models): void {
-            if (!isset($fileRelation->model) || !in_array((string) $fileRelation->model, $models, true)) {
-                return;
-            }
-            try {
-                $file = method_exists($fileRelation, 'getFile') ? $fileRelation->getFile() : null;
-                if (!is_object($file) || (!$file->isPdf() && !$file->isImage())) {
-                    $fileRelation->beply_pdf_print = false;
-                    return;
-                }
-            } catch (\Throwable $e) {
-                $fileRelation->beply_pdf_print = false;
-                return;
-            }
-
-            $value = null;
-            if (is_object($request) && method_exists($request, 'input')) {
-                $value = $request->input('beply_pdf_print', null);
-            }
-            if ($value === null && is_object($request) && isset($request->request) && method_exists($request->request, 'get')) {
-                $value = $request->request->get('beply_pdf_print', null);
-            }
-            $fileRelation->beply_pdf_print = in_array(strtolower((string) $value), ['1', 'true', 'yes', 'on'], true);
-        };
+        return $this->addFileAction();
     }
 }

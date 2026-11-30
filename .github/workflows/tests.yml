@@ -238,6 +238,15 @@ jobs:
           export BEPDF_CI_FONT_DIR="$fonts"
           php -d auto_prepend_file="$plugin/.github/ci/bind-report-fonts.php" "$plugin/Tests/run-report-visual.php"
 
+      - name: AI tools for native PDF Studio bridges
+        working-directory: facturascripts
+        env:
+          BEPDF_SYNTHETIC_BRIDGE_TEST: "1"
+          BEPDF_BRIDGE_EXPECTED_DB: facturascripts
+        run: |
+          export PATH="$PWD/Plugins/BeplyPDFStudio/.venv/bin:$PATH"
+          php Plugins/BeplyPDFStudio/Tests/run-bridge-tools.php
+
       - name: New and upgraded services get a default template
         working-directory: facturascripts
         env:

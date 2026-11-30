@@ -12,6 +12,7 @@
 namespace FacturaScripts\Test\Plugins\BeplyPDFStudio;
 
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfConfig;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfAttachmentPrint;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfTemplateToolService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyToolProvider;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Templates\AbstractBeplyPdfLayout;
@@ -32,6 +33,8 @@ final class BeplyPdfTemplateToolContractTest extends TestCase
     private const READ = [
         'beplypdfstudio.list_designs', 'beplypdfstudio.list_templates', 'beplypdfstudio.get_template',
         'beplypdfstudio.list_print_formats', 'beplypdfstudio.get_print_format', 'beplypdfstudio.get_applicable_format',
+        'beplypdfstudio.get_product_pdf_description', 'beplypdfstudio.get_document_pdf_observations',
+        'beplypdfstudio.list_sales_pdf_line_descriptions', 'beplypdfstudio.list_document_print_attachments',
     ];
     private const FILES = ['beplypdfstudio.preview_template', 'beplypdfstudio.generate_document_pdf'];
     private const DESTRUCTIVE = ['beplypdfstudio.delete_template', 'beplypdfstudio.delete_print_format'];
@@ -52,7 +55,12 @@ final class BeplyPdfTemplateToolContractTest extends TestCase
 
     private function dispatch(): array
     {
-        return (new \ReflectionClassConstant(BeplyToolProvider::class, 'TEMPLATE_DISPATCH'))->getValue();
+        return $this->dispatchTable('TEMPLATE_DISPATCH') + $this->dispatchTable('BRIDGE_DISPATCH');
+    }
+
+    private function dispatchTable(string $constant): array
+    {
+        return (new \ReflectionClassConstant(BeplyToolProvider::class, $constant))->getValue();
     }
 
     public function testDocumentToolsStayUntouched(): void
@@ -72,8 +80,8 @@ final class BeplyPdfTemplateToolContractTest extends TestCase
         sort($tools);
         sort($dispatch);
         $this->assertSame($dispatch, $tools, 'TEMPLATE_DISPATCH y tools() coinciden');
-        $this->assertCount(17, $tools);
-        foreach ($this->dispatch() as $tool => [$method]) {
+        $this->assertCount(25, $tools);
+        foreach ($this->dispatchTable('TEMPLATE_DISPATCH') as $tool => [$method]) {
             $this->assertTrue(method_exists(BeplyPdfTemplateToolService::class, $method), $tool . ' → ' . $method);
         }
     }
@@ -82,7 +90,11 @@ final class BeplyPdfTemplateToolContractTest extends TestCase
     {
         foreach ($this->templateTools() as $name => $tool) {
             $this->assertTrue((bool) preg_match('/^beplypdfstudio\.[a-z0-9_]+$/', $name) && strlen($name) <= 64, 'nombre ' . $name);
-            $this->assertSame('1.0.0', $tool['version'], $name);
+            $updatesCertification = in_array($name, ['beplypdfstudio.update_template', 'beplypdfstudio.update_print_format_design'], true);
+            $this->assertSame($updatesCertification ? '1.1.0' : '1.0.0', $tool['version'], $name);
+            if ($updatesCertification) {
+                $this->assertSame('boolean', $tool['inputSchema']['properties']['visible_data']['properties']['show_certification_settlement']['type']);
+            }
             $this->assertSame('pdf_design', $tool['domain'], $name);
             $this->assertTrue($tool['description'] !== '' && !str_starts_with($tool['description'], 'beplypdf-'), 'descripción traducida ' . $name);
             $this->assertTrue(strlen($tool['description']) <= 1024, 'descripción ≤1024 ' . $name);
@@ -113,7 +125,24 @@ final class BeplyPdfTemplateToolContractTest extends TestCase
         $root = dirname(__DIR__);
         foreach ($this->templateTools() as $name => $tool) {
             $this->assertTrue($tool['policy']['permissions'] !== [], $name);
+            $bridges = $this->dispatchTable('BRIDGE_DISPATCH');
+            if (isset($bridges[$name])) {
+                $product = $bridges[$name][0] === 'product';
+                $this->assertSame($product ? ['AdminBeplyPdf', 'EditProducto'] : ['AdminBeplyPdf'], $tool['policy']['permissions']);
+                $this->assertSame(true, $tool['policy']['ownerScope']);
+                if (!$product) {
+                    $types = $tool['inputSchema']['properties']['document_type']['enum'];
+                    $expectedTypes = in_array($bridges[$name][0], ['lines', 'line'], true)
+                        ? array_values(array_filter(BeplyToolProvider::DOCUMENT_TYPES, static fn($type) => str_ends_with($type, 'Cliente')))
+                        : BeplyToolProvider::DOCUMENT_TYPES;
+                    $this->assertSame($expectedTypes, $types);
+                }
+            }
             foreach ($tool['policy']['permissions'] as $page) {
+                if ($page === 'EditProducto') {
+                    $this->assertSame('product', $bridges[$name][0]);
+                    continue;
+                }
                 if ($page === BeplyToolProvider::PAGE_CHAT) {
                     $this->assertSame('beplypdfstudio.generate_document_pdf', $name, 'solo imprimir usa la página del chat');
                     continue;
@@ -131,6 +160,7 @@ final class BeplyPdfTemplateToolContractTest extends TestCase
     {
         $this->assertSame(array_keys(AbstractBeplyPdfLayout::selectableRegistry()), BeplyToolProvider::DESIGNS, 'diseños de la galería');
         $this->assertSame(BeplyPdfTemplateToolService::DOCUMENT_TYPES, BeplyToolProvider::DOCUMENT_TYPES);
+        $this->assertSame(BeplyPdfAttachmentPrint::DOCUMENT_TYPES, BeplyToolProvider::DOCUMENT_TYPES);
         $this->assertSame(BeplyPdfTemplateToolService::VISIBLE_FIELDS, BeplyToolProvider::VISIBLE_FIELDS);
         $this->assertSame(BeplyPdfConfig::PAPELES, BeplyToolProvider::PAPERS);
         $this->assertSame(BeplyPdfConfig::ORIENTACIONES, BeplyToolProvider::ORIENTATIONS);
@@ -149,11 +179,11 @@ final class BeplyPdfTemplateToolContractTest extends TestCase
 
         preg_match_all('/fieldname="([a-z_0-9]+)"/', (string) file_get_contents(dirname(__DIR__) . '/XMLView/BpsDatos.xml'), $fields);
         $this->assertSame(
-            array_values(array_diff($fields[1], ['show_certification_settlement'])),
+            $fields[1],
             array_values(array_intersect(BeplyToolProvider::VISIBLE_FIELDS, $fields[1])),
             'mismos datos visibles que la pestaña'
         );
-        $this->assertCount(count($fields[1]) - 1, BeplyToolProvider::VISIBLE_FIELDS);
+        $this->assertCount(count($fields[1]), BeplyToolProvider::VISIBLE_FIELDS);
     }
 
     public function testMutationsAreRejectedWithoutReview(): void

@@ -23,6 +23,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
 
 use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
 use FacturaScripts\Core\Lib\ExportManager;
+use FacturaScripts\Core\Plugins;
 use FacturaScripts\Dinamic\Model\AttachedFile;
 use FacturaScripts\Dinamic\Model\BeplyPdfFormatoDocumento;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
@@ -49,11 +50,11 @@ final class BeplyPdfTemplateToolService
         'PresupuestoProveedor', 'PedidoProveedor', 'AlbaranProveedor', 'FacturaProveedor',
     ];
 
-    /** Pestaña «Datos visibles» (BpsDatos / BpfVisibilidad), sin la de BeplyObras. */
+    /** Pestaña «Datos visibles» (BpsDatos / BpfVisibilidad). */
     public const VISIBLE_FIELDS = [
         'show_customer_code', 'show_customer_phones', 'show_customer_email', 'apply_customer_language',
         'show_number2', 'show_supplier_number', 'show_payment_date', 'show_agent', 'show_draft_warning',
-        'show_parent_docs', 'show_total_units', 'hide_shipping_address', 'hide_invoice_number',
+        'show_parent_docs', 'show_certification_settlement', 'show_total_units', 'hide_shipping_address', 'hide_invoice_number',
         'hide_series', 'hide_notes', 'hide_payment_methods', 'hide_receipts', 'hide_due_dates',
         'print_attachments', 'show_without_vat',
     ];
@@ -197,6 +198,9 @@ final class BeplyPdfTemplateToolService
 
     public static function updateTemplate(array $args): array
     {
+        if (null !== ($error = self::certificationOptionError($args))) {
+            return $error;
+        }
         $style = self::loadTemplate($args);
         if ($style === null || $style->idformato !== null) {
             return self::fail('beplypdf-tool-error-template-not-found');
@@ -402,6 +406,9 @@ final class BeplyPdfTemplateToolService
     /** Pestañas «Datos visibles» y «Textos» del formato (crea su diseño como la UI). */
     public static function updateFormatDesign(array $args): array
     {
+        if (null !== ($error = self::certificationOptionError($args))) {
+            return $error;
+        }
         $format = self::loadFormat((int) ($args['format_id'] ?? 0));
         if ($format === null) {
             return self::fail('beplypdf-tool-error-format-not-found');
@@ -660,7 +667,7 @@ final class BeplyPdfTemplateToolService
         return max(1, (int) preg_match_all('#/Type\s*/Page[^s]#', $bytes));
     }
 
-    private static function ownerCanSee(User $user, string $page, object $document): bool
+    public static function ownerCanSee(User $user, string $page, object $document): bool
     {
         if (false === $user->can($page, 'only-owner-data')) {
             return true;
@@ -718,6 +725,15 @@ final class BeplyPdfTemplateToolService
                 return self::fail('beplypdf-tool-error-image-not-found');
             }
             $format->idlogo = (int) $args['logo_file_id'];
+        }
+        return null;
+    }
+
+    private static function certificationOptionError(array $args): ?array
+    {
+        if (array_key_exists('show_certification_settlement', (array) ($args['visible_data'] ?? []))
+            && !Plugins::isEnabled('BeplyObras')) {
+            return self::fail('beplypdf-tool-error-obras-required');
         }
         return null;
     }
@@ -874,6 +890,9 @@ final class BeplyPdfTemplateToolService
         $out = [];
         foreach (self::VISIBLE_FIELDS as $field) {
             $out[$field] = (bool) $style->{$field};
+        }
+        if (!Plugins::isEnabled('BeplyObras')) {
+            unset($out['show_certification_settlement']);
         }
         return $out;
     }

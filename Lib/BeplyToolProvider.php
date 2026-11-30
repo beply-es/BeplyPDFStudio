@@ -53,6 +53,7 @@ final class BeplyToolProvider
 
     /** Tools de plantillas y formatos de impresión (dominio propio, catálogo genérico del ADK). */
     public const TEMPLATE_VERSION = '1.0.0';
+    public const BRIDGE_TEXT_LIMIT = 12000;
     public const TEMPLATE_DOMAIN = 'pdf_design';
     public const PAGE_ADMIN = 'AdminBeplyPdf';
     public const PAGE_STYLE = 'EditBeplyPdfStyle';
@@ -72,7 +73,7 @@ final class BeplyToolProvider
     public const VISIBLE_FIELDS = [
         'show_customer_code', 'show_customer_phones', 'show_customer_email', 'apply_customer_language',
         'show_number2', 'show_supplier_number', 'show_payment_date', 'show_agent', 'show_draft_warning',
-        'show_parent_docs', 'show_total_units', 'hide_shipping_address', 'hide_invoice_number',
+        'show_parent_docs', 'show_certification_settlement', 'show_total_units', 'hide_shipping_address', 'hide_invoice_number',
         'hide_series', 'hide_notes', 'hide_payment_methods', 'hide_receipts', 'hide_due_dates',
         'print_attachments', 'show_without_vat',
     ];
@@ -113,6 +114,18 @@ final class BeplyToolProvider
         'beplypdfstudio.get_applicable_format' => ['applicableFormat', 'access', null, false],
         'beplypdfstudio.preview_template' => ['previewTemplate', 'access', null, false],
         'beplypdfstudio.generate_document_pdf' => ['generateDocumentPdf', 'access', null, true],
+    ];
+
+    // Tool => [operation, core permission]. The document page depends on document_type.
+    private const BRIDGE_DISPATCH = [
+        'beplypdfstudio.get_product_pdf_description' => ['product', 'access'],
+        'beplypdfstudio.update_product_pdf_description' => ['product', 'update'],
+        'beplypdfstudio.get_document_pdf_observations' => ['observations', 'access'],
+        'beplypdfstudio.update_document_pdf_observations' => ['observations', 'update'],
+        'beplypdfstudio.list_sales_pdf_line_descriptions' => ['lines', 'access'],
+        'beplypdfstudio.update_sales_pdf_line_description' => ['line', 'update'],
+        'beplypdfstudio.list_document_print_attachments' => ['attachments', 'access'],
+        'beplypdfstudio.set_document_attachment_print' => ['attachment', 'update'],
     ];
 
     /** @var array<string, string>|null textos de es_ES.json cuando el core no está cargado */
@@ -284,13 +297,17 @@ final class BeplyToolProvider
             ],
         ];
 
-        return array_merge($documents, self::templateTools());
+        return array_merge($documents, self::templateTools(), self::bridgeTools());
     }
 
     public static function execute(string $tool, array $arguments, object $actor, array $context = []): array
     {
         if (isset(self::TEMPLATE_DISPATCH[$tool])) {
             return self::executeTemplateTool($tool, $arguments, $actor, $context);
+        }
+
+        if (isset(self::BRIDGE_DISPATCH[$tool])) {
+            return self::executeBridgeTool($tool, $arguments, $actor, $context);
         }
 
         $nick = (string) $actor->nick();
@@ -625,7 +642,11 @@ final class BeplyToolProvider
 
         $visibleProps = [];
         foreach (self::VISIBLE_FIELDS as $field) {
-            $visibleProps[$field] = $bool(str_replace('_', '-', $field));
+            $visibleProps[$field] = $field === 'show_certification_settlement'
+                ? self::prop('boolean', 'beplypdf-certification-settlement', [
+                    'description' => self::t('beplypdf-arg-certification-settlement-desc'),
+                ])
+                : $bool(str_replace('_', '-', $field));
         }
         $visible = self::prop('object', 'beplypdf-arg-visible-data', [
             'properties' => $visibleProps,
@@ -754,6 +775,81 @@ final class BeplyToolProvider
         ];
     }
 
+    private static function bridgeTools(): array
+    {
+        $id = static fn(string $key): array => self::prop('integer', $key, ['minimum' => 1]);
+        $text = self::prop('string', 'beplypdf-arg-rich-text', [
+            'maxLength' => self::BRIDGE_TEXT_LIMIT,
+            'description' => self::t('beplypdf-arg-rich-text-desc'),
+        ]);
+        $product = ['product_id' => $id('beplypdf-arg-product-id')];
+        $document = [
+            'document_type' => self::prop('string', 'beplypdf-arg-document-type', ['enum' => self::DOCUMENT_TYPES]),
+            'document_id' => $id('beplypdf-arg-document-id'),
+        ];
+        $sales = $document;
+        $sales['document_type']['enum'] = array_values(array_filter(
+            self::DOCUMENT_TYPES, static fn(string $type): bool => str_ends_with($type, 'Cliente')
+        ));
+        $pagination = [
+            'limit' => self::prop('integer', 'beplypdf-arg-limit', ['minimum' => 1, 'maximum' => 20, 'default' => 5]),
+            'offset' => self::prop('integer', 'beplypdf-arg-offset', ['minimum' => 0]),
+        ];
+        $schemas = [
+            'get_product_pdf_description' => [$product, ['product_id']],
+            'update_product_pdf_description' => [$product + ['text' => $text + ['minLength' => 1]], ['product_id', 'text']],
+            'get_document_pdf_observations' => [$document, ['document_type', 'document_id']],
+            'update_document_pdf_observations' => [$document + ['text' => $text], ['document_type', 'document_id', 'text']],
+            'list_sales_pdf_line_descriptions' => [$sales + $pagination, ['document_type', 'document_id']],
+            'update_sales_pdf_line_description' => [
+                $sales + ['line_id' => $id('beplypdf-arg-line-id'), 'text' => $text],
+                ['document_type', 'document_id', 'line_id', 'text'],
+            ],
+            'list_document_print_attachments' => [$document + $pagination, ['document_type', 'document_id']],
+            'set_document_attachment_print' => [
+                $document + ['relation_id' => $id('beplypdf-arg-relation-id'), 'print' => self::prop('boolean', 'beplypdf-print-in-document')],
+                ['document_type', 'document_id', 'relation_id', 'print'],
+            ],
+        ];
+
+        $tools = [];
+        foreach ($schemas as $suffix => [$properties, $required]) {
+            $name = 'beplypdfstudio.' . $suffix;
+            [$operation, $permission] = self::BRIDGE_DISPATCH[$name];
+            $pages = $operation === 'product' ? [self::PAGE_ADMIN, 'EditProducto'] : [self::PAGE_ADMIN];
+            $tool = $permission === 'access'
+                ? self::templateRead($name, $pages, $properties, $required)
+                : self::templateWrite($name, $pages, $properties, $required);
+            $tool['policy']['ownerScope'] = true;
+            $tools[] = $tool;
+        }
+        return $tools;
+    }
+
+    private static function executeBridgeTool(string $tool, array $arguments, object $actor, array $context): array
+    {
+        [$operation, $permission] = self::BRIDGE_DISPATCH[$tool];
+        if ($permission === 'update' && (true !== ($context['allow_mutations'] ?? false) || true !== ($context['reviewed'] ?? false))) {
+            return self::templateError('beplypdf-tool-error-review-required');
+        }
+
+        $user = self::bridgeUser($operation, $permission, $actor);
+        if ($user === null) {
+            return self::templateError('beplypdf-tool-error-bridge-forbidden');
+        }
+        return BeplyPdfBridgeToolService::execute($operation, $permission, $user, $arguments);
+    }
+
+    private static function bridgeUser(string $operation, string $permission, object $actor): ?\FacturaScripts\Dinamic\Model\User
+    {
+        $user = self::user($actor);
+        if ($user === null || !$user->can(self::PAGE_ADMIN, $permission)
+            || ($operation === 'product' && !$user->can('EditProducto', $permission))) {
+            return null;
+        }
+        return $user;
+    }
+
     private static function executeTemplateTool(string $tool, array $arguments, object $actor, array $context): array
     {
         $definition = self::templateDefinition($tool);
@@ -812,6 +908,12 @@ final class BeplyToolProvider
      */
     public static function reviewFingerprint(string $tool, array $arguments, object $actor): string
     {
+        if (isset(self::BRIDGE_DISPATCH[$tool])) {
+            [$operation, $permission] = self::BRIDGE_DISPATCH[$tool];
+            $user = self::bridgeUser($operation, $permission, $actor);
+            return $user === null ? 'unavailable' : BeplyPdfBridgeToolService::fingerprint($operation, $user, $arguments);
+        }
+
         $kind = self::TEMPLATE_DISPATCH[$tool][2] ?? null;
         if ($kind === null || $kind === 'new') {
             return 'new';
@@ -823,9 +925,20 @@ final class BeplyToolProvider
         }
     }
 
-    /** Filas legibles para la tarjeta de confirmación (nombre de la plantilla, formato, empresa). */
+    /** Filas legibles para la tarjeta de confirmación. */
     public static function reviewSummary(string $tool, array $arguments, object $actor): array
     {
+        if (isset(self::BRIDGE_DISPATCH[$tool])) {
+            [$operation, $permission] = self::BRIDGE_DISPATCH[$tool];
+            $user = self::bridgeUser($operation, $permission, $actor);
+            $rows = [];
+            if ($user !== null) {
+                foreach (BeplyPdfBridgeToolService::reviewTarget($operation, $user, $arguments) as $label => $value) {
+                    $rows[] = ['label' => self::t($label), 'value' => $value];
+                }
+            }
+            return $rows;
+        }
         if (false === isset(self::TEMPLATE_DISPATCH[$tool])) {
             return [];
         }
@@ -897,7 +1010,8 @@ final class BeplyToolProvider
         }
         return [
             'name' => $name,
-            'version' => self::TEMPLATE_VERSION,
+            'version' => in_array($name, ['beplypdfstudio.update_template', 'beplypdfstudio.update_print_format_design'], true)
+                ? '1.1.0' : self::TEMPLATE_VERSION,
             'description' => self::t('beplypdf-tool-' . str_replace('_', '-', substr($name, strlen('beplypdfstudio.')))),
             'domain' => self::TEMPLATE_DOMAIN,
             'inputSchema' => $schema,

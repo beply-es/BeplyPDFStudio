@@ -1,5 +1,26 @@
 # Changelog
 
+## v5.7 - 2026-11-30
+
+- Bep y el conector MCP pueden consultar y marcar para impresión los PDF e imágenes que ya están
+  adjuntos a facturas, presupuestos, albaranes y pedidos de venta o compra. La caché vuelve
+  a generar el PDF al cambiar la marca de impresión del adjunto.
+- Las nuevas tools leen y editan la descripción enriquecida de productos, las observaciones de
+  documentos de venta y compra y las descripciones de sus líneas de venta.
+- Los editores de plantilla y formato por ChatAI permiten configurar el desglose de certificaciones
+  y garantías cuando BeplyObras está activo.
+- Los cambios requieren confirmación, permisos de PDF Studio y de la ficha, y respetan la empresa y
+  la opción «solo sus datos» del usuario. Los textos de un documento cerrado quedan bloqueados.
+
+### Pendiente (deuda)
+
+Decidió Tono (30-11-2026) para esta entrega sin rollout. Detalle en `DEUDA.md`.
+
+- D01 Ayuda pública y vídeo de las tools de PDF Studio, incluidos los puentes. Plazo: promoción a oficial.
+- D02 Contenido de marketing. Plazo: promoción a oficial.
+- D03 Prueba con IA real en un servicio de pruebas (17b L6).
+- D04 Matriz de FacturaScripts en la última estable.
+
 ## v5.6 - 2026-11-30
 
 - Bep y el conector MCP gestionan las plantillas PDF de punta a punta con 17 tools
