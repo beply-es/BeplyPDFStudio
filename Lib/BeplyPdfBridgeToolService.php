@@ -16,8 +16,6 @@ use FacturaScripts\Dinamic\Model\User;
 
 final class BeplyPdfBridgeToolService
 {
-    public const MAX_TEXT_LENGTH = 12000;
-
     public static function execute(string $operation, string $permission, User $user, array $args): array
     {
         return match ($operation) {
@@ -67,8 +65,13 @@ final class BeplyPdfBridgeToolService
             return self::failure('product-not-found');
         }
 
-        if ($permission === 'update' && null !== ($error = self::saveText($product, 'descripcion', $args))) {
-            return $error;
+        if ($permission === 'update') {
+            if (!is_string($args['text'] ?? null) || trim($args['text']) === '') {
+                return self::failure('invalid-config');
+            }
+            if (null !== ($error = self::saveText($product, 'descripcion', $args))) {
+                return $error;
+            }
         }
         return self::success([
             'product_id' => (int) $product->id(),
@@ -229,7 +232,7 @@ final class BeplyPdfBridgeToolService
         return [
             'relation_id' => (int) $relation->id(),
             'file_id' => (int) $relation->idfile,
-            'filename' => $file === null ? null : basename($file->path),
+            'filename' => $file === null ? null : $file->filename,
             'printable' => $file !== null,
             'print' => (bool) $relation->beply_pdf_print,
         ];
@@ -269,7 +272,7 @@ final class BeplyPdfBridgeToolService
     private static function saveText(ModelClass $model, string $field, array $args): ?array
     {
         $text = $args['text'] ?? null;
-        if (!is_string($text) || mb_strlen($text) > self::MAX_TEXT_LENGTH || str_contains($text, "\0")) {
+        if (!is_string($text) || mb_strlen($text) > BeplyToolProvider::BRIDGE_TEXT_LIMIT || str_contains($text, "\0")) {
             return self::failure('invalid-config');
         }
         $model->{$field} = $text;

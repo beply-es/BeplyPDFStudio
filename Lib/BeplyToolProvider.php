@@ -53,6 +53,7 @@ final class BeplyToolProvider
 
     /** Tools de plantillas y formatos de impresión (dominio propio, catálogo genérico del ADK). */
     public const TEMPLATE_VERSION = '1.0.0';
+    public const BRIDGE_TEXT_LIMIT = 12000;
     public const TEMPLATE_DOMAIN = 'pdf_design';
     public const PAGE_ADMIN = 'AdminBeplyPdf';
     public const PAGE_STYLE = 'EditBeplyPdfStyle';
@@ -778,7 +779,7 @@ final class BeplyToolProvider
     {
         $id = static fn(string $key): array => self::prop('integer', $key, ['minimum' => 1]);
         $text = self::prop('string', 'beplypdf-arg-rich-text', [
-            'maxLength' => 12000,
+            'maxLength' => self::BRIDGE_TEXT_LIMIT,
             'description' => self::t('beplypdf-arg-rich-text-desc'),
         ]);
         $product = ['product_id' => $id('beplypdf-arg-product-id')];
@@ -796,7 +797,7 @@ final class BeplyToolProvider
         ];
         $schemas = [
             'get_product_pdf_description' => [$product, ['product_id']],
-            'update_product_pdf_description' => [$product + ['text' => $text], ['product_id', 'text']],
+            'update_product_pdf_description' => [$product + ['text' => $text + ['minLength' => 1]], ['product_id', 'text']],
             'get_document_pdf_observations' => [$document, ['document_type', 'document_id']],
             'update_document_pdf_observations' => [$document + ['text' => $text], ['document_type', 'document_id', 'text']],
             'list_sales_pdf_line_descriptions' => [$sales + $pagination, ['document_type', 'document_id']],
