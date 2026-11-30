@@ -198,6 +198,14 @@ jobs:
           BEPDF_HTTP_EXPECTED_DB: facturascripts
         run: php Plugins/BeplyPDFStudio/Tests/run-http-export-contract.php
 
+      - name: AI tools for templates, print formats and document PDFs
+        working-directory: facturascripts
+        env:
+          BEPDF_SYNTHETIC_TOOLS_TEST: "1"
+        run: |
+          export PATH="$PWD/Plugins/BeplyPDFStudio/.venv/bin:$PATH"
+          php Plugins/BeplyPDFStudio/Tests/run-template-tools.php
+
       - name: Install page measurement tools
         run: |
           sudo apt-get install -y --no-install-recommends imagemagick poppler-utils
