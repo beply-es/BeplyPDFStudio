@@ -1,0 +1,14 @@
+# Deuda de BeplyPDFStudio
+
+> Lo que falta para que este plugin esté terminado y se publicó igualmente. Contrato:
+> `references/23-atajos-y-deuda.md` de la skill `beply-fs-plugin-developer`.
+> Cada fila tiene un responsable con nombre. Las filas no se borran: se marcan como pagadas.
+
+**Pendientes: 4** · Vencidas: 0 · Última revisión: 2026-11-30
+
+| ID | Qué falta | Regla o fase | Consecuencia mientras falte | Decidió saltárselo | Fecha y versión | Motivo | Plazo | Estado |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D01 | Ayuda pública y vídeo de «Gestionar plantillas PDF desde Bep» (tools de plantillas, formatos y PDF de documentos) | 16-documentacion | El cliente no encuentra en la ayuda qué puede pedir a Bep sobre sus plantillas; la UI no cambia y su ayuda sigue siendo válida | Tono (lo pidió así el 30-11-2026) | 2026-11-30, 5.6 | Versión no oficial: integración ChatAI de todos los plugins en paralelo | Al promocionar a oficial | pendiente |
+| D02 | Contenido de marketing de las tools IA de PDF Studio en beply.es | 18-landing-producto | La web no cuenta que las plantillas se gestionan desde el chat | Tono (lo pidió así el 30-11-2026) | 2026-11-30, 5.6 | Versión no oficial | Al promocionar a oficial | pendiente |
+| D03 | Prueba de las tools con IA real en un servicio de pruebas con backend IA (17b L6) | 17b-chatai-ciclo-tools §6 | Las tools están probadas directamente (kit de ChatAI y BD real) pero no con un modelo eligiendo argumentos; el toolset genérico del ADK no pinta aún una tarjeta de descarga del PDF | Tono (lo pidió así el 30-11-2026: sin pruebas en dev/prod) | 2026-11-30, 5.6 | Sin servicio de pruebas con backend IA autorizado hoy | 5.7 | pendiente |
+| D04 | Batería de las tools en la última estable de FacturaScripts (segundo core) | 00-contrato §3.2, Fase 3 | Probadas solo en el core de Beply 2025.71 | Tono (lo pidió así el 30-11-2026) | 2026-11-30, 5.6 | Integración ChatAI urgente de todos los plugins | 5.7 | pendiente |

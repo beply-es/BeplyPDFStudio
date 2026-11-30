@@ -1,5 +1,35 @@
 # Changelog
 
+## v5.6 - 2026-11-30
+
+- Bep y el conector MCP gestionan las plantillas PDF de punta a punta con 17 tools
+  `beply.tools/v1` nuevas (dominio `pdf_design`), con los mismos modelos, validaciones y
+  bloqueos que las pantallas: ver los diseños de la galería; listar, ver, aplicar un diseño
+  (crear la plantilla de una empresa), copiar a otra empresa, editar (página y márgenes, logo,
+  colores, tipografía, datos visibles, textos, imagen y pie), cambiar las columnas de las líneas
+  y borrar plantillas; listar, ver, crear, editar, activar o desactivar y borrar formatos de
+  impresión y su diseño propio; saber qué formato y plantilla se aplican a un tipo de documento,
+  empresa y serie; previsualizar una plantilla o formato y generar el PDF de un documento de
+  venta o compra (como archivo del usuario).
+- Lecturas sin confirmación; cambios con confirmación del usuario y huella (si la plantilla o el
+  formato cambian antes de confirmar, no se aplica); borrados marcados como destructivos.
+  Permisos con las páginas del plugin (`AdminBeplyPdf`, `EditBeplyPdfStyle`,
+  `EditBeplyPdfFormat`) y su nivel (acceso, editar, borrar). Generar el PDF de un documento
+  exige poder exportarlo y respeta «solo sus datos», como el botón Imprimir.
+- Las 9 tools del modo Documentos del chat no cambian; su esquema deja de depender de otras
+  clases del plugin para que el kit de contrato de BeplyChatAI lo valide sin el core.
+- Textos de las tools en castellano, catalán, valenciano, gallego, euskera e inglés.
+- Sin cambios de tablas, menú ni pantallas.
+
+### Pendiente (deuda)
+
+Decidió: Tono (30-11-2026), versión no oficial. Detalle en `DEUDA.md`.
+
+- D01 Ayuda pública y vídeo de las tools de plantillas (16). Plazo: al promocionar a oficial.
+- D02 Contenido de marketing (18). Plazo: al promocionar a oficial.
+- D03 Prueba con IA real en un servicio de pruebas (17b L6). Plazo: 5.7.
+- D04 Batería en la última estable de FacturaScripts. Plazo: 5.7.
+
 ## v5.5 - 2026-11-24
 
 - La descripción del plugin está en español y ya no menciona FacturaScripts.
