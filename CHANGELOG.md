@@ -10,11 +10,10 @@
   y garantías cuando BeplyObras está activo.
 - Los cambios requieren confirmación, permisos de PDF Studio y de la ficha, y respetan la empresa y
   la opción «solo sus datos» del usuario. Los textos de un documento cerrado quedan bloqueados.
-- Se mantienen las tablas, las migraciones y la interfaz.
 
 ### Pendiente (deuda)
 
-Decidió Tono (30-11-2026) para esta entrega sin rollout. Detalle en \`DEUDA.md\`.
+Decidió Tono (30-11-2026) para esta entrega sin rollout. Detalle en `DEUDA.md`.
 
 - D01 Ayuda pública y vídeo de las tools de PDF Studio, incluidos los puentes. Plazo: promoción a oficial.
 - D02 Contenido de marketing. Plazo: promoción a oficial.

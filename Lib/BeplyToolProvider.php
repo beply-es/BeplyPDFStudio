@@ -925,9 +925,20 @@ final class BeplyToolProvider
         }
     }
 
-    /** Filas legibles para la tarjeta de confirmación (nombre de la plantilla, formato, empresa). */
+    /** Filas legibles para la tarjeta de confirmación. */
     public static function reviewSummary(string $tool, array $arguments, object $actor): array
     {
+        if (isset(self::BRIDGE_DISPATCH[$tool])) {
+            [$operation, $permission] = self::BRIDGE_DISPATCH[$tool];
+            $user = self::bridgeUser($operation, $permission, $actor);
+            $rows = [];
+            if ($user !== null) {
+                foreach (BeplyPdfBridgeToolService::reviewTarget($operation, $user, $arguments) as $label => $value) {
+                    $rows[] = ['label' => self::t($label), 'value' => $value];
+                }
+            }
+            return $rows;
+        }
         if (false === isset(self::TEMPLATE_DISPATCH[$tool])) {
             return [];
         }

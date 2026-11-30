@@ -51,11 +51,33 @@ final class BeplyPdfBridgeToolService
         ]);
     }
 
+    public static function reviewTarget(string $operation, User $user, array $args): array
+    {
+        if ($operation === 'product') {
+            $product = self::loadProduct($args);
+            return $product === null ? [] : ['reference' => (string) $product->referencia];
+        }
+
+        [$document] = self::loadDocument($user, $args, 'update', $operation === 'line');
+        if ($document === null) {
+            return [];
+        }
+        $values = ['beplypdf-arg-document-code' => (string) $document->codigo];
+        if ($operation === 'attachment') {
+            $relation = self::loadAttachment($document, (int) ($args['relation_id'] ?? 0));
+            $file = $relation === null ? null : BeplyPdfAttachmentPrint::printableFile($relation);
+            if ($file !== null) {
+                $values['file'] = (string) $file->filename;
+            }
+        }
+        return $values;
+    }
+
     private static function loadProduct(array $args): ?Producto
     {
         $id = $args['product_id'] ?? 0;
         $product = new Producto();
-        return $id > 0 && $product->loadFromCode($id) ? $product : null;
+        return is_int($id) && $id > 0 && $product->loadFromCode($id) ? $product : null;
     }
 
     private static function product(string $permission, array $args): array
@@ -251,7 +273,7 @@ final class BeplyPdfBridgeToolService
         $class = '\\FacturaScripts\\Dinamic\\Model\\' . $type;
         $document = new $class();
         $id = $args['document_id'] ?? 0;
-        if ($id < 1 || !$document->loadFromCode($id)
+        if (!is_int($id) || $id < 1 || !$document->loadFromCode($id)
             || (!$user->admin && (int) $document->idempresa !== (int) $user->idempresa)
             || !BeplyPdfTemplateToolService::ownerCanSee($user, $page, $document)) {
             return [null, self::failure('document-not-found')];
