@@ -101,6 +101,23 @@ final class BeplyPdfDocumentCacheServiceTest extends TestCase
         @unlink($path);
     }
 
+    public function testHashChangesWhenAttachmentPrintFlagIsToggled(): void
+    {
+        $service = new BeplyPdfDocumentCacheService();
+        $config = new BeplyPdfConfig();
+        $doc = $this->document();
+        $relation = new DocumentCacheFakeAttachmentRelation('');
+        $doc->attachments = [$relation];
+        $printable = $service->debugHash($config, $doc);
+
+        $relation->beply_pdf_print = false;
+        $excluded = $service->debugHash($config, $doc);
+        $this->assertTrue($printable !== '' && $excluded !== '' && $printable !== $excluded);
+
+        $relation->beply_pdf_print = true;
+        $this->assertSame($printable, $service->debugHash($config, $doc));
+    }
+
     public function testStoreGetAndPruneDocumentPdf(): void
     {
         $service = new BeplyPdfDocumentCacheService();

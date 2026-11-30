@@ -3,7 +3,8 @@
 ## v5.7 - 2026-11-30
 
 - Bep y el conector MCP pueden consultar y marcar para impresión los PDF e imágenes que ya están
-  adjuntos a facturas, presupuestos, albaranes y pedidos de venta o compra.
+  adjuntos a facturas, presupuestos, albaranes y pedidos de venta o compra. La caché vuelve
+  a generar el PDF al cambiar la marca de impresión del adjunto.
 - Las nuevas tools leen y editan la descripción enriquecida de productos, las observaciones de
   documentos de venta y compra y las descripciones de sus líneas de venta.
 - Los editores de plantilla y formato por ChatAI permiten configurar el desglose de certificaciones
