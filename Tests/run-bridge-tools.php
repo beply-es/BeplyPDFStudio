@@ -2,7 +2,7 @@
 
 /**
  * Synthetic FacturaScripts and PostgreSQL integration test for PDF Studio's core bridges.
- * Run last in a disposable runtime:
+ * Run after the standard setup in a disposable runtime:
  * BEPDF_SYNTHETIC_BRIDGE_TEST=1 BEPDF_BRIDGE_EXPECTED_DB=facturascripts php Plugins/BeplyPDFStudio/Tests/run-bridge-tools.php
  */
 declare(strict_types=1);
