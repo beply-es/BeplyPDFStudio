@@ -244,6 +244,15 @@ jobs:
           BEPDF_SYNTHETIC_SEED_TEST: "1"
         run: php Plugins/BeplyPDFStudio/Tests/run-default-style-seed.php
 
+      - name: AI tools for native PDF Studio bridges
+        working-directory: facturascripts
+        env:
+          BEPDF_SYNTHETIC_BRIDGE_TEST: "1"
+          BEPDF_BRIDGE_EXPECTED_DB: facturascripts
+        run: |
+          export PATH="$PWD/Plugins/BeplyPDFStudio/.venv/bin:$PATH"
+          php Plugins/BeplyPDFStudio/Tests/run-bridge-tools.php
+
       - name: Stop local PostgreSQL
         if: always()
         working-directory: facturascripts

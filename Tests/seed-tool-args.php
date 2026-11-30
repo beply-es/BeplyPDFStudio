@@ -9,7 +9,7 @@
  *
  * Crea los administradores con los que el kit construye su actor (kit-usuario, kit-mcp), tres
  * empresas más (para aplicar, duplicar y borrar plantillas de empresa), dos formatos de impresión
- * y una factura con una línea. Las tools de documentos del chat no reciben argumentos: el kit solo
+ * y un producto, una factura con una línea y un PDF adjunto. Las tools de documentos del chat no reciben argumentos: el kit solo
  * comprueba su puerta (403/422/409).
  */
 if (!defined('FS_FOLDER')) {
@@ -24,11 +24,15 @@ require_once FS_FOLDER . '/config.php';
 
 use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
 use FacturaScripts\Core\Lib\Calculator;
+use FacturaScripts\Core\Lib\Export\PDFExport;
+use FacturaScripts\Dinamic\Model\AttachedFile;
+use FacturaScripts\Dinamic\Model\AttachedFileRelation;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
 use FacturaScripts\Dinamic\Model\Cliente;
 use FacturaScripts\Dinamic\Model\Empresa;
 use FacturaScripts\Dinamic\Model\FacturaCliente;
 use FacturaScripts\Dinamic\Model\FormatoDocumento;
+use FacturaScripts\Dinamic\Model\Producto;
 use FacturaScripts\Dinamic\Model\User;
 
 $fail = static function (string $what): void {
@@ -91,6 +95,28 @@ $line->pvpunitario = 10;
 $lines = [$line];
 Calculator::calculate($invoice, $lines, true) || $fail('líneas');
 
+$product = new Producto();
+$product->referencia = 'KIT-BRIDGE-' . $suffix;
+$product->descripcion = 'Ejemplo de descripción';
+$product->save() || $fail('producto');
+
+$export = new PDFExport();
+$export->newDoc('Kit PDF adjunto', 0, 'es_ES');
+$export->addTablePage(['a' => 'Adjunto para el kit'], [['a' => 'Datos sintéticos']]);
+$file = new AttachedFile();
+$file->path = 'kit-bridge-' . $suffix . '.pdf';
+file_put_contents(FS_FOLDER . '/MyFiles/' . $file->path, $export->getDoc()) || $fail('archivo PDF');
+$file->save() || $fail('adjunto PDF');
+$relation = new AttachedFileRelation();
+$relation->idfile = $file->idfile;
+$relation->model = 'FacturaCliente';
+$relation->modelid = (int) $invoice->id();
+$relation->modelcode = (string) $invoice->id();
+$relation->nick = 'kit-usuario';
+$relation->save() || $fail('relación con factura');
+
+$document = ['document_type' => 'FacturaCliente', 'document_id' => (int) $invoice->id()];
+$productId = ['product_id' => (int) $product->id()];
 $args = [
     'beplypdfstudio.list_designs' => [],
     'beplypdfstudio.list_templates' => ['scope' => 'all', 'limit' => 10],
@@ -109,6 +135,14 @@ $args = [
     'beplypdfstudio.get_applicable_format' => ['document_type' => 'FacturaCliente'],
     'beplypdfstudio.preview_template' => ['template_id' => (int) $global->id],
     'beplypdfstudio.generate_document_pdf' => ['document_type' => 'FacturaCliente', 'code' => (string) $invoice->codigo],
+    'beplypdfstudio.get_product_pdf_description' => $productId,
+    'beplypdfstudio.update_product_pdf_description' => $productId + ['text' => '**Producto del kit**'],
+    'beplypdfstudio.get_document_pdf_observations' => $document,
+    'beplypdfstudio.update_document_pdf_observations' => $document + ['text' => '**Observaciones del kit**'],
+    'beplypdfstudio.list_sales_pdf_line_descriptions' => $document,
+    'beplypdfstudio.update_sales_pdf_line_description' => $document + ['line_id' => (int) $invoice->getLines()[0]->id(), 'text' => '**Línea del kit**'],
+    'beplypdfstudio.list_document_print_attachments' => $document,
+    'beplypdfstudio.set_document_attachment_print' => $document + ['relation_id' => (int) $relation->id(), 'print' => true],
 ];
 $target = $argv[1] ?? sys_get_temp_dir() . '/beplypdfstudio-tool-args.json';
 file_put_contents($target, json_encode($args, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n");
