@@ -51,6 +51,73 @@ final class BeplyToolProvider
      */
     public static array $factories = [];
 
+    /** Tools de plantillas y formatos de impresión (dominio propio, catálogo genérico del ADK). */
+    public const TEMPLATE_VERSION = '1.0.0';
+    public const TEMPLATE_DOMAIN = 'pdf_design';
+    public const PAGE_ADMIN = 'AdminBeplyPdf';
+    public const PAGE_STYLE = 'EditBeplyPdfStyle';
+    public const PAGE_FORMAT = 'EditBeplyPdfFormat';
+    /** Página de la puerta del chat: imprimir exige además Edit<Documento> con exportar, en ejecución. */
+    public const PAGE_CHAT = 'ChatAPI';
+
+    /**
+     * Espejos (tools() no puede cargar otras clases: el kit de ChatAI lee este archivo sin autoload).
+     * Un test comprueba que coinciden con el código que usa la UI.
+     */
+    public const DESIGNS = ['legacy_standard', 'legacy_summary', 'legacy_boxes', 'legacy_framed', 'legacy_banner', 'corporate', 'azure', 'prisma'];
+    public const DOCUMENT_TYPES = [
+        'PresupuestoCliente', 'PedidoCliente', 'AlbaranCliente', 'FacturaCliente',
+        'PresupuestoProveedor', 'PedidoProveedor', 'AlbaranProveedor', 'FacturaProveedor',
+    ];
+    public const VISIBLE_FIELDS = [
+        'show_customer_code', 'show_customer_phones', 'show_customer_email', 'apply_customer_language',
+        'show_number2', 'show_supplier_number', 'show_payment_date', 'show_agent', 'show_draft_warning',
+        'show_parent_docs', 'show_total_units', 'hide_shipping_address', 'hide_invoice_number',
+        'hide_series', 'hide_notes', 'hide_payment_methods', 'hide_receipts', 'hide_due_dates',
+        'print_attachments', 'show_without_vat',
+    ];
+    public const PAPERS = ['A4', 'A5', 'Letter', 'Legal'];
+    public const ORIENTATIONS = ['portrait', 'landscape'];
+    public const POSITIONS = ['left', 'center', 'right'];
+    public const TEXT_ALIGNS = ['left', 'center', 'right', 'justify'];
+    public const LINE_COLUMNS = [
+        'numlinea', 'referencia', 'descripcion', 'cantidad',
+        'pvpunitario', 'pvpunitarioiva', 'dtopor', 'pvptotal', 'iva', 'recargo', 'irpf', 'totaliva',
+    ];
+    public const COLUMN_TYPES = ['text', 'number', 'money', 'percentage'];
+    /** Espejos de DocumentService y DocumentStyle para las tools de documentos del chat. */
+    public const DOCUMENT_KINDS = ['document', 'audit'];
+    public const DOCUMENT_ALL_KINDS = ['document', 'audit', 'spreadsheet', 'presentation'];
+    public const DOCUMENT_FONT_SIZE = [8, 14];
+    public const DOCUMENT_TITLE_FONT_SIZE = [14, 32];
+
+    /**
+     * Tool → [método de BeplyPdfTemplateToolService, permiso en las páginas, huella, recibe User].
+     * Permiso: access | update | delete (User::can del core, en TODAS las páginas de la tool).
+     */
+    private const TEMPLATE_DISPATCH = [
+        'beplypdfstudio.list_designs' => ['listDesigns', 'access', null, false],
+        'beplypdfstudio.list_templates' => ['listTemplates', 'access', null, false],
+        'beplypdfstudio.get_template' => ['getTemplate', 'access', null, false],
+        'beplypdfstudio.apply_design' => ['applyDesign', 'update', 'scope', false],
+        'beplypdfstudio.duplicate_template' => ['duplicateTemplate', 'update', 'duplicate', false],
+        'beplypdfstudio.update_template' => ['updateTemplate', 'update', 'template', false],
+        'beplypdfstudio.set_template_columns' => ['setColumns', 'update', 'columns', false],
+        'beplypdfstudio.delete_template' => ['deleteTemplate', 'delete', 'template', false],
+        'beplypdfstudio.list_print_formats' => ['listFormats', 'access', null, false],
+        'beplypdfstudio.get_print_format' => ['getFormat', 'access', null, false],
+        'beplypdfstudio.create_print_format' => ['createFormat', 'update', 'new', false],
+        'beplypdfstudio.update_print_format' => ['updateFormat', 'update', 'format', false],
+        'beplypdfstudio.update_print_format_design' => ['updateFormatDesign', 'update', 'format', false],
+        'beplypdfstudio.delete_print_format' => ['deleteFormat', 'delete', 'format', false],
+        'beplypdfstudio.get_applicable_format' => ['applicableFormat', 'access', null, false],
+        'beplypdfstudio.preview_template' => ['previewTemplate', 'access', null, false],
+        'beplypdfstudio.generate_document_pdf' => ['generateDocumentPdf', 'access', null, true],
+    ];
+
+    /** @var array<string, string>|null textos de es_ES.json cuando el core no está cargado */
+    private static ?array $fallback = null;
+
     public static function beplyToolContract(): string
     {
         return 'beply.tools/v1';
@@ -66,7 +133,7 @@ final class BeplyToolProvider
         ];
         $documentId = ['type' => 'integer', 'minimum' => 1];
 
-        return [
+        $documents = [
             [
                 'name' => 'beplypdfstudio.document_catalog',
                 'version' => self::VERSION,
@@ -83,7 +150,7 @@ final class BeplyToolProvider
                 'domain' => self::DOMAIN,
                 'inputSchema' => [
                     'type' => 'object',
-                    'properties' => ['kind' => ['type' => 'string', 'enum' => DocumentService::ALL_KINDS]],
+                    'properties' => ['kind' => ['type' => 'string', 'enum' => self::DOCUMENT_ALL_KINDS]],
                     'additionalProperties' => false,
                 ],
                 'annotations' => $readOnly,
@@ -113,7 +180,7 @@ final class BeplyToolProvider
                     'properties' => [
                         'spec' => ['type' => 'object', 'description' => 'Especificación beply.document/v1 completa'],
                         'document_id' => $documentId,
-                        'kind' => ['type' => 'string', 'enum' => DocumentService::KINDS],
+                        'kind' => ['type' => 'string', 'enum' => self::DOCUMENT_KINDS],
                         'doc_type' => ['type' => 'string', 'maxLength' => 60, 'description' => 'Tipo de documento (contrato, propuesta, carta, acta…): aplica su estilo si existe'],
                         'conversation_id' => ['type' => 'string', 'pattern' => '^[A-Za-z0-9_-]{1,64}$'],
                     ],
@@ -165,9 +232,9 @@ final class BeplyToolProvider
                         'color_tertiary' => ['type' => 'string', 'description' => '#RRGGBB fondo de filas alternas y notas'],
                         'color_text' => ['type' => 'string', 'description' => '#RRGGBB texto'],
                         'font_family' => ['type' => 'string', 'description' => 'Una de font_families de document_style_list'],
-                        'font_size' => ['type' => 'integer', 'minimum' => DocumentStyle::FONT_SIZE[0], 'maximum' => DocumentStyle::FONT_SIZE[1]],
-                        'title_font_size' => ['type' => 'integer', 'minimum' => DocumentStyle::TITLE_FONT_SIZE[0], 'maximum' => DocumentStyle::TITLE_FONT_SIZE[1]],
-                        'logo_position' => ['type' => 'string', 'enum' => BeplyPdfConfig::POSICIONES],
+                        'font_size' => ['type' => 'integer', 'minimum' => self::DOCUMENT_FONT_SIZE[0], 'maximum' => self::DOCUMENT_FONT_SIZE[1]],
+                        'title_font_size' => ['type' => 'integer', 'minimum' => self::DOCUMENT_TITLE_FONT_SIZE[0], 'maximum' => self::DOCUMENT_TITLE_FONT_SIZE[1]],
+                        'logo_position' => ['type' => 'string', 'enum' => self::POSITIONS],
                         'document_id' => $documentId,
                     ],
                     'required' => ['doc_type'],
@@ -216,10 +283,16 @@ final class BeplyToolProvider
                 'policy' => $policy('autonomous'),
             ],
         ];
+
+        return array_merge($documents, self::templateTools());
     }
 
     public static function execute(string $tool, array $arguments, object $actor, array $context = []): array
     {
+        if (isset(self::TEMPLATE_DISPATCH[$tool])) {
+            return self::executeTemplateTool($tool, $arguments, $actor, $context);
+        }
+
         $nick = (string) $actor->nick();
         if ($nick === '') {
             return self::failure('actor', 'actor-required', 'No hay usuario.');
@@ -526,5 +599,335 @@ final class BeplyToolProvider
         $default = \FacturaScripts\Core\Tools::settings('default', 'idempresa');
 
         return empty($default) ? null : (int) $default;
+    }
+
+    // ================================================================== plantillas y formatos
+
+    /** Definiciones de las tools de plantillas: puras, sin base de datos ni otras clases del plugin. */
+    private static function templateTools(): array
+    {
+        $int = static fn(string $key, int $min, ?int $max = null): array => self::prop('integer', $key, ['minimum' => $min] + ($max === null ? [] : ['maximum' => $max]));
+        $str = static fn(string $key, int $max, array $extra = []): array => self::prop('string', $key, ['maxLength' => $max] + $extra);
+        $enum = static fn(string $key, array $values): array => self::prop('string', $key, ['enum' => $values]);
+        $hex = static fn(string $key): array => self::prop('string', $key, ['pattern' => '^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$']);
+        $bool = static fn(string $key): array => self::prop('boolean', $key);
+        $font = static fn(string $key): array => self::prop('integer', $key, ['minimum' => 5, 'maximum' => 40]);
+        $margin = static fn(string $key): array => self::prop('integer', $key, ['minimum' => 0, 'maximum' => 80]);
+
+        $templateId = $int('beplypdf-arg-template-id', 1);
+        $formatId = $int('beplypdf-arg-format-id', 1);
+        $companyId = $int('beplypdf-arg-company-id', 1);
+        $limit = $int('beplypdf-arg-limit', 1, 50);
+        $offset = $int('beplypdf-arg-offset', 0);
+        $text = $str('beplypdf-arg-text', 100);
+        $documentType = $enum('beplypdf-arg-document-type', self::DOCUMENT_TYPES);
+        $series = $str('beplypdf-arg-series', 10);
+
+        $visibleProps = [];
+        foreach (self::VISIBLE_FIELDS as $field) {
+            $visibleProps[$field] = $bool(str_replace('_', '-', $field));
+        }
+        $visible = self::prop('object', 'beplypdf-arg-visible-data', [
+            'properties' => $visibleProps,
+            'additionalProperties' => false,
+            'description' => self::t('beplypdf-arg-visible-data-desc'),
+        ]);
+        $footerImage = [
+            'footer_image_file_id' => $int('footer-image', 1),
+            'remove_footer_image' => $bool('beplypdf-arg-remove-footer-image'),
+            'footer_image_align' => $enum('footer-image-align', self::POSITIONS),
+            'footer_image_width' => $int('footer-image-width', 0, 2000),
+        ];
+        $thanks = [
+            'thanks_title' => $str('thanks-title', 200),
+            'thanks_text' => $str('thanks-text', 2000),
+        ];
+        $templateData = [
+            'name' => $str('beplypdf-arg-name', 100, ['minLength' => 1]),
+            'paper_size' => $enum('paper', self::PAPERS),
+            'orientation' => $enum('orientation', self::ORIENTATIONS),
+            'margin_top' => $margin('margin-top'),
+            'margin_bottom' => $margin('margin-bottom'),
+            'margin_left' => $margin('margin-left'),
+            'margin_right' => $margin('margin-right'),
+            'logo_file_id' => $int('beplypdf-arg-logo-file-id', 1),
+            'remove_logo' => $bool('beplypdf-arg-remove-logo'),
+            'logo_size' => $int('logo-size', 1, 1000),
+            'logo_position' => $enum('logo-position', self::POSITIONS),
+            'color_primary' => $hex('color-primary'),
+            'color_secondary' => $hex('color-secondary'),
+            'color_tertiary' => $hex('color-tertiary'),
+            'color_text' => $hex('color-text'),
+            'font_family' => $str('font', 40, ['minLength' => 1]),
+            'font_size' => $font('font-size'),
+            'title_font_size' => $font('title-font-size'),
+            'visible_data' => $visible,
+            'footer_text' => $str('footer-text', 2000),
+            'footer_align' => $enum('footer-align', self::TEXT_ALIGNS),
+            'footer_font_size' => $font('footer-font-size'),
+        ] + $footerImage + $thanks + [
+            'page_footer_text' => $str('page-footer-text', 200),
+            'page_footer_align' => $enum('page-footer-align', self::TEXT_ALIGNS),
+            'page_footer_font_size' => $font('page-footer-font-size'),
+        ];
+        $column = self::prop('object', 'beplypdf-arg-column', [
+            'properties' => [
+                'field' => $enum('beplypdf-arg-column-field', self::LINE_COLUMNS),
+                'align' => $enum('beplypdf-arg-column-align', self::POSITIONS),
+                'type' => $enum('beplypdf-arg-column-type', self::COLUMN_TYPES),
+                'width' => $int('beplypdf-arg-column-width', 0, 100),
+            ],
+            'required' => ['field'],
+            'additionalProperties' => false,
+        ]);
+        $formatData = [
+            'name' => $str('beplypdf-arg-format-name', 100),
+            'title' => $str('beplypdf-arg-format-title', 100),
+            'text' => $str('beplypdf-arg-format-text', 5000),
+            'document_type' => $enum('beplypdf-arg-document-type-all', array_merge([''], self::DOCUMENT_TYPES)),
+            'series' => $str('beplypdf-arg-series', 10),
+            'company_id' => $companyId,
+            'auto_apply' => $bool('beplypdf-arg-auto-apply'),
+            'logo_file_id' => $int('beplypdf-arg-logo-file-id', 1),
+            'remove_logo' => $bool('beplypdf-arg-remove-logo'),
+        ];
+
+        $admin = [self::PAGE_ADMIN];
+        $style = [self::PAGE_STYLE];
+        $adminStyle = [self::PAGE_ADMIN, self::PAGE_STYLE];
+        $format = [self::PAGE_FORMAT];
+
+        return [
+            self::templateRead('beplypdfstudio.list_designs', $admin, []),
+            self::templateRead('beplypdfstudio.list_templates', $admin, [
+                'company_id' => $companyId,
+                'design' => $enum('beplypdf-arg-design', self::DESIGNS),
+                'scope' => $enum('beplypdf-arg-scope', ['company', 'format', 'all']),
+                'text' => $text, 'limit' => $limit, 'offset' => $offset,
+            ]),
+            self::templateRead('beplypdfstudio.get_template', $adminStyle, ['template_id' => $templateId], ['template_id']),
+            self::templateWrite('beplypdfstudio.apply_design', $adminStyle, [
+                'design' => $enum('beplypdf-arg-design', self::DESIGNS),
+                'company_id' => $companyId,
+            ], ['design']),
+            self::templateWrite('beplypdfstudio.duplicate_template', $adminStyle, [
+                'template_id' => $templateId,
+                'target_company_id' => $int('beplypdf-arg-target-company-id', 1),
+                'name' => $str('beplypdf-arg-name', 100, ['minLength' => 1]),
+            ], ['template_id', 'target_company_id']),
+            self::templateWrite('beplypdfstudio.update_template', $style, ['template_id' => $templateId] + $templateData, ['template_id']),
+            self::templateWrite('beplypdfstudio.set_template_columns', $style, [
+                'template_id' => $templateId,
+                'format_id' => $formatId,
+                'columns' => self::prop('array', 'beplypdf-arg-columns', [
+                    'items' => $column, 'minItems' => 1, 'maxItems' => count(self::LINE_COLUMNS),
+                    'description' => self::t('beplypdf-arg-columns-desc'),
+                ]),
+            ], ['columns']),
+            self::templateWrite('beplypdfstudio.delete_template', $style, ['template_id' => $templateId], ['template_id'], true),
+            self::templateRead('beplypdfstudio.list_print_formats', $admin, [
+                'document_type' => $enum('beplypdf-arg-document-type-all', array_merge([''], self::DOCUMENT_TYPES)),
+                'series' => $series, 'company_id' => $companyId,
+                'auto_apply' => $bool('beplypdf-arg-auto-apply'),
+                'text' => $text, 'limit' => $limit, 'offset' => $offset,
+            ]),
+            self::templateRead('beplypdfstudio.get_print_format', [self::PAGE_ADMIN, self::PAGE_FORMAT], ['format_id' => $formatId], ['format_id']),
+            self::templateWrite('beplypdfstudio.create_print_format', $format, $formatData),
+            self::templateWrite('beplypdfstudio.update_print_format', $format, ['format_id' => $formatId] + $formatData, ['format_id']),
+            self::templateWrite('beplypdfstudio.update_print_format_design', $format, [
+                'format_id' => $formatId, 'visible_data' => $visible,
+            ] + $thanks + $footerImage, ['format_id']),
+            self::templateWrite('beplypdfstudio.delete_print_format', $format, ['format_id' => $formatId], ['format_id'], true),
+            self::templateRead('beplypdfstudio.get_applicable_format', $admin, [
+                'document_type' => $documentType, 'company_id' => $companyId, 'series' => $series,
+            ], ['document_type']),
+            self::templateFile('beplypdfstudio.preview_template', $adminStyle, [
+                'template_id' => $templateId, 'format_id' => $formatId, 'document_type' => $documentType,
+            ]),
+            self::templateFile('beplypdfstudio.generate_document_pdf', [self::PAGE_CHAT], [
+                'document_type' => $documentType,
+                'code' => $str('beplypdf-arg-document-code', 50, ['minLength' => 1]),
+                'document_id' => $int('beplypdf-arg-document-id', 1),
+                'format_id' => $formatId,
+                'lang' => self::prop('string', 'beplypdf-arg-lang', ['pattern' => '^[a-z]{2}_[A-Z]{2}$']),
+            ], ['document_type']),
+        ];
+    }
+
+    private static function executeTemplateTool(string $tool, array $arguments, object $actor, array $context): array
+    {
+        $definition = self::templateDefinition($tool);
+        if ($definition === null) {
+            return self::templateError('beplypdf-tool-error-unknown');
+        }
+        [$method, $permission, , $withUser] = self::TEMPLATE_DISPATCH[$tool];
+        $mode = $definition['policy']['executionMode'];
+        if ($mode === 'review_required' && (empty($context['allow_mutations']) || empty($context['reviewed']))) {
+            return self::templateError('beplypdf-tool-error-review-required');
+        }
+        if ($mode === 'autonomous' && empty($context['allow_mutations'])) {
+            return self::templateError('beplypdf-tool-error-review-required');
+        }
+
+        $user = self::user($actor);
+        if ($user === null) {
+            return self::templateError('beplypdf-tool-error-user');
+        }
+        $pages = $definition['policy']['permissions'];
+        if ($tool === 'beplypdfstudio.set_template_columns' && isset($arguments['format_id'])) {
+            $pages[] = self::PAGE_FORMAT;
+        }
+        foreach ($pages as $page) {
+            // ChatAPI la exige la puerta de BeplyChatAI (página de otro plugin); el resto, aquí.
+            if ($page !== self::PAGE_CHAT && false === $user->can($page, $permission)) {
+                return self::templateError('beplypdf-tool-error-forbidden');
+            }
+        }
+        if (isset($arguments['template_id'], $arguments['format_id']) && $tool !== 'beplypdfstudio.list_templates') {
+            return self::templateError('beplypdf-tool-error-template-or-format');
+        }
+
+        $store = static fn(string $bytes, string $filename, string $mime): ?array => self::storeFile($bytes, $filename, $mime);
+        $result = match ($method) {
+            'previewTemplate' => BeplyPdfTemplateToolService::previewTemplate($arguments, $store),
+            'generateDocumentPdf' => BeplyPdfTemplateToolService::generateDocumentPdf($user, $arguments, $store),
+            default => BeplyPdfTemplateToolService::$method($arguments),
+        };
+        $mutates = $mode !== 'read_only';
+        if (false === $result['ok']) {
+            return self::templateError((string) $result['error'], $result['params'] ?? [], $result['details'] ?? []);
+        }
+
+        $response = ['success' => true, 'data' => $result['data'], 'mutations_committed' => $mutates];
+        if (isset($result['file'])) {
+            $response['generated_file'] = $result['file'];
+            $response['generated_files'] = [$result['file']];
+        }
+        return $response;
+    }
+
+    /**
+     * Huella del estado revisado (plantillas y formatos): si cambian entre la propuesta y la
+     * confirmación, ChatAI responde 409. Cadena no vacía de ≤128 caracteres.
+     */
+    public static function reviewFingerprint(string $tool, array $arguments, object $actor): string
+    {
+        $kind = self::TEMPLATE_DISPATCH[$tool][2] ?? null;
+        if ($kind === null || $kind === 'new') {
+            return 'new';
+        }
+        try {
+            return BeplyPdfTemplateToolService::fingerprint($kind, $arguments);
+        } catch (\Throwable) {
+            return 'unavailable';
+        }
+    }
+
+    /** Filas legibles para la tarjeta de confirmación (nombre de la plantilla, formato, empresa). */
+    public static function reviewSummary(string $tool, array $arguments, object $actor): array
+    {
+        if (false === isset(self::TEMPLATE_DISPATCH[$tool])) {
+            return [];
+        }
+        $rows = [];
+        foreach (BeplyPdfTemplateToolService::summary($arguments) as [$label, $value]) {
+            $rows[] = ['label' => self::t('beplypdf-tool-summary-' . $label), 'value' => $value];
+        }
+        return $rows;
+    }
+
+    private static function templateDefinition(string $tool): ?array
+    {
+        foreach (self::templateTools() as $definition) {
+            if ($definition['name'] === $tool) {
+                return $definition;
+            }
+        }
+        return null;
+    }
+
+    private static function user(object $actor): ?\FacturaScripts\Dinamic\Model\User
+    {
+        $nick = method_exists($actor, 'nick') ? trim((string) $actor->nick()) : '';
+        if ($nick === '') {
+            return null;
+        }
+        $user = new \FacturaScripts\Dinamic\Model\User();
+        return $user->loadFromCode($nick) && $user->enabled ? $user : null;
+    }
+
+    private static function templateError(string $key, array $params = [], array $details = []): array
+    {
+        $result = ['success' => false, 'error' => $key, 'message' => self::t($key, $params), 'mutations_committed' => false];
+        if ($details !== []) {
+            $result['details'] = $details;
+        }
+        return $result;
+    }
+
+    private static function prop(string $type, string $titleKey, array $extra = []): array
+    {
+        return ['type' => $type, 'title' => self::t($titleKey)] + $extra;
+    }
+
+    private static function templateRead(string $name, array $pages, array $props, array $required = []): array
+    {
+        return self::templateTool($name, $pages, $props, $required, 'read_only',
+            ['readOnly' => true, 'destructive' => false, 'idempotent' => true]);
+    }
+
+    private static function templateWrite(string $name, array $pages, array $props, array $required = [], bool $destructive = false): array
+    {
+        return self::templateTool($name, $pages, $props, $required, 'review_required',
+            ['readOnly' => false, 'destructive' => $destructive, 'idempotent' => false]);
+    }
+
+    /** Genera un PDF y lo guarda para el usuario: no toca datos del ERP (autónoma, no destructiva). */
+    private static function templateFile(string $name, array $pages, array $props, array $required = []): array
+    {
+        return self::templateTool($name, $pages, $props, $required, 'autonomous',
+            ['readOnly' => false, 'destructive' => false, 'idempotent' => false]);
+    }
+
+    private static function templateTool(string $name, array $pages, array $props, array $required, string $mode, array $annotations): array
+    {
+        $schema = ['type' => 'object', 'properties' => $props, 'additionalProperties' => false];
+        if ($required !== []) {
+            $schema['required'] = $required;
+        }
+        return [
+            'name' => $name,
+            'version' => self::TEMPLATE_VERSION,
+            'description' => self::t('beplypdf-tool-' . str_replace('_', '-', substr($name, strlen('beplypdfstudio.')))),
+            'domain' => self::TEMPLATE_DOMAIN,
+            'inputSchema' => $schema,
+            'annotations' => $annotations,
+            'policy' => [
+                'executionMode' => $mode,
+                'permissions' => $pages,
+                'humanReviewRequired' => $mode === 'review_required',
+            ],
+        ];
+    }
+
+    /** Traducción con el core si está cargado; si no, el texto de Translation/es_ES.json. */
+    public static function t(string $key, array $params = []): string
+    {
+        if (class_exists(\FacturaScripts\Core\Tools::class) && method_exists(\FacturaScripts\Core\Tools::class, 'lang')
+            && defined('FS_FOLDER') && is_dir(FS_FOLDER . '/Dinamic')) {
+            try {
+                $text = \FacturaScripts\Core\Tools::lang()->trans($key, $params);
+                if ($text !== $key) {
+                    return $text;
+                }
+            } catch (\Throwable) {
+                // sin idioma cargado: es_ES.json
+            }
+        }
+        if (self::$fallback === null) {
+            $json = @file_get_contents(dirname(__DIR__) . '/Translation/es_ES.json');
+            self::$fallback = is_string($json) ? (array) json_decode($json, true) : [];
+        }
+        return strtr((string) (self::$fallback[$key] ?? $key), $params);
     }
 }
