@@ -123,12 +123,18 @@ final class BeplyPdfXmlTranslationTest extends TestCase
         ];
     }
 
+    /**
+     * Idiomas exigidos: los de España e inglés siempre, y cualquier otro que el plugin ya traiga
+     * (paridad). Un idioma nuevo del core (p. ej. nl_NL en 2026.72) no se exige: el contrato de
+     * Beply no añade idiomas sin cliente.
+     */
     private function coreLanguages(): array
     {
-        $languages = [];
-        foreach (glob(dirname(__DIR__, 3) . '/Core/Translation/*.json') ?: [] as $file) {
+        $languages = ['ca_ES', 'en_EN', 'es_ES', 'eu_ES', 'gl_ES', 'va_ES'];
+        foreach (glob(dirname(__DIR__) . '/Translation/*.json') ?: [] as $file) {
             $languages[] = basename($file, '.json');
         }
+        $languages = array_values(array_unique($languages));
         sort($languages, SORT_STRING);
         return $languages;
     }
