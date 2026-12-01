@@ -13,7 +13,7 @@
 }
 
 .beply-rich-surface-readonly {
-    background: var(--bs-tertiary-bg, #f8f9fa);
+    background: var(--beply-color-surface-2, var(--bs-tertiary-bg));
     cursor: pointer;
 }
 
@@ -113,10 +113,10 @@
     background: var(--bs-body-bg);
 }
 
-.beply-rich-mode-select {
+select.form-select.beply-rich-mode-select {
     background-color: var(--bs-body-bg);
     color: var(--bs-body-color);
-    display: inline-block !important;
+    display: inline-block;
     flex: 0 0 auto;
     min-width: 7.5rem;
     width: auto;
@@ -124,10 +124,10 @@
 
 .beply-rich-toolbar-row {
     align-items: center;
-    background: var(--bs-tertiary-bg, #f8f9fa);
+    background: var(--beply-color-surface-2, var(--bs-tertiary-bg));
     border: 1px solid var(--bs-border-color);
     border-color: var(--bs-border-color);
-    border-radius: .375rem .375rem 0 0;
+    border-radius: 0;
     display: flex;
     flex-wrap: wrap;
     font-family: inherit;
@@ -153,7 +153,7 @@
 .beply-quill-wrap .ql-container.ql-snow {
     border-color: var(--bs-border-color);
     border-top: 0;
-    border-radius: 0 0 .375rem .375rem;
+    border-radius: 0;
     font-family: inherit;
     font-size: .95rem;
     min-height: 24rem;

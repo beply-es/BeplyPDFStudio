@@ -34,7 +34,7 @@ class WidgetRichtextarea extends CoreWidgetTextarea
 
         if (false === $this->readonly()) {
             $html .= '<div class="beply-rich-product-actions">'
-                . '<button type="button" class="btn btn-sm btn-light beply-rich-product-button"'
+                . '<button type="button" class="btn btn-sm btn-secondary beply-rich-product-button"'
                 . ' data-beply-rich-product-button="1" data-beply-rich-open="' . $this->pdfEscapeAttr($this->fieldname) . '" title="Editor">'
                 . '<i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>'
                 . '</button></div>';
@@ -75,6 +75,9 @@ class WidgetRichtextarea extends CoreWidgetTextarea
 
     private function pdfEscapeTextarea(string $value): string
     {
-        return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        // El core guarda el texto ya escapado (Tools::noHtml): se normaliza antes de escapar
+        // para no pintar «&quot;» en el textarea; al guardar, el core lo vuelve a escapar.
+        $decoded = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return htmlspecialchars($decoded, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 }

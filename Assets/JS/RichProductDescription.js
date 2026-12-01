@@ -32,7 +32,7 @@
             const actions = document.createElement('div');
             actions.className = 'beply-rich-product-actions';
             actions.innerHTML = ''
-                + '<button type="button" class="btn btn-sm btn-light beply-rich-product-button"'
+                + '<button type="button" class="btn btn-sm btn-secondary beply-rich-product-button"'
                 + ' data-beply-rich-product-button="1" data-beply-rich-open="' + textarea.name + '" title="Editor">'
                 + '<i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>'
                 + '</button>';

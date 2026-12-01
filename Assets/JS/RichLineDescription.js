@@ -691,7 +691,7 @@
             const actions = document.createElement('div');
             actions.className = 'beply-rich-inline-actions';
             actions.innerHTML = ''
-                + '<button type="button" class="btn btn-sm btn-light beply-rich-inline-button"'
+                + '<button type="button" class="btn btn-sm btn-secondary beply-rich-inline-button"'
                 + ' data-beply-rich-open="' + escapeHtml(name) + '" title="Editor">'
                 + '<i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>'
                 + '</button>';
