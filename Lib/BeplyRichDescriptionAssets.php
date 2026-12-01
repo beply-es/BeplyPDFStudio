@@ -28,6 +28,25 @@ final class BeplyRichDescriptionAssets
         }
     }
 
+    /** Estilos acotados de la vista previa de las fichas de plantilla y formato. */
+    public static function addPanel(): void
+    {
+        AssetManager::addCss(self::assetUrl('Assets/CSS/BeplyPdfPanel.css'));
+    }
+
+    /**
+     * true si la ficha debe usar la maqueta clásica (sin BeplyTheme 8 o con la interfaz
+     * clásica): el PanelController del core no tiene panel lateral.
+     */
+    public static function classicLayout(): bool
+    {
+        $uiMode = '\\FacturaScripts\\Plugins\\BeplyTheme\\Lib\\UiMode';
+        if (false === class_exists($uiMode) || false === method_exists($uiMode, 'isClassic')) {
+            return true;
+        }
+        return (bool) $uiMode::isClassic();
+    }
+
     private static function assetUrl(string $path): string
     {
         $file = \FS_FOLDER . '/Plugins/BeplyPDFStudio/' . $path;
