@@ -24,6 +24,7 @@ use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
 use FacturaScripts\Dinamic\Model\Empresa;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfPreviewService;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyRichDescriptionAssets;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Templates\AbstractBeplyPdfLayout;
 
 /**
@@ -88,6 +89,7 @@ class AdminBeplyPdf extends ListController
 
     protected function createViewsTemplates(string $viewName = 'ListBeplyPdfStyle'): void
     {
+        BeplyRichDescriptionAssets::addPanel();
         $this->addView($viewName, 'BeplyPdfStyle', 'beplypdf-templates', 'fa-solid fa-table-cells-large');
         // renderizamos esta vista como galería de cards propia (hereda el chrome de lista)
         $this->views[$viewName]->template = 'BeplyPdfCards.html.twig';
@@ -96,6 +98,7 @@ class AdminBeplyPdf extends ListController
         // sin crear ni eliminar desde el listado
         $this->setSettings($viewName, 'btnNew', false);
         $this->setSettings($viewName, 'btnDelete', false);
+        $this->setSettings($viewName, 'btnPrint', false);
     }
 
     protected function createViewsFormats(string $viewName = 'ListBeplyPdfFormatoDocumento'): void
@@ -147,17 +150,6 @@ class AdminBeplyPdf extends ListController
     {
         $this->loadEmpresaContext();
 
-        $layoutDesc = [
-            'legacy_standard' => 'Cabecera clásica, bloques cliente/documento y tabla negra.',
-            'legacy_summary' => 'Resumen superior con documento, fecha y total.',
-            'legacy_boxes' => 'Datos fiscales y totales en cajas tabuladas.',
-            'legacy_framed' => 'Documento enmarcado con secciones delimitadas.',
-            'legacy_banner' => 'Banda corporativa superior y alto contraste.',
-            'corporate' => 'Bandas oscuras a sangre, emisor/receptor y totales tabulados.',
-            'azure' => 'Moderno con acento azul, título grande y total destacado.',
-            'prisma' => 'Cabecera bicolor geométrica y "Grand Total" en caja.',
-            'studio_quote' => 'Presupuesto creativo minimalista con marca tipográfica y firma.',
-        ];
         $preview = new BeplyPdfPreviewService();
         // Solo los diseños vigentes: un diseño retirado sigue renderizando para quien ya
         // lo tenga, pero no debe ofrecerse en la galería.
@@ -165,7 +157,7 @@ class AdminBeplyPdf extends ListController
             $this->designs[$key] = [
                 'key' => $key,
                 'name' => $layout->name(),
-                'layout' => $layoutDesc[$key] ?? '',
+                'layout' => 'beplypdf-layout-' . $key,
             ];
             $this->designPreviews[$key] = $preview->cachedUrlForDesignKey($key, $this->selectedEmpresa);
         }
@@ -214,6 +206,10 @@ class AdminBeplyPdf extends ListController
     private function useDesignAction(): bool
     {
         if (false === $this->validateFormToken()) {
+            return true;
+        }
+        if (false === $this->permissions->allowUpdate) {
+            Tools::log()->warning('not-allowed-modify');
             return true;
         }
         $this->loadEmpresaContext();
