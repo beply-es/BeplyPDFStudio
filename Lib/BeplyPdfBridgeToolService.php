@@ -274,7 +274,7 @@ final class BeplyPdfBridgeToolService
         $document = new $class();
         $id = $args['document_id'] ?? 0;
         if (!is_int($id) || $id < 1 || !$document->loadFromCode($id)
-            || (!$user->admin && (int) $document->idempresa !== (int) $user->idempresa)
+            || (!$user->admin && (int) $document->idempresa !== (int) BeplyToolProvider::company((string) $user->nick))
             || !BeplyPdfTemplateToolService::ownerCanSee($user, $page, $document)) {
             return [null, self::failure('document-not-found')];
         }
