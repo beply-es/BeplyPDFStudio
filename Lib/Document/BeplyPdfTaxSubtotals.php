@@ -61,6 +61,15 @@ final class BeplyPdfTaxSubtotals
         }
     }
 
+    /**
+     * Semántica del impuesto de valor fijo en el core: hasta 2025 es un multiplicador de la base
+     * (base × valor); desde 2026.72 es un importe por unidad (cantidad × valor).
+     */
+    public static function fixedTaxIsPerUnit(): bool
+    {
+        return version_compare((string) \FacturaScripts\Core\Kernel::version(), '2026', '>=');
+    }
+
     public static function isFixedLine($line): bool
     {
         if (!$line instanceof BusinessDocumentLine) {
