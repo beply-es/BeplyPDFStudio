@@ -4,13 +4,13 @@
 Al activar el plugin se crea un **estilo global** por defecto (diseño Beply Classic).
 
 ## 2. Elegir plantilla base
-1. **Administrador → Diseñador de plantillas**.
+1. **Ajustes → Plantillas PDF**.
 2. Elige una plantilla.
 3. Pulsa **Configurar** para ajustar logo, colores, página, tipografía, datos visibles,
    líneas, textos y opciones avanzadas.
 
 ## 3. Personalizar un formato de impresión
-1. **Administrador → Diseñador de plantillas → Formatos**.
+1. **Ajustes → Plantillas PDF → Formatos**.
 2. Pulsa **Personalizar diseño** en el formato que quieras ajustar.
 4. Si el formato todavía no tiene estilo, se crea copiando la plantilla base aplicable
    (empresa/global) y aplicando encima los datos propios del formato: papel, orientación,

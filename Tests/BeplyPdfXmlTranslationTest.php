@@ -34,6 +34,31 @@ final class BeplyPdfXmlTranslationTest extends TestCase
         }
     }
 
+    public function testSettingsEntryIsCalledPdfTemplatesInEveryLanguage(): void
+    {
+        $expected = [
+            'es_ES' => 'Plantillas PDF',
+            'ca_ES' => 'Plantilles PDF',
+            'va_ES' => 'Plantilles PDF',
+            'gl_ES' => 'Modelos PDF',
+            'eu_ES' => 'PDF txantiloiak',
+            'en_EN' => 'PDF templates',
+        ];
+        foreach ($expected as $lang => $title) {
+            $data = json_decode(file_get_contents(dirname(__DIR__) . '/Translation/' . $lang . '.json'), true);
+            $this->assertSame($title, $data['beplypdf-studio'] ?? null, $lang . ': título de menú y página');
+        }
+        foreach (glob(dirname(__DIR__) . '/Translation/*.json') ?: [] as $file) {
+            $text = file_get_contents($file);
+            $this->assertFalse(
+                stripos($text, 'Diseñador de plantillas') !== false || stripos($text, 'Template designer') !== false,
+                basename($file) . ': queda el nombre antiguo «Diseñador de plantillas»'
+            );
+        }
+        $controller = file_get_contents(dirname(__DIR__) . '/Controller/AdminBeplyPdf.php');
+        $this->assertTrue(str_contains($controller, "\$data['title'] = 'beplypdf-studio';"), 'la página sigue usando la clave beplypdf-studio');
+    }
+
     public function testSelectValuesUseTranslatableSlugs(): void
     {
         $translations = $this->translations();
