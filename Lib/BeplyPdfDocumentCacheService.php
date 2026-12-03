@@ -372,9 +372,6 @@ final class BeplyPdfDocumentCacheService
                 if (method_exists($model, 'load') && $model->load($code)) {
                     return $model;
                 }
-                if (method_exists($model, 'loadFromCode') && $model->loadFromCode($code)) {
-                    return $model;
-                }
             } catch (\Throwable $e) {
                 continue;
             }

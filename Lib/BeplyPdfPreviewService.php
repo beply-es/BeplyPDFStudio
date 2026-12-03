@@ -468,7 +468,7 @@ class BeplyPdfPreviewService
     private function companyName(BeplyPdfStyle $style): string
     {
         $empresa = new Empresa();
-        if (!empty($style->idempresa) && $empresa->loadFromCode($style->idempresa)) {
+        if (!empty($style->idempresa) && $empresa->load($style->idempresa)) {
             return (string) $empresa->nombre;
         }
         foreach (Empresa::all([], [], 0, 1) as $e) {

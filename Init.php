@@ -20,16 +20,17 @@
 namespace FacturaScripts\Plugins\BeplyPDFStudio;
 
 use FacturaScripts\Core\Base\DataBase;
-use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
 use FacturaScripts\Core\Cache;
 use FacturaScripts\Core\DbUpdater;
 use FacturaScripts\Core\Kernel;
+use FacturaScripts\Core\Lib\API\APIModel;
 use FacturaScripts\Core\Lib\AjaxForms\PurchasesFooterHTML;
 use FacturaScripts\Core\Lib\AjaxForms\SalesFooterHTML;
 use FacturaScripts\Core\Lib\AjaxForms\SalesLineHTML;
 use FacturaScripts\Core\Lib\ExportManager;
 use FacturaScripts\Core\Template\InitClass;
 use FacturaScripts\Core\Tools;
+use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Model\BeplyPdfInternalFormat;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
 use FacturaScripts\Dinamic\Model\FormatoDocumento;
@@ -109,6 +110,10 @@ class Init extends InitClass
             'printing-formats',
             'fa-solid fa-print'
         );
+
+        if (class_exists(APIModel::class) && method_exists(APIModel::class, 'excludeModel')) {
+            APIModel::excludeModel('BeplyPdfInternalFormat');
+        }
 
         $this->completeDeferredSeed();
     }
@@ -258,7 +263,6 @@ class Init extends InitClass
             }
 
             $property = $ref->getProperty('fields');
-            $property->setAccessible(true);
             $property->setValue(null, []);
         } catch (\Throwable $e) {
             Tools::log()->warning('beplypdf-attached-file-fields-cache-error: ' . $e->getMessage());
@@ -276,7 +280,6 @@ class Init extends InitClass
             }
 
             $property = $ref->getProperty('fields');
-            $property->setAccessible(true);
             $property->setValue(null, []);
         } catch (\Throwable $e) {
             Tools::log()->warning('beplypdf-style-fields-cache-error: ' . $e->getMessage());
@@ -344,12 +347,12 @@ class Init extends InitClass
 
         foreach (self::DEFAULT_FORMATS as $tipoDoc => $data) {
             $where = [
-                new DataBaseWhere('autoaplicar', true),
-                new DataBaseWhere('tipodoc', $tipoDoc),
-                new DataBaseWhere('codserie', null, 'IS'),
+                Where::eq('autoaplicar', true),
+                Where::eq('tipodoc', $tipoDoc),
+                Where::isNull('codserie'),
             ];
             if ($idempresa > 0) {
-                $where[] = new DataBaseWhere('idempresa', $idempresa);
+                $where[] = Where::eq('idempresa', $idempresa);
             }
             if (FormatoDocumento::count($where) > 0) {
                 continue;

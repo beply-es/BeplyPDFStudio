@@ -141,7 +141,7 @@ class BeplyPdfColumn extends ModelClass
         }
 
         $style = new BeplyPdfStyle();
-        return $style->loadFromCode((int) $this->idstyle)
+        return $style->load((int) $this->idstyle)
             && BeplyPdfInternalFormatGuard::isLockedStyle($style);
     }
 }

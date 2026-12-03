@@ -38,8 +38,8 @@ final class BeplyPdfParentDocumentLines
                 }
 
                 $code = self::normalize($parent->codigo ?? '');
-                if ($code === '' && method_exists($parent, 'primaryColumnValue')) {
-                    $code = self::normalize($parent->primaryColumnValue());
+                if ($code === '' && method_exists($parent, 'id')) {
+                    $code = self::normalize($parent->id());
                 }
                 if ($code === '' || ($originalCode !== '' && self::canonical($code) === self::canonical($originalCode))) {
                     continue;

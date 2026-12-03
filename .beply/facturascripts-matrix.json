@@ -1,0 +1,22 @@
+{
+  "defaultRef": "v2025.71",
+  "supported": [
+    {
+      "ref": "v2025.71",
+      "role": "beply-current",
+      "required": true
+    },
+    {
+      "ref": "v2026.72",
+      "role": "latest-stable",
+      "required": true
+    }
+  ],
+  "canary": [
+    {
+      "ref": "v2026.8",
+      "role": "beta-canary",
+      "required": false
+    }
+  ]
+}

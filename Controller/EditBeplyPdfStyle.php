@@ -19,7 +19,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Controller;
 
-use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
+use FacturaScripts\Core\Where;
 use FacturaScripts\Core\Lib\ExtendedController\PanelController;
 use FacturaScripts\Core\Plugins;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
@@ -66,7 +66,7 @@ class EditBeplyPdfStyle extends PanelController
         $code = $this->request->query('code', '');
         if ($code !== '') {
             $style = new BeplyPdfStyle();
-            if ($style->loadFromCode($code) && !empty($style->idformato)) {
+            if ($style->load($code) && !empty($style->idformato)) {
                 $this->redirect('EditBeplyPdfFormat?code=' . (int) $style->idformato);
                 return;
             }
@@ -98,7 +98,7 @@ class EditBeplyPdfStyle extends PanelController
         $this->setTemplate('BeplyPdfPanel');
 
         // botón volver al diseñador (en la primera vista)
-        $this->addButton('BpsLogo', [
+        $this->tab('BpsLogo')->addButton([
             'type' => 'link',
             'label' => 'beplypdf-back',
             'icon' => 'fa-solid fa-table-cells-large',
@@ -107,7 +107,7 @@ class EditBeplyPdfStyle extends PanelController
         ]);
 
         foreach (['BpsLogo', 'BpsColores', 'BpsPagina', 'BpsDatos', 'BpsLineas', 'BpsTextos', 'BpsAvanzado'] as $viewName) {
-            $this->addButton($viewName, [
+            $this->tab($viewName)->addButton([
                 'type' => 'link',
                 'label' => 'beplypdf-formats',
                 'icon' => 'fa-solid fa-print',
@@ -126,7 +126,7 @@ class EditBeplyPdfStyle extends PanelController
 
         // la pestaña de líneas es un EditListView del modelo hijo: filtramos por estilo
         if ($viewName === 'BpsLineas') {
-            $where = [new DataBaseWhere('idstyle', $code)];
+            $where = [Where::eq('idstyle', $code)];
             $view->loadData('', $where, ['orden' => 'ASC', 'id' => 'ASC']);
             return;
         }
@@ -155,7 +155,7 @@ class EditBeplyPdfStyle extends PanelController
 
         $this->formatScoped = true;
         $format = new FormatoDocumento();
-        if ($format->loadFromCode((int) $style->idformato)) {
+        if ($format->load((int) $style->idformato)) {
             $this->formatScopedName = (string) ($format->nombre ?: $format->titulo);
         }
     }

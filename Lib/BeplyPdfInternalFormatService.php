@@ -110,7 +110,7 @@ final class BeplyPdfInternalFormatService
         }
 
         $format = new BeplyPdfFormatoDocumento();
-        return $format->loadFromCode((int) $rule->idformato) ? $format : null;
+        return $format->load((int) $rule->idformato) ? $format : null;
     }
 
     private function stringOrNull(mixed $value): ?string

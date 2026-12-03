@@ -19,7 +19,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Model;
 
-use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
+use FacturaScripts\Core\Where;
 use FacturaScripts\Core\Template\ModelClass;
 use FacturaScripts\Core\Template\ModelTrait;
 use FacturaScripts\Core\Tools;
@@ -341,7 +341,7 @@ class BeplyPdfStyle extends ModelClass
         if (empty($this->id)) {
             return $out;
         }
-        $where = [new DataBaseWhere('idstyle', $this->id)];
+        $where = [Where::eq('idstyle', $this->id)];
         foreach (BeplyPdfColumn::all($where, ['orden' => 'ASC', 'id' => 'ASC'], 0, 0) as $col) {
             if (!in_array($col->fieldname, BeplyPdfConfig::COLUMNAS, true)) {
                 continue;
@@ -394,7 +394,7 @@ class BeplyPdfStyle extends ModelClass
                 return true;
             }
 
-            $where = [new DataBaseWhere('idstyle', $this->id)];
+            $where = [Where::eq('idstyle', $this->id)];
             foreach (BeplyPdfColumn::all($where, [], 0, 0) as $old) {
                 if (false === $old->delete()) {
                     throw new \RuntimeException('column-delete-failed');
