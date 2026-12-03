@@ -210,7 +210,7 @@ final class BeplyPdfNativeTaxContract
         $this->same($document->totaliva, $subtotals['totaliva'], $name . ' stored/canonical VAT');
         if ($name === 'fixed-tax-precision') {
             $this->same(1.505, $document->getLines()[0]->iva, 'native fixed rate retains three decimals');
-            $this->same(15.05, $subtotals['totaliva'], 'native precise fixed tax canonical quota');
+            $this->same($this->fixedQuota(10, 1, 1.505), $subtotals['totaliva'], 'native precise fixed tax canonical quota');
         }
         $before = $this->snapshot($document);
         $cfg = new BeplyPdfConfig();
@@ -453,7 +453,7 @@ final class BeplyPdfNativeTaxContract
         foreach (array_values($subtotals['iva']) as $index => $group) {
             if ($name === 'mixed-tax-types') {
                 $this->check(count($subtotals['iva']) === 1, 'Core groups fixed and percentage taxes sharing the same rate');
-                $this->same(15.15, $subtotals['totaliva'], 'mixed native Core tax total is retained');
+                $this->same(Tools::round($this->fixedQuota(10, 1, 1.5) + 0.15), $subtotals['totaliva'], 'mixed native Core tax total is retained');
                 $label = Tools::trans('vat') . ' ' . Tools::trans('beplypdf-mixed-tax-rates');
                 $this->presentationCheck($rows[$index]['pct'] === '' && $rows[$index]['label'] === $label,
                     'mixed tax kinds do not claim one shared rate or multiplier');
@@ -628,6 +628,16 @@ final class BeplyPdfNativeTaxContract
         foreach ($checks as $message => $passed) {
             $this->check($passed, $message);
         }
+    }
+
+    /**
+     * Cuota canónica de un impuesto de valor fijo según el core: hasta 2025 multiplica la base
+     * (base × valor); desde 2026.72 es un importe por unidad (cantidad × valor).
+     */
+    private function fixedQuota(float $base, float $quantity, float $rate): float
+    {
+        $perUnit = version_compare((string) \FacturaScripts\Core\Kernel::version(), '2026', '>=');
+        return Tools::round($perUnit ? $quantity * $rate : $base * $rate);
     }
 
     private function same($expected, $actual, string $message): void

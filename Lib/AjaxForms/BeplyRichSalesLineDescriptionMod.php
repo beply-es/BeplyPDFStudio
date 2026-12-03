@@ -110,7 +110,7 @@ class BeplyRichSalesLineDescriptionMod implements SalesLineModInterface
             . $this->escapeTextarea($description) . '</textarea></div>';
 
         return $html . '<div class="col-auto order-2 beply-rich-button-col">'
-            . '<button type="button" class="btn btn-sm btn-light me-2 beply-rich-line-button"'
+            . '<button type="button" class="btn btn-sm btn-secondary me-2 beply-rich-line-button"'
             . ' data-beply-rich-open="' . $textareaName . '" title="Editor">'
             . '<i class="fa-solid fa-pen-to-square"></i>'
             . '</button></div>';
@@ -123,7 +123,10 @@ class BeplyRichSalesLineDescriptionMod implements SalesLineModInterface
 
     private function escapeTextarea(string $value): string
     {
-        return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        // El core guarda el texto ya escapado (Tools::noHtml): se normaliza antes de escapar
+        // para no pintar «&quot;» en el textarea; al guardar, el core lo vuelve a escapar.
+        $decoded = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return htmlspecialchars($decoded, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     private function escapeAttr(string $value): string

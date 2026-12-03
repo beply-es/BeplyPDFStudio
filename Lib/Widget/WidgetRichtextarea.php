@@ -34,8 +34,8 @@ class WidgetRichtextarea extends CoreWidgetTextarea
 
         if (false === $this->readonly()) {
             $html .= '<div class="beply-rich-product-actions">'
-                . '<button type="button" class="btn btn-sm btn-light beply-rich-product-button"'
-                . ' data-beply-rich-product-button="1" data-beply-rich-open="' . $this->escapeAttr($this->fieldname) . '" title="Editor">'
+                . '<button type="button" class="btn btn-sm btn-secondary beply-rich-product-button"'
+                . ' data-beply-rich-product-button="1" data-beply-rich-open="' . $this->pdfEscapeAttr($this->fieldname) . '" title="Editor">'
                 . '<i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>'
                 . '</button></div>';
         }
@@ -44,8 +44,8 @@ class WidgetRichtextarea extends CoreWidgetTextarea
             $surfaceClass = 'form-control beply-rich-surface beply-rich-product-surface beply-rich-surface-readonly'
                 . ($this->readonly() ? ' beply-rich-surface-locked' : '');
             $html .= '<div class="' . $surfaceClass . '"'
-                . ' data-beply-rich-for="' . $this->escapeAttr($this->fieldname) . '" role="textbox" tabindex="0"'
-                . ' aria-label="' . $this->escapeAttr($label) . '" aria-readonly="true">'
+                . ' data-beply-rich-for="' . $this->pdfEscapeAttr($this->fieldname) . '" role="textbox" tabindex="0"'
+                . ' aria-label="' . $this->pdfEscapeAttr($label) . '" aria-readonly="true">'
                 . BeplyPdfRichTextLite::toHtml($value)
                 . '</div>';
         }
@@ -56,11 +56,11 @@ class WidgetRichtextarea extends CoreWidgetTextarea
             'beply-rich-source beply-rich-product-source' . ($hasMarkup ? ' d-none' : '')
         );
 
-        $html .= '<textarea rows="' . $this->rows . '" name="' . $this->escapeAttr($this->fieldname) . '"'
-            . ' class="' . $this->escapeAttr($textareaClass) . '"'
-            . ' data-beply-rich-label="' . $this->escapeAttr($label) . '"'
+        $html .= '<textarea rows="' . $this->rows . '" name="' . $this->pdfEscapeAttr($this->fieldname) . '"'
+            . ' class="' . $this->pdfEscapeAttr($textareaClass) . '"'
+            . ' data-beply-rich-label="' . $this->pdfEscapeAttr($label) . '"'
             . $this->inputHtmlExtraParams() . '>'
-            . $this->escapeTextarea($value)
+            . $this->pdfEscapeTextarea($value)
             . '</textarea></div>'
             . $descriptionHtml
             . '</div>';
@@ -68,13 +68,16 @@ class WidgetRichtextarea extends CoreWidgetTextarea
         return $html;
     }
 
-    private function escapeAttr(string $value): string
+    private function pdfEscapeAttr(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
-    private function escapeTextarea(string $value): string
+    private function pdfEscapeTextarea(string $value): string
     {
-        return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        // El core guarda el texto ya escapado (Tools::noHtml): se normaliza antes de escapar
+        // para no pintar «&quot;» en el textarea; al guardar, el core lo vuelve a escapar.
+        $decoded = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return htmlspecialchars($decoded, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 }

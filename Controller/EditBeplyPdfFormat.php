@@ -14,6 +14,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Controller;
 use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
 use FacturaScripts\Core\Lib\ExtendedController\PanelController;
 use FacturaScripts\Core\Plugins;
+use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Model\BeplyPdfFormatoDocumento;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfFormatStyleService;
@@ -42,6 +43,9 @@ class EditBeplyPdfFormat extends PanelController
     /** @var string nombre visible del formato en edición */
     public $formatScopedName = '';
 
+    /** @var bool maqueta clásica (sin panel lateral del tema) */
+    public $beplyClassicLayout = true;
+
     /** @var bool indica si el formato es interno y gestionado por codigo */
     public $lockedFormat = false;
 
@@ -67,13 +71,15 @@ class EditBeplyPdfFormat extends PanelController
     protected function createViews(): void
     {
         BeplyRichDescriptionAssets::add();
+        BeplyRichDescriptionAssets::addPanel();
+        $this->beplyClassicLayout = BeplyRichDescriptionAssets::classicLayout();
 
         $this->setTabsPosition('left');
 
         $this->addEditView('EditBeplyPdfFormat', 'BeplyPdfFormatoDocumento', 'printing-format', 'fa-solid fa-print');
-        $this->addEditView('BpfVisibilidad', 'BeplyPdfStyle', 'Datos visibles', 'fa-solid fa-eye');
-        $this->addEditView('BpfTextos', 'BeplyPdfStyle', 'Textos', 'fa-solid fa-align-left');
-        $this->addEditListView('BpsLineas', 'BeplyPdfColumn', 'Líneas', 'fa-solid fa-table-list');
+        $this->addEditView('BpfVisibilidad', 'BeplyPdfStyle', 'beplypdf-tab-visible-data', 'fa-solid fa-eye');
+        $this->addEditView('BpfTextos', 'BeplyPdfStyle', 'beplypdf-tab-texts', 'fa-solid fa-align-left');
+        $this->addEditListView('BpsLineas', 'BeplyPdfColumn', 'beplypdf-tab-lines', 'fa-solid fa-table-list');
         $this->views['BpsLineas']->setInLine(true);
 
         $this->setTemplate('BeplyPdfPanel');
@@ -93,7 +99,6 @@ class EditBeplyPdfFormat extends PanelController
             'label' => 'beplypdf-back',
             'icon' => 'fa-solid fa-print',
             'color' => 'secondary',
-            'row' => 'header',
             'action' => 'AdminBeplyPdf?activetab=ListBeplyPdfFormatoDocumento',
         ]);
     }
@@ -157,6 +162,25 @@ class EditBeplyPdfFormat extends PanelController
             if ($this->lockedFormat && method_exists($view, 'setReadOnly')) {
                 $view->setReadOnly(true);
             }
+            $this->logPanelNotices();
+        }
+    }
+
+    /** Contexto de la ficha como aviso nativo, solo al abrirla (no tras guardar). */
+    private function logPanelNotices(): void
+    {
+        if ($this->request->method() !== 'GET') {
+            return;
+        }
+        if ($this->lockedFormat) {
+            Tools::log()->warning('beplypdf-locked-format');
+            if ($this->lockedFormatReason !== '') {
+                Tools::log()->warning($this->lockedFormatReason);
+            }
+            return;
+        }
+        if ($this->formatScopedName !== '') {
+            Tools::log()->info('beplypdf-format-style-scope', ['%name%' => $this->formatScopedName]);
         }
     }
 

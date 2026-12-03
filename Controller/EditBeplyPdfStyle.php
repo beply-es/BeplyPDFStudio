@@ -42,6 +42,9 @@ class EditBeplyPdfStyle extends PanelController
     /** @var string URL (con token) de la miniatura WebP del estilo en edición */
     public $previewImageUrl = '';
 
+    /** @var bool maqueta clásica (sin panel lateral del tema) */
+    public $beplyClassicLayout = true;
+
     /** @var bool indica si este estilo pertenece a un FormatoDocumento concreto */
     public $formatScoped = false;
 
@@ -75,21 +78,23 @@ class EditBeplyPdfStyle extends PanelController
     protected function createViews(): void
     {
         BeplyRichDescriptionAssets::add();
+        BeplyRichDescriptionAssets::addPanel();
+        $this->beplyClassicLayout = BeplyRichDescriptionAssets::classicLayout();
 
         $this->setTabsPosition('left');
 
         $m = 'BeplyPdfStyle';
-        $this->addEditView('BpsLogo', $m, 'Logo', 'fa-solid fa-image');
-        $this->addEditView('BpsColores', $m, 'Colores', 'fa-solid fa-palette');
-        $this->addEditView('BpsPagina', $m, 'Página y tipografía', 'fa-solid fa-file-lines');
-        $this->addEditView('BpsDatos', $m, 'Datos visibles', 'fa-solid fa-eye');
+        $this->addEditView('BpsLogo', $m, 'beplypdf-tab-logo', 'fa-solid fa-image');
+        $this->addEditView('BpsColores', $m, 'beplypdf-tab-colors', 'fa-solid fa-palette');
+        $this->addEditView('BpsPagina', $m, 'beplypdf-tab-page', 'fa-solid fa-file-lines');
+        $this->addEditView('BpsDatos', $m, 'beplypdf-tab-visible-data', 'fa-solid fa-eye');
         // las columnas de líneas se editan como filas (editlist nativo) del modelo hijo
-        $this->addEditListView('BpsLineas', 'BeplyPdfColumn', 'Líneas', 'fa-solid fa-table-list');
+        $this->addEditListView('BpsLineas', 'BeplyPdfColumn', 'beplypdf-tab-lines', 'fa-solid fa-table-list');
         $this->views['BpsLineas']->setInLine(true);
-        $this->addEditView('BpsTextos', $m, 'Textos', 'fa-solid fa-align-left');
-        $this->addEditView('BpsAvanzado', $m, 'Avanzado', 'fa-solid fa-gear');
+        $this->addEditView('BpsTextos', $m, 'beplypdf-tab-texts', 'fa-solid fa-align-left');
+        $this->addEditView('BpsAvanzado', $m, 'beplypdf-tab-advanced', 'fa-solid fa-gear');
 
-        // panel nativo (pestañas izq + contenido) + columna de preview a la derecha
+        // ficha nativa; la vista previa va en el panel lateral del tema (clásica: columna propia)
         $this->setTemplate('BeplyPdfPanel');
 
         // botón volver al diseñador (en la primera vista)
@@ -98,7 +103,6 @@ class EditBeplyPdfStyle extends PanelController
             'label' => 'beplypdf-back',
             'icon' => 'fa-solid fa-table-cells-large',
             'color' => 'secondary',
-            'row' => 'header',
             'action' => 'AdminBeplyPdf',
         ]);
 
@@ -107,8 +111,7 @@ class EditBeplyPdfStyle extends PanelController
                 'type' => 'link',
                 'label' => 'beplypdf-formats',
                 'icon' => 'fa-solid fa-print',
-                'color' => 'primary',
-                'row' => 'header',
+                'color' => 'secondary',
                 'action' => 'AdminBeplyPdf?activetab=ListBeplyPdfFormatoDocumento',
             ]);
         }

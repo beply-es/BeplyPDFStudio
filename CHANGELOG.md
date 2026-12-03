@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.8 - 2026-12-03
+
+- Compatibilidad con FacturaScripts 2026.72 y BeplyTheme 8: evita colisión de `escapeHtml` con `BaseWidget` de FacturaScripts 2026, corrige importes con impuesto fijo en 2026.72 y añade guardas de BeplyTheme 8 y 2026.72 en las pantallas del plugin.
+- Interfaz BeplyTheme 8: vista previa en el panel lateral del tema, avisos nativos en las fichas, pestañas traducidas, botones visibles y del tema en el editor enriquecido, galería de plantillas sin formularios anidados y con permiso de edición, descripciones sin doble escape.
+- Ajustes: «Diseñador de plantillas» pasa a llamarse «Plantillas PDF».
+- Tools de puentes: aplica empresa por defecto cuando el usuario no tiene asignada.
+- Tests de idiomas adaptados a los 6 locales obligatorios (España + inglés).
+- Deuda registrada: documentación de ayuda y vídeos de versión aplazados por autorización expresa de Tono (2026-12-03). Ver `DEUDA.md` (`D05`).
+
 ## v5.7 - 2026-11-30
 
 - Bep y el conector MCP pueden consultar y marcar para impresión los PDF e imágenes que ya están

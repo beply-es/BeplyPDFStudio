@@ -37,12 +37,26 @@ final class BeplyPdfLineAmounts
     public static function unitPriceWithTaxes($line): float
     {
         $unit = self::number($line, 'pvpunitario');
+        if (self::fixedPerUnit($line)) {
+            return $unit + self::number($line, 'iva') + self::number($line, 'recargo');
+        }
         return $unit * self::taxFactor($line);
     }
 
     public static function totalWithTaxes($line): float
     {
+        if (self::fixedPerUnit($line)) {
+            return self::number($line, 'pvptotal')
+                + self::number($line, 'cantidad') * (self::number($line, 'iva') + self::number($line, 'recargo'));
+        }
         return self::number($line, 'pvptotal') * self::taxFactor($line);
+    }
+
+    /** Impuesto de valor fijo en un core que lo aplica como importe por unidad (2026.72+). */
+    private static function fixedPerUnit($line): bool
+    {
+        return empty($line->suplido) && BeplyPdfTaxSubtotals::isFixedLine($line)
+            && BeplyPdfTaxSubtotals::fixedTaxIsPerUnit();
     }
 
     private static function taxFactor($line): float

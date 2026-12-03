@@ -29,20 +29,20 @@ class WidgetTextarea extends CoreWidgetTextarea
         $final = mb_strlen($displayValue) > $limit ? mb_substr($displayValue, 0, $limit) . '...' : $displayValue;
 
         $title = mb_strlen($displayValue) > $limit
-            ? ' title="' . $this->escapeAttr($displayValue) . '"'
+            ? ' title="' . $this->pdfEscapeAttr($displayValue) . '"'
             : '';
 
-        return '<td class="' . $this->escapeAttr($this->tableCellClass($class)) . '"' . $title . '>'
-            . $this->onclickHtml($this->escapeHtml($final))
+        return '<td class="' . $this->pdfEscapeAttr($this->tableCellClass($class)) . '"' . $title . '>'
+            . $this->onclickHtml($this->pdfEscapeHtml($final))
             . '</td>';
     }
 
-    private function escapeAttr(string $value): string
+    private function pdfEscapeAttr(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
-    private function escapeHtml(string $value): string
+    private function pdfEscapeHtml(string $value): string
     {
         return htmlspecialchars($value, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }

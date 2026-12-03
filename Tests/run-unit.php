@@ -131,6 +131,7 @@ namespace {
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfXmlTranslationTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\TablePortableDdlContractTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfTemplateToolContractTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfTheme8GuardTest::class,
     ];
 
     foreach (glob(__DIR__ . '/*Test.php') ?: [] as $file) {
