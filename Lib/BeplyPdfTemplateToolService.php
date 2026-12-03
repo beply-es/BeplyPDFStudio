@@ -21,7 +21,7 @@ declare(strict_types=1);
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
 
-use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
+use FacturaScripts\Core\Where;
 use FacturaScripts\Core\Lib\ExportManager;
 use FacturaScripts\Core\Plugins;
 use FacturaScripts\Dinamic\Model\AttachedFile;
@@ -95,19 +95,19 @@ final class BeplyPdfTemplateToolService
         $where = [];
         $scope = (string) ($args['scope'] ?? 'company');
         if ($scope === 'company') {
-            $where[] = new DataBaseWhere('idformato', null, 'IS');
+            $where[] = Where::isNull('idformato');
         } elseif ($scope === 'format') {
-            $where[] = new DataBaseWhere('idformato', null, 'IS NOT');
+            $where[] = Where::isNotNull('idformato');
         }
         if (isset($args['company_id'])) {
-            $where[] = new DataBaseWhere('idempresa', (int) $args['company_id']);
+            $where[] = Where::eq('idempresa', (int) $args['company_id']);
         }
         if (isset($args['design']) && $args['design'] !== '') {
-            $where[] = new DataBaseWhere('diseno', (string) $args['design']);
+            $where[] = Where::eq('diseno', (string) $args['design']);
         }
         $text = trim((string) ($args['text'] ?? ''));
         if ($text !== '') {
-            $where[] = new DataBaseWhere('nombre|diseno', $text, 'LIKE');
+            $where[] = Where::like('nombre|diseno', $text);
         }
 
         $limit = self::limit($args);
@@ -295,21 +295,21 @@ final class BeplyPdfTemplateToolService
         $where = [];
         if (isset($args['document_type'])) {
             $where[] = $args['document_type'] === ''
-                ? new DataBaseWhere('tipodoc', null, 'IS')
-                : new DataBaseWhere('tipodoc', (string) $args['document_type']);
+                ? Where::isNull('tipodoc')
+                : Where::eq('tipodoc', (string) $args['document_type']);
         }
         if (isset($args['series']) && $args['series'] !== '') {
-            $where[] = new DataBaseWhere('codserie', (string) $args['series']);
+            $where[] = Where::eq('codserie', (string) $args['series']);
         }
         if (isset($args['company_id'])) {
-            $where[] = new DataBaseWhere('idempresa', (int) $args['company_id']);
+            $where[] = Where::eq('idempresa', (int) $args['company_id']);
         }
         if (isset($args['auto_apply'])) {
-            $where[] = new DataBaseWhere('autoaplicar', (bool) $args['auto_apply']);
+            $where[] = Where::eq('autoaplicar', (bool) $args['auto_apply']);
         }
         $text = trim((string) ($args['text'] ?? ''));
         if ($text !== '') {
-            $where[] = new DataBaseWhere('nombre|titulo|texto', $text, 'LIKE');
+            $where[] = Where::like('nombre|titulo|texto', $text);
         }
 
         $limit = self::limit($args);
@@ -466,7 +466,7 @@ final class BeplyPdfTemplateToolService
 
     public static function matchFormat(string $type, int $company, string $series): ?BeplyPdfFormatoDocumento
     {
-        $where = [new DataBaseWhere('autoaplicar', true), new DataBaseWhere('idempresa', $company)];
+        $where = [Where::eq('autoaplicar', true), Where::eq('idempresa', $company)];
         $fallbacks = [null, null, null];
         foreach (BeplyPdfFormatoDocumento::all($where, ['id' => 'ASC'], 0, 0) as $format) {
             $sameType = (string) $format->tipodoc === $type;
@@ -547,8 +547,8 @@ final class BeplyPdfTemplateToolService
         $class = '\\FacturaScripts\\Dinamic\\Model\\' . $type;
         $document = new $class();
         $found = isset($args['document_id'])
-            ? $document->loadFromCode((int) $args['document_id'])
-            : $document->loadWhere([new DataBaseWhere('codigo', (string) ($args['code'] ?? ''))]);
+            ? $document->load((int) $args['document_id'])
+            : $document->loadWhere([Where::eq('codigo', (string) ($args['code'] ?? ''))]);
         if (false === $found || false === self::ownerCanSee($user, $page, $document)) {
             return self::fail('beplypdf-tool-error-document-not-found');
         }
@@ -571,7 +571,7 @@ final class BeplyPdfTemplateToolService
 
         return self::pdfResult($bytes, $type . '-' . $document->codigo, $storeFile, [
             'document_type' => $type,
-            'document_id' => (int) $document->primaryColumnValue(),
+            'document_id' => (int) $document->id(),
             'code' => (string) $document->codigo,
             'format_id' => $formatId === 0 ? null : $formatId,
         ]);
@@ -702,7 +702,7 @@ final class BeplyPdfTemplateToolService
         }
         if (array_key_exists('series', $args)) {
             $series = (string) $args['series'];
-            if ($series !== '' && false === (new Serie())->loadFromCode($series)) {
+            if ($series !== '' && false === (new Serie())->load($series)) {
                 return self::fail('beplypdf-tool-error-series-not-found');
             }
             $format->codserie = $series === '' ? null : $series;
@@ -769,7 +769,7 @@ final class BeplyPdfTemplateToolService
     private static function imageFile(int $idfile): ?AttachedFile
     {
         $file = new AttachedFile();
-        return $idfile > 0 && $file->loadFromCode($idfile) && $file->isImage() ? $file : null;
+        return $idfile > 0 && $file->load($idfile) && $file->isImage() ? $file : null;
     }
 
     private static function saveStyle(BeplyPdfStyle $style): array
@@ -817,32 +817,32 @@ final class BeplyPdfTemplateToolService
     /** @return BeplyPdfStyle[] plantillas de empresa/global (sin formato), por id. */
     private static function companyTemplates(): array
     {
-        return BeplyPdfStyle::all([new DataBaseWhere('idformato', null, 'IS')], ['id' => 'ASC'], 0, 0);
+        return BeplyPdfStyle::all([Where::isNull('idformato')], ['id' => 'ASC'], 0, 0);
     }
 
     private static function loadTemplate(array $args): ?BeplyPdfStyle
     {
         $style = new BeplyPdfStyle();
         $id = (int) ($args['template_id'] ?? 0);
-        return $id > 0 && $style->loadFromCode($id) ? $style : null;
+        return $id > 0 && $style->load($id) ? $style : null;
     }
 
     private static function loadFormat(int $id): ?BeplyPdfFormatoDocumento
     {
         $format = new BeplyPdfFormatoDocumento();
-        return $id > 0 && $format->loadFromCode($id) ? $format : null;
+        return $id > 0 && $format->load($id) ? $format : null;
     }
 
     private static function reload(BeplyPdfStyle $style): BeplyPdfStyle
     {
         $fresh = new BeplyPdfStyle();
-        return $fresh->loadFromCode($style->id) ? $fresh : $style;
+        return $fresh->load($style->id) ? $fresh : $style;
     }
 
     private static function reloadFormat(BeplyPdfFormatoDocumento $format): BeplyPdfFormatoDocumento
     {
         $fresh = new BeplyPdfFormatoDocumento();
-        return $fresh->loadFromCode($format->id) ? $fresh : $format;
+        return $fresh->load($format->id) ? $fresh : $format;
     }
 
     private static function templateSummary(BeplyPdfStyle $style): array
@@ -937,7 +937,7 @@ final class BeplyPdfTemplateToolService
 
     private static function companyExists(int $id): bool
     {
-        return $id > 0 && (new Empresa())->loadFromCode($id);
+        return $id > 0 && (new Empresa())->load($id);
     }
 
     private static function defaultCompanyId(): int
@@ -956,7 +956,7 @@ final class BeplyPdfTemplateToolService
             return BeplyToolProvider::t('beplypdf-tool-all-companies');
         }
         $company = new Empresa();
-        return $company->loadFromCode((int) $idempresa) ? (string) ($company->nombrecorto ?: $company->nombre) : (string) $idempresa;
+        return $company->load((int) $idempresa) ? (string) ($company->nombrecorto ?: $company->nombre) : (string) $idempresa;
     }
 
     private static function intOrNull($value): ?int

@@ -20,7 +20,7 @@
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Export;
 
 use Cezpdf;
-use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
+use FacturaScripts\Core\Where;
 use FacturaScripts\Core\Lib\Export\PDFExport as CorePDFExport;
 use FacturaScripts\Core\Model\FormatoDocumento as CoreFormatoDocumento;
 use FacturaScripts\Core\Tools;
@@ -91,8 +91,8 @@ class PDFExport extends CorePDFExport
 
         $documentFormat = new FormatoDocumento();
         $where = [
-            new DataBaseWhere('autoaplicar', true),
-            new DataBaseWhere('idempresa', $model->idempresa),
+            Where::eq('autoaplicar', true),
+            Where::eq('idempresa', $model->idempresa),
         ];
 
         $modelClass = method_exists($model, 'modelClassName') ? $model->modelClassName() : '';
@@ -1645,7 +1645,7 @@ class PDFExport extends CorePDFExport
         if (!empty($config->idlogo)) {
             try {
                 $file = new \FacturaScripts\Dinamic\Model\AttachedFile();
-                if ($file->loadFromCode((int) $config->idlogo) && is_file($file->getFullPath())) {
+                if ($file->load((int) $config->idlogo) && is_file($file->getFullPath())) {
                     return $file->getFullPath();
                 }
             } catch (\Throwable $e) {

@@ -55,7 +55,7 @@ class BeplyPdfLogoPathResolver
             }
 
             $file = new $class();
-            return $file->loadFromCode($idlogo) ? (string) $file->getFullPath() : null;
+            return $file->load($idlogo) ? (string) $file->getFullPath() : null;
         } catch (\Throwable $exception) {
             return null;
         }

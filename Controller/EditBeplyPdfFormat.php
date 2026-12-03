@@ -11,7 +11,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Controller;
 
-use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
+use FacturaScripts\Core\Where;
 use FacturaScripts\Core\Lib\ExtendedController\PanelController;
 use FacturaScripts\Core\Plugins;
 use FacturaScripts\Core\Tools;
@@ -94,7 +94,7 @@ class EditBeplyPdfFormat extends PanelController
         }
         $this->setSettings('BpsLineas', 'btnPrint', false);
 
-        $this->addButton('EditBeplyPdfFormat', [
+        $this->tab('EditBeplyPdfFormat')->addButton([
             'type' => 'link',
             'label' => 'beplypdf-back',
             'icon' => 'fa-solid fa-print',
@@ -116,7 +116,7 @@ class EditBeplyPdfFormat extends PanelController
                     return;
                 }
                 $this->applyLockedFormatUi($this->formatForCurrentCode());
-                $where = [new DataBaseWhere('idstyle', $style->id)];
+                $where = [Where::eq('idstyle', $style->id)];
                 $view->loadData('', $where, ['orden' => 'ASC', 'id' => 'ASC']);
                 if ($this->lockedFormat && method_exists($view, 'setReadOnly')) {
                     $view->setReadOnly(true);
@@ -202,7 +202,7 @@ class EditBeplyPdfFormat extends PanelController
         }
 
         $format = new BeplyPdfFormatoDocumento();
-        if (false === $format->loadFromCode($code)) {
+        if (false === $format->load($code)) {
             return null;
         }
 

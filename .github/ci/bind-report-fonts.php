@@ -18,7 +18,6 @@ foreach ($manifest as &$family) {
 }
 unset($family);
 $property = new ReflectionProperty($class, 'manifest');
-$property->setAccessible(true);
 $property->setValue(null, $manifest);
 foreach (['Noto Sans', 'DejaVu Sans'] as $family) {
     if (!str_starts_with($class::selectArg($family), $dir . '/')) {

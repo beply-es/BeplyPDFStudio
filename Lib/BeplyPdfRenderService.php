@@ -64,7 +64,7 @@ class BeplyPdfRenderService
         }
 
         $style = new BeplyPdfStyle();
-        return $style->loadFromCode($idstyle) ? $style : null;
+        return $style->load($idstyle) ? $style : null;
     }
 
     /** Devuelve la configuración aplicable o null si no hay estilo. */
@@ -82,7 +82,7 @@ class BeplyPdfRenderService
             $baseHasLineColumns = $this->styleHasConfiguredLineColumns($baseStyle);
             if ($idformato !== null) {
                 $format = new FormatoDocumento();
-                if ($format->loadFromCode($idformato)) {
+                if ($format->load($idformato)) {
                     (new BeplyPdfFormatStyleService())->applyNativeFormatDefaults($config, $format, !$baseHasLineColumns);
                 }
 
@@ -124,7 +124,7 @@ class BeplyPdfRenderService
     private function companyExists(int $idempresa): bool
     {
         $company = new Empresa();
-        return $company->loadFromCode($idempresa);
+        return $company->load($idempresa);
     }
 
     private function loadSpecificCompanyStyle(int $idempresa): ?BeplyPdfStyle
@@ -141,7 +141,7 @@ class BeplyPdfRenderService
             }
 
             $style = new BeplyPdfStyle();
-            return $style->loadFromCode((int) $row['id']) ? $style : null;
+            return $style->load((int) $row['id']) ? $style : null;
         }
 
         return null;
@@ -167,7 +167,7 @@ class BeplyPdfRenderService
         }
 
         $style = new BeplyPdfStyle();
-        return $style->loadFromCode($idstyle) ? $style : null;
+        return $style->load($idstyle) ? $style : null;
     }
 
     private function singleCompanyUsesGlobalBase(): bool
@@ -191,7 +191,7 @@ class BeplyPdfRenderService
             }
 
             $style = new BeplyPdfStyle();
-            return $style->loadFromCode((int) $row['id']) ? $style : null;
+            return $style->load((int) $row['id']) ? $style : null;
         }
 
         return null;

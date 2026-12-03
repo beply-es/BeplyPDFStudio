@@ -966,7 +966,7 @@ final class BeplyToolProvider
             return null;
         }
         $user = new \FacturaScripts\Dinamic\Model\User();
-        return $user->loadFromCode($nick) && $user->enabled ? $user : null;
+        return $user->load($nick) && $user->enabled ? $user : null;
     }
 
     private static function templateError(string $key, array $params = [], array $details = []): array

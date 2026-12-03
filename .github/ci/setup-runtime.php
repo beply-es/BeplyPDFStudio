@@ -1,7 +1,7 @@
 <?php
 
 use FacturaScripts\Core\Base\DataBase;
-use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
+use FacturaScripts\Core\Where;
 use FacturaScripts\Core\Cache;
 use FacturaScripts\Core\DataSrc\Paises;
 use FacturaScripts\Core\DbUpdater;
@@ -125,7 +125,6 @@ function seedRequestedPlugins(): void
     }
 
     $property = new ReflectionProperty(Plugins::class, 'plugins');
-    $property->setAccessible(true);
     $property->setValue(null, $plugins);
 }
 
@@ -133,7 +132,6 @@ function seedRequestedPlugins(): void
 function persistRequestedPlugins(): void
 {
     $property = new ReflectionProperty(Plugins::class, 'plugins');
-    $property->setAccessible(true);
     $plugins = $property->getValue();
 
     if (!is_array($plugins)) {
@@ -190,7 +188,6 @@ function ensureCoreTables(): void
 function clearDatabaseTableCache(): void
 {
     $property = new ReflectionProperty(DataBase::class, 'tables');
-    $property->setAccessible(true);
     $property->setValue([]);
 }
 
@@ -259,7 +256,7 @@ function seedDefaultSettings(): void
     ensureDefaultCompany();
     ensureDefaultWarehouse();
 
-    $where = [new DataBaseWhere('idempresa', Tools::settings('default', 'idempresa', 1))];
+    $where = [Where::eq('idempresa', Tools::settings('default', 'idempresa', 1))];
     foreach (Almacen::all($where) as $warehouse) {
         Tools::settingsSet('default', 'codalmacen', $warehouse->codalmacen);
         break;
@@ -325,7 +322,7 @@ function ensureDefaultCompany(): void
 
 function ensureDefaultWarehouse(): void
 {
-    $where = [new DataBaseWhere('idempresa', Tools::settings('default', 'idempresa', 1))];
+    $where = [Where::eq('idempresa', Tools::settings('default', 'idempresa', 1))];
     if (!empty(Almacen::all($where, [], 0, 1))) {
         return;
     }

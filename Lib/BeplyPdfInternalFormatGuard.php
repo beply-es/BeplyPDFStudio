@@ -11,7 +11,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
 
-use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
+use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Model\BeplyPdfInternalFormat;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
 
@@ -60,7 +60,7 @@ final class BeplyPdfInternalFormatGuard
 
         try {
             $rule = BeplyPdfInternalFormat::findWhere([
-                new DataBaseWhere('idformato', $idformato),
+                Where::eq('idformato', $idformato),
             ]);
         } catch (\Throwable $e) {
             return null;
@@ -77,8 +77,8 @@ final class BeplyPdfInternalFormatGuard
 
         try {
             $rule = BeplyPdfInternalFormat::findWhere([
-                new DataBaseWhere('owner_plugin', $ownerPlugin),
-                new DataBaseWhere('internal_key', $internalKey),
+                Where::eq('owner_plugin', $ownerPlugin),
+                Where::eq('internal_key', $internalKey),
             ]);
         } catch (\Throwable $e) {
             return null;
@@ -101,7 +101,7 @@ final class BeplyPdfInternalFormatGuard
 
         try {
             $style = BeplyPdfStyle::findWhere([
-                new DataBaseWhere('idformato', $idformato),
+                Where::eq('idformato', $idformato),
             ]);
         } catch (\Throwable $e) {
             return null;

@@ -178,7 +178,8 @@ class BeplyHtmlRenderService
         }
         $f = FS_FOLDER . '/MyFiles/Cache/cnt_' . bin2hex(random_bytes(6)) . '.pdf';
         @file_put_contents($f, $pdf);
-        $out = trim((string) @exec('gs -q -dNODISPLAY -dNOSAFER -c '
+        $out = trim((string) @exec('timeout 15 gs -q -dNODISPLAY -dSAFER --permit-file-read='
+            . escapeshellarg($f) . ' -c '
             . escapeshellarg('(' . $f . ') (r) file runpdfbegin pdfpagecount = quit') . ' 2>/dev/null'));
         @unlink($f);
         return ($out !== '' && ctype_digit($out)) ? max(1, (int) $out) : 1;
@@ -2222,7 +2223,7 @@ class BeplyHtmlRenderService
             $class = '\\FacturaScripts\\Dinamic\\Model\\AttachedFile';
             if (class_exists($class)) {
                 $file = new $class();
-                if ($file->loadFromCode((int) $id) && is_file($file->getFullPath())) {
+                if ($file->load((int) $id) && is_file($file->getFullPath())) {
                     return $file->getFullPath();
                 }
             }

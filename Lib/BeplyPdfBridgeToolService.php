@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
 
 use FacturaScripts\Core\Base\DataBase;
-use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
 use FacturaScripts\Core\Model\Base\BusinessDocument;
 use FacturaScripts\Core\Model\Base\SalesDocumentLine;
 use FacturaScripts\Core\Template\ModelClass;
@@ -77,7 +76,7 @@ final class BeplyPdfBridgeToolService
     {
         $id = $args['product_id'] ?? 0;
         $product = new Producto();
-        return is_int($id) && $id > 0 && $product->loadFromCode($id) ? $product : null;
+        return is_int($id) && $id > 0 && $product->load($id) ? $product : null;
     }
 
     private static function product(string $permission, array $args): array
@@ -125,7 +124,7 @@ final class BeplyPdfBridgeToolService
     {
         $class = self::lineClass($document);
         $line = new $class();
-        return $lineId > 0 && $line->loadFromCode($lineId)
+        return $lineId > 0 && $line->load($lineId)
             && (int) $line->documentColumnValue() === (int) $document->id() ? $line : null;
     }
 
@@ -143,7 +142,7 @@ final class BeplyPdfBridgeToolService
 
         $class = self::lineClass($document);
         $line = new $class();
-        $where = [new DataBaseWhere($line->documentColumn(), $document->id())];
+        $where = [Where::eq($line->documentColumn(), $document->id())];
         $lines = $class::all($where, ['orden' => 'DESC', 'idlinea' => 'ASC'], self::offset($args), self::limit($args));
         return self::success(self::documentData($document) + [
             'total' => $class::count($where),
@@ -273,7 +272,7 @@ final class BeplyPdfBridgeToolService
         $class = '\\FacturaScripts\\Dinamic\\Model\\' . $type;
         $document = new $class();
         $id = $args['document_id'] ?? 0;
-        if (!is_int($id) || $id < 1 || !$document->loadFromCode($id)
+        if (!is_int($id) || $id < 1 || !$document->load($id)
             || (!$user->admin && (int) $document->idempresa !== (int) BeplyToolProvider::company((string) $user->nick))
             || !BeplyPdfTemplateToolService::ownerCanSee($user, $page, $document)) {
             return [null, self::failure('document-not-found')];

@@ -137,7 +137,7 @@ class BeplyRichDocumentFooterObservationsMod implements SalesModInterface, Purch
 
         try {
             $copy = new $class();
-            if (method_exists($copy, 'loadFromCode') && $copy->loadFromCode($model->id())) {
+            if (method_exists($copy, 'load') && $copy->load($model->id())) {
                 return (string) ($copy->observaciones ?? '');
             }
         } catch (\Throwable $e) {
