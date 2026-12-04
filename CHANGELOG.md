@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.9 - 2026-12-04
+
+- Compatibilidad con FacturaScripts 2026.8 (`TAREA-875.3`, PR #50): modernización de APIs deprecadas (`COD18`), endurecimiento de Ghostscript y API, y matriz de cores actualizada (`v2025.71`, `v2026.72` y `v2026.8` beta-canary).
+
+### Pendiente (deuda)
+
+Deuda registrada en `DEUDA.md` (responsable: Tono): `D01`–`D05` (documentación de ayuda, vídeos, marketing, prueba IA real y matriz secundaria de tools).
+
 ## v5.8 - 2026-12-03
 
 - Compatibilidad con FacturaScripts 2026.72 y BeplyTheme 8: evita colisión de `escapeHtml` con `BaseWidget` de FacturaScripts 2026, corrige importes con impuesto fijo en 2026.72 y añade guardas de BeplyTheme 8 y 2026.72 en las pantallas del plugin.
