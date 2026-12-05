@@ -250,5 +250,6 @@
     "beplypdf-layout-azure": "Modern with a blue accent, large title and highlighted total.",
     "beplypdf-layout-prisma": "Geometric two-colour header and boxed total.",
     "beplypdf-layout-studio_quote": "Minimalist quote with typographic brand and signature.",
-    "beplypdf-format-style-scope": "You are editing the Beply design of the «%name%» format. The print format itself does not change."
+    "beplypdf-format-style-scope": "You are editing the Beply design of the «%name%» format. The print format itself does not change.",
+    "beplypdf-encryption-failed": "Could not encrypt the PDF with the configured password; export was aborted to avoid serving an unprotected document."
 }

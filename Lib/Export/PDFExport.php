@@ -35,6 +35,7 @@ use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfGenericReportBuffer;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfRenderService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfCertificationExtension;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentTotalsConsistency;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfEncryptionException;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfInconsistentDocumentException;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfTaxSubtotals;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Html\BeplyHtmlRenderService;
@@ -181,7 +182,8 @@ class PDFExport extends CorePDFExport
                         $cacheKey = $documentCache->key($config, $model, $format);
                         if ($cacheKey !== null) {
                             $cachedPdf = $documentCache->get($cacheKey);
-                            if ($cachedPdf !== null) {
+                            if ($cachedPdf !== null
+                                && (trim($config->pdfPassword) === '' || BeplyHtmlRenderService::isEncryptedPdf($cachedPdf))) {
                                 $this->beplyHtmlPdfs[] = $cachedPdf;
                                 return false;
                             }
@@ -191,6 +193,9 @@ class PDFExport extends CorePDFExport
                         if ($bytes !== '') {
                             $parts = array_merge([$bytes], $this->printableAttachmentPdfs($config, $model));
                             $finalPdf = count($parts) === 1 ? $parts[0] : $this->mergePdfs($parts);
+                            if (trim($config->pdfPassword) !== '' && !BeplyHtmlRenderService::isEncryptedPdf($finalPdf)) {
+                                throw new BeplyPdfEncryptionException('beplypdf-encryption-failed');
+                            }
                             if ($cacheKey !== null) {
                                 $documentCache->store($cacheKey, $finalPdf);
                             }
@@ -222,6 +227,10 @@ class PDFExport extends CorePDFExport
                 }
             } catch (BeplyPdfInconsistentDocumentException $e) {
                 // No degrada al core: hacerlo volveria a emitir el documento falso.
+                throw $e;
+            } catch (BeplyPdfEncryptionException $e) {
+                // Fail-closed: nunca degrada a un PDF sin cifrar ni lo cachea.
+                Tools::log()->error('beplypdf-encryption-failed');
                 throw $e;
             } catch (\Throwable $e) {
                 if ($certification) {
@@ -347,6 +356,9 @@ class PDFExport extends CorePDFExport
             if ($this->renderGenericInto($config, $heading, $cols, $rows, $idempresa, 'list')) {
                 return true;
             }
+        } catch (BeplyPdfEncryptionException $e) {
+            Tools::log()->error('beplypdf-encryption-failed');
+            throw $e;
         } catch (\Throwable $e) {
             Tools::log()->warning('beplypdf-generic-list-fallback: ' . $e->getMessage());
         }
@@ -414,6 +426,9 @@ class PDFExport extends CorePDFExport
                 ]
             );
             return true;
+        } catch (BeplyPdfEncryptionException $e) {
+            Tools::log()->error('beplypdf-encryption-failed');
+            throw $e;
         } catch (\Throwable $e) {
             Tools::log()->warning('beplypdf-generic-model-fallback: ' . $e->getMessage());
         }
@@ -454,6 +469,9 @@ class PDFExport extends CorePDFExport
             )) {
                 return true;
             }
+        } catch (BeplyPdfEncryptionException $e) {
+            Tools::log()->error('beplypdf-encryption-failed');
+            throw $e;
         } catch (\Throwable $e) {
             Tools::log()->warning('beplypdf-generic-table-fallback: ' . $e->getMessage());
         }
