@@ -123,6 +123,7 @@ final class BeplyPdfNativeTaxContract
                 'generic payload never invokes native Calculator');
             $this->verifyCalculationFailureBeforeCache();
             $this->verifyCalculationFailureDuringRender();
+            $this->verifyPriceAdjustedLinePresentation();
             $this->check($this->presentationFailures === [],
                 'native presentation assertions: ' . implode('; ', $this->presentationFailures));
         } finally {
@@ -627,6 +628,98 @@ final class BeplyPdfNativeTaxContract
         }
         foreach ($checks as $message => $passed) {
             $this->check($passed, $message);
+        }
+    }
+
+    /**
+     * BEP-1512: both HTML and coordinate PDF renderers must match Core 2026.8 price-adjusted
+     * line totals (100 x 0.03 EUR @ 21% VAT -> 4.00 EUR instead of 3.63 EUR).
+     */
+    private function verifyPriceAdjustedLinePresentation(): void
+    {
+        $document = new PedidoCliente();
+        $this->check($document->setSubject($this->customer), 'price-adjusted setSubject');
+        $document->dtopor1 = 0;
+        $document->dtopor2 = 0;
+        $document->numero2 = 'BPDF-TAX-PRICE-ADJUSTED';
+        $this->check($document->save(), 'create price-adjusted native document');
+        $this->documents[] = $document;
+
+        $line = $document->getNewLine([
+            'descripcion' => 'Price adjusted small unit item',
+            'cantidad' => 100,
+            'pvpunitario' => 0.03,
+            'dtopor' => 0,
+            'dtopor2' => 0,
+            'codimpuesto' => 'IVA21',
+            'iva' => 21,
+            'recargo' => 0,
+            'irpf' => 0,
+            'suplido' => false,
+        ]);
+        $this->check($line->save(), 'create price-adjusted native line');
+        $lines = $document->getLines();
+        $this->check(Calculator::calculate($document, $lines, true), 'calculate price-adjusted native document');
+        $line = $lines[0];
+
+        $html = new BeplyHtmlRenderService();
+        $lineRenderer = new LinesTableRenderer();
+        $previousMethod = Tools::settings('default', 'taxcalculationmethod', 'classic');
+        try {
+            Tools::settingsSet('default', 'taxcalculationmethod', 'classic');
+            $classicExpected = Tools::money(3.63, 'EUR');
+            $this->check(
+                (new ReflectionMethod($html, 'cell'))->invoke($html, 'totaliva', 'money', $line, 1, 'EUR') === $classicExpected,
+                'HTML totaliva keeps classic 3.63 EUR'
+            );
+            $this->check(
+                (new ReflectionMethod($lineRenderer, 'summaryCell'))->invoke($lineRenderer, 'totaliva', 'money', $line, 1, $document) === $classicExpected,
+                'coordinate summary totaliva keeps classic 3.63 EUR'
+            );
+            $this->check(
+                (new ReflectionMethod($lineRenderer, 'cellValue'))->invoke($lineRenderer, 'totaliva', 'money', $line, 1, $document) === BeplyPdfDraw::esc($classicExpected),
+                'coordinate table totaliva keeps classic 3.63 EUR'
+            );
+
+            Tools::settingsSet('default', 'taxcalculationmethod', 'price-adjusted');
+            $adjustedTotal = Tools::money(4.00, 'EUR');
+            $adjustedUnit = Tools::money(0.04, 'EUR');
+            $this->check(
+                (new ReflectionMethod($html, 'cell'))->invoke($html, 'totaliva', 'money', $line, 1, 'EUR') === $adjustedTotal,
+                'HTML totaliva matches price-adjusted 4.00 EUR'
+            );
+            $this->check(
+                (new ReflectionMethod($lineRenderer, 'summaryCell'))->invoke($lineRenderer, 'totaliva', 'money', $line, 1, $document) === $adjustedTotal,
+                'coordinate summary totaliva matches price-adjusted 4.00 EUR'
+            );
+            $this->check(
+                (new ReflectionMethod($lineRenderer, 'cellValue'))->invoke($lineRenderer, 'totaliva', 'money', $line, 1, $document) === BeplyPdfDraw::esc($adjustedTotal),
+                'coordinate table totaliva matches price-adjusted 4.00 EUR'
+            );
+            $this->check(
+                (new ReflectionMethod($html, 'cell'))->invoke($html, 'pvpunitarioiva', 'money', $line, 1, 'EUR') === $adjustedUnit,
+                'HTML pvpunitarioiva matches price-adjusted 0.04 EUR'
+            );
+            $this->check(
+                (new ReflectionMethod($lineRenderer, 'summaryCell'))->invoke($lineRenderer, 'pvpunitarioiva', 'money', $line, 1, $document) === $adjustedUnit,
+                'coordinate summary pvpunitarioiva matches price-adjusted 0.04 EUR'
+            );
+            $this->check(
+                (new ReflectionMethod($lineRenderer, 'cellValue'))->invoke($lineRenderer, 'pvpunitarioiva', 'money', $line, 1, $document) === BeplyPdfDraw::esc($adjustedUnit),
+                'coordinate table pvpunitarioiva matches price-adjusted 0.04 EUR'
+            );
+
+            // On Core 2026.8+, verify direct parity with Core\Lib\Calculator::getSubtotals().
+            $subtotals = Calculator::getSubtotals($document, $lines);
+            if (abs((float) $subtotals['total'] - 4.00) < 0.00001) {
+                $coreTotal = Tools::money((float) $subtotals['total'], 'EUR');
+                $this->check(
+                    (new ReflectionMethod($html, 'cell'))->invoke($html, 'totaliva', 'money', $line, 1, 'EUR') === $coreTotal,
+                    'HTML totaliva matches live Core Calculator price-adjusted total'
+                );
+            }
+        } finally {
+            Tools::settingsSet('default', 'taxcalculationmethod', $previousMethod);
         }
     }
 

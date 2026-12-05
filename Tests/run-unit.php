@@ -90,9 +90,36 @@ namespace FacturaScripts\Core {
     /** Core-free runner: persistence decoding is also tested against the real Core in run-template.php. */
     final class Tools
     {
+        /** @var array<string, array<string, mixed>> */
+        private static array $settings = [];
+
         public static function fixHtml(?string $text = null): ?string
         {
             return $text === null ? null : str_replace(['&lt;', '&gt;', '&quot;', '&#39;'], ['<', '>', '"', "'"], trim($text));
+        }
+
+        public static function settings(string $group, string $property, $default = null)
+        {
+            return self::$settings[$group][$property] ?? $default;
+        }
+
+        public static function settingsSet(string $group, string $property, $value): void
+        {
+            self::$settings[$group][$property] = $value;
+        }
+
+        public static function decimals(): int
+        {
+            return (int) self::settings('default', 'decimals', 2);
+        }
+
+        public static function round(?float $num): float
+        {
+            if ($num === null) {
+                return 0.0;
+            }
+
+            return round($num, self::decimals());
         }
     }
 }
