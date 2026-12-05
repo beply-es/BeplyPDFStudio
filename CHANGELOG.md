@@ -1,5 +1,17 @@
 # Changelog
 
+## v6.0 - 2026-12-05
+
+- Corrige la selección del estilo PDF tras modificar una plantilla: `BeplyPdfRenderService::styleRows()` y `BeplyPdfStyleResolver::resolve()` ordenan ahora siempre por `id ASC`, evitando que en PostgreSQL un `UPDATE` sobre la plantilla principal mueva su tupla detrás de una fila duplicada y haga imprimir el diseño anterior (incidente `nachotech`).
+- Alinea `AdminBeplyPdf::styleForEmpresa()` y `BeplyPdfTemplateToolService::styleForCompany()` para priorizar estilos activos por `id ASC` (con respaldo a empresa única en modo monoempresa).
+- Serializa la siembra inicial en `Init::update()` mediante bloqueo advisory en base de datos para impedir que cargas concurrentes en altas nuevas creen estilos globales o formatos por defecto duplicados.
+- Añade cabeceras `Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0`, `Pragma: no-cache` y `Expires: 0` en `PDFExport::show()` para impedir caché del navegador o visor PDF al reimprimir un documento tras cambiar su plantilla.
+- Limpia la caché interna de `BeplyPdfRenderService` al guardar o borrar `BeplyPdfFormatoDocumento` y amplía `BeplyPdfDocumentCacheService::engineSignature()`.
+
+### Pendiente (deuda)
+
+Deuda registrada en `DEUDA.md` (responsable: Tono): `D01`–`D05` (documentación de ayuda, vídeos, marketing, prueba IA real y matriz secundaria de tools).
+
 ## v5.9 - 2026-12-04
 
 - Compatibilidad con FacturaScripts 2026.8 (`TAREA-875.3`, PR #50): modernización de APIs deprecadas (`COD18`), endurecimiento de Ghostscript y API, y matriz de cores actualizada (`v2025.71`, `v2026.72` y `v2026.8` beta-canary).
