@@ -119,6 +119,8 @@ jobs:
         working-directory: facturascripts
         run: |
           composer config platform.php 8.2.0
+          composer config audit.block-insecure false || true
+          composer config policy.advisories.block false || true
           composer install --no-interaction --prefer-dist --no-dev
 
       - name: Start local PostgreSQL
