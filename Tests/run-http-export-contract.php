@@ -58,7 +58,7 @@ function requestHttp(string $path,string $actor,?array $data=null):array{
  $headers=substr($raw,0,$info['header_size']);$body=substr($raw,$info['header_size']);curl_close($ch);
  need(str_contains(strtolower($headers),strtolower('X-Beply-Contract-Run: '.$nonce)),'HTTP instance binding');
  $file='response-'.count($proof['requests']).'.body';need(file_put_contents($dir.'/'.$file,$body)===strlen($body),'own HTTP evidence');chmod($dir.'/'.$file,0600);
- $row=['path'=>$path,'actor'=>$actor,'method'=>$data===null?'GET':'POST','http'=>$info['http_code'],'contentType'=>$info['content_type'],'pdf'=>str_starts_with($body,'%PDF'),'bodyFile'=>$file,'bodySha256'=>hash('sha256',$body),'exactInstance'=>true];$proof['requests'][]=$row;return [$row,$body];
+ $row=['path'=>$path,'actor'=>$actor,'method'=>$data===null?'GET':'POST','http'=>$info['http_code'],'contentType'=>$info['content_type'],'cacheControl'=>preg_match('/^cache-control:\s*(.+)$/im',$headers,$m)?trim($m[1]):'','pdf'=>str_starts_with($body,'%PDF'),'bodyFile'=>$file,'bodySha256'=>hash('sha256',$body),'exactInstance'=>true];$proof['requests'][]=$row;return [$row,$body];
 }
 function printLinks(string $html): DOMNodeList { $dom=new DOMDocument();@$dom->loadHTML($html);return (new DOMXPath($dom))->query('//a[contains(@href, "action=export")]'); }
 function formToken(string $html):string{$dom=new DOMDocument();@$dom->loadHTML($html);$xp=new DOMXPath($dom);$values=$xp->query('//input[@name="multireqtoken"]/@value');need($values->length>0,'native login token');return $values->item(0)->nodeValue;}
@@ -83,7 +83,7 @@ try {
  $paths=[];foreach($documents as$kind=>$doc)$paths[$kind]='/EditPedido'.$kind.'?code='.rawurlencode((string)$doc->id()).'&action=export&option=PDF';
  [$anonymous]=requestHttp($paths['Cliente'],'anonymous');check(!$anonymous['pdf'],'anonymous cannot export');
  [, $login]=requestHttp('/Login','invalid_csrf');requestHttp('/Login','invalid_csrf',['action'=>'login','fsNick'=>'e2e_admin','fsPassword'=>'e2e_admin','multireqtoken'=>'invalid-contract-token']);[$csrf]=requestHttp($paths['Cliente'],'invalid_csrf');check(!$csrf['pdf'],'invalid login CSRF grants no PDF capability');
- loginHttp('e2e_admin','e2e_admin');foreach($paths as$kind=>$path){[$view,$html]=requestHttp(str_replace('&action=export&option=PDF','',$path),'e2e_admin');check($view['http']===200&&printLinks($html)->length>0,'admin sees print '.$kind);[$row]=requestHttp($path,'e2e_admin');check($row['http']===200&&$row['pdf'],'admin prints '.$kind);}
+ loginHttp('e2e_admin','e2e_admin');foreach($paths as$kind=>$path){[$view,$html]=requestHttp(str_replace('&action=export&option=PDF','',$path),'e2e_admin');check($view['http']===200&&printLinks($html)->length>0,'admin sees print '.$kind);[$row]=requestHttp($path,'e2e_admin');check($row['http']===200&&$row['pdf'],'admin prints '.$kind);check(str_contains(strtolower($row['cacheControl']),'no-store'),'pdf export disables browser cache '.$kind);}
  [$manual]=requestHttp('/EditPedidoCliente?code='.rawurlencode((string)$documents['Cliente']->id()).'&action=export','e2e_admin',['option'=>'PDF','idformat'=>$format->id(),'langcode'=>'es_ES']);check($manual['http']===200&&$manual['pdf'],'admin manual format returns PDF');check(str_contains(preg_replace('/\s+/u','',pdfText($dir.'/'.$manual['bodyFile'])),'BPDFHTTP_SELECTED_TITLE'),'selected format title is inside real PDF');
  loginHttp('bpdfhttp_noexport','synthetic-http-only');foreach($paths as$kind=>$path){
  [$view,$html]=requestHttp(str_replace('&action=export&option=PDF','',$path),'bpdfhttp_noexport');
