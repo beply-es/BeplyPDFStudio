@@ -935,7 +935,7 @@ class LinesTableRenderer
                 return BeplyPdfDraw::esc(BeplyPdfRichTextLite::toFallbackText((string) (Tools::fixHtml($desc) ?? $desc)));
 
             case 'pvpunitarioiva':
-                // Precio unitario con impuestos: pvpunitario * (1 + iva/100 + recargo/100). Sólo presentación.
+                // Precio unitario con impuestos siguiendo el método de cálculo activo del Core. Sólo presentación.
                 return $this->format('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line), $model);
 
             case 'totaliva':
