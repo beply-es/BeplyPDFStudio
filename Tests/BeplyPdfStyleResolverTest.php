@@ -64,4 +64,21 @@ final class BeplyPdfStyleResolverTest extends TestCase
         ];
         $this->assertSame(1, $this->r()->resolve($styles, 10, null));
     }
+
+    public function testDeterministicLowestIdWhenDuplicatesArriveOutOfOrder(): void
+    {
+        // Reproduces PostgreSQL MVCC tuple order after UPDATE moves id=1 behind id=2.
+        $styles = [
+            ['id' => 2, 'idformato' => null, 'idempresa' => null, 'activo' => true],
+            ['id' => 1, 'idformato' => null, 'idempresa' => null, 'activo' => true],
+            ['id' => 8, 'idformato' => null, 'idempresa' => 5, 'activo' => true],
+            ['id' => 4, 'idformato' => null, 'idempresa' => 5, 'activo' => true],
+            ['id' => 12, 'idformato' => 9, 'idempresa' => null, 'activo' => true],
+            ['id' => 11, 'idformato' => 9, 'idempresa' => null, 'activo' => true],
+        ];
+
+        $this->assertSame(1, $this->r()->resolve($styles, null, null));
+        $this->assertSame(4, $this->r()->resolve($styles, null, 5));
+        $this->assertSame(11, $this->r()->resolve($styles, 9, 5));
+    }
 }

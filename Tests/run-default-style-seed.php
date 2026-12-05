@@ -183,5 +183,25 @@ $init->update();
 $rows = $styles();
 $assert('actualizar sin plantilla crea la global', count($rows) === 1 && $rows[0]['diseno'] === 'legacy_summary' && $rows[0]['idformato'] === null, json_encode($rows));
 
+// 6. Regresión nachotech (PostgreSQL MVCC): si existían dos filas globales duplicadas y el
+// usuario actualiza la primera (id menor), PostgreSQL mueve su tupla física (ctid) detrás de
+// la segunda. El render debe seguir eligiendo la primera por id ASC (la editada).
+$firstId = (int) ($rows[0]['id'] ?? 0);
+$dup = new \FacturaScripts\Dinamic\Model\BeplyPdfStyle();
+$dup->nombre = 'Beply Summary (duplicada)';
+$dup->diseno = 'legacy_summary';
+$dup->idformato = null;
+$dup->idempresa = null;
+$dup->activo = true;
+$assert('crea duplicado sintético para prueba MVCC', $dup->save() && (int) $dup->id > $firstId);
+$db->exec("UPDATE beply_pdf_styles SET diseno = 'corporate', nombre = 'Corporativo' WHERE id = " . $firstId);
+\FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfRenderService::clearCache();
+$resolved = (new \FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfRenderService())->resolveConfig(null, 1, 'FacturaCliente');
+$assert(
+    'render respeta la plantilla editada aunque su ctid quede detrás de un duplicado',
+    $resolved !== null && $resolved->diseno === 'corporate',
+    'diseno=' . ($resolved->diseno ?? 'null')
+);
+
 echo "DEFAULT_STYLE_SEED total={$total} failed={$failed}\n";
 exit($failed === 0 ? 0 : 1);

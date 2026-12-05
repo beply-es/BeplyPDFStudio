@@ -806,12 +806,19 @@ final class BeplyPdfTemplateToolService
 
     private static function styleForCompany(?int $idempresa): ?BeplyPdfStyle
     {
+        $inactiveFallback = null;
         foreach (self::companyTemplates() as $style) {
-            if (($style->idempresa === null ? null : (int) $style->idempresa) === $idempresa) {
+            if (($style->idempresa === null ? null : (int) $style->idempresa) !== $idempresa) {
+                continue;
+            }
+            if ((bool) $style->activo) {
                 return $style;
             }
+            if ($inactiveFallback === null) {
+                $inactiveFallback = $style;
+            }
         }
-        return null;
+        return $inactiveFallback;
     }
 
     /** @return BeplyPdfStyle[] plantillas de empresa/global (sin formato), por id. */

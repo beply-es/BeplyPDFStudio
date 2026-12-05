@@ -13,6 +13,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Model;
 
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfInternalFormatGuard;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfRenderService;
 
 /**
  * Wrapper del FormatoDocumento nativo para que el listado Beply conserve el
@@ -28,7 +29,12 @@ class BeplyPdfFormatoDocumento extends \FacturaScripts\Core\Model\FormatoDocumen
             return false;
         }
 
-        return parent::delete();
+        $deleted = parent::delete();
+        if ($deleted) {
+            BeplyPdfRenderService::clearCache();
+        }
+
+        return $deleted;
     }
 
     public function save(): bool
@@ -39,7 +45,12 @@ class BeplyPdfFormatoDocumento extends \FacturaScripts\Core\Model\FormatoDocumen
             return false;
         }
 
-        return parent::save();
+        $saved = parent::save();
+        if ($saved) {
+            BeplyPdfRenderService::clearCache();
+        }
+
+        return $saved;
     }
 
     public static function tableName(): string

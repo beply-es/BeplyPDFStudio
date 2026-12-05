@@ -37,6 +37,10 @@ class BeplyPdfStyleResolver
      */
     public function resolve(array $styles, ?int $idformato, ?int $idempresa = null): ?int
     {
+        usort($styles, static function (array $a, array $b): int {
+            return (int) ($a['id'] ?? 0) <=> (int) ($b['id'] ?? 0);
+        });
+
         // 1) estilo específico del formato
         if ($idformato !== null) {
             foreach ($styles as $s) {

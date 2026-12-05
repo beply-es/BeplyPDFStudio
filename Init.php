@@ -130,8 +130,10 @@ class Init extends InitClass
         }
 
         new BeplyPdfInternalFormat();
-        $this->seedGlobalStyle();
-        $this->seedDefaultPrintFormats();
+        $this->withSeedLock(function (): void {
+            $this->seedGlobalStyle();
+            $this->seedDefaultPrintFormats();
+        });
         $this->migrateLineColumns();
         $this->refreshExternalPreviewCaches();
         $this->clearSeedPending();
@@ -315,6 +317,38 @@ class Init extends InitClass
                 Cache::delete('model-fields-BeplyPdfInternalFormat');
                 Tools::log()->warning('beplypdf-stale-db-updater-rebuilt: ' . $table);
                 return;
+            }
+        }
+    }
+
+    /**
+     * Serializa la siembra inicial en BD para que dos cargas simultáneas de un servicio
+     * recién aprovisionado no inserten estilos globales ni formatos duplicados.
+     */
+    private function withSeedLock(callable $callback): void
+    {
+        $db = new DataBase();
+        $dbConnected = $db->connect();
+        $dbType = $dbConnected ? strtolower((string) $db->type()) : '';
+        $pgLockKey = 84192031;
+        $mysqlLockName = 'beplypdf_seed';
+        $locked = false;
+
+        if ($dbConnected && $dbType === 'postgresql') {
+            $db->select('SELECT pg_advisory_lock(' . $pgLockKey . ')');
+            $locked = true;
+        } elseif ($dbConnected && $dbType === 'mysql') {
+            $rows = $db->select("SELECT GET_LOCK('" . $mysqlLockName . "', 10) AS locked");
+            $locked = !empty($rows[0]['locked']);
+        }
+
+        try {
+            $callback();
+        } finally {
+            if ($locked && $dbType === 'postgresql') {
+                $db->select('SELECT pg_advisory_unlock(' . $pgLockKey . ')');
+            } elseif ($locked && $dbType === 'mysql') {
+                $db->select("SELECT RELEASE_LOCK('" . $mysqlLockName . "')");
             }
         }
     }

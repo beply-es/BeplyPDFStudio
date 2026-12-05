@@ -541,10 +541,14 @@ final class BeplyPdfDocumentCacheService
                 $this->directorySignature($plugin . '/Lib/Document', ['php']),
                 $this->fileListSignature([
                     $plugin . '/Lib/Export/PDFExport.php',
+                    $plugin . '/Lib/BeplyPdfBrandingLogoService.php',
                     $plugin . '/Lib/BeplyPdfConfig.php',
+                    $plugin . '/Lib/BeplyPdfFormatStyleService.php',
+                    $plugin . '/Lib/BeplyPdfLogoPathResolver.php',
                     $plugin . '/Lib/BeplyPdfRenderService.php',
                     $plugin . '/Lib/BeplyPdfRichTextLite.php',
                     $plugin . '/Lib/BeplyPdfDocumentCacheService.php',
+                    $plugin . '/Lib/PdfEngine/BeplyPdfFonts.php',
                 ])
             ),
         ];
