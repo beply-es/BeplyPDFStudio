@@ -250,5 +250,6 @@
     "beplypdf-layout-azure": "Modern amb accent blau, títol gran i total destacat.",
     "beplypdf-layout-prisma": "Capçalera bicolor geomètrica i total en caixa.",
     "beplypdf-layout-studio_quote": "Pressupost minimalista amb marca tipogràfica i signatura.",
-    "beplypdf-format-style-scope": "Estàs editant el disseny Beply del format «%name%». El format d'impressió no canvia."
+    "beplypdf-format-style-scope": "Estàs editant el disseny Beply del format «%name%». El format d'impressió no canvia.",
+    "beplypdf-encryption-failed": "No s'ha pogut xifrar el PDF amb la contrasenya configurada; l'exportació s'ha cancel·lat per no exposar el document sense protecció."
 }

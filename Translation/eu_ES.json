@@ -250,5 +250,6 @@
     "beplypdf-layout-azure": "Modernoa, urdin ukituarekin, izenburu handiarekin eta guztizko nabarmenarekin.",
     "beplypdf-layout-prisma": "Bi koloreko goiburu geometrikoa eta guztizkoa kutxan.",
     "beplypdf-layout-studio_quote": "Aurrekontu minimalista, marka tipografikoarekin eta sinadurarekin.",
-    "beplypdf-format-style-scope": "«%name%» formatuaren Beply diseinua editatzen ari zara. Inprimatze-formatua ez da aldatzen."
+    "beplypdf-format-style-scope": "«%name%» formatuaren Beply diseinua editatzen ari zara. Inprimatze-formatua ez da aldatzen.",
+    "beplypdf-encryption-failed": "Ezin izan da PDFa konfiguratutako pasahitzarekin zifratu; esportazioa bertan behera utzi da dokumentua babesik gabe ez erakusteko."
 }

@@ -23,6 +23,7 @@ use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfReceiptPaymentInf
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentExtensionRegistry;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentSlot;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfBuyerFiscalIdentity;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfEncryptionException;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfFiscalQrRegistry;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfInconsistentDocumentException;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfLineAmounts;
@@ -69,9 +70,31 @@ class BeplyHtmlRenderService
 
     private static ?Environment $twig = null;
 
+    /**
+     * Ejecutor inyectable para cifrado con Ghostscript (solo para tests/harness):
+     * recibe (string $inPath, string $outPath, string $password): int (código de salida).
+     *
+     * @var callable|null
+     */
+    private $encryptRunner;
+
+    /** Directorio temporal para cifrado (por defecto FS_FOLDER . '/MyFiles/Cache'). */
+    private ?string $encryptTempDir;
+
+    public function __construct(?callable $encryptRunner = null, ?string $encryptTempDir = null)
+    {
+        $this->encryptRunner = $encryptRunner;
+        $this->encryptTempDir = $encryptTempDir;
+    }
+
     public static function handles(string $diseno): bool
     {
         return in_array($diseno, self::HTML_DESIGNS, true);
+    }
+
+    public static function isEncryptedPdf(string $pdf): bool
+    {
+        return $pdf !== '' && strpos($pdf, '/Encrypt') !== false;
     }
 
     private function pluginDir(): string
@@ -124,6 +147,9 @@ class BeplyHtmlRenderService
             // A fiscal failure must reach every caller, including the exporter
             // after its initial validation; it must never enable a fallback PDF.
             throw $e;
+        } catch (BeplyPdfEncryptionException $e) {
+            // Fail-closed: never swallow encryption failures or fall back to plaintext PDF.
+            throw $e;
         } catch (\Throwable $e) {
             Tools::log()->warning('beplypdf-html-render-error: ' . $e->getMessage());
             return '';
@@ -163,6 +189,8 @@ class BeplyHtmlRenderService
                 $pdf = $this->encrypt($pdf, trim((string) $cfg->pdfPassword));
             }
             return $pdf;
+        } catch (BeplyPdfEncryptionException $e) {
+            throw $e;
         } catch (\Throwable $e) {
             Tools::log()->warning('beplypdf-generic-render-error: ' . $e->getMessage());
             return '';
@@ -388,6 +416,8 @@ class BeplyHtmlRenderService
                 $pdf = $this->encrypt($pdf, trim((string) $cfg->pdfPassword));
             }
             return $pdf;
+        } catch (BeplyPdfEncryptionException $e) {
+            throw $e;
         } catch (\Throwable $e) {
             Tools::log()->warning('beplypdf-chat-document-render-error: ' . $e->getMessage());
             return '';
@@ -668,7 +698,7 @@ class BeplyHtmlRenderService
     }
 
     /** Convierte HTML a PDF con WeasyPrint (.venv del plugin). */
-    private function htmlToPdf(string $html): string
+    protected function htmlToPdf(string $html): string
     {
         $cache = FS_FOLDER . '/MyFiles/Cache';
         if (false === is_dir($cache)) {
@@ -2495,22 +2525,52 @@ class BeplyHtmlRenderService
         return Tools::lang()->trans('agent') . ': ' . $name;
     }
 
-    /** Cifra el PDF con contraseña usando Ghostscript; si falla, devuelve el original. */
+    /** Cifra el PDF con contraseña usando Ghostscript en modo fail-closed (nunca devuelve texto en claro). */
     private function encrypt(string $pdf, string $password): string
     {
-        $dir = FS_FOLDER . '/MyFiles/Cache';
-        $in = $dir . '/beplyenc_' . bin2hex(random_bytes(6)) . '.pdf';
+        $password = trim($password);
+        if ($pdf === '' || $password === '') {
+            throw new BeplyPdfEncryptionException('beplypdf-encryption-failed');
+        }
+
+        $dir = $this->encryptTempDir ?? (FS_FOLDER . '/MyFiles/Cache');
+        if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
+            throw new BeplyPdfEncryptionException('beplypdf-encryption-failed');
+        }
+
+        $in = $dir . '/beplyenc_' . bin2hex(random_bytes(8)) . '.pdf';
         $out = $in . '.enc.pdf';
-        file_put_contents($in, $pdf);
-        $pw = escapeshellarg($password);
-        @exec(
-            'gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dEncryptionR=3 -dKeyLength=128'
-            . ' -sUserPassword=' . $pw . ' -sOwnerPassword=' . $pw
-            . ' -sOutputFile=' . escapeshellarg($out) . ' ' . escapeshellarg($in) . ' 2>/dev/null'
-        );
-        $enc = is_file($out) ? (string) file_get_contents($out) : '';
-        @unlink($in);
-        @unlink($out);
-        return $enc !== '' ? $enc : $pdf;
+
+        try {
+            if (@file_put_contents($in, $pdf) === false) {
+                throw new BeplyPdfEncryptionException('beplypdf-encryption-failed');
+            }
+
+            if ($this->encryptRunner !== null) {
+                $exitCode = (int) ($this->encryptRunner)($in, $out, $password);
+            } else {
+                $pw = escapeshellarg($password);
+                $cmd = 'gs -q -dSAFER -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dEncryptionR=3 -dKeyLength=128'
+                    . ' -sUserPassword=' . $pw . ' -sOwnerPassword=' . $pw
+                    . ' -sOutputFile=' . escapeshellarg($out) . ' ' . escapeshellarg($in) . ' 2>/dev/null';
+                $output = [];
+                $exitCode = -1;
+                @exec($cmd, $output, $exitCode);
+            }
+
+            if ($exitCode !== 0) {
+                throw new BeplyPdfEncryptionException('beplypdf-encryption-failed');
+            }
+
+            $enc = is_file($out) ? (string) @file_get_contents($out) : '';
+            if (!self::isEncryptedPdf($enc)) {
+                throw new BeplyPdfEncryptionException('beplypdf-encryption-failed');
+            }
+
+            return $enc;
+        } finally {
+            @unlink($in);
+            @unlink($out);
+        }
     }
 }

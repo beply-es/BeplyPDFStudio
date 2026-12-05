@@ -250,5 +250,6 @@
     "beplypdf-layout-azure": "Moderno con acento azul, título grande y total destacado.",
     "beplypdf-layout-prisma": "Cabecera bicolor geométrica y total en caja.",
     "beplypdf-layout-studio_quote": "Presupuesto minimalista con marca tipográfica y firma.",
-    "beplypdf-format-style-scope": "Estás editando el diseño Beply del formato «%name%». El formato de impresión no cambia."
+    "beplypdf-format-style-scope": "Estás editando el diseño Beply del formato «%name%». El formato de impresión no cambia.",
+    "beplypdf-encryption-failed": "No se ha podido cifrar el PDF con la contraseña configurada; la exportación se ha cancelado para no exponer el documento sin protección."
 }
