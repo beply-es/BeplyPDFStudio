@@ -21,7 +21,6 @@ use FacturaScripts\Core\Model\Base\BusinessDocumentLine;
 use FacturaScripts\Core\Lib\RegimenIVA;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Model\Cliente;
-use FacturaScripts\Dinamic\Model\FacturaCliente;
 use FacturaScripts\Dinamic\Model\Impuesto;
 use FacturaScripts\Dinamic\Model\PedidoCliente;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfConfig;
@@ -638,14 +637,12 @@ final class BeplyPdfNativeTaxContract
      */
     private function verifyPriceAdjustedLinePresentation(): void
     {
-        $document = new FacturaCliente();
+        $document = new PedidoCliente();
         $this->check($document->setSubject($this->customer), 'price-adjusted setSubject');
-        $document->fecha = '2026-04-06';
-        $document->coddivisa = 'EUR';
         $document->dtopor1 = 0;
         $document->dtopor2 = 0;
         $document->numero2 = 'BPDF-TAX-PRICE-ADJUSTED';
-        $this->check($document->save(), 'create price-adjusted native invoice');
+        $this->check($document->save(), 'create price-adjusted native document');
         $this->documents[] = $document;
 
         $line = $document->getNewLine([
@@ -660,8 +657,10 @@ final class BeplyPdfNativeTaxContract
             'irpf' => 0,
             'suplido' => false,
         ]);
-        $lines = [$line];
-        $this->check(Calculator::calculate($document, $lines, true), 'calculate price-adjusted native invoice');
+        $this->check($line->save(), 'create price-adjusted native line');
+        $lines = $document->getLines();
+        $this->check(Calculator::calculate($document, $lines, true), 'calculate price-adjusted native document');
+        $line = $lines[0];
 
         $html = new BeplyHtmlRenderService();
         $lineRenderer = new LinesTableRenderer();
