@@ -277,7 +277,7 @@ class BeplyPdfRenderService
         }
 
         self::$styleRows = [];
-        foreach (BeplyPdfStyle::all([], [], 0, 0) as $style) {
+        foreach (BeplyPdfStyle::all([], ['id' => 'ASC'], 0, 0) as $style) {
             self::$styleRows[] = [
                 'id' => (int) $style->id,
                 'idformato' => $style->idformato !== null ? (int) $style->idformato : null,

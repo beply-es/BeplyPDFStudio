@@ -164,6 +164,9 @@ class AdminBeplyPdf extends ListController
 
         // estilo de la empresa seleccionada; si no tiene propio, hereda el por defecto
         $own = $this->styleForEmpresa($this->selectedEmpresa);
+        if ($own === null && false === $this->multiEmpresa && !empty($this->empresas[0]->idempresa)) {
+            $own = $this->styleForEmpresa((int) $this->empresas[0]->idempresa);
+        }
         $shown = $own ?? ($this->selectedEmpresa !== null ? $this->styleForEmpresa(null) : null);
         if ($shown !== null) {
             $this->activeDesign = $shown->diseno;
@@ -176,19 +179,28 @@ class AdminBeplyPdf extends ListController
 
     /**
      * Estilo (sin formato) de una empresa concreta; $idempresa null = estilo por defecto.
+     * Prioriza filas activas por id ascendente (mismo criterio que BeplyPdfStyleResolver)
+     * para evitar editar un estilo inactivo mientras los documentos renderizan otro activo.
      */
     private function styleForEmpresa(?int $idempresa): ?BeplyPdfStyle
     {
+        $inactiveFallback = null;
         foreach (BeplyPdfStyle::all([], ['id' => 'ASC'], 0, 0) as $s) {
             if ($s->idformato !== null) {
                 continue;
             }
             $sid = $s->idempresa === null ? null : (int) $s->idempresa;
-            if ($sid === $idempresa) {
+            if ($sid !== $idempresa) {
+                continue;
+            }
+            if ((bool) $s->activo) {
                 return $s;
             }
+            if ($inactiveFallback === null) {
+                $inactiveFallback = $s;
+            }
         }
-        return null;
+        return $inactiveFallback;
     }
 
     protected function execPreviousAction($action)

@@ -23,6 +23,7 @@ use Cezpdf;
 use FacturaScripts\Core\Where;
 use FacturaScripts\Core\Lib\Export\PDFExport as CorePDFExport;
 use FacturaScripts\Core\Model\FormatoDocumento as CoreFormatoDocumento;
+use FacturaScripts\Core\Response;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Core\Translator;
 use FacturaScripts\Dinamic\Model\AttachedFileRelation;
@@ -1762,6 +1763,18 @@ class PDFExport extends CorePDFExport
             return count($parts) === 1 ? $parts[0] : $this->mergePdfs($parts);
         }
         return parent::getDoc();
+    }
+
+    /**
+     * Evita que el navegador o un visor PDF reutilicen una copia anterior del mismo enlace
+     * de impresión tras modificar la plantilla o los datos del documento.
+     */
+    public function show(Response &$response)
+    {
+        parent::show($response);
+        $response->headers->set('Cache-Control', 'private, no-store, no-cache, must-revalidate, max-age=0');
+        $response->headers->set('Pragma', 'no-cache');
+        $response->headers->set('Expires', '0');
     }
 
     /** Une varios PDF en uno con Ghostscript; si falla, devuelve el primero. */
