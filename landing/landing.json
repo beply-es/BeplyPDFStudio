@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "plugin": "BeplyPDFStudio",
+  "catalogSlug": "beplypdfstudio",
+  "pluginVersion": "6.0",
+  "pluginStatus": "estable",
+  "inProductionCatalog": true,
+  "catalogCheckedAt": "2026-12-06",
+  "landingRefsAudit": {
+    "auditedAt": "2026-12-06",
+    "beplyWebCommit": "9a525c93",
+    "pluginVersionAtAudit": "6.0",
+    "taskRef": "BEP-2452",
+    "totalReferences": 3
+  },
+  "marketing": {
+    "type": "seccion-de-otra",
+    "reason": "Explicado como sección dentro de otra página de beply.es (/facturacion/).",
+    "decidedBy": "Tono (auditoría global landing 2026-12-06, BEP-2452)",
+    "pages": [
+      {
+        "url": "/facturacion/",
+        "section": "Secciones dedicadas ('Plantillas PDF' + FAQs); Plantillas y envío incluido, Galería de diseños PDF y FAQ",
+        "status": "al-dia",
+        "what": "Dos bloques completos en /facturacion/ con capturas productImage('pdfstudio-editor') y productImage('pdfstudio-plantillas') (+5 FAQs sobre plantillas PDF, logos, series, QR y contraseñas). Sin URL propia independiente. Dedica dos secciones (`pdfstudio-editor`, `pdfstudio-plantillas`) y categoría FAQ «Plantillas y diseño» a +50 plantillas PDF personalizables (logo, colores, QR, shortcodes, variantes por serie y contraseña) incluidas en cualquier plan (`views/facturacion.vue`).",
+        "debt": ""
+      },
+      {
+        "url": "/",
+        "section": "Tab Facturación",
+        "status": "al-dia",
+        "what": "Incluye «plantillas personalizadas» en los bullets de facturación (`data/home/index.ts`).",
+        "debt": ""
+      },
+      {
+        "url": "/autonomos/",
+        "section": "Pilar 3 Facturación profesional",
+        "status": "al-dia",
+        "what": "Destaca plantillas con logo y datos fiscales propios en cada factura (`views/autonomos.vue`).",
+        "debt": ""
+      }
+    ]
+  },
+  "updatedAt": "2026-12-06"
+}
