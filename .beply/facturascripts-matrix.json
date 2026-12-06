@@ -1,14 +1,22 @@
 {
+  "schema": 1,
+  "verifiedAt": "2026-12-06",
   "defaultRef": "v2025.71",
+  "phpVersions": [
+    "8.2",
+    "8.4"
+  ],
   "supported": [
     {
       "ref": "v2025.71",
       "role": "beply-current",
+      "php": "8.4",
       "required": true
     },
     {
       "ref": "v2026.72",
       "role": "latest-stable",
+      "php": "8.4",
       "required": true
     }
   ],
@@ -16,6 +24,7 @@
     {
       "ref": "v2026.8",
       "role": "beta-canary",
+      "php": "8.4",
       "required": false
     }
   ]
