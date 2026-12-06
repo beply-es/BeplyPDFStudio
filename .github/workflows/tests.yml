@@ -89,17 +89,31 @@ jobs:
           find . \( -path './.git' -o -path './vendor' \) -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
 
   runtime:
-    name: Runtime FS v2025.71 PostgreSQL
+    name: Runtime FS ${{ matrix.facturascripts-ref }} PHP ${{ matrix.php-version }}
     timeout-minutes: 25
     if: github.event.pull_request.draft != true
+    continue-on-error: ${{ matrix.canary || false }}
     runs-on: ${{ vars.BEPLY_GHA_RUNNER || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - facturascripts-ref: 'v2025.71'
+            php-version: '8.2'
+          - facturascripts-ref: 'v2025.71'
+            php-version: '8.4'
+          - facturascripts-ref: 'v2026.72'
+            php-version: '8.4'
+          - facturascripts-ref: 'v2026.8'
+            php-version: '8.4'
+            canary: true
 
     steps:
       - name: Checkout FacturaScripts
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           repository: NeoRazorX/facturascripts
-          ref: ${{ env.FACTURASCRIPTS_REF }}
+          ref: ${{ matrix.facturascripts-ref }}
           path: facturascripts
 
       - name: Checkout Plugin
@@ -110,7 +124,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@accd6127cb78bee3e8082180cb391013d204ef9f # 2.37.0
         with:
-          php-version: '8.2'
+          php-version: ${{ matrix.php-version }}
           ini-values: opcache.jit_buffer_size=0
           extensions: bcmath, gd, mbstring, intl, zip, curl, pgsql, pdo_pgsql
           coverage: none
@@ -118,7 +132,7 @@ jobs:
       - name: Install Composer dependencies
         working-directory: facturascripts
         run: |
-          composer config platform.php 8.2.0
+          composer config platform.php "${{ matrix.php-version }}"
           composer config audit.block-insecure false || true
           composer config policy.advisories.block false || true
           composer install --no-interaction --prefer-dist --no-dev

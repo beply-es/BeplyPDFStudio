@@ -19,7 +19,7 @@ comerciales (facturas, albaranes, pedidos, presupuestos) en FacturaScripts/Beply
 1. Copiar la carpeta `BeplyPDFStudio` en `Plugins/` (o instalar el ZIP del release).
 2. Activar en **Panel de control → Plugins**. Se crea un estilo global por defecto.
 
-Requisitos: FacturaScripts **2025.71+**, PHP **8.1+**.
+Requisitos: FacturaScripts **2025.71+ / 2026.8**, PHP **8.2–8.4**.
 
 ## Uso
 1. Ir a **Administrador → Beply PDF Studio**.
