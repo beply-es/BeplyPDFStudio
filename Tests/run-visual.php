@@ -79,7 +79,7 @@ foreach (AbstractBeplyPdfLayout::selectableRegistry() as $key => $layout) {
         $changed = ($h !== $base && $h !== 'RENDERFAIL' && $h !== 'NOPPM');
         if (!$changed) {
             if (in_array($name, $soft, true)) {
-                echo "  skip {$name} (no aplica a este diseño)\n";
+                echo "  OK {$name} (acento secundario opcional no usado en este diseño)\n";
                 continue;
             }
             $failed++;

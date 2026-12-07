@@ -9,9 +9,11 @@ require FS_FOLDER . '/config.php';
 \FacturaScripts\Core\Kernel::init();
 
 use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
+use FacturaScripts\Core\Lib\Calculator;
 use FacturaScripts\Dinamic\Lib\ExportManager;
 use FacturaScripts\Dinamic\Model\BeplyPdfColumn;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
+use FacturaScripts\Dinamic\Model\Cliente;
 use FacturaScripts\Dinamic\Model\FacturaCliente;
 use FacturaScripts\Dinamic\Model\FormatoDocumento;
 use FacturaScripts\Dinamic\Model\Serie;
@@ -340,9 +342,8 @@ final class BeplyPdfE2E
 
     private function checkAutoAppliedFormatPrintsDocument(): void
     {
-        $invoice = new FacturaCliente();
-        if (false === $invoice->loadFromCode(1)) {
-            echo "SKIP format print overlay: invoice id=1 not found\n";
+        [$invoice, $synthetic, $customer] = $this->resolveOrCreateTestInvoice('format print overlay');
+        if ($invoice === null) {
             return;
         }
 
@@ -442,6 +443,9 @@ final class BeplyPdfE2E
             unset($invoice->shippingAddress);
             $this->deleteTempFormats();
             $this->deleteTempSeries();
+            if ($synthetic) {
+                $this->cleanupSyntheticInvoice($invoice, $customer);
+            }
             $this->resetRenderServiceCache();
         }
     }
@@ -497,13 +501,12 @@ final class BeplyPdfE2E
 
     private function checkRealInvoice(): void
     {
-        $invoice = new FacturaCliente();
-        if (false === $invoice->loadFromCode(1)) {
-            echo "SKIP real invoice id=1 not found\n";
+        [$invoice, $synthetic, $customer] = $this->resolveOrCreateTestInvoice('real invoice');
+        if ($invoice === null) {
             return;
         }
 
-        $this->assertTrue(count($invoice->getLines()) > 0, 'invoice id=1 has lines');
+        $this->assertTrue(count($invoice->getLines()) > 0, 'test invoice has lines');
 
         $style = $this->globalStyle();
         $originalConfig = $style->buildConfig();
@@ -543,6 +546,68 @@ final class BeplyPdfE2E
             if ($style->save()) {
                 $style->rebuildColumnsFromConfig($originalConfig);
             }
+            if ($synthetic) {
+                $this->cleanupSyntheticInvoice($invoice, $customer);
+            }
+        }
+    }
+
+    /**
+     * @return array{0: ?FacturaCliente, 1: bool, 2: ?Cliente}
+     */
+    private function resolveOrCreateTestInvoice(string $context): array
+    {
+        $invoice = new FacturaCliente();
+        if ($invoice->loadFromCode(1) && count($invoice->getLines()) > 0) {
+            return [$invoice, false, null];
+        }
+
+        $customer = new Cliente();
+        $customer->nombre = '__BeplyPDFStudioE2E_Customer__';
+        $customer->cifnif = '';
+        if (!$customer->save()) {
+            $this->assertTrue(false, "{$context}: create synthetic customer fixture");
+            return [null, false, null];
+        }
+
+        $syntheticInvoice = new FacturaCliente();
+        $syntheticInvoice->setSubject($customer);
+        if (!$syntheticInvoice->save()) {
+            $customer->delete();
+            $this->assertTrue(false, "{$context}: create synthetic invoice fixture");
+            return [null, false, null];
+        }
+
+        $line = $syntheticInvoice->getNewLine();
+        $line->descripcion = 'Linea sintetica E2E';
+        $line->cantidad = 1;
+        $line->pvpunitario = 100.0;
+        $lines = [$line];
+        if (!Calculator::calculate($syntheticInvoice, $lines, true)) {
+            $syntheticInvoice->delete();
+            $customer->delete();
+            $this->assertTrue(false, "{$context}: calculate synthetic invoice totals");
+            return [null, false, null];
+        }
+
+        $reloaded = new FacturaCliente();
+        if (!$reloaded->loadFromCode($syntheticInvoice->primaryColumnValue())) {
+            $syntheticInvoice->delete();
+            $customer->delete();
+            $this->assertTrue(false, "{$context}: reload synthetic invoice fixture");
+            return [null, false, null];
+        }
+
+        return [$reloaded, true, $customer];
+    }
+
+    private function cleanupSyntheticInvoice(?FacturaCliente $invoice, ?Cliente $customer): void
+    {
+        if ($invoice !== null && $invoice->exists()) {
+            $invoice->delete();
+        }
+        if ($customer !== null && $customer->exists()) {
+            $customer->delete();
         }
     }
 

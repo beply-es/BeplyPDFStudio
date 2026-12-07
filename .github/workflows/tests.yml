@@ -130,30 +130,53 @@ jobs:
           extensions: bcmath, gd, mbstring, intl, zip, curl, pgsql, pdo_pgsql
           coverage: none
 
-      - name: Cache Composer packages
+      - name: Cache Core vendor
+        id: vendor-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.cache/composer
-          key: composer-${{ runner.os }}-${{ matrix.facturascripts-ref }}-${{ matrix.php-version }}-${{ hashFiles('facturascripts/composer.lock', 'facturascripts/composer.json') }}
+          path: facturascripts/vendor
+          key: vendor-${{ runner.os }}-${{ runner.arch }}-${{ matrix.facturascripts-ref }}-${{ matrix.php-version }}-${{ hashFiles('facturascripts/composer.lock', 'facturascripts/composer.json') }}
+
+      - name: Cache WeasyPrint virtualenv
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            facturascripts/Plugins/BeplyPDFStudio/.venv
+            ~/.cache/pip
+          key: weasyprint-70.0-${{ runner.os }}-${{ runner.arch }}
           restore-keys: |
-            composer-${{ runner.os }}-${{ matrix.facturascripts-ref }}-${{ matrix.php-version }}-
-            composer-${{ runner.os }}-${{ matrix.facturascripts-ref }}-
+            weasyprint-70.0-${{ runner.os }}-
 
-      - name: Install Composer dependencies
+      - name: Prepare runtime environment, PostgreSQL and PDF tools in parallel
         working-directory: facturascripts
+        env:
+          CI_PLUGIN_FOLDERS: BeplyPDFStudio
+          VENDOR_CACHE_HIT: ${{ steps.vendor-cache.outputs.cache-hit }}
+          PHP_VERSION: ${{ matrix.php-version }}
         run: |
-          composer config platform.php "${{ matrix.php-version }}"
-          composer config audit.block-insecure false || true
-          composer config policy.advisories.block false || true
-          composer install --no-interaction --prefer-dist --no-dev --optimize-autoloader
+          set -euo pipefail
+          apt_log="${RUNNER_TEMP}/bepdf-apt.log"
+          (
+            missing=()
+            command -v gs >/dev/null 2>&1 || missing+=(ghostscript)
+            command -v convert >/dev/null 2>&1 || missing+=(imagemagick)
+            command -v pdftotext >/dev/null 2>&1 || missing+=(poppler-utils)
+            if [ "${#missing[@]}" -gt 0 ]; then
+              sudo apt-get update -qq
+              sudo apt-get install -y --no-install-recommends "${missing[@]}"
+            fi
+          ) > "${apt_log}" 2>&1 &
+          apt_pid=$!
 
-      - name: Start local PostgreSQL
-        working-directory: facturascripts
-        run: bash Plugins/BeplyPDFStudio/.github/ci/start-local-postgres.sh
+          if [ "${VENDOR_CACHE_HIT:-}" != "true" ] || [ ! -f vendor/autoload.php ]; then
+            composer config platform.php "${PHP_VERSION}"
+            composer config audit.block-insecure false || true
+            composer config policy.advisories.block false || true
+            composer install --no-interaction --prefer-dist --no-dev --optimize-autoloader
+          fi
 
-      - name: Prepare config.php
-        working-directory: facturascripts
-        run: |
+          bash Plugins/BeplyPDFStudio/.github/ci/start-local-postgres.sh
+
           cat > config.php << 'EOF'
           <?php
           define('FS_COOKIES_EXPIRE', 31536000);
@@ -176,86 +199,113 @@ jobs:
           define('FS_DISABLE_RM_PLUGINS', false);
           EOF
 
-      - name: Prepare plugin runtime
-        working-directory: facturascripts
-        env:
-          CI_PLUGIN_FOLDERS: BeplyPDFStudio
-        run: php Plugins/BeplyPDFStudio/.github/ci/setup-runtime.php
+          php Plugins/BeplyPDFStudio/.github/ci/setup-runtime.php
 
-      - name: Native hidden totals stay hidden in classic documents
-        working-directory: facturascripts
-        run: php Plugins/BeplyPDFStudio/Tests/run-hidden-totals.php
-
-      - name: Opening a format design keeps what it prints
-        working-directory: facturascripts
-        env:
-          BEPDF_SYNTHETIC_FORMAT_SEED_TEST: "1"
-        run: |
-          set -euo pipefail
-          fixture="$(php Plugins/BeplyPDFStudio/Tests/ci/create-format-seed-fixture.php)"
-          echo "${fixture}"
-          env $(grep -E '^BEPDF_TEST_(FORMAT|INVOICE)=[0-9]+$' <<<"${fixture}") \
-            php Plugins/BeplyPDFStudio/Tests/run-format-design-seed.php
-
-      - name: Cache WeasyPrint virtualenv
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            facturascripts/Plugins/BeplyPDFStudio/.venv
-            ~/.cache/pip
-          key: weasyprint-70.0-${{ runner.os }}-${{ runner.arch }}
-          restore-keys: |
-            weasyprint-70.0-${{ runner.os }}-
-
-      - name: Install PDF engine and page measurement tools
-        working-directory: facturascripts/Plugins/BeplyPDFStudio
-        run: |
-          set -euo pipefail
-          missing=()
-          command -v gs >/dev/null 2>&1 || missing+=(ghostscript)
-          command -v convert >/dev/null 2>&1 || missing+=(imagemagick)
-          command -v pdftotext >/dev/null 2>&1 || missing+=(poppler-utils)
-          if [ "${#missing[@]}" -gt 0 ]; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends "${missing[@]}"
+          if ! wait "${apt_pid}"; then
+            echo "::error::Failed to install PDF system tools"
+            cat "${apt_log}"
+            exit 1
           fi
           gs --version
+
           # Ubuntu blocks the PDF coder by default; the runtime image allows it.
           policy_dir="${RUNNER_TEMP}/imagemagick-policy"
           mkdir -p "${policy_dir}"
           printf '%s\n' '<policymap><policy domain="coder" rights="read|write" pattern="PDF" /></policymap>' > "${policy_dir}/policy.xml"
           echo "MAGICK_CONFIGURE_PATH=${policy_dir}" >> "$GITHUB_ENV"
+
+          pushd Plugins/BeplyPDFStudio >/dev/null
           if [ ! -x .venv/bin/weasyprint ] || ! .venv/bin/weasyprint --version >/dev/null 2>&1; then
             rm -rf .venv
             python3 -m venv .venv
             .venv/bin/pip install --disable-pip-version-check 'weasyprint==70.0'
           fi
           .venv/bin/weasyprint --version
+          popd >/dev/null
 
-      - name: Domiciled accounts in both PDF renderers
+      - name: Run runtime contract suites in parallel
         working-directory: facturascripts
-        run: php Plugins/BeplyPDFStudio/Tests/run-template.php
-
-      - name: Native canonical tax subtotals and cache failure boundary
-        working-directory: facturascripts
-        env:
-          BEPDF_SYNTHETIC_TAX_TEST: "1"
-        run: php Plugins/BeplyPDFStudio/Tests/run-tax-subtotals-contract.php
-
-      - name: Native HTTP export permissions and legacy exporter routing
-        working-directory: facturascripts
-        env:
-          BEPDF_SYNTHETIC_HTTP_EXPORT_TEST: "1"
-          BEPDF_HTTP_EXPECTED_DB: facturascripts
-        run: php Plugins/BeplyPDFStudio/Tests/run-http-export-contract.php
-
-      - name: AI tools for templates, print formats and document PDFs
-        working-directory: facturascripts
-        env:
-          BEPDF_SYNTHETIC_TOOLS_TEST: "1"
         run: |
+          set -euo pipefail
           export PATH="$PWD/Plugins/BeplyPDFStudio/.venv/bin:$PATH"
-          php Plugins/BeplyPDFStudio/Tests/run-template-tools.php
+          log_dir="$(mktemp -d "${RUNNER_TEMP}/bepdf-contracts.XXXXXX")"
+          fonts_dir="$(mktemp -d "${RUNNER_TEMP}/bepdf-report-fonts.XXXXXX")"
+          shard_dbs=(
+            facturascripts_c_hidden
+            facturascripts_c_seedfmt
+            facturascripts_c_template
+            facturascripts_c_tax
+            facturascripts_c_tools
+            facturascripts_c_report
+            facturascripts_c_bridge
+          )
+          cleanup() {
+            for db in "${shard_dbs[@]}"; do
+              dropdb --if-exists -h "${PGHOST:-127.0.0.1}" -p "${PGPORT:-5432}" -U "${PGUSER:-postgres}" "$db" >/dev/null 2>&1 || true
+            done
+            rm -rf -- "$log_dir" "$fonts_dir"
+          }
+          trap cleanup EXIT
+
+          for db in "${shard_dbs[@]}"; do
+            createdb -h "${PGHOST:-127.0.0.1}" -p "${PGPORT:-5432}" -U "${PGUSER:-postgres}" -T facturascripts "$db"
+          done
+
+          plugin="$PWD/Plugins/BeplyPDFStudio"
+          cp "$plugin"/Assets/Fonts/DejaVuSans*.ttf "$fonts_dir/"
+          curl -fsSL 'https://raw.githubusercontent.com/google/fonts/2984c575fdce412ee02b2baaba67672b9a9434d8/ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf' -o "$fonts_dir/NotoSans-Regular.ttf"
+          echo 'bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d  NotoSans-Regular.ttf' | (cd "$fonts_dir" && sha256sum -c -)
+
+          names=()
+          pids=()
+          launch() {
+            local name="$1"
+            shift
+            names+=("$name")
+            "$@" > "${log_dir}/${name}.log" 2>&1 &
+            pids+=("$!")
+          }
+
+          launch hidden-totals env FS_DB_NAME=facturascripts_c_hidden \
+            php Plugins/BeplyPDFStudio/Tests/run-hidden-totals.php
+
+          launch format-design-seed bash -ceu '
+            export FS_DB_NAME=facturascripts_c_seedfmt BEPDF_SYNTHETIC_FORMAT_SEED_TEST=1
+            fixture="$(php Plugins/BeplyPDFStudio/Tests/ci/create-format-seed-fixture.php)"
+            echo "${fixture}"
+            env $(grep -E "^BEPDF_TEST_(FORMAT|INVOICE)=[0-9]+$" <<<"${fixture}") \
+              php Plugins/BeplyPDFStudio/Tests/run-format-design-seed.php
+          '
+
+          launch domiciled-template env FS_DB_NAME=facturascripts_c_template \
+            php Plugins/BeplyPDFStudio/Tests/run-template.php
+
+          launch tax-subtotals env FS_DB_NAME=facturascripts_c_tax BEPDF_SYNTHETIC_TAX_TEST=1 \
+            php Plugins/BeplyPDFStudio/Tests/run-tax-subtotals-contract.php
+
+          launch http-export env FS_DB_NAME=facturascripts BEPDF_SYNTHETIC_HTTP_EXPORT_TEST=1 BEPDF_HTTP_EXPECTED_DB=facturascripts \
+            php Plugins/BeplyPDFStudio/Tests/run-http-export-contract.php
+
+          launch template-tools env FS_DB_NAME=facturascripts_c_tools BEPDF_SYNTHETIC_TOOLS_TEST=1 \
+            php Plugins/BeplyPDFStudio/Tests/run-template-tools.php
+
+          launch report-visual env FS_DB_NAME=facturascripts_c_report BEPDF_ONLY=legacy_framed BEPDF_CI_FONT_DIR="$fonts_dir" \
+            php -d auto_prepend_file="$plugin/.github/ci/bind-report-fonts.php" "$plugin/Tests/run-report-visual.php"
+
+          launch bridge-tools env FS_DB_NAME=facturascripts_c_bridge BEPDF_SYNTHETIC_BRIDGE_TEST=1 BEPDF_BRIDGE_EXPECTED_DB=facturascripts_c_bridge \
+            php Plugins/BeplyPDFStudio/Tests/run-bridge-tools.php
+
+          failed=0
+          for ((i = 0; i < ${#pids[@]}; i++)); do
+            rc=0
+            wait "${pids[$i]}" || rc=$?
+            echo "=== Contract suite ${names[$i]} exit=${rc} ==="
+            cat "${log_dir}/${names[$i]}.log"
+            if [ "$rc" -ne 0 ]; then
+              failed=1
+            fi
+          done
+          exit "$failed"
 
       - name: Short documents print on one page
         working-directory: facturascripts
@@ -282,8 +332,8 @@ jobs:
           fi
           cpus="$(nproc 2>/dev/null || echo 1)"
           workers="$cpus"
-          if [ "$workers" -gt 4 ]; then
-            workers=4
+          if [ "$workers" -gt 9 ]; then
+            workers=9
           fi
           if [ "$workers" -gt "$total_designs" ]; then
             workers="$total_designs"
@@ -319,45 +369,36 @@ jobs:
             createdb -h "${PGHOST:-127.0.0.1}" -p "${PGPORT:-5432}" -U "${PGUSER:-postgres}" -T facturascripts "$db_name"
             shard_dbs+=("$db_name")
             echo "Launching pagination shard $((i + 1))/${workers} (${db_name}): ${shard_lists[$i]}"
-            FS_DB_NAME="$db_name" BEPDF_PAGINATION_DESIGNS="${shard_lists[$i]}" \
-              php Plugins/BeplyPDFStudio/Tests/run-short-document-pagination.php > "${log_dir}/shard_${i}.log" 2>&1 &
+            (
+              t0="$(date +%s)"
+              FS_DB_NAME="$db_name" BEPDF_PAGINATION_DESIGNS="${shard_lists[$i]}" \
+                php Plugins/BeplyPDFStudio/Tests/run-short-document-pagination.php
+              rc=$?
+              t1="$(date +%s)"
+              echo "SHARD_WALL_SECONDS=$((t1 - t0))"
+              exit "$rc"
+            ) > "${log_dir}/shard_${i}.log" 2>&1 &
             pids+=("$!")
           done
           failed=0
+          total_cases=0
           for ((i = 0; i < workers; i++)); do
             rc=0
             wait "${pids[$i]}" || rc=$?
             echo "=== Pagination shard $((i + 1))/${workers} (${shard_lists[$i]}) exit=${rc} ==="
             cat "${log_dir}/shard_${i}.log"
+            shard_cases="$(grep -oE 'SHORT_DOCUMENT_PAGINATION total=[0-9]+' "${log_dir}/shard_${i}.log" | tail -1 | cut -d= -f2 || echo 0)"
+            if [ "${shard_cases:-0}" -le 0 ]; then
+              echo "::error::Pagination shard $((i + 1)) executed 0 cases"
+              failed=1
+            fi
+            total_cases=$((total_cases + ${shard_cases:-0}))
             if [ "$rc" -ne 0 ]; then
               failed=1
             fi
           done
+          echo "Pagination total cases across ${workers} shards (${total_designs} designs): ${total_cases}"
           exit "$failed"
-
-      - name: Framed report keeps 100 rows on at most three pages
-        working-directory: facturascripts
-        env:
-          BEPDF_ONLY: legacy_framed
-        run: |
-          set -euo pipefail
-          plugin="$PWD/Plugins/BeplyPDFStudio"
-          fonts="$(mktemp -d "${RUNNER_TEMP}/bepdf-report-fonts.XXXXXX")"
-          trap 'rm -rf -- "$fonts"' EXIT
-          cp "$plugin"/Assets/Fonts/DejaVuSans*.ttf "$fonts/"
-          curl -fsSL 'https://raw.githubusercontent.com/google/fonts/2984c575fdce412ee02b2baaba67672b9a9434d8/ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf' -o "$fonts/NotoSans-Regular.ttf"
-          echo 'bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d  NotoSans-Regular.ttf' | (cd "$fonts" && sha256sum -c -)
-          export BEPDF_CI_FONT_DIR="$fonts"
-          php -d auto_prepend_file="$plugin/.github/ci/bind-report-fonts.php" "$plugin/Tests/run-report-visual.php"
-
-      - name: AI tools for native PDF Studio bridges
-        working-directory: facturascripts
-        env:
-          BEPDF_SYNTHETIC_BRIDGE_TEST: "1"
-          BEPDF_BRIDGE_EXPECTED_DB: facturascripts
-        run: |
-          export PATH="$PWD/Plugins/BeplyPDFStudio/.venv/bin:$PATH"
-          php Plugins/BeplyPDFStudio/Tests/run-bridge-tools.php
 
       - name: New and upgraded services get a default template
         working-directory: facturascripts
