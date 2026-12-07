@@ -17,7 +17,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  * `validate()` devuelve `[spec normalizado | null, errores[{path, code, message}]]`
  * con la ruta exacta de cada celda errónea y nunca lanza excepciones.
  */
-final class SpreadsheetSpec
+class SpreadsheetSpec
 {
     public const CONTRACT = 'beply.spreadsheet/v1';
 

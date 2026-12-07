@@ -11,7 +11,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 
-final class BeplyPdfFiscalQrRegistry
+class BeplyPdfFiscalQrRegistry
 {
     /** @var BeplyPdfFiscalQrProviderInterface[] */
     private static array $providers = [];

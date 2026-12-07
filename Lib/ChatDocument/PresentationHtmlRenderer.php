@@ -11,7 +11,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  * título con filete, viñetas, tabla, cifras clave y gráficos en SVG en línea).
  * Sin scripts ni recursos externos: el logo llega como data URI.
  */
-final class PresentationHtmlRenderer
+class PresentationHtmlRenderer
 {
     public static function render(array $spec, array $branding, string $logoDataUri = '', string $fontFaces = ''): string
     {

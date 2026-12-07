@@ -16,7 +16,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  * `validate()` devuelve `[spec normalizado | null, errores[{path, code, message}]]`
  * y nunca lanza excepciones: los errores viajan a Bep para que corrija y repita.
  */
-final class DocumentSpec
+class DocumentSpec
 {
     public const CONTRACT = 'beply.document/v1';
 

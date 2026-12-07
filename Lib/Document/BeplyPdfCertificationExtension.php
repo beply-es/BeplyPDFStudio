@@ -5,7 +5,7 @@ use FacturaScripts\Core\Plugins;
 use FacturaScripts\Core\Tools;
 
 /** Draws the settlement owned by the BeplyObras module; without that module nothing is drawn. */
-final class BeplyPdfCertificationExtension implements BeplyPdfDocumentExtensionInterface
+class BeplyPdfCertificationExtension implements BeplyPdfDocumentExtensionInterface
 {
     /** Null when BeplyObras is not enabled or the document carries no certification. */
     public static function settlement(object $model): ?array

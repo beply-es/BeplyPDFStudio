@@ -11,7 +11,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
 
-final class BeplyPdfRichTextLite
+class BeplyPdfRichTextLite
 {
     private const STRONG_STAR_RE = '/\*\*([^*]+)\*\*/u';
     private const STRONG_UNDERSCORE_RE = '/(?<![\p{L}\p{N}_])__([^_\s][^_]*?)(?<!\s)__(?![\p{L}\p{N}_])/u';

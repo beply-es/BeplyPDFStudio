@@ -6,7 +6,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
 
 use Throwable;
 
-final class BeplyPdfPaymentDateResolver
+class BeplyPdfPaymentDateResolver
 {
     public static function resolve($model): string
     {

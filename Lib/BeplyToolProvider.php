@@ -35,7 +35,7 @@ use FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument\SpreadsheetXlsxWriter
  * (`beplypdfstudio.presentation_save`, capacidad `presentation_canvas_v1`): igual,
  * con el PPTX como archivo (y PDF descargable desde el visor).
  */
-final class BeplyToolProvider
+class BeplyToolProvider
 {
     public const VERSION = '1.0.0';
     public const PERMISSION = 'ChatAPI';

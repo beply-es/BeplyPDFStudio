@@ -13,7 +13,7 @@ use FacturaScripts\Dinamic\Model\AttachedFileRelation;
 use FacturaScripts\Dinamic\Model\Producto;
 use FacturaScripts\Dinamic\Model\User;
 
-final class BeplyPdfBridgeToolService
+class BeplyPdfBridgeToolService
 {
     public static function execute(string $operation, string $permission, User $user, array $args): array
     {

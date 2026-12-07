@@ -15,7 +15,7 @@ use FacturaScripts\Core\Base\DataBase;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Templates\AbstractBeplyPdfLayout;
 
-final class BeplyPdfPreviewInvalidator
+class BeplyPdfPreviewInvalidator
 {
     private const SUBDIR = 'beplypdf';
 

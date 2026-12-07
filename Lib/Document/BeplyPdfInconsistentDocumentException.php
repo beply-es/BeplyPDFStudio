@@ -11,6 +11,6 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
  * excepciones degradan al motor del core, y esa degradacion volveria a emitir el
  * documento falso. Esta NO se captura.
  */
-final class BeplyPdfInconsistentDocumentException extends \RuntimeException
+class BeplyPdfInconsistentDocumentException extends \RuntimeException
 {
 }

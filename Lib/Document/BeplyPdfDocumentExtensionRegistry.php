@@ -11,7 +11,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 
-final class BeplyPdfDocumentExtensionRegistry
+class BeplyPdfDocumentExtensionRegistry
 {
     /** @var BeplyPdfDocumentExtensionInterface[] */
     private static array $extensions = [];

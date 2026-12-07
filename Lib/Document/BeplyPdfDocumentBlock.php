@@ -11,7 +11,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 
-final class BeplyPdfDocumentBlock
+class BeplyPdfDocumentBlock
 {
     public function __construct(
         public readonly string $slot,

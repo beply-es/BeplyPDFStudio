@@ -19,7 +19,7 @@ use FacturaScripts\Plugins\BeplyPDFStudio\Lib\PdfEngine\BeplyPdfFonts;
  * toda la empresa; el resto, un estilo personal que sólo usan sus documentos.
  * Resolución para un documento: personal del propietario → empresa → global.
  */
-final class DocumentStyle
+class DocumentStyle
 {
     public const MAX_STYLES = 30;
     public const COLOR_KEYS = ['color_primary', 'color_secondary', 'color_tertiary', 'color_text'];

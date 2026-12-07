@@ -37,7 +37,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
  * la última columna, sale del recuadro (medido el 03-09-2026 con «21,00%» a 12 px: 557,0 pt con
  * el margen en 552,8 pt).
  */
-final class BeplyPdfLineTableLayout
+class BeplyPdfLineTableLayout
 {
     public const MODE_NORMAL = 'normal';
     public const MODE_COMPACT = 'compact';

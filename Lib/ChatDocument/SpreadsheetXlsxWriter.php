@@ -22,7 +22,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  *
  * El texto siempre va como cadena en línea: nunca se convierte en fórmula.
  */
-final class SpreadsheetXlsxWriter
+class SpreadsheetXlsxWriter
 {
     public const MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
     private const MAIN_NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';

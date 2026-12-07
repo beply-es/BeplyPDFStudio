@@ -15,7 +15,7 @@ use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Model\BeplyPdfInternalFormat;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
 
-final class BeplyPdfInternalFormatGuard
+class BeplyPdfInternalFormatGuard
 {
     private static bool $internalWrite = false;
 

@@ -13,7 +13,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  * normalizada y del tema de PDF Studio. Aquí sólo hay datos: nada de HTML, rutas
  * del servidor, nick ni empresa.
  */
-final class OfficeViewData
+class OfficeViewData
 {
     public const CONTRACT = 'beply.office-view/v1';
 

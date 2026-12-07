@@ -14,7 +14,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
 use FacturaScripts\Core\Lib\AssetManager;
 use FacturaScripts\Core\Tools;
 
-final class BeplyRichDescriptionAssets
+class BeplyRichDescriptionAssets
 {
     public static function add(bool $productPage = false): void
     {

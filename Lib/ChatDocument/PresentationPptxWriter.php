@@ -15,7 +15,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  *   con los valores en caché; sin libro incrustado) y cifras clave.
  * - Logo en la portada y arriba a la derecha del resto; pie con la empresa y «n / N».
  */
-final class PresentationPptxWriter
+class PresentationPptxWriter
 {
     public const MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
     private const W = 12192000;

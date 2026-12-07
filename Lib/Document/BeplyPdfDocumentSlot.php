@@ -11,7 +11,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 
-final class BeplyPdfDocumentSlot
+class BeplyPdfDocumentSlot
 {
     public const DOCUMENT_TITLE_BEFORE = 'document.title.before';
     public const DOCUMENT_TITLE_AFTER = 'document.title.after';

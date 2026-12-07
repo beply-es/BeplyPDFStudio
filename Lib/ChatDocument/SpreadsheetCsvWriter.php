@@ -15,7 +15,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  * - Un texto que empieza por = + - @ o tabulador lleva un apóstrofo delante para
  *   que Excel nunca lo ejecute como fórmula (inyección CSV).
  */
-final class SpreadsheetCsvWriter
+class SpreadsheetCsvWriter
 {
     public const MIME = 'text/csv; charset=utf-8';
     public const SEPARATOR = ';';

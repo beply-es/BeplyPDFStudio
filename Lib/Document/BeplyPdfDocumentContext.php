@@ -14,7 +14,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 use FacturaScripts\Core\Model\FormatoDocumento;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfConfig;
 
-final class BeplyPdfDocumentContext
+class BeplyPdfDocumentContext
 {
     public function __construct(
         public readonly BeplyPdfConfig $config,

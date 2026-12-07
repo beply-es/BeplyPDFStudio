@@ -19,7 +19,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
  * In that case the scalar columns stored in the style are the last coherent
  * snapshot and provide a safe, deterministic recovery source.
  */
-final class BeplyPdfLineColumnConfig
+class BeplyPdfLineColumnConfig
 {
     /**
      * @param array{columns?: array, align?: array, type?: array, width?: array} $children

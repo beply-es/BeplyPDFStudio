@@ -109,6 +109,26 @@ final class BeplyPdfFs20268CompatGuardTest extends TestCase
         );
     }
 
+    public function testLibClassesAreNotFinalForDinamicProxies(): void
+    {
+        $offenders = [];
+        foreach ($this->productionPhpFiles() as $relative => $source) {
+            if (strpos($relative, 'Lib/') !== 0) {
+                continue;
+            }
+            if (preg_match('/^\s*final\s+(?:readonly\s+)?class\s+/m', $source)) {
+                $offenders[] = $relative;
+            }
+        }
+
+        $this->assertSame(
+            [],
+            $offenders,
+            'Classes under Lib/ must not be final because FacturaScripts Dinamic\\Lib\\* proxies extend them (DIN01): '
+            . implode(', ', $offenders)
+        );
+    }
+
     /** @return array<string, string> */
     private function productionPhpFiles(): array
     {

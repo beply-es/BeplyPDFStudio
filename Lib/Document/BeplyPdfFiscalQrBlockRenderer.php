@@ -11,7 +11,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 
-final class BeplyPdfFiscalQrBlockRenderer
+class BeplyPdfFiscalQrBlockRenderer
 {
     public static function render(BeplyPdfFiscalQrBlockData $data): string
     {

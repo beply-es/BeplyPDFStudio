@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 
 /** Derives corporate Cezpdf header coordinates from the rendered metadata rows. */
-final class BeplyPdfCorporateHeaderGeometry
+class BeplyPdfCorporateHeaderGeometry
 {
     private const META_TOP_OFFSET = 27.0;
     private const DEFAULT_RULE_OFFSET = 72.0;

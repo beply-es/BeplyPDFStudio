@@ -18,7 +18,7 @@ use ZipArchive;
  * numbering.xml (cada lista numerada reinicia en 1); pie con texto y número
  * de página. Abre en Word, LibreOffice y Google Docs.
  */
-final class DocumentDocxWriter
+class DocumentDocxWriter
 {
     private const W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
     private const R_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';

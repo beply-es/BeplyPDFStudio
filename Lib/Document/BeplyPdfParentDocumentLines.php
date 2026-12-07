@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 
 /** Builds normalized, deduplicated parent-document rows for every PDF engine. */
-final class BeplyPdfParentDocumentLines
+class BeplyPdfParentDocumentLines
 {
     /**
      * @param callable(string): string $translate
