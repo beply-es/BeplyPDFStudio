@@ -1,5 +1,15 @@
 # Changelog
 
+## v6.1 - 2026-12-07
+
+- Elimina el modificador `final` de clases `Lib` para compatibilidad con proxies `Dinamic` de FacturaScripts (`BEP-875.3`, `#56`).
+- Endurece en modo fail-closed el cifrado con contraseña de PDF cuando falla la protección (`W22-DOCAPI-01`, `#54`).
+- Añade matriz de FacturaScripts `v2026.8` (PHP 8.4) y actualiza documentación y referencias (`#55`, `BEP-2452`).
+
+### Pendiente (deuda)
+
+Deuda registrada en `DEUDA.md` (responsable: Tono): `D01`–`D05` (documentación de ayuda, vídeos, marketing, prueba IA real y matriz secundaria de tools).
+
 ## v6.0 - 2026-12-05
 
 - Corrige la selección del estilo PDF tras modificar una plantilla: `BeplyPdfRenderService::styleRows()` y `BeplyPdfStyleResolver::resolve()` ordenan ahora siempre por `id ASC`, evitando que en PostgreSQL un `UPDATE` sobre la plantilla principal mueva su tupla detrás de una fila duplicada y haga imprimir el diseño anterior (incidente `nachotech`).
