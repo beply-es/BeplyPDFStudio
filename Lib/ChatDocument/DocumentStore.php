@@ -22,6 +22,16 @@ interface DocumentStore
 
     public function update(array $document): bool;
 
+    /**
+     * Actualiza el documento y, si se indica `$archiveVersion`, archiva la
+     * versión anterior de forma atómica (transaccional, con rollback en fallo).
+     *
+     * @param array $document
+     * @param ?array{version: int, title: string, spec: array} $archiveVersion
+     * @param ?int $expectedRevision
+     */
+    public function updateWithVersion(array $document, ?array $archiveVersion = null, ?int $expectedRevision = null): bool;
+
     public function delete(int $id): bool;
 
     /** Guarda una versión anterior (la que una reescritura completa sustituye). */

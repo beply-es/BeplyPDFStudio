@@ -544,19 +544,16 @@ class BeplyPdfTemplateToolService
             return self::fail('beplypdf-tool-error-document-forbidden');
         }
 
-        $class = '\\FacturaScripts\\Dinamic\\Model\\' . $type;
-        $document = new $class();
-        $found = isset($args['document_id'])
-            ? $document->load((int) $args['document_id'])
-            : $document->loadWhere([Where::eq('codigo', (string) ($args['code'] ?? ''))]);
-        if (false === $found || false === self::ownerCanSee($user, $page, $document)) {
+        $document = self::loadScopedDocument($user, $type, $page, $args);
+        if ($document === null) {
             return self::fail('beplypdf-tool-error-document-not-found');
         }
 
+        $documentCompanyId = self::intOrNull($document->idempresa ?? null);
         $formatId = 0;
         if (isset($args['format_id'])) {
             $format = self::loadFormat((int) $args['format_id']);
-            if ($format === null || (false === empty($format->tipodoc) && $format->tipodoc !== $type)) {
+            if ($format === null || false === self::formatAppliesToDocument($format, $type, $documentCompanyId)) {
                 return self::fail('beplypdf-tool-error-format-not-found');
             }
             $formatId = (int) $format->id;
@@ -667,23 +664,137 @@ class BeplyPdfTemplateToolService
         return max(1, (int) preg_match_all('#/Type\s*/Page[^s]#', $bytes));
     }
 
+    public static function effectiveCompanyId(User $user): ?int
+    {
+        if (false === empty($user->idempresa)) {
+            return (int) $user->idempresa;
+        }
+
+        return BeplyToolProvider::company((string) $user->nick);
+    }
+
+    /**
+     * Selector compartido (exportación y puentes) que filtra documento y empresa en la
+     * consulta para usuarios no administradores y aplica la regla de propietario de Core 2026.8.
+     */
+    public static function loadScopedDocument(User $user, string $type, string $page, array $args): ?object
+    {
+        $class = '\\FacturaScripts\\Dinamic\\Model\\' . $type;
+        $document = new $class();
+
+        $companyId = null;
+        if (false === (bool) $user->admin) {
+            $companyId = self::effectiveCompanyId($user);
+            if ($companyId === null || $companyId < 1) {
+                return null;
+            }
+        }
+
+        $found = false;
+        if (isset($args['document_id'])) {
+            $id = (int) $args['document_id'];
+            if ($id < 1) {
+                return null;
+            }
+            if ($companyId !== null) {
+                $found = $document->loadWhere([
+                    Where::eq($document->primaryColumn(), $id),
+                    Where::eq('idempresa', $companyId),
+                ]);
+            } else {
+                $found = $document->load($id);
+            }
+        } else {
+            $code = trim((string) ($args['code'] ?? ''));
+            if ($code === '') {
+                return null;
+            }
+            if ($companyId !== null) {
+                $found = $document->loadWhere([
+                    Where::eq('codigo', $code),
+                    Where::eq('idempresa', $companyId),
+                ]);
+            } else {
+                $preferredCompany = self::effectiveCompanyId($user);
+                if ($preferredCompany !== null && $preferredCompany > 0) {
+                    $found = $document->loadWhere([
+                        Where::eq('codigo', $code),
+                        Where::eq('idempresa', $preferredCompany),
+                    ]);
+                }
+                if (false === $found) {
+                    $found = $document->loadWhere([Where::eq('codigo', $code)]);
+                }
+            }
+        }
+
+        if (false === $found) {
+            return null;
+        }
+        if ($companyId !== null && (int) ($document->idempresa ?? 0) !== $companyId) {
+            return null;
+        }
+
+        return self::ownerCanSee($user, $page, $document) ? $document : null;
+    }
+
+    public static function formatAppliesToDocument(object $format, string $documentType, ?int $documentCompanyId): bool
+    {
+        $formatType = $format->tipodoc ?? null;
+        if (false === empty($formatType) && (string) $formatType !== $documentType) {
+            return false;
+        }
+
+        $formatCompany = $format->idempresa ?? null;
+        if (false === empty($formatCompany)) {
+            if ($documentCompanyId === null || (int) $formatCompany !== $documentCompanyId) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public static function ownerCanSee(User $user, string $page, object $document): bool
     {
-        if (false === $user->can($page, 'only-owner-data')) {
+        return self::ownerCanSeeForOwnerData(
+            (bool) $user->can($page, 'only-owner-data'),
+            $user->nick ?? null,
+            $user->codagente ?? null,
+            $document
+        );
+    }
+
+    /** Misma regla que Core 2026.8 OwnerDataTrait::checkOwnerData(). */
+    public static function ownerCanSeeForOwnerData(
+        bool $onlyOwnerData,
+        ?string $userNick,
+        ?string $userCodagente,
+        object $document
+    ): bool {
+        if (false === $onlyOwnerData) {
             return true;
         }
-        // Misma regla que BaseController::checkOwnerData().
-        if (property_exists($document, 'nick')) {
-            if ($document->nick === null || $document->nick === $user->nick) {
-                return true;
-            }
-            return property_exists($document, 'codagente') && $user->codagente
-                && $document->codagente === $user->codagente;
+
+        $hasAgente = method_exists($document, 'hasColumn')
+            ? (bool) $document->hasColumn('codagente')
+            : property_exists($document, 'codagente');
+        $hasNick = method_exists($document, 'hasColumn')
+            ? (bool) $document->hasColumn('nick')
+            : property_exists($document, 'nick');
+
+        if (false === $hasAgente && false === $hasNick) {
+            return true;
         }
-        if (property_exists($document, 'codagente')) {
-            return $document->codagente === $user->codagente;
+
+        if ($hasAgente && false === empty($userCodagente) && ($document->codagente ?? null) === $userCodagente) {
+            return true;
         }
-        return true;
+        if ($hasNick && false === empty($userNick) && ($document->nick ?? null) === $userNick) {
+            return true;
+        }
+
+        return false;
     }
 
     private static function fillFormat(BeplyPdfFormatoDocumento $format, array $args, bool $isNew): ?array

@@ -93,14 +93,18 @@ class DocumentService
             if ($document === null) {
                 return [null, [['path' => 'document_id', 'code' => 'document-not-found', 'message' => 'Ese documento no existe o no es tuyo.']], []];
             }
+            $expectedRevision = (int) $document['revision'];
             $version = max(1, (int) ($document['version'] ?? 1));
+            $archiveVersion = null;
             if ($newVersion) {
                 if ($version >= self::MAX_VERSIONS) {
                     return [null, [['path' => 'document_id', 'code' => 'too-many-versions', 'message' => 'Este documento ya tiene ' . self::MAX_VERSIONS . ' versiones; crea uno nuevo.']], []];
                 }
-                if (false === $this->store->insertVersion((int) $document['id'], $version, (string) $document['title'], $document['spec'])) {
-                    return [null, [['path' => '', 'code' => 'save-failed', 'message' => 'No se pudo guardar la versión anterior.']], []];
-                }
+                $archiveVersion = [
+                    'version' => $version,
+                    'title' => (string) $document['title'],
+                    'spec' => $document['spec'],
+                ];
                 $document['version'] = $version + 1;
             }
             $document['spec'] = $normalized;
@@ -108,12 +112,12 @@ class DocumentService
             if ($docType !== null) {
                 $document['doc_type'] = $docType;
             }
-            $document['revision'] = (int) $document['revision'] + 1;
+            $document['revision'] = $expectedRevision + 1;
             if ($conversationId !== null) {
                 $document['conversation_id'] = $conversationId;
             }
 
-            return $this->store->update($document)
+            return $this->store->updateWithVersion($document, $archiveVersion, $expectedRevision)
                 ? [$this->store->find((int) $document['id']), [], $warnings]
                 : [null, [['path' => '', 'code' => 'save-failed', 'message' => 'No se pudo guardar el documento.']], []];
         }
