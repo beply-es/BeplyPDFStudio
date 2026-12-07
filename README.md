@@ -22,13 +22,13 @@ comerciales (facturas, albaranes, pedidos, presupuestos) en FacturaScripts/Beply
 Requisitos: FacturaScripts **2025.71+ / 2026.8**, PHP **8.2–8.4**.
 
 ## Uso
-1. Ir a **Administrador → Beply PDF Studio**.
-2. Elegir una plantilla de la galería.
-3. Entrar en **Configurar** y ajustar página, logo, colores, datos visibles, líneas y textos.
-4. Revisar la vista previa: es un PDF generado por el motor real.
-5. Exportar el PDF de un documento: se aplica el estilo por formato, empresa o global.
+1. Ir a **Administrador → Plantillas PDF**.
+2. Elegir una plantilla de la galería con **Usar esta plantilla** (global o por empresa).
+3. Entrar en **Configurar** (o en la pestaña **Formatos**) y ajustar página, logo, colores, datos visibles, líneas y textos.
+4. Revisar la vista previa PDF del formato o exportar un documento real.
+5. Exportar el PDF de un documento (requiere permiso **Exportar**): se aplica el estilo por formato, empresa o global.
 
-Más en [`docs/USAGE.md`](docs/USAGE.md) y [`docs/TECHNICAL.md`](docs/TECHNICAL.md).
+Más en [`docs/user/README.md`](docs/user/README.md), [`docs/USAGE.md`](docs/USAGE.md) y [`docs/TECHNICAL.md`](docs/TECHNICAL.md).
 
 ## Testing
 ```bash
@@ -39,8 +39,9 @@ El runner ejecuta lint PHP, unitarios autónomos y E2E contra la instalación Fa
 del contenedor `beplypdfstudio-fs`.
 
 ## Limitaciones / estado
-- Imagen de producto por línea y adjuntos impresos no están implementados; esos campos no se
-  muestran en la UI.
+- La imagen de producto por línea no está habilitada en la UI. Los adjuntos impresos
+  (**Imprimir en el documento**) están disponibles para archivos PDF e imágenes en los ocho
+  documentos comerciales al exportar con el motor HTML (ver [`docs/user/exportacion-adjuntos-e-informes.md`](docs/user/exportacion-adjuntos-e-informes.md)).
 - **No conviene** tener activos a la vez dos plugins de diseño PDF para el mismo documento.
 - Antes de comercialización, mantener la revisión legal externa indicada en
   `docs/legal-cleanroom/10_*`.
