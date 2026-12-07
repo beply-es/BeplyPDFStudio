@@ -36,6 +36,7 @@ jobs:
         uses: shivammathur/setup-php@accd6127cb78bee3e8082180cb391013d204ef9f # 2.37.0
         with:
           php-version: '8.4'
+          ini-values: opcache.enable_cli=1
           extensions: curl
           coverage: none
 
@@ -86,7 +87,7 @@ jobs:
 
       - name: Lint PHP sources
         run: |
-          find . \( -path './.git' -o -path './vendor' \) -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+          find . \( -path './.git' -o -path './vendor' \) -prune -o -name '*.php' -print0 | xargs -0 -n1 -P "$(nproc)" php -l
 
   runtime:
     name: Runtime FS ${{ matrix.facturascripts-ref }} PHP ${{ matrix.php-version }}
@@ -125,9 +126,18 @@ jobs:
         uses: shivammathur/setup-php@accd6127cb78bee3e8082180cb391013d204ef9f # 2.37.0
         with:
           php-version: ${{ matrix.php-version }}
-          ini-values: opcache.jit_buffer_size=0
+          ini-values: opcache.enable_cli=1, opcache.jit_buffer_size=0
           extensions: bcmath, gd, mbstring, intl, zip, curl, pgsql, pdo_pgsql
           coverage: none
+
+      - name: Cache Composer packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ runner.os }}-${{ matrix.facturascripts-ref }}-${{ matrix.php-version }}-${{ hashFiles('facturascripts/composer.lock', 'facturascripts/composer.json') }}
+          restore-keys: |
+            composer-${{ runner.os }}-${{ matrix.facturascripts-ref }}-${{ matrix.php-version }}-
+            composer-${{ runner.os }}-${{ matrix.facturascripts-ref }}-
 
       - name: Install Composer dependencies
         working-directory: facturascripts
@@ -135,7 +145,7 @@ jobs:
           composer config platform.php "${{ matrix.php-version }}"
           composer config audit.block-insecure false || true
           composer config policy.advisories.block false || true
-          composer install --no-interaction --prefer-dist --no-dev
+          composer install --no-interaction --prefer-dist --no-dev --optimize-autoloader
 
       - name: Start local PostgreSQL
         working-directory: facturascripts
@@ -151,7 +161,7 @@ jobs:
           define('FS_DB_TYPE', 'postgresql');
           define('FS_DB_HOST', '127.0.0.1');
           define('FS_DB_PORT', 5432);
-          define('FS_DB_NAME', 'facturascripts');
+          define('FS_DB_NAME', getenv('FS_DB_NAME') ?: 'facturascripts');
           define('FS_DB_USER', 'postgres');
           define('FS_DB_PASS', '');
           define('FS_DB_FOREIGN_KEYS', true);
@@ -187,14 +197,39 @@ jobs:
           env $(grep -E '^BEPDF_TEST_(FORMAT|INVOICE)=[0-9]+$' <<<"${fixture}") \
             php Plugins/BeplyPDFStudio/Tests/run-format-design-seed.php
 
-      - name: Install PDF engine for receipt contracts
+      - name: Cache WeasyPrint virtualenv
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            facturascripts/Plugins/BeplyPDFStudio/.venv
+            ~/.cache/pip
+          key: weasyprint-70.0-${{ runner.os }}-${{ runner.arch }}
+          restore-keys: |
+            weasyprint-70.0-${{ runner.os }}-
+
+      - name: Install PDF engine and page measurement tools
         working-directory: facturascripts/Plugins/BeplyPDFStudio
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ghostscript
+          set -euo pipefail
+          missing=()
+          command -v gs >/dev/null 2>&1 || missing+=(ghostscript)
+          command -v convert >/dev/null 2>&1 || missing+=(imagemagick)
+          command -v pdftotext >/dev/null 2>&1 || missing+=(poppler-utils)
+          if [ "${#missing[@]}" -gt 0 ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends "${missing[@]}"
+          fi
           gs --version
-          python3 -m venv .venv
-          .venv/bin/pip install --disable-pip-version-check 'weasyprint==70.0'
+          # Ubuntu blocks the PDF coder by default; the runtime image allows it.
+          policy_dir="${RUNNER_TEMP}/imagemagick-policy"
+          mkdir -p "${policy_dir}"
+          printf '%s\n' '<policymap><policy domain="coder" rights="read|write" pattern="PDF" /></policymap>' > "${policy_dir}/policy.xml"
+          echo "MAGICK_CONFIGURE_PATH=${policy_dir}" >> "$GITHUB_ENV"
+          if [ ! -x .venv/bin/weasyprint ] || ! .venv/bin/weasyprint --version >/dev/null 2>&1; then
+            rm -rf .venv
+            python3 -m venv .venv
+            .venv/bin/pip install --disable-pip-version-check 'weasyprint==70.0'
+          fi
           .venv/bin/weasyprint --version
 
       - name: Domiciled accounts in both PDF renderers
@@ -222,22 +257,83 @@ jobs:
           export PATH="$PWD/Plugins/BeplyPDFStudio/.venv/bin:$PATH"
           php Plugins/BeplyPDFStudio/Tests/run-template-tools.php
 
-      - name: Install page measurement tools
-        run: |
-          sudo apt-get install -y --no-install-recommends imagemagick poppler-utils
-          # Ubuntu blocks the PDF coder by default; the runtime image allows it.
-          policy_dir="${RUNNER_TEMP}/imagemagick-policy"
-          mkdir -p "${policy_dir}"
-          printf '%s\n' '<policymap><policy domain="coder" rights="read|write" pattern="PDF" /></policymap>' > "${policy_dir}/policy.xml"
-          echo "MAGICK_CONFIGURE_PATH=${policy_dir}" >> "$GITHUB_ENV"
-
       - name: Short documents print on one page
         working-directory: facturascripts
         env:
           BEPDF_SYNTHETIC_PAGINATION_TEST: "1"
         run: |
+          set -euo pipefail
           export PATH="$PWD/Plugins/BeplyPDFStudio/.venv/bin:$PATH"
-          php Plugins/BeplyPDFStudio/Tests/run-short-document-pagination.php
+          mapfile -t designs < <(php -r '
+            error_reporting(error_reporting() & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+            define("FS_FOLDER", getcwd());
+            require FS_FOLDER . "/vendor/autoload.php";
+            require FS_FOLDER . "/config.php";
+            \FacturaScripts\Core\Kernel::init();
+            \FacturaScripts\Core\Plugins::init();
+            foreach (array_keys(\FacturaScripts\Plugins\BeplyPDFStudio\Lib\Templates\AbstractBeplyPdfLayout::registry()) as $k) {
+                echo $k, "\n";
+            }
+          ')
+          total_designs="${#designs[@]}"
+          if [ "$total_designs" -eq 0 ]; then
+            echo "::error::No PDF layouts discovered in AbstractBeplyPdfLayout::registry()"
+            exit 1
+          fi
+          cpus="$(nproc 2>/dev/null || echo 1)"
+          workers="$cpus"
+          if [ "$workers" -gt 4 ]; then
+            workers=4
+          fi
+          if [ "$workers" -gt "$total_designs" ]; then
+            workers="$total_designs"
+          fi
+          if [ "$workers" -le 1 ]; then
+            php Plugins/BeplyPDFStudio/Tests/run-short-document-pagination.php
+            exit 0
+          fi
+          log_dir="$(mktemp -d "${RUNNER_TEMP}/bepdf-pagination.XXXXXX")"
+          shard_dbs=()
+          cleanup() {
+            for db in "${shard_dbs[@]:-}"; do
+              [ -n "$db" ] && dropdb --if-exists -h "${PGHOST:-127.0.0.1}" -p "${PGPORT:-5432}" -U "${PGUSER:-postgres}" "$db" >/dev/null 2>&1 || true
+            done
+            rm -rf -- "$log_dir"
+          }
+          trap cleanup EXIT
+          declare -a shard_lists
+          for ((i = 0; i < workers; i++)); do
+            shard_lists[$i]=""
+          done
+          for ((i = 0; i < total_designs; i++)); do
+            idx=$((i % workers))
+            if [ -n "${shard_lists[$idx]}" ]; then
+              shard_lists[$idx]+=",${designs[$i]}"
+            else
+              shard_lists[$idx]="${designs[$i]}"
+            fi
+          done
+          pids=()
+          for ((i = 0; i < workers; i++)); do
+            db_name="facturascripts_pag_$((i + 1))"
+            createdb -h "${PGHOST:-127.0.0.1}" -p "${PGPORT:-5432}" -U "${PGUSER:-postgres}" -T facturascripts "$db_name"
+            shard_dbs+=("$db_name")
+            echo "Launching pagination shard $((i + 1))/${workers} (${db_name}): ${shard_lists[$i]}"
+            FS_DB_NAME="$db_name" BEPDF_PAGINATION_DESIGNS="${shard_lists[$i]}" \
+              php Plugins/BeplyPDFStudio/Tests/run-short-document-pagination.php > "${log_dir}/shard_${i}.log" 2>&1 &
+            pids+=("$!")
+          done
+          failed=0
+          for ((i = 0; i < workers; i++)); do
+            rc=0
+            wait "${pids[$i]}" || rc=$?
+            echo "=== Pagination shard $((i + 1))/${workers} (${shard_lists[$i]}) exit=${rc} ==="
+            cat "${log_dir}/shard_${i}.log"
+            if [ "$rc" -ne 0 ]; then
+              failed=1
+            fi
+          done
+          exit "$failed"
 
       - name: Framed report keeps 100 rows on at most three pages
         working-directory: facturascripts
