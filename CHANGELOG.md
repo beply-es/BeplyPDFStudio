@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.2 - 2026-12-07
+
+- Hardening P1 (`BEP-2671`, `#59`): impone alcance obligatorio por `idempresa` y `ownerCanSee()` alineado con `OwnerDataTrait` de Core 2026.8 en `generate_document_pdf` (`PDF-01`), separa el formato explícito del auto-resuelto por documento en exportaciones por lotes de `PDFExport` (`PDF-02`), y envuelve el archivado y actualización de versiones en `ChatDocument/DocumentService` en una transacción atómica (`PDF-03`).
+
+### Pendiente (deuda)
+
+Deuda registrada en `DEUDA.md` (responsable: Tono): `D01`–`D05` (documentación de ayuda, vídeos, marketing, prueba IA real y matriz secundaria de tools).
+
 ## v6.1 - 2026-12-07
 
 - Elimina el modificador `final` de clases `Lib` para compatibilidad con proxies `Dinamic` de FacturaScripts (`BEP-875.3`, `#56`).
