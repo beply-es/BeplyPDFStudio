@@ -238,7 +238,6 @@ jobs:
             facturascripts_c_tools
             facturascripts_c_report
             facturascripts_c_bridge
-            facturascripts_c_defstyle
           )
           cleanup() {
             for db in "${shard_dbs[@]}"; do
@@ -295,9 +294,6 @@ jobs:
 
           launch bridge-tools env FS_DB_NAME=facturascripts_c_bridge BEPDF_SYNTHETIC_BRIDGE_TEST=1 BEPDF_BRIDGE_EXPECTED_DB=facturascripts_c_bridge \
             php Plugins/BeplyPDFStudio/Tests/run-bridge-tools.php
-
-          launch default-style-seed env FS_DB_NAME=facturascripts_c_defstyle BEPDF_SYNTHETIC_SEED_TEST=1 \
-            php Plugins/BeplyPDFStudio/Tests/run-default-style-seed.php
 
           failed=0
           for ((i = 0; i < ${#pids[@]}; i++)); do
@@ -403,6 +399,12 @@ jobs:
           done
           echo "Pagination total cases across ${workers} shards (${total_designs} designs): ${total_cases}"
           exit "$failed"
+
+      - name: New and upgraded services get a default template
+        working-directory: facturascripts
+        env:
+          BEPDF_SYNTHETIC_SEED_TEST: "1"
+        run: php Plugins/BeplyPDFStudio/Tests/run-default-style-seed.php
 
       - name: Stop local PostgreSQL
         if: always()
