@@ -42,7 +42,7 @@ use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Templates\AbstractBeplyPdfLayout;
  * Cada método devuelve ['ok' => true, 'data' => [...]] o ['ok' => false, 'error' => clave i18n,
  * 'params' => [...], 'details' => [...]]. Los permisos de página ya los ha comprobado el provider.
  */
-final class BeplyPdfTemplateToolService
+class BeplyPdfTemplateToolService
 {
     /** Tipos de documento de FormatoDocumento (mismo select que EditBeplyPdfFormat.xml). */
     public const DOCUMENT_TYPES = [

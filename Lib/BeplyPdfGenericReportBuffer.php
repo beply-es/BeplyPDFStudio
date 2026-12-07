@@ -16,7 +16,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
  * Las páginas consecutivas con las mismas columnas se agrupan para que el motor HTML pueda
  * paginarlas sin repetir bloques artificiales.
  */
-final class BeplyPdfGenericReportBuffer
+class BeplyPdfGenericReportBuffer
 {
     private ?array $payload = null;
 

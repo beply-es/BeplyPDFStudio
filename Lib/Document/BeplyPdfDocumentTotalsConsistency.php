@@ -21,7 +21,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
  * documento legitimo con descuento del 100 %, donde las lineas suman y el total
  * es cero de forma correcta.
  */
-final class BeplyPdfDocumentTotalsConsistency
+class BeplyPdfDocumentTotalsConsistency
 {
     /** Por debajo de medio centimo no hay contradiccion que declarar. */
     private const EPSILON = 0.005;

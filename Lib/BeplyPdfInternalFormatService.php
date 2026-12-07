@@ -21,7 +21,7 @@ use FacturaScripts\Dinamic\Model\BeplyPdfFormatoDocumento;
  * El formato sigue siendo un FormatoDocumento normal para el core, pero queda marcado
  * como gestionado por PDFStudio y protegido frente a edicion/borrado manual.
  */
-final class BeplyPdfInternalFormatService
+class BeplyPdfInternalFormatService
 {
     public function ensureLockedFormat(string $ownerPlugin, string $internalKey, array $definition): ?BeplyPdfFormatoDocumento
     {

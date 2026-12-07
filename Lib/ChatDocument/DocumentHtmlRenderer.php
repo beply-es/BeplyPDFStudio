@@ -11,7 +11,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  * configurado. Todo el texto se escapa aquí: el documento nunca contiene HTML del
  * modelo.
  */
-final class DocumentHtmlRenderer
+class DocumentHtmlRenderer
 {
     private const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 

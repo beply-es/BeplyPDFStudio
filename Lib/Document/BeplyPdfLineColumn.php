@@ -13,7 +13,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 
 use Closure;
 
-final class BeplyPdfLineColumn
+class BeplyPdfLineColumn
 {
     public function __construct(
         public readonly string $key,

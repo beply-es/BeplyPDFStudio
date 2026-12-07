@@ -9,7 +9,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  * `_cursiva_`. Nada más: ni enlaces, ni HTML, ni imágenes. Cada renderizador
  * (HTML, PDF, DOCX) pinta los tramos con su propio escape.
  */
-final class DocumentInline
+class DocumentInline
 {
     private const PATTERN = '/\*\*(?=\S)(.+?)(?<=\S)\*\*|(?<![\*\w])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\*\w])|(?<![\w])_(?=\S)([^_\n]+?)(?<=\S)_(?![\w])/u';
 

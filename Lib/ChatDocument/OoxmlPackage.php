@@ -13,7 +13,7 @@ use ZipArchive;
  * `[Content_Types].xml`, para que la detección de tipo lo reconozca), texto
  * seguro para XML 1.0 y el logo de la marca validado por sus bytes.
  */
-final class OoxmlPackage
+class OoxmlPackage
 {
     public const EMU_PER_MM = 36000;
 

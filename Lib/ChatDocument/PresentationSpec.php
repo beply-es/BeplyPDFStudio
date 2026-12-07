@@ -14,7 +14,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  * Studio), la maquetación y los gráficos los ponen el PPTX, el PDF y el visor del chat.
  * Marcado en línea: sólo `**negrita**` en viñetas.
  */
-final class PresentationSpec
+class PresentationSpec
 {
     public const CONTRACT = 'beply.presentation/v1';
 

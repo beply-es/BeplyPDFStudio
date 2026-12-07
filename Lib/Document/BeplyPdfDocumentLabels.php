@@ -13,7 +13,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
  * iguales en venta y compra. Un único punto para que ninguna plantilla rotule como factura
  * un documento que no lo es.
  */
-final class BeplyPdfDocumentLabels
+class BeplyPdfDocumentLabels
 {
     public const TYPE_ESTIMATION = 'estimation';
     public const TYPE_ORDER = 'order';

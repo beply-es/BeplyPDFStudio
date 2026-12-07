@@ -12,7 +12,7 @@ use FacturaScripts\Core\Model\Impuesto;
 use FacturaScripts\Core\Tools;
 
 /** Read the same tax groups used by Core totals and accounting, including mods. */
-final class BeplyPdfTaxSubtotals
+class BeplyPdfTaxSubtotals
 {
     public static function forDocument($model): ?array
     {

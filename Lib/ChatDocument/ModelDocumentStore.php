@@ -11,7 +11,7 @@ use FacturaScripts\Dinamic\Model\BeplyPdfChatDocumentVersion;
 use FacturaScripts\Dinamic\Model\BeplyPdfChatStyle;
 
 /** DocumentStore sobre el modelo BeplyPdfChatDocument (tabla beply_pdf_chat_documents). */
-final class ModelDocumentStore implements DocumentStore
+class ModelDocumentStore implements DocumentStore
 {
     public function find(int $id): ?array
     {

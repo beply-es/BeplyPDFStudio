@@ -10,7 +10,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  * tools de Bep y el controlador de vista previa/exportación, así que ambos
  * caminos aplican las mismas reglas.
  */
-final class DocumentService
+class DocumentService
 {
     public const ARTIFACT_CONTRACT = 'beply.artifact/v1';
     /** Documentos de texto (modo Documentos e informe de auditoría). */

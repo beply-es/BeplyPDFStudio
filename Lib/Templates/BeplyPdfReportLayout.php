@@ -13,7 +13,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Templates;
  * BeplyPdfConfig. Este perfil pertenece a la plantilla y define cómo trasladar su identidad
  * a informes con muchas filas sin copiar el espaciado de una factura.
  */
-final class BeplyPdfReportLayout
+class BeplyPdfReportLayout
 {
     public string $key;
     public string $header;

@@ -20,7 +20,7 @@ use Throwable;
  *
  * Todo falla cerrado: un error leyendo un plugin deja sus campos sin aplicar.
  */
-final class DocumentBranding
+class DocumentBranding
 {
     public const DEFAULT_PRIMARY = '#1F3A5F';
     public const DEFAULT_SECONDARY = '#5B6B7F';

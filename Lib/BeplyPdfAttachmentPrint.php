@@ -7,7 +7,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
 use FacturaScripts\Core\Model\AttachedFileRelation;
 use FacturaScripts\Dinamic\Model\AttachedFile;
 
-final class BeplyPdfAttachmentPrint
+class BeplyPdfAttachmentPrint
 {
     public const DOCUMENT_TYPES = [
         'PresupuestoCliente', 'PedidoCliente', 'AlbaranCliente', 'FacturaCliente',

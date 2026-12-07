@@ -11,7 +11,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 
-final class BeplyPdfFiscalQrBlockData
+class BeplyPdfFiscalQrBlockData
 {
     /**
      * @param array<int,array{label?:string,value?:string}> $rows

@@ -29,7 +29,7 @@ use FacturaScripts\Core\Tools;
  * las líneas nativas consultan el tipo de impuesto y el método de cálculo activos en el Core,
  * sin modificarlos.
  */
-final class BeplyPdfLineAmounts
+class BeplyPdfLineAmounts
 {
     public const TAX_METHOD_CLASSIC = 'classic';
     public const TAX_METHOD_PRICE_ADJUSTED = 'price-adjusted';

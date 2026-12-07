@@ -11,7 +11,7 @@
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
 
-final class BeplyPdfInternalFormatPolicy
+class BeplyPdfInternalFormatPolicy
 {
     public const SCOPE_NONE = 'none';
     public const SCOPE_ALL_DOCUMENTS = 'all-documents';

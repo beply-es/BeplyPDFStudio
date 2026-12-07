@@ -17,7 +17,7 @@ use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfFiscalQrRegistry;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfLineColumn;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfReceiptPaymentInfo;
 
-final class BeplyPdfDocumentCacheService
+class BeplyPdfDocumentCacheService
 {
     private const VERSION = '2';
     private const SUBDIR = 'beplypdf/document-cache';

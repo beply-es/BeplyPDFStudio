@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 
 /** Resolves persisted rectification metadata without deriving or inventing it. */
-final class BeplyPdfRectificationData
+class BeplyPdfRectificationData
 {
     /**
      * @return array{is_rectification: bool, original_code: string, reason: string}

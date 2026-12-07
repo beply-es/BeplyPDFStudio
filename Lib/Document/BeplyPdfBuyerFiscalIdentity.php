@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document;
 
 /** Resolves buyer fiscal evidence without printing integration placeholders. */
-final class BeplyPdfBuyerFiscalIdentity
+class BeplyPdfBuyerFiscalIdentity
 {
     private const SHARED_CLIENT_PLACEHOLDERS = ['00000000A', '00000000T'];
     private const SYNTHETIC_PREFIXES = ['ALI-', 'LYM-', 'MAI-', 'MIR-', 'MIRR-', 'SHP-'];

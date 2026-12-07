@@ -12,7 +12,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
  * Nunca expone rutas del servidor: el logo es un booleano y el visor lo pide a
  * `PdfStudioChatDocument?id=N&format=logo`.
  */
-final class OfficeTheme
+class OfficeTheme
 {
     public static function fromBranding(array $branding): array
     {
