@@ -133,6 +133,10 @@ final class BeplyShortDocumentPaginationSuite
         }
 
         echo "SHORT_DOCUMENT_PAGINATION total={$this->total} failed={$this->failed}\n";
+        if ($this->total <= 0) {
+            fwrite(STDERR, "FAIL: no pagination cases executed\n");
+            return 1;
+        }
         return $this->failed === 0 ? 0 : 1;
     }
 
