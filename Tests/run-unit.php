@@ -163,6 +163,7 @@ namespace {
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfTheme8GuardTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfFs20268CompatGuardTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfHardeningP1Test::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfUserDocsContractTest::class,
     ];
 
     foreach (glob(__DIR__ . '/*Test.php') ?: [] as $file) {
