@@ -84,11 +84,30 @@ class PDFExport extends CorePDFExport
     private ?int $beplyGenericCompanyId = null;
     private ?BeplyPdfConfig $beplyPendingGenericConfig = null;
     private ?BeplyPdfGenericReportBuffer $beplyGenericReport = null;
+    private ?CoreFormatoDocumento $beplyExplicitFormat = null;
+    private bool $beplyFormatAutoResolved = false;
+
+    public function newDoc(string $title, int $idformat, string $langcode)
+    {
+        $this->format = null;
+        $this->beplyExplicitFormat = null;
+        $this->beplyFormatAutoResolved = false;
+
+        parent::newDoc($title, $idformat, $langcode);
+
+        if (!empty($idformat) && $this->format instanceof CoreFormatoDocumento && !empty($this->format->id)) {
+            $this->beplyExplicitFormat = $this->format;
+        }
+    }
 
     protected function getDocumentFormat($model)
     {
-        if ($this->format instanceof FormatoDocumento && !empty($this->format->id)) {
-            return $this->format;
+        if ($this->beplyExplicitFormat instanceof FormatoDocumento && !empty($this->beplyExplicitFormat->id)) {
+            return $this->beplyExplicitFormat;
+        }
+        if (false === $this->beplyFormatAutoResolved && $this->format instanceof FormatoDocumento && !empty($this->format->id)) {
+            $this->beplyExplicitFormat = $this->format;
+            return $this->beplyExplicitFormat;
         }
 
         $documentFormat = new FormatoDocumento();
@@ -161,6 +180,7 @@ class PDFExport extends CorePDFExport
             try {
                 $format = $this->getDocumentFormat($model);
                 $this->format = $format;
+                $this->beplyFormatAutoResolved = ($this->beplyExplicitFormat === null);
                 $idformato = !empty($format->id) ? (int) $format->id : null;
                 $idempresa = isset($model->idempresa) ? (int) $model->idempresa : null;
                 $modelClass = method_exists($model, 'modelClassName') ? (string) $model->modelClassName() : null;
@@ -244,6 +264,7 @@ class PDFExport extends CorePDFExport
             $this->stampBeplyMarker();
             return $result;
         } finally {
+            $this->format = $this->beplyExplicitFormat;
             $this->restoreLanguage($restoreLang);
         }
     }

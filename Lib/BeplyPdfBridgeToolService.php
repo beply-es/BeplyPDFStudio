@@ -269,12 +269,12 @@ class BeplyPdfBridgeToolService
         if (!$user->can($page, 'access') || !$user->can($page, $permission)) {
             return [null, self::failure('bridge-forbidden')];
         }
-        $class = '\\FacturaScripts\\Dinamic\\Model\\' . $type;
-        $document = new $class();
         $id = $args['document_id'] ?? 0;
-        if (!is_int($id) || $id < 1 || !$document->load($id)
-            || (!$user->admin && (int) $document->idempresa !== (int) BeplyToolProvider::company((string) $user->nick))
-            || !BeplyPdfTemplateToolService::ownerCanSee($user, $page, $document)) {
+        if (!is_int($id) || $id < 1) {
+            return [null, self::failure('document-not-found')];
+        }
+        $document = BeplyPdfTemplateToolService::loadScopedDocument($user, $type, $page, ['document_id' => $id]);
+        if (!$document instanceof BusinessDocument) {
             return [null, self::failure('document-not-found')];
         }
         return [$document, null];

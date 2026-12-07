@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument;
 
+use FacturaScripts\Core\Base\DataBase;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Model\BeplyPdfChatDocument;
@@ -53,6 +54,70 @@ class ModelDocumentStore implements DocumentStore
         $model->last_update = Tools::dateTime();
 
         return $model->save();
+    }
+
+    public function updateWithVersion(array $document, ?array $archiveVersion = null, ?int $expectedRevision = null): bool
+    {
+        $id = (int) ($document['id'] ?? 0);
+        if ($id < 1) {
+            return false;
+        }
+
+        $db = new DataBase();
+        $startedTx = false === $db->inTransaction();
+        if ($startedTx && false === $db->beginTransaction()) {
+            return false;
+        }
+
+        $committed = false;
+        try {
+            $model = new BeplyPdfChatDocument();
+            if (false === $model->load($id)) {
+                return false;
+            }
+            if ($expectedRevision !== null && (int) $model->revision !== $expectedRevision) {
+                return false;
+            }
+
+            if ($archiveVersion !== null) {
+                $archiveNum = (int) $archiveVersion['version'];
+                $currentVersion = max(1, (int) $model->version);
+                if ($archiveNum !== $currentVersion) {
+                    return false;
+                }
+
+                $existing = $this->findVersion($id, $archiveNum);
+                if ($existing !== null) {
+                    $currentSpec = json_decode((string) $model->spec, true);
+                    $currentSpec = is_array($currentSpec) ? $currentSpec : [];
+                    if ((string) $existing['title'] !== (string) $model->title || $existing['spec'] !== $currentSpec) {
+                        return false;
+                    }
+                } elseif (false === $this->insertVersion(
+                    $id,
+                    $archiveNum,
+                    (string) $archiveVersion['title'],
+                    $archiveVersion['spec']
+                )) {
+                    return false;
+                }
+            }
+
+            self::fill($model, $document);
+            $model->last_update = Tools::dateTime();
+            if (false === $model->save()) {
+                return false;
+            }
+
+            $committed = $startedTx ? $db->commit() : true;
+            return $committed;
+        } catch (\Throwable $e) {
+            return false;
+        } finally {
+            if ($startedTx && false === $committed && $db->inTransaction()) {
+                $db->rollback();
+            }
+        }
     }
 
     public function delete(int $id): bool

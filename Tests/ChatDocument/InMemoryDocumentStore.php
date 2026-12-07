@@ -9,6 +9,7 @@ final class InMemoryDocumentStore implements DocumentStore
 {
     /** @var array<int, array> */
     public array $rows = [];
+    public bool $failNextUpdate = false;
     private int $next = 1;
     private int $clock = 0;
 
@@ -37,12 +38,61 @@ final class InMemoryDocumentStore implements DocumentStore
 
     public function update(array $document): bool
     {
+        if ($this->failNextUpdate) {
+            $this->failNextUpdate = false;
+            return false;
+        }
         $id = (int) $document['id'];
         if (false === isset($this->rows[$id])) {
             return false;
         }
         $document['last_update'] = $this->tick();
         $this->rows[$id] = $document;
+
+        return true;
+    }
+
+    public function updateWithVersion(array $document, ?array $archiveVersion = null, ?int $expectedRevision = null): bool
+    {
+        $id = (int) ($document['id'] ?? 0);
+        if (false === isset($this->rows[$id])) {
+            return false;
+        }
+
+        $savedRows = $this->rows;
+        $savedVersions = $this->versions;
+        $savedClock = $this->clock;
+
+        $current = $this->rows[$id];
+        if ($expectedRevision !== null && (int) $current['revision'] !== $expectedRevision) {
+            return false;
+        }
+
+        if ($archiveVersion !== null) {
+            $archiveNum = (int) $archiveVersion['version'];
+            $currentVersion = max(1, (int) ($current['version'] ?? 1));
+            if ($archiveNum !== $currentVersion) {
+                return false;
+            }
+            $existing = $this->findVersion($id, $archiveNum);
+            if ($existing !== null) {
+                if ((string) $existing['title'] !== (string) $current['title'] || $existing['spec'] !== $current['spec']) {
+                    return false;
+                }
+            } elseif (false === $this->insertVersion($id, $archiveNum, (string) $archiveVersion['title'], $archiveVersion['spec'])) {
+                $this->rows = $savedRows;
+                $this->versions = $savedVersions;
+                $this->clock = $savedClock;
+                return false;
+            }
+        }
+
+        if (false === $this->update($document)) {
+            $this->rows = $savedRows;
+            $this->versions = $savedVersions;
+            $this->clock = $savedClock;
+            return false;
+        }
 
         return true;
     }

@@ -24,7 +24,10 @@ require FS_FOLDER . '/config.php';
 
 use FacturaScripts\Core\Base\DataBase\DataBaseWhere;
 use FacturaScripts\Core\Lib\Calculator;
+use FacturaScripts\Dinamic\Model\Almacen;
 use FacturaScripts\Dinamic\Model\AttachedFile;
+use FacturaScripts\Dinamic\Model\BeplyPdfChatDocument;
+use FacturaScripts\Dinamic\Model\BeplyPdfChatDocumentVersion;
 use FacturaScripts\Dinamic\Model\BeplyPdfInternalFormat;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
 use FacturaScripts\Dinamic\Model\Cliente;
@@ -37,6 +40,8 @@ use FacturaScripts\Dinamic\Model\RoleUser;
 use FacturaScripts\Dinamic\Model\User;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfTemplateToolService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyToolProvider;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument\DocumentService;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument\ModelDocumentStore;
 
 $checks = 0;
 function check($condition, string $message): void
@@ -162,7 +167,7 @@ if ($global === null) {
 $preimage = $global->toArray();
 $preColumns = $global->buildConfig();
 $suffix = substr(bin2hex(random_bytes(3)), 0, 5);
-$cleanup = ['files' => [], 'formats' => [], 'users' => [], 'roles' => [], 'companies' => [], 'invoices' => [], 'customers' => [], 'rules' => []];
+$cleanup = ['files' => [], 'formats' => [], 'users' => [], 'roles' => [], 'companies' => [], 'invoices' => [], 'customers' => [], 'rules' => [], 'chat_docs' => []];
 $exit = 0;
 
 try {
@@ -359,6 +364,12 @@ try {
         'beplypdf-tool-error-document-forbidden', 'sin permiso de exportar');
     error(tool('beplypdfstudio.generate_document_pdf', ['document_type' => 'FacturaCliente', 'code' => $invoice->codigo], $owner),
         'beplypdf-tool-error-document-not-found', '«solo sus datos» no ve documentos ajenos');
+    // PDF-01: con only-owner-data, un documento sin asignar (nick=null, codagente=null) también se deniega (Core 2026.8 OwnerDataTrait)
+    $invoice->nick = null;
+    $invoice->codagente = null;
+    check($invoice->save(), 'factura sin asignar para probar OwnerDataTrait');
+    error(tool('beplypdfstudio.generate_document_pdf', ['document_type' => 'FacturaCliente', 'code' => $invoice->codigo], $owner),
+        'beplypdf-tool-error-document-not-found', '«solo sus datos» no ve documentos sin asignar (nick=null)');
     $invoice->nick = $owner;
     check($invoice->save(), 'la factura pasa a ser del usuario');
     $own = tool('beplypdfstudio.generate_document_pdf', ['document_type' => 'FacturaCliente', 'code' => $invoice->codigo], $owner);
@@ -407,6 +418,121 @@ try {
     check($deleted['deleted']['template_id'] === $copy['template_id'] && (new BeplyPdfStyle())->loadFromCode($copy['template_id']) === false, 'plantilla borrada');
     okData(tool('beplypdfstudio.delete_template', ['template_id' => $own2['template']['template_id']]), 'borra la de la segunda empresa');
 
+    // ------------------------------------------------------------------ BEP-2671 P1 hardening (PDF-01, PDF-02, PDF-03)
+    $fmt2 = new FormatoDocumento();
+    $fmt2->nombre = 'Formato empresa 2 ' . $suffix;
+    $fmt2->titulo = 'Factura Empresa 2 ' . $suffix;
+    $fmt2->tipodoc = 'FacturaCliente';
+    $fmt2->idempresa = (int) $second->idempresa;
+    $fmt2->codserie = 'A';
+    $fmt2->autoaplicar = true;
+    check($fmt2->save(), 'formato autoaplicado para la segunda empresa');
+    $cleanup['formats'][] = (int) $fmt2->id;
+
+    $almacen2 = null;
+    foreach (Almacen::all([new DataBaseWhere('idempresa', (int) $second->idempresa)], ['codalmacen' => 'ASC'], 0, 1) as $row) {
+        $almacen2 = $row;
+    }
+    if ($almacen2 === null) {
+        $almacen2 = new Almacen();
+        $almacen2->codalmacen = 'S' . substr($suffix, 0, 3);
+        $almacen2->nombre = 'Almacén segunda ' . $suffix;
+        $almacen2->idempresa = (int) $second->idempresa;
+        check($almacen2->save(), 'almacén sintético de la segunda empresa');
+    }
+
+    $invoice2 = new FacturaCliente();
+    $invoice2->idempresa = (int) $second->idempresa;
+    $invoice2->codalmacen = $almacen2->codalmacen;
+    $invoice2->setSubject($customer);
+    $invoice2->setDate(date('d-m-Y'), date('H:i:s'));
+    $invoice2->codserie = 'A';
+    $invoice2->nick = $owner;
+    check($invoice2->save(), 'factura sintética en segunda empresa');
+    $cleanup['invoices'][] = (int) $invoice2->idfactura;
+    $line2 = $invoice2->getNewLine();
+    $line2->descripcion = 'Servicio segunda empresa';
+    $line2->cantidad = 1;
+    $line2->pvpunitario = 80;
+    $lines2 = [$line2];
+    check(Calculator::calculate($invoice2, $lines2, true), 'factura segunda empresa con línea');
+
+    // PDF-01: usuario de empresa 1 no puede generar PDF de empresa 2 ni usar formato de empresa 2
+    error(tool('beplypdfstudio.generate_document_pdf', ['document_type' => 'FacturaCliente', 'document_id' => (int) $invoice2->idfactura], $owner),
+        'beplypdf-tool-error-document-not-found', 'PDF-01: usuario no admin no ve factura de otra empresa por id');
+    error(tool('beplypdfstudio.generate_document_pdf', ['document_type' => 'FacturaCliente', 'code' => $invoice2->codigo], $owner),
+        'beplypdf-tool-error-document-not-found', 'PDF-01: usuario no admin no ve factura de otra empresa por código');
+    error(tool('beplypdfstudio.generate_document_pdf', ['document_type' => 'FacturaCliente', 'document_id' => (int) $invoice->idfactura, 'format_id' => (int) $fmt2->id], $owner),
+        'beplypdf-tool-error-format-not-found', 'PDF-01: formato explícito de otra empresa rechazado');
+    error(tool('beplypdfstudio.generate_document_pdf', ['document_type' => 'FacturaCliente', 'document_id' => (int) $invoice2->idfactura, 'format_id' => $created['format_id']]),
+        'beplypdf-tool-error-format-not-found', 'PDF-01: incluso admin no puede aplicar formato de empresa 1 a factura de empresa 2');
+    $adminDoc2 = tool('beplypdfstudio.generate_document_pdf', ['document_type' => 'FacturaCliente', 'document_id' => (int) $invoice2->idfactura, 'format_id' => (int) $fmt2->id]);
+    check(okData($adminDoc2, 'PDF-01: admin sí imprime factura de segunda empresa con su formato')['format_id'] === (int) $fmt2->id && isPdfFile($adminDoc2), 'PDF-01: PDF multiempresa para admin');
+    $cleanup['files'][] = (int) $adminDoc2['generated_file']['idfile'];
+
+    // PDF-02: exportación por lotes resuelve el formato automático de forma independiente por documento
+    $makeBatchProbe = static fn(): object => new class extends \FacturaScripts\Dinamic\Lib\Export\PDFExport {
+        /** @var int[] */
+        public array $pickedIds = [];
+
+        protected function getDocumentFormat($model)
+        {
+            $resolved = parent::getDocumentFormat($model);
+            $this->pickedIds[] = (int) ($resolved->id ?? 0);
+            return $resolved;
+        }
+    };
+
+    $batchAB = $makeBatchProbe();
+    $batchAB->newDoc('BatchAB', 0, '');
+    $batchAB->addBusinessDocPage($invoice);
+    $batchAB->addBusinessDocPage($invoice2);
+    check($batchAB->pickedIds === [$created['format_id'], (int) $fmt2->id], 'PDF-02: lote A->B resuelve cada formato por documento');
+
+    $batchBA = $makeBatchProbe();
+    $batchBA->newDoc('BatchBA', 0, '');
+    $batchBA->addBusinessDocPage($invoice2);
+    $batchBA->addBusinessDocPage($invoice);
+    check($batchBA->pickedIds === [(int) $fmt2->id, $created['format_id']], 'PDF-02: lote B->A resuelve cada formato por documento');
+
+    $batchExplicit = $makeBatchProbe();
+    $batchExplicit->newDoc('BatchExplicit', $created['format_id'], '');
+    $batchExplicit->addBusinessDocPage($invoice);
+    $batchExplicit->addBusinessDocPage($invoice2);
+    check($batchExplicit->pickedIds === [$created['format_id'], $created['format_id']], 'PDF-02: formato explícito se mantiene para todo el lote');
+
+    // PDF-03: guardado atómico de versiones ChatDocument sobre PostgreSQL real
+    $chatStore = new ModelDocumentStore();
+    $chatService = new DocumentService($chatStore);
+    $chatSpecV1 = ['schema' => 'beply.document/v1', 'title' => 'Hardening ' . $suffix . ' v1', 'blocks' => [['type' => 'paragraph', 'text' => 'Uno']]];
+    [$chatDoc, $chatErr] = $chatService->save('admin', (int) $invoice->idempresa, $chatSpecV1, 'document');
+    check($chatDoc !== null && $chatErr === [], 'PDF-03: alta de documento chat en PostgreSQL');
+    $chatDocId = (int) $chatDoc['id'];
+    $cleanup['chat_docs'][] = $chatDocId;
+
+    $staleUpdate = $chatDoc;
+    $staleUpdate['version'] = 2;
+    $staleUpdate['revision'] = 2;
+    check(false === $chatStore->updateWithVersion($staleUpdate, ['version' => 1, 'title' => $chatDoc['title'], 'spec' => $chatDoc['spec']], 999),
+        'PDF-03: revisión obsoleta se rechaza sin archivar versión');
+    check($chatStore->findVersion($chatDocId, 1) === null, 'PDF-03: no queda fila histórica huérfana tras conflicto');
+
+    $chatSpecV2 = ['schema' => 'beply.document/v1', 'title' => 'Hardening ' . $suffix . ' v2', 'blocks' => [['type' => 'paragraph', 'text' => 'Dos']]];
+    [$chatDocV2, $chatErr2] = $chatService->save('admin', (int) $invoice->idempresa, $chatSpecV2, 'document', $chatDocId);
+    check($chatDocV2 !== null && $chatErr2 === [] && $chatDocV2['version'] === 2 && $chatDocV2['revision'] === 2, 'PDF-03: reemplazo atómico sube a versión 2');
+    check($chatStore->findVersion($chatDocId, 1) !== null, 'PDF-03: versión 1 archivada en PostgreSQL');
+
+    // Reconciliación segura de histórico preexistente coincidente y rechazo del discrepante
+    check($chatStore->insertVersion($chatDocId, 2, $chatDocV2['title'], $chatDocV2['spec']), 'PDF-03: simula histórico huérfano coincidente');
+    $chatSpecV3 = ['schema' => 'beply.document/v1', 'title' => 'Hardening ' . $suffix . ' v3', 'blocks' => [['type' => 'paragraph', 'text' => 'Tres']]];
+    [$chatDocV3, $chatErr3] = $chatService->save('admin', (int) $invoice->idempresa, $chatSpecV3, 'document', $chatDocId);
+    check($chatDocV3 !== null && $chatErr3 === [] && $chatDocV3['version'] === 3, 'PDF-03: histórico huérfano coincidente se reconcilia');
+
+    check($chatStore->insertVersion($chatDocId, 3, 'Título distinto', $chatSpecV1), 'PDF-03: simula histórico huérfano discrepante');
+    $chatSpecV4 = ['schema' => 'beply.document/v1', 'title' => 'Hardening ' . $suffix . ' v4', 'blocks' => [['type' => 'paragraph', 'text' => 'Cuatro']]];
+    [$chatDocV4, $chatErr4] = $chatService->save('admin', (int) $invoice->idempresa, $chatSpecV4, 'document', $chatDocId);
+    check($chatDocV4 === null && ($chatErr4[0]['code'] ?? null) === 'save-failed', 'PDF-03: histórico huérfano discrepante falla en cerrado');
+
     // ------------------------------------------------------------------ borrar formato
     $designId = $fullFormat['design']['template_id'];
     okData(tool('beplypdfstudio.delete_print_format', ['format_id' => $created['format_id']]), 'delete_print_format');
@@ -417,6 +543,15 @@ try {
     echo $e->getMessage(), "\n", $e->getTraceAsString(), "\n";
     $exit = 1;
 } finally {
+    foreach ($cleanup['chat_docs'] as $chatDocId) {
+        foreach (BeplyPdfChatDocumentVersion::all([new DataBaseWhere('document_id', $chatDocId)], [], 0, 0) as $ver) {
+            $ver->delete();
+        }
+        $chatModel = new BeplyPdfChatDocument();
+        if ($chatModel->loadFromCode($chatDocId)) {
+            $chatModel->delete();
+        }
+    }
     foreach ($cleanup['files'] as $idfile) {
         $file = new AttachedFile();
         if ($file->loadFromCode($idfile)) {
