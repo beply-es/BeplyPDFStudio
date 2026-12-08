@@ -20,6 +20,7 @@ class DocumentService
     public const ALL_KINDS = ['document', 'audit', 'spreadsheet', 'presentation'];
     public const STATUSES = ['draft', 'saved'];
     public const MAX_VERSIONS = 50;
+    private const MAX_APPEND_ATTEMPTS = 3;
 
     public function __construct(private DocumentStore $store)
     {
@@ -65,7 +66,7 @@ class DocumentService
      *
      * @return array{0: ?array, 1: list<array{path: string, code: string, message: string}>, 2: list<string>}
      */
-    public function save(string $nick, ?int $idempresa, $spec, string $kind = 'document', ?int $documentId = null, ?string $conversationId = null, bool $newVersion = true, ?string $docType = null): array
+    public function save(string $nick, ?int $idempresa, $spec, string $kind = 'document', ?int $documentId = null, ?string $conversationId = null, bool $newVersion = true, ?string $docType = null, ?int $expectedRevision = null): array
     {
         if (false === in_array($kind, self::ALL_KINDS, true)) {
             return [null, [['path' => 'kind', 'code' => 'invalid-value', 'message' => 'kind es ' . implode(', ', self::ALL_KINDS) . '.']], []];
@@ -93,7 +94,11 @@ class DocumentService
             if ($document === null) {
                 return [null, [['path' => 'document_id', 'code' => 'document-not-found', 'message' => 'Ese documento no existe o no es tuyo.']], []];
             }
-            $expectedRevision = (int) $document['revision'];
+            $currentRevision = (int) $document['revision'];
+            if ($expectedRevision !== null && $currentRevision !== $expectedRevision) {
+                return [null, [['path' => 'document_id', 'code' => 'revision-conflict', 'message' => 'El documento cambió mientras se guardaba. Vuelve a leerlo e inténtalo de nuevo.']], []];
+            }
+            $casRevision = $expectedRevision ?? $currentRevision;
             $version = max(1, (int) ($document['version'] ?? 1));
             $archiveVersion = null;
             if ($newVersion) {
@@ -112,14 +117,20 @@ class DocumentService
             if ($docType !== null) {
                 $document['doc_type'] = $docType;
             }
-            $document['revision'] = $expectedRevision + 1;
+            $document['revision'] = $casRevision + 1;
             if ($conversationId !== null) {
                 $document['conversation_id'] = $conversationId;
             }
 
-            return $this->store->updateWithVersion($document, $archiveVersion, $expectedRevision)
-                ? [$this->store->find((int) $document['id']), [], $warnings]
-                : [null, [['path' => '', 'code' => 'save-failed', 'message' => 'No se pudo guardar el documento.']], []];
+            if ($this->store->updateWithVersion($document, $archiveVersion, $casRevision)) {
+                return [$this->store->find((int) $document['id']), [], $warnings];
+            }
+
+            if ($expectedRevision !== null) {
+                return [null, [['path' => 'document_id', 'code' => 'revision-conflict', 'message' => 'El documento cambió mientras se guardaba. Vuelve a leerlo e inténtalo de nuevo.']], []];
+            }
+
+            return [null, [['path' => '', 'code' => 'save-failed', 'message' => 'No se pudo guardar el documento.']], []];
         }
 
         $id = $this->store->insert([
@@ -150,29 +161,56 @@ class DocumentService
      */
     public function append(string $nick, int $documentId, $blocks, ?string $conversationId = null): array
     {
-        $document = $this->find($nick, $documentId);
-        if ($document === null) {
-            return [null, [['path' => 'document_id', 'code' => 'document-not-found', 'message' => 'Ese documento no existe o no es tuyo.']], []];
-        }
-        if (false === in_array($document['kind'], self::KINDS, true)) {
-            return [null, [self::kindMismatch((string) $document['kind'])], []];
-        }
         if (false === is_array($blocks) || $blocks === [] || false === array_is_list($blocks)) {
+            $document = $this->find($nick, $documentId);
+            if ($document === null) {
+                return [null, [['path' => 'document_id', 'code' => 'document-not-found', 'message' => 'Ese documento no existe o no es tuyo.']], []];
+            }
+            if (false === in_array($document['kind'], self::KINDS, true)) {
+                return [null, [self::kindMismatch((string) $document['kind'])], []];
+            }
             return [null, [['path' => 'blocks', 'code' => 'required', 'message' => 'Indica la lista de bloques a añadir.']], []];
         }
-        $spec = $document['spec'];
-        $offset = count($spec['blocks'] ?? []);
-        $spec['blocks'] = array_merge($spec['blocks'] ?? [], $blocks);
-        [$saved, $errors, $warnings] = $this->save($nick, null, $spec, (string) $document['kind'], $documentId, $conversationId, false);
-        if ($saved === null) {
+
+        $errors = [];
+        for ($attempt = 0; $attempt < self::MAX_APPEND_ATTEMPTS; $attempt++) {
+            $document = $this->find($nick, $documentId);
+            if ($document === null) {
+                return [null, [['path' => 'document_id', 'code' => 'document-not-found', 'message' => 'Ese documento no existe o no es tuyo.']], []];
+            }
+            if (false === in_array($document['kind'], self::KINDS, true)) {
+                return [null, [self::kindMismatch((string) $document['kind'])], []];
+            }
+            $expectedRevision = (int) $document['revision'];
+            $spec = $document['spec'];
+            $offset = count($spec['blocks'] ?? []);
+            $spec['blocks'] = array_merge($spec['blocks'] ?? [], $blocks);
+            [$saved, $errors, $warnings] = $this->save(
+                $nick,
+                null,
+                $spec,
+                (string) $document['kind'],
+                $documentId,
+                $conversationId,
+                false,
+                null,
+                $expectedRevision
+            );
+            if ($saved !== null) {
+                return [$saved, $errors, $warnings];
+            }
+            if (($errors[0]['code'] ?? null) === 'revision-conflict') {
+                continue;
+            }
             // Las rutas de error apuntan a los bloques NUEVOS (blocks[0] = el primero añadido).
             $errors = array_map(static function (array $error) use ($offset): array {
                 $error['path'] = (string) preg_replace_callback('/^blocks\[(\d+)\]/', static fn(array $m): string => 'blocks[' . ((int) $m[1] - $offset) . ']', $error['path']);
                 return $error;
             }, $errors);
+            return [null, $errors, $warnings];
         }
 
-        return [$saved, $errors, $warnings];
+        return [null, $errors, []];
     }
 
     /**

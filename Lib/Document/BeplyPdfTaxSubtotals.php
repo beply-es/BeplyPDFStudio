@@ -22,7 +22,8 @@ class BeplyPdfTaxSubtotals
         }
 
         try {
-            return Calculator::getSubtotals($model, $model->getLines());
+            $lines = $model->getLines();
+            $subtotals = Calculator::getSubtotals($model, $lines);
         } catch (\Throwable $error) {
             // A failed fiscal calculation must not fall back to base * rate.
             throw new BeplyPdfInconsistentDocumentException(
@@ -31,6 +32,280 @@ class BeplyPdfTaxSubtotals
                 $error
             );
         }
+
+        return self::resolveConsistentSubtotals($model, $lines, $subtotals);
+    }
+
+    /**
+     * Validate that recalculated tax subtotals match the document's persisted header totals.
+     *
+     * When Core's active `taxcalculationmethod` (`classic` vs `price-adjusted`) changed after the
+     * document was issued, re-evaluate using the alternate mode so historical reprints keep a
+     * breakdown whose groups sum to the persisted header. If neither mode reconciles with the
+     * persisted header, fail closed instead of printing contradictory sums.
+     *
+     * @param object $model
+     * @param array<int, object> $lines
+     * @param array<string, mixed> $subtotals
+     * @param null|callable(object, array, string): ?array $alternateCalculator
+     * @return array<string, mixed>
+     */
+    public static function resolveConsistentSubtotals(
+        object $model,
+        array $lines,
+        array $subtotals,
+        ?callable $alternateCalculator = null
+    ): array {
+        if (self::matchesPersistedHeader($model, $subtotals)) {
+            return $subtotals;
+        }
+
+        $currentMode = self::currentTaxCalculationMethod();
+        $alternateMode = $currentMode === BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED
+            ? BeplyPdfLineAmounts::TAX_METHOD_CLASSIC
+            : BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED;
+
+        $candidates = [];
+        if ($alternateCalculator !== null) {
+            $candidates[] = static fn(): ?array => $alternateCalculator($model, $lines, $alternateMode);
+        } elseif ($model instanceof BusinessDocument && method_exists(Tools::class, 'settingsSet')) {
+            $candidates[] = static function () use ($model, $lines, $currentMode, $alternateMode): ?array {
+                Tools::settingsSet('default', 'taxcalculationmethod', $alternateMode);
+                try {
+                    return Calculator::getSubtotals($model, $lines);
+                } finally {
+                    Tools::settingsSet('default', 'taxcalculationmethod', $currentMode);
+                }
+            };
+        }
+
+        $candidates[] = static fn(): array => self::computeSubtotalsForMode($model, $lines, $alternateMode);
+        $candidates[] = static fn(): array => self::computeSubtotalsForMode($model, $lines, $currentMode);
+
+        foreach ($candidates as $resolver) {
+            try {
+                $candidate = $resolver();
+            } catch (\Throwable $error) {
+                throw new BeplyPdfInconsistentDocumentException(
+                    self::unavailableMessage(),
+                    0,
+                    $error
+                );
+            }
+            if (is_array($candidate) && self::matchesPersistedHeader($model, $candidate)) {
+                return $candidate;
+            }
+        }
+
+        throw new BeplyPdfInconsistentDocumentException(
+            self::unavailableMessage()
+        );
+    }
+
+    private static function unavailableMessage(): string
+    {
+        if (class_exists(Tools::class) && method_exists(Tools::class, 'trans')) {
+            return Tools::trans('beplypdf-tax-subtotals-unavailable');
+        }
+        return 'beplypdf-tax-subtotals-unavailable';
+    }
+
+    /**
+     * Check that recalculated subtotals agree with every numeric fiscal total persisted on the header.
+     *
+     * @param object $model
+     * @param array<string, mixed> $subtotals
+     */
+    public static function matchesPersistedHeader(object $model, array $subtotals): bool
+    {
+        $decimals = self::decimals();
+        $fields = ['neto', 'totaliva', 'totalrecargo', 'totalirpf', 'totalsuplidos', 'total'];
+        foreach ($fields as $field) {
+            if (!isset($model->{$field}) || !is_numeric($model->{$field})) {
+                continue;
+            }
+            if (!array_key_exists($field, $subtotals) || !is_numeric($subtotals[$field])) {
+                continue;
+            }
+            $expected = round((float) $model->{$field}, $decimals);
+            $actual = round((float) $subtotals[$field], $decimals);
+            if (abs($expected - $actual) > 0.00001) {
+                return false;
+            }
+        }
+
+        if (isset($subtotals['iva']) && is_array($subtotals['iva'])) {
+            $sumNet = 0.0;
+            $sumVat = 0.0;
+            $sumSurcharge = 0.0;
+            foreach ($subtotals['iva'] as $group) {
+                if (!is_array($group)) {
+                    continue;
+                }
+                $sumNet += (float) ($group['neto'] ?? 0.0);
+                $sumVat += (float) ($group['totaliva'] ?? 0.0);
+                $sumSurcharge += (float) ($group['totalrecargo'] ?? 0.0);
+            }
+            if (isset($model->neto) && is_numeric($model->neto)
+                && abs(round((float) $model->neto, $decimals) - round($sumNet, $decimals)) > 0.00001) {
+                return false;
+            }
+            if (isset($model->totaliva) && is_numeric($model->totaliva)
+                && abs(round((float) $model->totaliva, $decimals) - round($sumVat, $decimals)) > 0.00001) {
+                return false;
+            }
+            if (isset($model->totalrecargo) && is_numeric($model->totalrecargo)
+                && abs(round((float) $model->totalrecargo, $decimals) - round($sumSurcharge, $decimals)) > 0.00001) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Pure fallback computation of Core subtotals for `classic` or `price-adjusted` mode.
+     *
+     * @param object $model
+     * @param array<int, object> $lines
+     * @return array<string, mixed>
+     */
+    private static function computeSubtotalsForMode(object $model, array $lines, string $mode): array
+    {
+        $decimals = self::decimals();
+        $dtopor1 = isset($model->dtopor1) && is_numeric($model->dtopor1) ? (float) $model->dtopor1 : 0.0;
+        $dtopor2 = isset($model->dtopor2) && is_numeric($model->dtopor2) ? (float) $model->dtopor2 : 0.0;
+        $euDiscount = (100.0 - $dtopor1) / 100.0 * (100.0 - $dtopor2) / 100.0;
+
+        $subtotals = [
+            'irpf' => 0.0,
+            'iva' => [],
+            'neto' => 0.0,
+            'netosindto' => 0.0,
+            'totalirpf' => 0.0,
+            'totaliva' => 0.0,
+            'totalrecargo' => 0.0,
+            'totalsuplidos' => 0.0,
+            'total' => 0.0,
+        ];
+
+        foreach ($lines as $line) {
+            if (!is_object($line)) {
+                continue;
+            }
+            $lineNetRaw = isset($line->pvptotal) && is_numeric($line->pvptotal) ? (float) $line->pvptotal : 0.0;
+            if ($lineNetRaw == 0.0) {
+                continue;
+            }
+            $pvpTotal = $lineNetRaw * $euDiscount;
+            if (!empty($line->suplido)) {
+                $subtotals['totalsuplidos'] += $pvpTotal;
+                continue;
+            }
+
+            $irpf = isset($line->irpf) && is_numeric($line->irpf) ? (float) $line->irpf : 0.0;
+            $subtotals['irpf'] = max($irpf, $subtotals['irpf']);
+            $subtotals['totalirpf'] += $pvpTotal * $irpf / 100.0;
+
+            $iva = isset($line->iva) && is_numeric($line->iva) ? (float) $line->iva : 0.0;
+            $recargo = isset($line->recargo) && is_numeric($line->recargo) ? (float) $line->recargo : 0.0;
+            $ivaKey = $iva . '|' . $recargo;
+            if (!array_key_exists($ivaKey, $subtotals['iva'])) {
+                $subtotals['iva'][$ivaKey] = [
+                    'codimpuesto' => (string) ($line->codimpuesto ?? ''),
+                    'iva' => $iva,
+                    'neto' => 0.0,
+                    'netosindto' => 0.0,
+                    'recargo' => $recargo,
+                    'totaliva' => 0.0,
+                    'totalrecargo' => 0.0,
+                ];
+            }
+
+            $subtotals['iva'][$ivaKey]['neto'] += $pvpTotal;
+            $subtotals['iva'][$ivaKey]['netosindto'] += $lineNetRaw;
+
+            $isFixed = self::isFixedLine($line);
+            if ($iva > 0.0) {
+                if ($isFixed) {
+                    $qty = isset($line->cantidad) && is_numeric($line->cantidad) ? (float) $line->cantidad : 0.0;
+                    $subtotals['iva'][$ivaKey]['totaliva'] += self::fixedTaxIsPerUnit()
+                        ? $qty * $iva
+                        : $pvpTotal * $iva;
+                } elseif (
+                    $mode === BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED
+                    && isset($line->cantidad, $line->pvpunitario)
+                    && is_numeric($line->cantidad)
+                    && is_numeric($line->pvpunitario)
+                ) {
+                    $qty = (float) $line->cantidad;
+                    $unitPrice = (float) $line->pvpunitario;
+                    $lineDto1 = isset($line->dtopor) && is_numeric($line->dtopor) ? (float) $line->dtopor : 0.0;
+                    $lineDto2 = isset($line->dtopor2) && is_numeric($line->dtopor2) ? (float) $line->dtopor2 : 0.0;
+                    $unitWithVat = round($unitPrice * (100.0 + $iva) / 100.0, $decimals);
+                    $lineGross = $qty * $unitWithVat * (100.0 - $lineDto1) / 100.0 * (100.0 - $lineDto2) / 100.0 * $euDiscount;
+                    $subtotals['iva'][$ivaKey]['totaliva'] += round($lineGross, $decimals) - round($pvpTotal, $decimals);
+                } else {
+                    $subtotals['iva'][$ivaKey]['totaliva'] += $pvpTotal * $iva / 100.0;
+                }
+            }
+
+            if ($recargo > 0.0) {
+                if ($isFixed) {
+                    $qty = isset($line->cantidad) && is_numeric($line->cantidad) ? (float) $line->cantidad : 0.0;
+                    $subtotals['iva'][$ivaKey]['totalrecargo'] += self::fixedTaxIsPerUnit()
+                        ? $qty * $recargo
+                        : $pvpTotal * $recargo;
+                } else {
+                    $subtotals['iva'][$ivaKey]['totalrecargo'] += $pvpTotal * $recargo / 100.0;
+                }
+            }
+        }
+
+        foreach ($subtotals['iva'] as $key => $value) {
+            $subtotals['iva'][$key]['neto'] = round($value['neto'], $decimals);
+            $subtotals['iva'][$key]['netosindto'] = round($value['netosindto'], $decimals);
+            $subtotals['iva'][$key]['totaliva'] = round($value['totaliva'], $decimals);
+            $subtotals['iva'][$key]['totalrecargo'] = round($value['totalrecargo'], $decimals);
+
+            $subtotals['neto'] += $subtotals['iva'][$key]['neto'];
+            $subtotals['netosindto'] += $subtotals['iva'][$key]['netosindto'];
+            $subtotals['totaliva'] += $subtotals['iva'][$key]['totaliva'];
+            $subtotals['totalrecargo'] += $subtotals['iva'][$key]['totalrecargo'];
+        }
+
+        $subtotals['neto'] = round($subtotals['neto'], $decimals);
+        $subtotals['netosindto'] = round($subtotals['netosindto'], $decimals);
+        $subtotals['totalirpf'] = round($subtotals['totalirpf'], $decimals);
+        $subtotals['totaliva'] = round($subtotals['totaliva'], $decimals);
+        $subtotals['totalrecargo'] = round($subtotals['totalrecargo'], $decimals);
+        $subtotals['totalsuplidos'] = round($subtotals['totalsuplidos'], $decimals);
+        $subtotals['total'] = round(
+            $subtotals['neto'] + $subtotals['totalsuplidos'] + $subtotals['totaliva']
+            + $subtotals['totalrecargo'] - $subtotals['totalirpf'],
+            $decimals
+        );
+
+        return $subtotals;
+    }
+
+    private static function currentTaxCalculationMethod(): string
+    {
+        if (class_exists(Tools::class) && method_exists(Tools::class, 'settings')) {
+            $method = Tools::settings('default', 'taxcalculationmethod', BeplyPdfLineAmounts::TAX_METHOD_CLASSIC);
+            if (is_string($method) && $method !== '') {
+                return $method;
+            }
+        }
+        return BeplyPdfLineAmounts::TAX_METHOD_CLASSIC;
+    }
+
+    private static function decimals(): int
+    {
+        if (class_exists(Tools::class) && method_exists(Tools::class, 'decimals')) {
+            return (int) Tools::decimals();
+        }
+        return defined('FS_NF0') ? (int) FS_NF0 : 2;
     }
 
     public static function rateKind(array $group, $model = null): string
