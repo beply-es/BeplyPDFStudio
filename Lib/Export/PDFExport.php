@@ -37,6 +37,8 @@ use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfCertificationExte
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentTotalsConsistency;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfEncryptionException;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfInconsistentDocumentException;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfMergeException;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfMergeService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfTaxSubtotals;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Html\BeplyHtmlRenderService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\PdfEngine\BeplyPdfDraw;
@@ -251,6 +253,10 @@ class PDFExport extends CorePDFExport
             } catch (BeplyPdfEncryptionException $e) {
                 // Fail-closed: nunca degrada a un PDF sin cifrar ni lo cachea.
                 Tools::log()->error('beplypdf-encryption-failed');
+                throw $e;
+            } catch (BeplyPdfMergeException $e) {
+                // Fail-closed: nunca entrega ni cachea el PDF base incompleto si falla la fusión de anexos.
+                Tools::log()->error('beplypdf-merge-failed: ' . $e->getMessage());
                 throw $e;
             } catch (\Throwable $e) {
                 if ($certification) {
@@ -1816,27 +1822,10 @@ class PDFExport extends CorePDFExport
         $response->headers->set('Expires', '0');
     }
 
-    /** Une varios PDF en uno con Ghostscript; si falla, devuelve el primero. */
+    /** Une varios PDF en uno con Ghostscript en modo fail-closed (propaga BeplyPdfMergeException si falla). */
     private function mergePdfs(array $pdfs): string
     {
-        $dir = FS_FOLDER . '/MyFiles/Cache';
-        $base = $dir . '/beplymerge_' . bin2hex(random_bytes(6));
-        $inputs = [];
-        foreach ($pdfs as $i => $bytes) {
-            $f = $base . '_' . $i . '.pdf';
-            file_put_contents($f, $bytes);
-            $inputs[] = $f;
-        }
-        $outFile = $base . '_out.pdf';
-        @exec(
-            'gs -dBATCH -dNOPAUSE -q -sDEVICE=pdfwrite -sOutputFile=' . escapeshellarg($outFile)
-            . ' ' . implode(' ', array_map('escapeshellarg', $inputs)) . ' 2>/dev/null'
-        );
-        $merged = is_file($outFile) ? (string) file_get_contents($outFile) : '';
-        foreach (array_merge($inputs, [$outFile]) as $f) {
-            @unlink($f);
-        }
-        return $merged !== '' ? $merged : $pdfs[0];
+        return (new BeplyPdfMergeService())->merge($pdfs);
     }
 
     private function appendPrintableAttachments(BeplyPdfConfig $config, $model): void

@@ -139,6 +139,7 @@ namespace {
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfDocumentLabelsTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfDocumentTotalsConsistencyTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfEncryptionFailClosedTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfMergeFailClosedTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfInconsistentDocumentGuardTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfDocumentCacheServiceTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfGenericReportBufferTest::class,
