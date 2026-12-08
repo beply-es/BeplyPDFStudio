@@ -19,7 +19,7 @@ use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfReceiptPaymentInf
 
 class BeplyPdfDocumentCacheService
 {
-    private const VERSION = '2';
+    private const VERSION = '3';
     private const SUBDIR = 'beplypdf/document-cache';
     private const HASH_ALGO = 'sha256';
     private const SUPPORTED_DOCUMENTS = [
@@ -427,6 +427,10 @@ class BeplyPdfDocumentCacheService
             'configured_footer_image' => $this->fileSignature($configuredFooter),
             'logo_asset_candidate' => $this->fileSignature($this->myFilesPath($config->logoAsset)),
             'footer_asset_candidate' => $this->fileSignature($this->myFilesPath($config->footerImageAsset)),
+            'branding_white_label' => $branding->isWhiteLabel(),
+            'branding_app_name' => $branding->appName(),
+            'branding_logo_url' => $branding->brandingLogoUrl(false),
+            'branding_logo_white_url' => $branding->brandingLogoUrl(true),
             'branding_logo' => $this->fileSignature($branding->logoPath(false)),
             'branding_logo_white' => $this->fileSignature($branding->logoPath(true)),
             'dinamic_logo' => $this->fileSignature(FS_FOLDER . '/Dinamic/Assets/Images/beplypdf_logo_main.png'),

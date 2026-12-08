@@ -1709,9 +1709,13 @@ class PDFExport extends CorePDFExport
             return FS_FOLDER . '/MyFiles/' . $config->logoAsset;
         }
 
-        $branding = (new BeplyPdfBrandingLogoService())->logoPath($white);
+        $brandingService = new BeplyPdfBrandingLogoService();
+        $branding = $brandingService->rasterLogoPath($white);
         if ($branding !== null) {
             return $branding;
+        }
+        if ($brandingService->isWhiteLabel()) {
+            return null;
         }
 
         $file = $white ? 'beplypdf_logo_white.png' : 'beplypdf_logo_main.png';
@@ -1981,8 +1985,8 @@ class PDFExport extends CorePDFExport
     {
         if ($this->pdf === null) {
             $this->pdf = new Cezpdf($this->paperName($config->paperSize), $config->orientation);
-            $this->pdf->addInfo('Creator', 'BeplyPDFStudio');
-            $this->pdf->addInfo('Producer', 'FacturaScripts + BeplyPDFStudio');
+            $this->pdf->addInfo('Creator', $this->pdfCreatorName());
+            $this->pdf->addInfo('Producer', $this->pdfProducerName());
             $this->pdf->addInfo('Title', $this->getFileName());
             $this->pdf->tempPath = FS_FOLDER . '/MyFiles/Cache';
             $this->applyMargins($config);
@@ -2190,12 +2194,34 @@ class PDFExport extends CorePDFExport
         }
     }
 
-    /** Marca el documento como generado por Beply (sirve también para verificar el enganche). */
+    /** Marca el documento con la identidad de la plataforma (sirve también para verificar el enganche). */
     private function stampBeplyMarker(): void
     {
         if ($this->pdf !== null && method_exists($this->pdf, 'addInfo')) {
-            $this->pdf->addInfo('Creator', 'BeplyPDFStudio');
+            $this->pdf->addInfo('Creator', $this->pdfCreatorName());
         }
+    }
+
+    private function pdfCreatorName(): string
+    {
+        $branding = new BeplyPdfBrandingLogoService();
+        if (!$branding->isWhiteLabel()) {
+            return 'BeplyPDFStudio';
+        }
+
+        $appName = $branding->appName();
+        return $appName !== '' ? $appName : 'PDF Studio';
+    }
+
+    private function pdfProducerName(): string
+    {
+        $branding = new BeplyPdfBrandingLogoService();
+        if (!$branding->isWhiteLabel()) {
+            return 'FacturaScripts + BeplyPDFStudio';
+        }
+
+        $appName = $branding->appName();
+        return $appName !== '' ? $appName : 'PDF Studio';
     }
 
     private function assertDocumentTotalsAreNotSelfContradictory($model): void

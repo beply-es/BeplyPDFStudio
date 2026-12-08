@@ -94,11 +94,21 @@ class OoxmlPackage
     public static function coreProps(string $title, \DateTimeInterface $now, string $author): string
     {
         $date = $now->format('Y-m-d\TH:i:s\Z');
+        $creator = $author;
+        if ($creator === '') {
+            $branding = new \FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfBrandingLogoService();
+            if ($branding->isWhiteLabel()) {
+                $appName = $branding->appName();
+                $creator = $appName !== '' ? $appName : 'Documento';
+            } else {
+                $creator = 'Beply';
+            }
+        }
 
         return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             . '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"'
             . ' xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
-            . '<dc:title>' . self::xml($title) . '</dc:title><dc:creator>' . self::xml($author !== '' ? $author : 'Beply') . '</dc:creator><dc:language>es-ES</dc:language>'
+            . '<dc:title>' . self::xml($title) . '</dc:title><dc:creator>' . self::xml($creator) . '</dc:creator><dc:language>es-ES</dc:language>'
             . '<dcterms:created xsi:type="dcterms:W3CDTF">' . $date . '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' . $date . '</dcterms:modified>'
             . '</cp:coreProperties>';
     }
