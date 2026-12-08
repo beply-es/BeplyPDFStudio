@@ -11,11 +11,11 @@
     "beplypdf-style": "PDF style",
     "beplypdf-config-invalida": "The style configuration is not valid.",
     "beplypdf-diseno-no-soportado": "The selected design is not supported.",
-    "beplypdf-edit-format-style": "Beply design",
+    "beplypdf-edit-format-style": "Diseinu bisuala",
     "beplypdf-format-not-found": "The print format was not found.",
-    "beplypdf-format-style-ready": "The print format Beply design is ready to edit.",
-    "beplypdf-format-scope-help": "This screen does not modify the main print format. It only opens or creates the Beply design associated with each format.",
-    "beplypdf-format-style-scope-help": "You are editing only this format's Beply design. The main print format is not modified:",
+    "beplypdf-format-style-ready": "Formatuaren diseinu bisuala editatzeko prest dago.",
+    "beplypdf-format-scope-help": "Pantaila honek ez du inprimatze-formatu nagusia aldatzen. Formatu bakoitzari lotutako diseinu bisuala irekitzen edo sortzen du soilik.",
+    "beplypdf-format-style-scope-help": "Formatu honen diseinu bisuala soilik editatzen ari zara. Inprimatze-formatu nagusia ez da aldatzen:",
     "beplypdf-base-template": "Uses base template",
     "beplypdf-personalize-format": "Personalize design",
     "design": "Design",
@@ -250,6 +250,6 @@
     "beplypdf-layout-azure": "Modernoa, urdin ukituarekin, izenburu handiarekin eta guztizko nabarmenarekin.",
     "beplypdf-layout-prisma": "Bi koloreko goiburu geometrikoa eta guztizkoa kutxan.",
     "beplypdf-layout-studio_quote": "Aurrekontu minimalista, marka tipografikoarekin eta sinadurarekin.",
-    "beplypdf-format-style-scope": "«%name%» formatuaren Beply diseinua editatzen ari zara. Inprimatze-formatua ez da aldatzen.",
+    "beplypdf-format-style-scope": "«%name%» formatuaren diseinu bisuala editatzen ari zara. Inprimatze-formatua ez da aldatzen.",
     "beplypdf-encryption-failed": "Ezin izan da PDFa konfiguratutako pasahitzarekin zifratu; esportazioa bertan behera utzi da dokumentua babesik gabe ez erakusteko."
 }

@@ -24,6 +24,7 @@ use FacturaScripts\Core\Lib\ExtendedController\PanelController;
 use FacturaScripts\Core\Plugins;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
 use FacturaScripts\Dinamic\Model\FormatoDocumento;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfBrandingLogoService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfPreviewService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyRichDescriptionAssets;
 
@@ -50,6 +51,9 @@ class EditBeplyPdfStyle extends PanelController
 
     /** @var string nombre visible del formato de impresión asociado */
     public $formatScopedName = '';
+
+    /** @var bool true en instalaciones de marca blanca (nunca usar miniaturas estáticas con logo Beply) */
+    public $isWhiteLabel = false;
 
     public function getPageData(): array
     {
@@ -139,10 +143,14 @@ class EditBeplyPdfStyle extends PanelController
 
         // En el configurador mostramos PDF: base estatico o personalizado dinamico.
         if ($this->previewDesign === null && $view->model && !empty($view->model->id)) {
+            $this->isWhiteLabel = (new BeplyPdfBrandingLogoService())->isWhiteLabel();
             $preview = new BeplyPdfPreviewService();
             $this->previewDesign = $view->model->diseno;
             $this->previewUrl = $preview->pdfUrlForStyle($view->model);
             $this->previewImageUrl = $preview->urlFor($view->model);
+            if ($this->isWhiteLabel && $this->previewImageUrl === '' && $this->previewUrl === '') {
+                $this->previewImageUrl = $preview->svgDataUriFor($view->model);
+            }
             $this->loadFormatScope($view->model);
         }
     }

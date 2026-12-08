@@ -9,11 +9,11 @@
     "beplypdf-style": "Estilo PDF",
     "beplypdf-config-invalida": "La configuración del estilo no es válida.",
     "beplypdf-diseno-no-soportado": "El diseño seleccionado no está soportado.",
-    "beplypdf-edit-format-style": "Diseño Beply",
+    "beplypdf-edit-format-style": "Diseño visual",
     "beplypdf-format-not-found": "No se ha encontrado el formato de impresión.",
-    "beplypdf-format-style-ready": "Diseño Beply del formato listo para editar.",
-    "beplypdf-format-scope-help": "Esta pantalla no modifica el formato de impresión principal. Solo abre o crea el diseño Beply asociado a cada formato.",
-    "beplypdf-format-style-scope-help": "Estás editando solo el diseño Beply de este formato. No se modifica el formato de impresión principal:",
+    "beplypdf-format-style-ready": "Diseño visual del formato listo para editar.",
+    "beplypdf-format-scope-help": "Esta pantalla no modifica el formato de impresión principal. Solo abre o crea el diseño visual asociado a cada formato.",
+    "beplypdf-format-style-scope-help": "Estás editando solo el diseño visual de este formato. No se modifica el formato de impresión principal:",
     "beplypdf-base-template": "Usa plantilla base",
     "beplypdf-personalize-format": "Personalizar diseño",
     "design": "Diseño",
@@ -250,6 +250,6 @@
     "beplypdf-layout-azure": "Moderno con acento azul, título grande y total destacado.",
     "beplypdf-layout-prisma": "Cabecera bicolor geométrica y total en caja.",
     "beplypdf-layout-studio_quote": "Presupuesto minimalista con marca tipográfica y firma.",
-    "beplypdf-format-style-scope": "Estás editando el diseño Beply del formato «%name%». El formato de impresión no cambia.",
+    "beplypdf-format-style-scope": "Estás editando el diseño visual del formato «%name%». El formato de impresión no cambia.",
     "beplypdf-encryption-failed": "No se ha podido cifrar el PDF con la contraseña configurada; la exportación se ha cancelado para no exponer el documento sin protección."
 }

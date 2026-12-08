@@ -11,11 +11,11 @@
     "beplypdf-style": "PDF style",
     "beplypdf-config-invalida": "The style configuration is not valid.",
     "beplypdf-diseno-no-soportado": "The selected design is not supported.",
-    "beplypdf-edit-format-style": "Beply design",
+    "beplypdf-edit-format-style": "Visual design",
     "beplypdf-format-not-found": "The print format was not found.",
-    "beplypdf-format-style-ready": "The print format Beply design is ready to edit.",
-    "beplypdf-format-scope-help": "This screen does not modify the main print format. It only opens or creates the Beply design associated with each format.",
-    "beplypdf-format-style-scope-help": "You are editing only this format's Beply design. The main print format is not modified:",
+    "beplypdf-format-style-ready": "The print format visual design is ready to edit.",
+    "beplypdf-format-scope-help": "This screen does not modify the main print format. It only opens or creates the visual design associated with each format.",
+    "beplypdf-format-style-scope-help": "You are editing only this format's visual design. The main print format is not modified:",
     "beplypdf-base-template": "Uses base template",
     "beplypdf-personalize-format": "Personalize design",
     "design": "Design",
@@ -250,6 +250,6 @@
     "beplypdf-layout-azure": "Modern with a blue accent, large title and highlighted total.",
     "beplypdf-layout-prisma": "Geometric two-colour header and boxed total.",
     "beplypdf-layout-studio_quote": "Minimalist quote with typographic brand and signature.",
-    "beplypdf-format-style-scope": "You are editing the Beply design of the «%name%» format. The print format itself does not change.",
+    "beplypdf-format-style-scope": "You are editing the visual design of the «%name%» format. The print format itself does not change.",
     "beplypdf-encryption-failed": "Não foi possível encriptar o PDF com a palavra-passe configurada; a exportação foi cancelada para não expor o documento sem proteção."
 }

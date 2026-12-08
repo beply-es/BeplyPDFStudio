@@ -11,11 +11,11 @@
     "beplypdf-style": "PDF style",
     "beplypdf-config-invalida": "The style configuration is not valid.",
     "beplypdf-diseno-no-soportado": "The selected design is not supported.",
-    "beplypdf-edit-format-style": "Beply design",
+    "beplypdf-edit-format-style": "Disseny visual",
     "beplypdf-format-not-found": "The print format was not found.",
-    "beplypdf-format-style-ready": "The print format Beply design is ready to edit.",
-    "beplypdf-format-scope-help": "This screen does not modify the main print format. It only opens or creates the Beply design associated with each format.",
-    "beplypdf-format-style-scope-help": "You are editing only this format's Beply design. The main print format is not modified:",
+    "beplypdf-format-style-ready": "Disseny visual del format llest per editar.",
+    "beplypdf-format-scope-help": "Aquesta pantalla no modifica el format d'impressió principal. Només obre o crea el disseny visual associat a cada format.",
+    "beplypdf-format-style-scope-help": "Estàs editant només el disseny visual d'aquest format. No es modifica el format d'impressió principal:",
     "beplypdf-base-template": "Uses base template",
     "beplypdf-personalize-format": "Personalize design",
     "design": "Design",
@@ -250,6 +250,6 @@
     "beplypdf-layout-azure": "Modern amb accent blau, títol gran i total destacat.",
     "beplypdf-layout-prisma": "Capçalera bicolor geomètrica i total en caixa.",
     "beplypdf-layout-studio_quote": "Pressupost minimalista amb marca tipogràfica i signatura.",
-    "beplypdf-format-style-scope": "Estàs editant el disseny Beply del format «%name%». El format d'impressió no canvia.",
+    "beplypdf-format-style-scope": "Estàs editant el disseny visual del format «%name%». El format d'impressió no canvia.",
     "beplypdf-encryption-failed": "No s'ha pogut xifrar el PDF amb la contrasenya configurada; l'exportació s'ha cancel·lat per no exposar el document sense protecció."
 }
