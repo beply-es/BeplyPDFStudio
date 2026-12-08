@@ -23,6 +23,13 @@ interface DocumentStore
     public function update(array $document): bool;
 
     /**
+     * Actualiza únicamente `doc_type`, incrementa `revision` y actualiza `last_update`
+     * de forma atómica condicionada a `$expectedRevision` (CAS), sin sobrescribir
+     * `title`, `spec`, `version` ni `status`.
+     */
+    public function updateDocType(int $id, string $docType, int $expectedRevision): bool;
+
+    /**
      * Actualiza el documento y, si se indica `$archiveVersion`, archiva la
      * versión anterior de forma atómica (transaccional, con rollback en fallo).
      *

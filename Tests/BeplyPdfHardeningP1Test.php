@@ -249,4 +249,79 @@ final class BeplyPdfHardeningP1Test extends TestCase
         $this->assertSame(1, $store->find($docId)['revision']);
         $this->assertNull($store->findVersion($docId, 1), 'no version archive may be written on revision conflict');
     }
+
+    public function testBep3063SaveStyleUsesPartialCasAndPreservesConcurrentV2(): void
+    {
+        $inner = new \InMemoryDocumentStore();
+        $baseService = new DocumentService($inner);
+        [$v1, $v1Errors] = $baseService->save('ana', 1, [
+            'schema' => 'beply.document/v1',
+            'title' => 'Propuesta v1',
+            'blocks' => [['type' => 'paragraph', 'text' => 'Texto v1']],
+        ], 'document');
+        $this->assertSame([], $v1Errors);
+        $this->assertNotNull($v1);
+        $docId = (int) $v1['id'];
+
+        $interleaved = false;
+        $store = new class($inner, $baseService, $docId, $interleaved) implements \FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument\DocumentStore {
+            public function __construct(
+                private \InMemoryDocumentStore $inner,
+                private DocumentService $baseService,
+                private int $docId,
+                private bool &$interleaved
+            ) {
+            }
+
+            public function find(int $id): ?array { return $this->inner->find($id); }
+            public function listByNick(string $nick, ?string $kind = null, int $limit = 50): array { return $this->inner->listByNick($nick, $kind, $limit); }
+            public function insert(array $document): ?int { return $this->inner->insert($document); }
+            public function update(array $document): bool { throw new \RuntimeException('saveStyle must not call full-row update()'); }
+            public function updateDocType(int $id, string $docType, int $expectedRevision): bool { return $this->inner->updateDocType($id, $docType, $expectedRevision); }
+            public function updateWithVersion(array $document, ?array $archiveVersion = null, ?int $expectedRevision = null): bool { return $this->inner->updateWithVersion($document, $archiveVersion, $expectedRevision); }
+            public function delete(int $id): bool { return $this->inner->delete($id); }
+            public function insertVersion(int $documentId, int $version, string $title, array $spec): bool { return $this->inner->insertVersion($documentId, $version, $title, $spec); }
+            public function findVersion(int $documentId, int $version): ?array { return $this->inner->findVersion($documentId, $version); }
+            public function findStyle(?string $nick, ?int $idempresa, string $docType): ?array { return $this->inner->findStyle($nick, $idempresa, $docType); }
+            public function listStyles(string $nick, ?int $idempresa): array { return $this->inner->listStyles($nick, $idempresa); }
+            public function saveStyle(array $style): ?int
+            {
+                $id = $this->inner->saveStyle($style);
+                if (!$this->interleaved) {
+                    $this->interleaved = true;
+                    $this->baseService->save('ana', 1, [
+                        'schema' => 'beply.document/v1',
+                        'title' => 'Propuesta v2',
+                        'blocks' => [['type' => 'paragraph', 'text' => 'Texto v2']],
+                    ], 'document', $this->docId);
+                }
+                return $id;
+            }
+        };
+
+        $service = new DocumentService($store);
+        [$style, $doc, $errors] = $service->saveStyle('ana', 1, false, 'propuesta', 'Propuesta', ['color_primary' => '#224466'], $docId);
+        $this->assertTrue($interleaved);
+        $this->assertNull($style);
+        $this->assertNull($doc);
+        $this->assertSame('revision-conflict', $errors[0]['code'] ?? null);
+
+        $stored = $inner->find($docId);
+        $this->assertSame(2, $stored['version']);
+        $this->assertSame(2, $stored['revision']);
+        $this->assertSame('Propuesta v2', $stored['title']);
+        $this->assertSame('Texto v2', $stored['spec']['blocks'][0]['text'] ?? null);
+        $this->assertNull($stored['doc_type']);
+
+        // Retry after reading fresh v2 succeeds and preserves v2 content while setting doc_type
+        [$retryStyle, $retryDoc, $retryErrors] = $baseService->saveStyle('ana', 1, false, 'propuesta', 'Propuesta', ['color_primary' => '#224466'], $docId);
+        $this->assertSame([], $retryErrors);
+        $this->assertNotNull($retryStyle);
+        $this->assertNotNull($retryDoc);
+        $this->assertSame('propuesta', $retryDoc['doc_type']);
+        $this->assertSame(2, $retryDoc['version']);
+        $this->assertSame(3, $retryDoc['revision']);
+        $this->assertSame('Propuesta v2', $retryDoc['title']);
+        $this->assertSame('Texto v2', $retryDoc['spec']['blocks'][0]['text'] ?? null);
+    }
 }
