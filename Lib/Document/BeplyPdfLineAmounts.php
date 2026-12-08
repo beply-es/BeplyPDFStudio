@@ -40,13 +40,13 @@ class BeplyPdfLineAmounts
      * (7,43 € al 21 % → 8,9903 → «8,99 €»). El descuento de línea no se aplica: igual que
      * `pvpunitario`, es el precio ANTES del descuento; el neto con descuento es `pvptotal`.
      */
-    public static function unitPriceWithTaxes($line): float
+    public static function unitPriceWithTaxes($line, ?string $taxMethod = null): float
     {
         $unit = self::number($line, 'pvpunitario');
         if (self::fixedPerUnit($line)) {
             return $unit + self::number($line, 'iva') + self::number($line, 'recargo');
         }
-        if (self::isPriceAdjusted($line)) {
+        if (self::isPriceAdjusted($line, $taxMethod)) {
             $unitWithVat = self::roundAmount($unit * (100.0 + self::number($line, 'iva')) / 100.0);
             $recargo = self::number($line, 'recargo');
             if ($recargo > 0.0) {
@@ -57,7 +57,7 @@ class BeplyPdfLineAmounts
         return $unit * self::taxFactor($line);
     }
 
-    public static function totalWithTaxes($line): float
+    public static function totalWithTaxes($line, ?string $taxMethod = null): float
     {
         if (!is_object($line)) {
             return 0.0;
@@ -67,7 +67,7 @@ class BeplyPdfLineAmounts
                 + self::number($line, 'cantidad') * (self::number($line, 'iva') + self::number($line, 'recargo'));
         }
         if (
-            self::isPriceAdjusted($line)
+            self::isPriceAdjusted($line, $taxMethod)
             && self::hasNumericField($line, 'cantidad')
             && self::hasNumericField($line, 'pvpunitario')
         ) {
@@ -100,7 +100,7 @@ class BeplyPdfLineAmounts
     }
 
     /** Modo «Ajustado a precio con impuestos» de Core 2026.8+ (Calculator::accumulate). */
-    private static function isPriceAdjusted($line): bool
+    private static function isPriceAdjusted($line, ?string $taxMethod = null): bool
     {
         if (!is_object($line) || !empty($line->suplido)) {
             return false;
@@ -108,7 +108,10 @@ class BeplyPdfLineAmounts
         if (self::number($line, 'iva') <= 0.0 || BeplyPdfTaxSubtotals::isFixedLine($line)) {
             return false;
         }
-        return self::taxCalculationMethod() === self::TAX_METHOD_PRICE_ADJUSTED;
+        $effectiveMethod = ($taxMethod !== null && $taxMethod !== '')
+            ? $taxMethod
+            : self::taxCalculationMethod();
+        return $effectiveMethod === self::TAX_METHOD_PRICE_ADJUSTED;
     }
 
     private static function taxCalculationMethod(): string

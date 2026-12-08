@@ -623,9 +623,9 @@ class LinesTableRenderer
             case 'referencia':
                 return $this->prop($line, 'referencia');
             case 'pvpunitarioiva':
-                return $this->formatPlain('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line), $model);
+                return $this->formatPlain('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line, $this->taxMethodFor($model)), $model);
             case 'totaliva':
-                return $this->formatPlain('money', BeplyPdfLineAmounts::totalWithTaxes($line), $model);
+                return $this->formatPlain('money', BeplyPdfLineAmounts::totalWithTaxes($line, $this->taxMethodFor($model)), $model);
             default:
                 return $this->formatPlain($type, $this->numProp($line, $key), $model);
         }
@@ -935,11 +935,11 @@ class LinesTableRenderer
                 return BeplyPdfDraw::esc(BeplyPdfRichTextLite::toFallbackText((string) (Tools::fixHtml($desc) ?? $desc)));
 
             case 'pvpunitarioiva':
-                // Precio unitario con impuestos siguiendo el método de cálculo activo del Core. Sólo presentación.
-                return $this->format('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line), $model);
+                // Precio unitario con impuestos siguiendo el método de cálculo reconciliado del documento. Sólo presentación.
+                return $this->format('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line, $this->taxMethodFor($model)), $model);
 
             case 'totaliva':
-                return $this->format('money', BeplyPdfLineAmounts::totalWithTaxes($line), $model);
+                return $this->format('money', BeplyPdfLineAmounts::totalWithTaxes($line, $this->taxMethodFor($model)), $model);
 
             case 'cantidad':
             case 'pvpunitario':
@@ -1039,6 +1039,21 @@ class LinesTableRenderer
     private function defaultAlign(string $key): string
     {
         return in_array($key, ['descripcion', 'referencia'], true) ? 'left' : 'right';
+    }
+
+    /** @var array<int, string> */
+    private array $taxMethodCache = [];
+
+    private function taxMethodFor($model): string
+    {
+        if (!is_object($model)) {
+            return BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model);
+        }
+        $oid = spl_object_id($model);
+        if (!array_key_exists($oid, $this->taxMethodCache)) {
+            $this->taxMethodCache[$oid] = BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model);
+        }
+        return $this->taxMethodCache[$oid];
     }
 
     /** Tipo por defecto razonable cuando no está configurado. */

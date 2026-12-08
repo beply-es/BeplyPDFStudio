@@ -10,7 +10,10 @@
 namespace FacturaScripts\Test\Plugins\BeplyPDFStudio;
 
 use FacturaScripts\Core\Tools;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfConfig;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfLineAmounts;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfTaxSubtotals;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Html\BeplyHtmlRenderService;
 use PHPUnit\Framework\TestCase;
 
 final class BeplyPdfLineAmountsTest extends TestCase
@@ -218,6 +221,62 @@ final class BeplyPdfLineAmountsTest extends TestCase
         } finally {
             Tools::settingsSet('default', 'taxcalculationmethod', $previousMethod);
             Tools::settingsSet('default', 'decimals', $previousDecimals);
+        }
+    }
+
+    public function testBep3115ClassicInvoiceReprintedUnderPriceAdjustedAlignsLineTotalIvaWithHeader(): void
+    {
+        $line = (object) [
+            'cantidad' => 3.0,
+            'pvpunitario' => 0.03,
+            'dtopor' => 0.0,
+            'dtopor2' => 0.0,
+            'pvptotal' => 0.09,
+            'codimpuesto' => 'IVA21',
+            'iva' => 21.0,
+            'recargo' => 0.0,
+            'irpf' => 0.0,
+            'suplido' => false,
+            'descripcion' => 'Tornillo M3',
+            'referencia' => 'TOR-M3',
+        ];
+        $model = (object) [
+            'neto' => 0.09,
+            'totaliva' => 0.02,
+            'totalrecargo' => 0.0,
+            'totalirpf' => 0.0,
+            'totalsuplidos' => 0.0,
+            'total' => 0.11,
+            'dtopor1' => 0.0,
+            'dtopor2' => 0.0,
+            'coddivisa' => 'EUR',
+        ];
+
+        $previousMethod = Tools::settings('default', 'taxcalculationmethod', BeplyPdfLineAmounts::TAX_METHOD_CLASSIC);
+        try {
+            Tools::settingsSet('default', 'taxcalculationmethod', BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED);
+
+            $this->assertEqualsWithDelta(0.12, BeplyPdfLineAmounts::totalWithTaxes($line), 0.00001);
+
+            $resolvedMethod = BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model, [$line]);
+            $this->assertSame(BeplyPdfLineAmounts::TAX_METHOD_CLASSIC, $resolvedMethod);
+            $this->assertEqualsWithDelta(0.1089, BeplyPdfLineAmounts::totalWithTaxes($line, $resolvedMethod), 0.00001);
+            $this->assertEqualsWithDelta(0.11, Tools::round(BeplyPdfLineAmounts::totalWithTaxes($line, $resolvedMethod)), 0.00001);
+
+            if (method_exists(Tools::class, 'money')) {
+                $service = new BeplyHtmlRenderService();
+                $cfg = new BeplyPdfConfig();
+                $cols = [
+                    ['key' => 'totaliva', 'label' => 'Total', 'align' => 'right', 'width' => 100.0],
+                ];
+                $ref = new \ReflectionMethod(BeplyHtmlRenderService::class, 'linesData');
+                $ref->setAccessible(true);
+                $rendered = $ref->invoke($service, $cfg, $model, 'EUR', null, $cols, [$line], null);
+
+                $this->assertSame(Tools::money(0.1089, 'EUR'), $rendered[0][0]['value']);
+            }
+        } finally {
+            Tools::settingsSet('default', 'taxcalculationmethod', $previousMethod);
         }
     }
 }

@@ -741,8 +741,10 @@ class BeplyHtmlRenderService
             $customer = $this->customerData($cfg, $model);
             $rawLines = $this->documentLines($model);
             $columns = $this->columnsMeta($cfg, $docContext, $rawLines, $coddivisa);
-            $lines = $this->linesData($cfg, $model, $coddivisa, $docContext, $columns, $rawLines);
-            $taxes = $this->taxData($cfg, $model, $coddivisa);
+            $resolvedTaxMethod = null;
+            $subtotals = $cfg->showWithoutVat ? null : BeplyPdfTaxSubtotals::forDocument($model, $resolvedTaxMethod);
+            $lines = $this->linesData($cfg, $model, $coddivisa, $docContext, $columns, $rawLines, $resolvedTaxMethod);
+            $taxes = $this->taxData($cfg, $model, $coddivisa, $subtotals);
             $totals = $this->totalsData($cfg, $model, $coddivisa, $rawLines);
             $rectification = BeplyPdfRectificationData::resolve($model);
             $observations = $rectification['reason'] !== ''
@@ -1690,10 +1692,20 @@ class BeplyHtmlRenderService
         }
     }
 
-    private function linesData(BeplyPdfConfig $cfg, $model, string $coddivisa, ?BeplyPdfDocumentContext $context = null, ?array $cols = null, ?array $lines = null): array
+    private function linesData(BeplyPdfConfig $cfg, $model, string $coddivisa, ?BeplyPdfDocumentContext $context = null, ?array $cols = null, ?array $lines = null, ?string $taxMethod = null): array
     {
         $lines = $lines ?? $this->documentLines($model);
         $cols = $cols ?? $this->columnsMeta($cfg, $context, $lines, $coddivisa);
+        $needsTaxMethod = false;
+        foreach ($cols as $c) {
+            if (empty($c['external']) && in_array($c['key'] ?? '', ['pvpunitarioiva', 'totaliva'], true)) {
+                $needsTaxMethod = true;
+                break;
+            }
+        }
+        if ($needsTaxMethod) {
+            $taxMethod = BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model, $lines, $taxMethod);
+        }
         $types = $this->lineColumnTypes($cfg);
         $out = [];
         $n = 0;
@@ -1705,7 +1717,7 @@ class BeplyHtmlRenderService
                 if (!empty($c['external']) && isset($c['column']) && $c['column'] instanceof BeplyPdfLineColumn && $context !== null) {
                     $value = $c['column']->render($line, $n, $context);
                 } else {
-                    $value = $this->cell($c['key'], $types[$c['key']] ?? 'text', $line, $n, $coddivisa);
+                    $value = $this->cell($c['key'], $types[$c['key']] ?? 'text', $line, $n, $coddivisa, $taxMethod);
                 }
                 $isRichDescription = empty($c['external'])
                     && ($c['key'] ?? '') === 'descripcion'
@@ -1780,7 +1792,7 @@ class BeplyHtmlRenderService
         return $result;
     }
 
-    private function cell(string $key, string $type, $line, int $n, string $coddivisa): string
+    private function cell(string $key, string $type, $line, int $n, string $coddivisa, ?string $taxMethod = null): string
     {
         if ($type === 'percentage' && in_array($key, ['iva', 'recargo', 'irpf'], true)) {
             return BeplyPdfTaxSubtotals::lineRateText($line, $key);
@@ -1797,10 +1809,10 @@ class BeplyHtmlRenderService
         }
         if ($key === 'pvpunitarioiva') {
             // Precio unitario con IVA (y recargo): sólo presentación; base y total siguen en la cabecera.
-            return Tools::money(BeplyPdfLineAmounts::unitPriceWithTaxes($line), $coddivisa);
+            return Tools::money(BeplyPdfLineAmounts::unitPriceWithTaxes($line, $taxMethod), $coddivisa);
         }
         if ($key === 'totaliva') {
-            return Tools::money(BeplyPdfLineAmounts::totalWithTaxes($line), $coddivisa);
+            return Tools::money(BeplyPdfLineAmounts::totalWithTaxes($line, $taxMethod), $coddivisa);
         }
         $v = isset($line->{$key}) && is_numeric($line->{$key}) ? (float) $line->{$key} : 0.0;
         switch ($type) {
@@ -1815,12 +1827,12 @@ class BeplyHtmlRenderService
         }
     }
 
-    private function taxData(BeplyPdfConfig $cfg, $model, string $coddivisa): array
+    private function taxData(BeplyPdfConfig $cfg, $model, string $coddivisa, ?array $subtotals = null): array
     {
         if ($cfg->showWithoutVat) {
             return [];
         }
-        $subtotals = BeplyPdfTaxSubtotals::forDocument($model);
+        $subtotals = $subtotals ?? BeplyPdfTaxSubtotals::forDocument($model);
         if ($subtotals !== null) {
             return $this->canonicalTaxData($model, $subtotals, $coddivisa);
         }
