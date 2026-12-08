@@ -14,7 +14,7 @@ use FacturaScripts\Core\Tools;
 /** Read the same tax groups used by Core totals and accounting, including mods. */
 class BeplyPdfTaxSubtotals
 {
-    public static function forDocument($model): ?array
+    public static function forDocument($model, ?string &$resolvedTaxMethod = null): ?array
     {
         // Samples and generic payloads are not native business documents.
         if (!$model instanceof BusinessDocument) {
@@ -33,7 +33,55 @@ class BeplyPdfTaxSubtotals
             );
         }
 
-        return self::resolveConsistentSubtotals($model, $lines, $subtotals);
+        return self::resolveConsistentSubtotals($model, $lines, $subtotals, null, $resolvedTaxMethod);
+    }
+
+    /**
+     * Resolve the effective tax calculation mode (`classic` vs `price-adjusted`) that reconciles
+     * with the document's persisted header totals, so line columns and tax breakdown stay aligned
+     * on historical reprints.
+     *
+     * @param mixed $model
+     * @param array<int, object>|null $lines
+     * @param string|null $preResolvedMethod
+     */
+    public static function resolveTaxCalculationMethod($model, ?array $lines = null, ?string $preResolvedMethod = null): string
+    {
+        if ($preResolvedMethod !== null && $preResolvedMethod !== '') {
+            return $preResolvedMethod;
+        }
+
+        $currentMode = self::currentTaxCalculationMethod();
+        if (!is_object($model)) {
+            return $currentMode;
+        }
+
+        if ($model instanceof BusinessDocument) {
+            $resolved = null;
+            self::forDocument($model, $resolved);
+            return ($resolved !== null && $resolved !== '') ? $resolved : $currentMode;
+        }
+
+        $docLines = $lines;
+        if ($docLines === null) {
+            $docLines = method_exists($model, 'getLines') ? (array) $model->getLines() : [];
+        }
+        if ($docLines === [] || (!isset($model->totaliva) && !isset($model->total))) {
+            return $currentMode;
+        }
+
+        if (self::matchesPersistedHeader($model, self::computeSubtotalsForMode($model, $docLines, $currentMode))) {
+            return $currentMode;
+        }
+
+        $alternateMode = $currentMode === BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED
+            ? BeplyPdfLineAmounts::TAX_METHOD_CLASSIC
+            : BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED;
+        if (self::matchesPersistedHeader($model, self::computeSubtotalsForMode($model, $docLines, $alternateMode))) {
+            return $alternateMode;
+        }
+
+        return $currentMode;
     }
 
     /**
@@ -48,43 +96,58 @@ class BeplyPdfTaxSubtotals
      * @param array<int, object> $lines
      * @param array<string, mixed> $subtotals
      * @param null|callable(object, array, string): ?array $alternateCalculator
+     * @param string|null $resolvedTaxMethod Output parameter receiving the matched calculation mode
      * @return array<string, mixed>
      */
     public static function resolveConsistentSubtotals(
         object $model,
         array $lines,
         array $subtotals,
-        ?callable $alternateCalculator = null
+        ?callable $alternateCalculator = null,
+        ?string &$resolvedTaxMethod = null
     ): array {
+        $currentMode = self::currentTaxCalculationMethod();
         if (self::matchesPersistedHeader($model, $subtotals)) {
+            $resolvedTaxMethod = $currentMode;
             return $subtotals;
         }
 
-        $currentMode = self::currentTaxCalculationMethod();
         $alternateMode = $currentMode === BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED
             ? BeplyPdfLineAmounts::TAX_METHOD_CLASSIC
             : BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED;
 
         $candidates = [];
         if ($alternateCalculator !== null) {
-            $candidates[] = static fn(): ?array => $alternateCalculator($model, $lines, $alternateMode);
+            $candidates[] = [
+                'mode' => $alternateMode,
+                'resolver' => static fn(): ?array => $alternateCalculator($model, $lines, $alternateMode),
+            ];
         } elseif ($model instanceof BusinessDocument && method_exists(Tools::class, 'settingsSet')) {
-            $candidates[] = static function () use ($model, $lines, $currentMode, $alternateMode): ?array {
-                Tools::settingsSet('default', 'taxcalculationmethod', $alternateMode);
-                try {
-                    return Calculator::getSubtotals($model, $lines);
-                } finally {
-                    Tools::settingsSet('default', 'taxcalculationmethod', $currentMode);
-                }
-            };
+            $candidates[] = [
+                'mode' => $alternateMode,
+                'resolver' => static function () use ($model, $lines, $currentMode, $alternateMode): ?array {
+                    Tools::settingsSet('default', 'taxcalculationmethod', $alternateMode);
+                    try {
+                        return Calculator::getSubtotals($model, $lines);
+                    } finally {
+                        Tools::settingsSet('default', 'taxcalculationmethod', $currentMode);
+                    }
+                },
+            ];
         }
 
-        $candidates[] = static fn(): array => self::computeSubtotalsForMode($model, $lines, $alternateMode);
-        $candidates[] = static fn(): array => self::computeSubtotalsForMode($model, $lines, $currentMode);
+        $candidates[] = [
+            'mode' => $alternateMode,
+            'resolver' => static fn(): array => self::computeSubtotalsForMode($model, $lines, $alternateMode),
+        ];
+        $candidates[] = [
+            'mode' => $currentMode,
+            'resolver' => static fn(): array => self::computeSubtotalsForMode($model, $lines, $currentMode),
+        ];
 
-        foreach ($candidates as $resolver) {
+        foreach ($candidates as $entry) {
             try {
-                $candidate = $resolver();
+                $candidate = ($entry['resolver'])();
             } catch (\Throwable $error) {
                 throw new BeplyPdfInconsistentDocumentException(
                     self::unavailableMessage(),
@@ -93,6 +156,7 @@ class BeplyPdfTaxSubtotals
                 );
             }
             if (is_array($candidate) && self::matchesPersistedHeader($model, $candidate)) {
+                $resolvedTaxMethod = $entry['mode'];
                 return $candidate;
             }
         }
