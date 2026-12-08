@@ -283,9 +283,15 @@ class DocumentService
         $style = $this->store->findStyle($scopeNick, $scopeCompany, $type);
 
         if ($document !== null) {
-            $document['doc_type'] = $type;
-            $document['revision'] = (int) $document['revision'] + 1;
-            $document = $this->store->update($document) ? $this->store->find((int) $document['id']) : null;
+            $expectedRevision = (int) $document['revision'];
+            if (false === $this->store->updateDocType((int) $document['id'], $type, $expectedRevision)) {
+                $current = $this->find($nick, (int) $document['id']);
+                if ($current !== null && (int) $current['revision'] !== $expectedRevision) {
+                    return [null, null, [['path' => 'document_id', 'code' => 'revision-conflict', 'message' => 'Se guardó el estilo, pero el documento cambió mientras se aplicaba. Vuelve a leerlo e inténtalo de nuevo.']]];
+                }
+                return [null, null, [['path' => '', 'code' => 'save-failed', 'message' => 'Se guardó el estilo pero no se pudo aplicar al documento.']]];
+            }
+            $document = $this->store->find((int) $document['id']);
             if ($document === null) {
                 return [null, null, [['path' => '', 'code' => 'save-failed', 'message' => 'Se guardó el estilo pero no se pudo aplicar al documento.']]];
             }

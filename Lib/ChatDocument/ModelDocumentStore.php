@@ -56,6 +56,60 @@ class ModelDocumentStore implements DocumentStore
         return $model->save();
     }
 
+    public function updateDocType(int $id, string $docType, int $expectedRevision): bool
+    {
+        if ($id < 1 || $expectedRevision < 1) {
+            return false;
+        }
+
+        $db = new DataBase();
+        $startedTx = false === $db->inTransaction();
+        if ($startedTx && false === $db->beginTransaction()) {
+            return false;
+        }
+
+        $committed = false;
+        try {
+            $table = BeplyPdfChatDocument::tableName();
+            $dbType = method_exists($db, 'type') ? strtolower((string) $db->type()) : '';
+            $lockClause = in_array($dbType, ['postgresql', 'mysql'], true) ? ' FOR UPDATE' : '';
+            $rows = $db->select(
+                'SELECT id, revision FROM ' . $table . ' WHERE id = ' . $id . $lockClause
+            );
+            if (empty($rows) || (int) ($rows[0]['revision'] ?? 0) !== $expectedRevision) {
+                return false;
+            }
+
+            $now = Tools::dateTime();
+            $sql = 'UPDATE ' . $table
+                . ' SET doc_type = ' . $db->var2str($docType)
+                . ', revision = revision + 1'
+                . ', last_update = ' . $db->var2str($now)
+                . ' WHERE id = ' . $id
+                . ' AND revision = ' . $expectedRevision;
+
+            if (false === $db->exec($sql)) {
+                return false;
+            }
+
+            $verify = $db->select(
+                'SELECT revision FROM ' . $table . ' WHERE id = ' . $id
+            );
+            if (empty($verify) || (int) ($verify[0]['revision'] ?? 0) !== $expectedRevision + 1) {
+                return false;
+            }
+
+            $committed = $startedTx ? $db->commit() : true;
+            return $committed;
+        } catch (\Throwable $e) {
+            return false;
+        } finally {
+            if ($startedTx && false === $committed && $db->inTransaction()) {
+                $db->rollback();
+            }
+        }
+    }
+
     public function updateWithVersion(array $document, ?array $archiveVersion = null, ?int $expectedRevision = null): bool
     {
         $id = (int) ($document['id'] ?? 0);

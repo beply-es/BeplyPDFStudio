@@ -52,6 +52,25 @@ final class InMemoryDocumentStore implements DocumentStore
         return true;
     }
 
+    public function updateDocType(int $id, string $docType, int $expectedRevision): bool
+    {
+        if ($this->failNextUpdate) {
+            $this->failNextUpdate = false;
+            return false;
+        }
+        if (false === isset($this->rows[$id])) {
+            return false;
+        }
+        if ((int) $this->rows[$id]['revision'] !== $expectedRevision) {
+            return false;
+        }
+        $this->rows[$id]['doc_type'] = $docType;
+        $this->rows[$id]['revision'] = $expectedRevision + 1;
+        $this->rows[$id]['last_update'] = $this->tick();
+
+        return true;
+    }
+
     public function updateWithVersion(array $document, ?array $archiveVersion = null, ?int $expectedRevision = null): bool
     {
         $id = (int) ($document['id'] ?? 0);
