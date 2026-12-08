@@ -110,13 +110,14 @@ class LinesTableRenderer
             ? $this->mix($cfg->colorText, '#FFFFFF', 0.13)
             : $cfg->colorText;
         $textRgb = BeplyPdfDraw::rgb($bodyTextColor, [0.13, 0.13, 0.13]);
+        $taxMethod = $this->resolveColumnsTaxMethod($columns, $model, $lines);
         $tableData = [];
         $numlinea = 0;
         foreach ($lines as $line) {
             $numlinea++;
             $row = [];
             foreach ($columns as $key) {
-                $row[$key] = $this->cellValue($key, $typeByKey[$key], $line, $numlinea, $model);
+                $row[$key] = $this->cellValue($key, $typeByKey[$key], $line, $numlinea, $model, $taxMethod);
                 $row[$key . 'Color'] = $textRgb;
             }
             $tableData[] = $row;
@@ -187,10 +188,11 @@ class LinesTableRenderer
             $type[$k] = $cfg->lineColumnsType[$i] ?? $this->defaultType($k);
             $weight[$k] = max(0, (int) ($cfg->lineColumnsWidth[$i] ?? 0));
         }
+        $taxMethod = $this->resolveColumnsTaxMethod($columns, $model, $lines);
         $weight = array_intersect_key($weight, array_flip($columns));
         $sumW = array_sum($weight);
         if ($sumW <= 0) {
-            $weight = $this->summaryAutoWeights($columns, $type, $lines, $model);
+            $weight = $this->summaryAutoWeights($columns, $type, $lines, $model, $taxMethod);
             $sumW = array_sum($weight);
         }
         $headers = [];
@@ -205,7 +207,7 @@ class LinesTableRenderer
             ++$lineNumber;
             $row = [];
             foreach ($columns as $k) {
-                $row[$k] = $this->summaryCell($k, $type[$k], $line, $lineNumber, $model);
+                $row[$k] = $this->summaryCell($k, $type[$k], $line, $lineNumber, $model, $taxMethod);
             }
             $tableData[] = $row;
         }
@@ -281,7 +283,7 @@ class LinesTableRenderer
         return false;
     }
 
-    private function summaryAutoWeights(array $columns, array $type, array $lines, $model): array
+    private function summaryAutoWeights(array $columns, array $type, array $lines, $model, ?string $taxMethod = null): array
     {
         $weights = [];
         foreach ($columns as $key) {
@@ -295,7 +297,7 @@ class LinesTableRenderer
                 if ($num > 50) {
                     break;
                 }
-                $metric = $this->displayMetric($this->summaryCell($key, $type[$key] ?? $this->defaultType($key), $line, $num, $model));
+                $metric = $this->displayMetric($this->summaryCell($key, $type[$key] ?? $this->defaultType($key), $line, $num, $model, $taxMethod));
                 $max = max($max, $metric);
                 $sum += $metric;
                 $count++;
@@ -609,7 +611,7 @@ class LinesTableRenderer
     }
 
     /** Valor de celda SIN escapar (lo escapa BeplyPdfDraw::text al pintar). */
-    private function summaryCell(string $key, string $type, $line, int $num, $model): string
+    private function summaryCell(string $key, string $type, $line, int $num, $model, ?string $taxMethod = null): string
     {
         if ($type === 'percentage' && in_array($key, ['iva', 'recargo', 'irpf'], true)) {
             return BeplyPdfTaxSubtotals::lineRateText($line, $key);
@@ -623,9 +625,9 @@ class LinesTableRenderer
             case 'referencia':
                 return $this->prop($line, 'referencia');
             case 'pvpunitarioiva':
-                return $this->formatPlain('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line, $this->taxMethodFor($model)), $model);
+                return $this->formatPlain('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line, $taxMethod), $model);
             case 'totaliva':
-                return $this->formatPlain('money', BeplyPdfLineAmounts::totalWithTaxes($line, $this->taxMethodFor($model)), $model);
+                return $this->formatPlain('money', BeplyPdfLineAmounts::totalWithTaxes($line, $taxMethod), $model);
             default:
                 return $this->formatPlain($type, $this->numProp($line, $key), $model);
         }
@@ -918,7 +920,7 @@ class LinesTableRenderer
      * Mapeo columna -> propiedad de línea según el core (insertBusinessDocBody):
      * cantidad, pvpunitario, dtopor, pvptotal, iva, recargo, irpf, descripcion, referencia.
      */
-    private function cellValue(string $key, string $type, $line, int $numlinea, $model): string
+    private function cellValue(string $key, string $type, $line, int $numlinea, $model, ?string $taxMethod = null): string
     {
         if ($type === 'percentage' && in_array($key, ['iva', 'recargo', 'irpf'], true)) {
             return BeplyPdfDraw::esc(BeplyPdfTaxSubtotals::lineRateText($line, $key));
@@ -936,10 +938,10 @@ class LinesTableRenderer
 
             case 'pvpunitarioiva':
                 // Precio unitario con impuestos siguiendo el método de cálculo reconciliado del documento. Sólo presentación.
-                return $this->format('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line, $this->taxMethodFor($model)), $model);
+                return $this->format('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line, $taxMethod), $model);
 
             case 'totaliva':
-                return $this->format('money', BeplyPdfLineAmounts::totalWithTaxes($line, $this->taxMethodFor($model)), $model);
+                return $this->format('money', BeplyPdfLineAmounts::totalWithTaxes($line, $taxMethod), $model);
 
             case 'cantidad':
             case 'pvpunitario':
@@ -1041,19 +1043,12 @@ class LinesTableRenderer
         return in_array($key, ['descripcion', 'referencia'], true) ? 'left' : 'right';
     }
 
-    /** @var array<int, string> */
-    private array $taxMethodCache = [];
-
-    private function taxMethodFor($model): string
+    private function resolveColumnsTaxMethod(array $columns, $model, array $lines): ?string
     {
-        if (!is_object($model)) {
-            return BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model);
+        if (!in_array('pvpunitarioiva', $columns, true) && !in_array('totaliva', $columns, true)) {
+            return null;
         }
-        $oid = spl_object_id($model);
-        if (!array_key_exists($oid, $this->taxMethodCache)) {
-            $this->taxMethodCache[$oid] = BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model);
-        }
-        return $this->taxMethodCache[$oid];
+        return BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model, $lines);
     }
 
     /** Tipo por defecto razonable cuando no está configurado. */
