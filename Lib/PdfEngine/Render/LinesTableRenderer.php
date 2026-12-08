@@ -110,14 +110,15 @@ class LinesTableRenderer
             ? $this->mix($cfg->colorText, '#FFFFFF', 0.13)
             : $cfg->colorText;
         $textRgb = BeplyPdfDraw::rgb($bodyTextColor, [0.13, 0.13, 0.13]);
-        $taxMethod = $this->resolveColumnsTaxMethod($columns, $model, $lines);
+        $fixedPerUnit = null;
+        $taxMethod = $this->resolveColumnsTaxMethod($columns, $model, $lines, $fixedPerUnit);
         $tableData = [];
         $numlinea = 0;
         foreach ($lines as $line) {
             $numlinea++;
             $row = [];
             foreach ($columns as $key) {
-                $row[$key] = $this->cellValue($key, $typeByKey[$key], $line, $numlinea, $model, $taxMethod);
+                $row[$key] = $this->cellValue($key, $typeByKey[$key], $line, $numlinea, $model, $taxMethod, $fixedPerUnit);
                 $row[$key . 'Color'] = $textRgb;
             }
             $tableData[] = $row;
@@ -188,11 +189,12 @@ class LinesTableRenderer
             $type[$k] = $cfg->lineColumnsType[$i] ?? $this->defaultType($k);
             $weight[$k] = max(0, (int) ($cfg->lineColumnsWidth[$i] ?? 0));
         }
-        $taxMethod = $this->resolveColumnsTaxMethod($columns, $model, $lines);
+        $fixedPerUnit = null;
+        $taxMethod = $this->resolveColumnsTaxMethod($columns, $model, $lines, $fixedPerUnit);
         $weight = array_intersect_key($weight, array_flip($columns));
         $sumW = array_sum($weight);
         if ($sumW <= 0) {
-            $weight = $this->summaryAutoWeights($columns, $type, $lines, $model, $taxMethod);
+            $weight = $this->summaryAutoWeights($columns, $type, $lines, $model, $taxMethod, $fixedPerUnit);
             $sumW = array_sum($weight);
         }
         $headers = [];
@@ -207,7 +209,7 @@ class LinesTableRenderer
             ++$lineNumber;
             $row = [];
             foreach ($columns as $k) {
-                $row[$k] = $this->summaryCell($k, $type[$k], $line, $lineNumber, $model, $taxMethod);
+                $row[$k] = $this->summaryCell($k, $type[$k], $line, $lineNumber, $model, $taxMethod, $fixedPerUnit);
             }
             $tableData[] = $row;
         }
@@ -283,7 +285,7 @@ class LinesTableRenderer
         return false;
     }
 
-    private function summaryAutoWeights(array $columns, array $type, array $lines, $model, ?string $taxMethod = null): array
+    private function summaryAutoWeights(array $columns, array $type, array $lines, $model, ?string $taxMethod = null, ?bool $fixedPerUnit = null): array
     {
         $weights = [];
         foreach ($columns as $key) {
@@ -297,7 +299,7 @@ class LinesTableRenderer
                 if ($num > 50) {
                     break;
                 }
-                $metric = $this->displayMetric($this->summaryCell($key, $type[$key] ?? $this->defaultType($key), $line, $num, $model, $taxMethod));
+                $metric = $this->displayMetric($this->summaryCell($key, $type[$key] ?? $this->defaultType($key), $line, $num, $model, $taxMethod, $fixedPerUnit));
                 $max = max($max, $metric);
                 $sum += $metric;
                 $count++;
@@ -611,10 +613,10 @@ class LinesTableRenderer
     }
 
     /** Valor de celda SIN escapar (lo escapa BeplyPdfDraw::text al pintar). */
-    private function summaryCell(string $key, string $type, $line, int $num, $model, ?string $taxMethod = null): string
+    private function summaryCell(string $key, string $type, $line, int $num, $model, ?string $taxMethod = null, ?bool $fixedPerUnit = null): string
     {
         if ($type === 'percentage' && in_array($key, ['iva', 'recargo', 'irpf'], true)) {
-            return BeplyPdfTaxSubtotals::lineRateText($line, $key);
+            return BeplyPdfTaxSubtotals::lineRateText($line, $key, $fixedPerUnit);
         }
         switch ($key) {
             case 'numlinea':
@@ -625,9 +627,9 @@ class LinesTableRenderer
             case 'referencia':
                 return $this->prop($line, 'referencia');
             case 'pvpunitarioiva':
-                return $this->formatPlain('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line, $taxMethod), $model);
+                return $this->formatPlain('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line, $taxMethod, $fixedPerUnit), $model);
             case 'totaliva':
-                return $this->formatPlain('money', BeplyPdfLineAmounts::totalWithTaxes($line, $taxMethod), $model);
+                return $this->formatPlain('money', BeplyPdfLineAmounts::totalWithTaxes($line, $taxMethod, $fixedPerUnit), $model);
             default:
                 return $this->formatPlain($type, $this->numProp($line, $key), $model);
         }
@@ -920,10 +922,10 @@ class LinesTableRenderer
      * Mapeo columna -> propiedad de línea según el core (insertBusinessDocBody):
      * cantidad, pvpunitario, dtopor, pvptotal, iva, recargo, irpf, descripcion, referencia.
      */
-    private function cellValue(string $key, string $type, $line, int $numlinea, $model, ?string $taxMethod = null): string
+    private function cellValue(string $key, string $type, $line, int $numlinea, $model, ?string $taxMethod = null, ?bool $fixedPerUnit = null): string
     {
         if ($type === 'percentage' && in_array($key, ['iva', 'recargo', 'irpf'], true)) {
-            return BeplyPdfDraw::esc(BeplyPdfTaxSubtotals::lineRateText($line, $key));
+            return BeplyPdfDraw::esc(BeplyPdfTaxSubtotals::lineRateText($line, $key, $fixedPerUnit));
         }
         switch ($key) {
             case 'numlinea':
@@ -938,10 +940,10 @@ class LinesTableRenderer
 
             case 'pvpunitarioiva':
                 // Precio unitario con impuestos siguiendo el método de cálculo reconciliado del documento. Sólo presentación.
-                return $this->format('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line, $taxMethod), $model);
+                return $this->format('money', BeplyPdfLineAmounts::unitPriceWithTaxes($line, $taxMethod, $fixedPerUnit), $model);
 
             case 'totaliva':
-                return $this->format('money', BeplyPdfLineAmounts::totalWithTaxes($line, $taxMethod), $model);
+                return $this->format('money', BeplyPdfLineAmounts::totalWithTaxes($line, $taxMethod, $fixedPerUnit), $model);
 
             case 'cantidad':
             case 'pvpunitario':
@@ -1043,12 +1045,12 @@ class LinesTableRenderer
         return in_array($key, ['descripcion', 'referencia'], true) ? 'left' : 'right';
     }
 
-    private function resolveColumnsTaxMethod(array $columns, $model, array $lines): ?string
+    private function resolveColumnsTaxMethod(array $columns, $model, array $lines, ?bool &$fixedPerUnit = null): ?string
     {
         if (!in_array('pvpunitarioiva', $columns, true) && !in_array('totaliva', $columns, true)) {
             return null;
         }
-        return BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model, $lines);
+        return BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model, $lines, null, $fixedPerUnit);
     }
 
     /** Tipo por defecto razonable cuando no está configurado. */

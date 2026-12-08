@@ -40,10 +40,10 @@ class BeplyPdfLineAmounts
      * (7,43 € al 21 % → 8,9903 → «8,99 €»). El descuento de línea no se aplica: igual que
      * `pvpunitario`, es el precio ANTES del descuento; el neto con descuento es `pvptotal`.
      */
-    public static function unitPriceWithTaxes($line, ?string $taxMethod = null): float
+    public static function unitPriceWithTaxes($line, ?string $taxMethod = null, ?bool $fixedPerUnit = null): float
     {
         $unit = self::number($line, 'pvpunitario');
-        if (self::fixedPerUnit($line)) {
+        if (self::fixedPerUnit($line, $fixedPerUnit)) {
             return $unit + self::number($line, 'iva') + self::number($line, 'recargo');
         }
         if (self::isPriceAdjusted($line, $taxMethod)) {
@@ -57,12 +57,12 @@ class BeplyPdfLineAmounts
         return $unit * self::taxFactor($line);
     }
 
-    public static function totalWithTaxes($line, ?string $taxMethod = null): float
+    public static function totalWithTaxes($line, ?string $taxMethod = null, ?bool $fixedPerUnit = null): float
     {
         if (!is_object($line)) {
             return 0.0;
         }
-        if (self::fixedPerUnit($line)) {
+        if (self::fixedPerUnit($line, $fixedPerUnit)) {
             return self::number($line, 'pvptotal')
                 + self::number($line, 'cantidad') * (self::number($line, 'iva') + self::number($line, 'recargo'));
         }
@@ -93,10 +93,10 @@ class BeplyPdfLineAmounts
     }
 
     /** Impuesto de valor fijo en un core que lo aplica como importe por unidad (2026.72+). */
-    private static function fixedPerUnit($line): bool
+    private static function fixedPerUnit($line, ?bool $fixedPerUnit = null): bool
     {
         return empty($line->suplido) && BeplyPdfTaxSubtotals::isFixedLine($line)
-            && BeplyPdfTaxSubtotals::fixedTaxIsPerUnit();
+            && ($fixedPerUnit ?? BeplyPdfTaxSubtotals::fixedTaxIsPerUnit());
     }
 
     /** Modo «Ajustado a precio con impuestos» de Core 2026.8+ (Calculator::accumulate). */

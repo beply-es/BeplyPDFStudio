@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FacturaScripts\Test\Plugins\BeplyPDFStudio;
 
+use FacturaScripts\Core\Model\Impuesto;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfConfig;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfInconsistentDocumentException;
@@ -293,5 +294,141 @@ final class BeplyPdfTaxSubtotalsConsistencyTest extends TestCase
         } finally {
             Tools::settingsSet('default', 'taxcalculationmethod', $previousMethod);
         }
+    }
+
+    public function testBep3373HistoricalCore2025FixedTaxInvoiceReconcilesUnderCore2026AndPropagatesToLines(): void
+    {
+        // Factura histórica emitida bajo Core 2025: 2 uds x 10 €, impuesto fijo 0,50 -> base 20 €, cuota 10 €, total 30 €
+        $line = self::line(2, 10.0, 0.50);
+        $line->codimpuesto = 'FIJO050';
+        $line->tax_type = Impuesto::TYPE_FIXED_VALUE;
+        $line->descripcion = 'Artículo tasa fija';
+        $line->referencia = 'FIJO-1';
+        $lines = [$line];
+        $model = self::doc(20.0, 10.0, 30.0);
+        $model->coddivisa = 'EUR';
+
+        // Core 2026 calcula por unidad (2 * 0.50 = 1.00 €, total 21.00 €), que diverge de la cabecera persistida (30.00 €).
+        $core2026Subtotals = [
+            'iva' => [
+                '0.5|0' => [
+                    'codimpuesto' => 'FIJO050',
+                    'iva' => 0.50,
+                    'recargo' => 0.0,
+                    'neto' => 20.0,
+                    'netosindto' => 20.0,
+                    'totaliva' => 1.0,
+                    'totalrecargo' => 0.0,
+                ],
+            ],
+            'neto' => 20.0,
+            'totaliva' => 1.0,
+            'totalrecargo' => 0.0,
+            'totalirpf' => 0.0,
+            'totalsuplidos' => 0.0,
+            'total' => 21.0,
+        ];
+
+        $resolvedMethod = null;
+        $resolvedFixedPerUnit = null;
+        $resolved = BeplyPdfTaxSubtotals::resolveConsistentSubtotals(
+            $model,
+            $lines,
+            $core2026Subtotals,
+            null,
+            $resolvedMethod,
+            $resolvedFixedPerUnit,
+            true // simula Core >= 2026 en ejecución
+        );
+
+        $this->assertFalse($resolvedFixedPerUnit, 'Historical Core 2025 invoice must resolve per-base fixed tax semantics');
+        $this->assertSame(20.0, $resolved['neto']);
+        $this->assertSame(10.0, $resolved['totaliva']);
+        $this->assertSame(30.0, $resolved['total']);
+        $this->assertSame(10.0, $resolved['iva']['0.5|0']['totaliva']);
+
+        // Columnas de línea propagan la semántica resuelta (por base: 10 * 1.5 = 15 € unit, 20 * 1.5 = 30 € total).
+        $this->assertEqualsWithDelta(15.0, BeplyPdfLineAmounts::unitPriceWithTaxes($line, $resolvedMethod, $resolvedFixedPerUnit), 0.00001);
+        $this->assertEqualsWithDelta(30.0, BeplyPdfLineAmounts::totalWithTaxes($line, $resolvedMethod, $resolvedFixedPerUnit), 0.00001);
+
+        $service = new BeplyHtmlRenderService();
+        $cfg = new BeplyPdfConfig();
+        $cols = [
+            ['key' => 'pvpunitarioiva', 'label' => 'PVP IVA', 'align' => 'right', 'width' => 50.0],
+            ['key' => 'totaliva', 'label' => 'Total', 'align' => 'right', 'width' => 50.0],
+        ];
+        $ref = new \ReflectionMethod(BeplyHtmlRenderService::class, 'linesData');
+        $ref->setAccessible(true);
+        $rendered = $ref->invoke($service, $cfg, $model, 'EUR', null, $cols, $lines, null, null);
+        $this->assertSame(Tools::money(15.0, 'EUR'), $rendered[0][0]['value']);
+        $this->assertSame(Tools::money(30.0, 'EUR'), $rendered[0][1]['value']);
+    }
+
+    public function testBep3373NewCore2026FixedTaxInvoiceReconcilesPerUnitSemanticsAndPropagatesToLines(): void
+    {
+        // Factura nueva Core 2026: 2 uds x 10 €, impuesto fijo 0,50 -> base 20 €, cuota 1 €, total 21 €
+        $line = self::line(2, 10.0, 0.50);
+        $line->codimpuesto = 'FIJO050';
+        $line->tax_type = Impuesto::TYPE_FIXED_VALUE;
+        $line->descripcion = 'Artículo tasa fija 2026';
+        $line->referencia = 'FIJO-2026';
+        $lines = [$line];
+        $model = self::doc(20.0, 1.0, 21.0);
+        $model->coddivisa = 'EUR';
+
+        // Incluso si el cálculo inicial usara semántica Core 2025 (cuota 10 €, total 30 €), reconcilia a Core 2026 (por unidad).
+        $core2025Subtotals = [
+            'iva' => [
+                '0.5|0' => [
+                    'codimpuesto' => 'FIJO050',
+                    'iva' => 0.50,
+                    'recargo' => 0.0,
+                    'neto' => 20.0,
+                    'netosindto' => 20.0,
+                    'totaliva' => 10.0,
+                    'totalrecargo' => 0.0,
+                ],
+            ],
+            'neto' => 20.0,
+            'totaliva' => 10.0,
+            'totalrecargo' => 0.0,
+            'totalirpf' => 0.0,
+            'totalsuplidos' => 0.0,
+            'total' => 30.0,
+        ];
+
+        $resolvedMethod = null;
+        $resolvedFixedPerUnit = null;
+        $resolved = BeplyPdfTaxSubtotals::resolveConsistentSubtotals(
+            $model,
+            $lines,
+            $core2025Subtotals,
+            null,
+            $resolvedMethod,
+            $resolvedFixedPerUnit,
+            false
+        );
+
+        $this->assertTrue($resolvedFixedPerUnit, 'Core 2026 invoice must resolve per-unit fixed tax semantics');
+        $this->assertSame(20.0, $resolved['neto']);
+        $this->assertSame(1.0, $resolved['totaliva']);
+        $this->assertSame(21.0, $resolved['total']);
+        $this->assertSame(1.0, $resolved['iva']['0.5|0']['totaliva']);
+
+        // Columnas de línea propagan la semántica por unidad: 10 + 0.50 = 10.50 € unit, 20 + 2*0.50 = 21.00 € total.
+        $this->assertEqualsWithDelta(10.5, BeplyPdfLineAmounts::unitPriceWithTaxes($line, $resolvedMethod, $resolvedFixedPerUnit), 0.00001);
+        $this->assertEqualsWithDelta(21.0, BeplyPdfLineAmounts::totalWithTaxes($line, $resolvedMethod, $resolvedFixedPerUnit), 0.00001);
+
+        $service = new BeplyHtmlRenderService();
+        $cfg = new BeplyPdfConfig();
+        $cols = [
+            ['key' => 'pvpunitarioiva', 'label' => 'PVP IVA', 'align' => 'right', 'width' => 50.0],
+            ['key' => 'totaliva', 'label' => 'Total', 'align' => 'right', 'width' => 50.0],
+        ];
+        $ref = new \ReflectionMethod(BeplyHtmlRenderService::class, 'linesData');
+        $ref->setAccessible(true);
+        $rendered = $ref->invoke($service, $cfg, $model, 'EUR', null, $cols, $lines, null, null);
+        $this->assertSame(Tools::money(10.5, 'EUR'), $rendered[0][0]['value']);
+        $this->assertSame(Tools::money(21.0, 'EUR'), $rendered[0][1]['value']);
     }
 }

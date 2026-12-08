@@ -14,15 +14,26 @@ use FacturaScripts\Core\Tools;
 /** Read the same tax groups used by Core totals and accounting, including mods. */
 class BeplyPdfTaxSubtotals
 {
-    public static function forDocument($model, ?string &$resolvedTaxMethod = null): ?array
-    {
+    public static function forDocument(
+        $model,
+        ?string &$resolvedTaxMethod = null,
+        ?bool &$resolvedFixedPerUnit = null
+    ): ?array {
         // Samples and generic payloads are not native business documents.
         if (!$model instanceof BusinessDocument) {
             return null;
         }
 
+        $lines = $model->getLines();
+
+        // Use persisted issuance breakdown if the document exposes one that matches its header.
+        $issuance = self::issuanceBreakdown($model);
+        if ($issuance !== null && self::matchesPersistedHeader($model, $issuance)) {
+            $resolvedTaxMethod = self::resolveTaxCalculationMethod($model, $lines, null, $resolvedFixedPerUnit);
+            return $issuance;
+        }
+
         try {
-            $lines = $model->getLines();
             $subtotals = Calculator::getSubtotals($model, $lines);
         } catch (\Throwable $error) {
             // A failed fiscal calculation must not fall back to base * rate.
@@ -33,7 +44,14 @@ class BeplyPdfTaxSubtotals
             );
         }
 
-        return self::resolveConsistentSubtotals($model, $lines, $subtotals, null, $resolvedTaxMethod);
+        return self::resolveConsistentSubtotals(
+            $model,
+            $lines,
+            $subtotals,
+            null,
+            $resolvedTaxMethod,
+            $resolvedFixedPerUnit
+        );
     }
 
     /**
@@ -44,21 +62,33 @@ class BeplyPdfTaxSubtotals
      * @param mixed $model
      * @param array<int, object>|null $lines
      * @param string|null $preResolvedMethod
+     * @param bool|null $resolvedFixedPerUnit Output parameter receiving resolved fixed-tax semantics
      */
-    public static function resolveTaxCalculationMethod($model, ?array $lines = null, ?string $preResolvedMethod = null): string
-    {
+    public static function resolveTaxCalculationMethod(
+        $model,
+        ?array $lines = null,
+        ?string $preResolvedMethod = null,
+        ?bool &$resolvedFixedPerUnit = null
+    ): string {
         if ($preResolvedMethod !== null && $preResolvedMethod !== '') {
+            if ($resolvedFixedPerUnit === null && is_object($model)) {
+                $resolvedFixedPerUnit = self::resolveFixedTaxIsPerUnit($model, $lines);
+            }
             return $preResolvedMethod;
         }
 
         $currentMode = self::currentTaxCalculationMethod();
+        $currentFixedPerUnit = self::fixedTaxIsPerUnit();
         if (!is_object($model)) {
+            $resolvedFixedPerUnit = $currentFixedPerUnit;
             return $currentMode;
         }
 
-        if ($model instanceof BusinessDocument) {
+        if ($model instanceof BusinessDocument && self::issuanceBreakdown($model) === null) {
             $resolved = null;
-            self::forDocument($model, $resolved);
+            $resolvedFixed = null;
+            self::forDocument($model, $resolved, $resolvedFixed);
+            $resolvedFixedPerUnit = $resolvedFixed ?? $currentFixedPerUnit;
             return ($resolved !== null && $resolved !== '') ? $resolved : $currentMode;
         }
 
@@ -67,36 +97,96 @@ class BeplyPdfTaxSubtotals
             $docLines = method_exists($model, 'getLines') ? (array) $model->getLines() : [];
         }
         if ($docLines === [] || (!isset($model->totaliva) && !isset($model->total))) {
-            return $currentMode;
-        }
-
-        if (self::matchesPersistedHeader($model, self::computeSubtotalsForMode($model, $docLines, $currentMode))) {
+            $resolvedFixedPerUnit = $currentFixedPerUnit;
             return $currentMode;
         }
 
         $alternateMode = $currentMode === BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED
             ? BeplyPdfLineAmounts::TAX_METHOD_CLASSIC
             : BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED;
-        if (self::matchesPersistedHeader($model, self::computeSubtotalsForMode($model, $docLines, $alternateMode))) {
-            return $alternateMode;
+
+        $fixedOptions = self::hasFixedLines($docLines)
+            ? [$currentFixedPerUnit, !$currentFixedPerUnit]
+            : [$currentFixedPerUnit];
+
+        foreach ($fixedOptions as $fixedOpt) {
+            if (self::matchesPersistedHeader($model, self::computeSubtotalsForMode($model, $docLines, $currentMode, $fixedOpt))) {
+                $resolvedFixedPerUnit = $fixedOpt;
+                return $currentMode;
+            }
+            if (self::matchesPersistedHeader($model, self::computeSubtotalsForMode($model, $docLines, $alternateMode, $fixedOpt))) {
+                $resolvedFixedPerUnit = $fixedOpt;
+                return $alternateMode;
+            }
         }
 
+        $resolvedFixedPerUnit = $currentFixedPerUnit;
         return $currentMode;
+    }
+
+    /**
+     * Resolve whether fixed-value taxes on this document were calculated per unit (Core >= 2026:
+     * cantidad * valor) or per base (Core <= 2025: base * valor) by reconciling with the persisted header.
+     *
+     * @param mixed $model
+     * @param array<int, object>|null $lines
+     */
+    public static function resolveFixedTaxIsPerUnit(
+        $model,
+        ?array $lines = null,
+        ?bool $preResolved = null,
+        ?bool $currentFixedPerUnit = null
+    ): bool {
+        if ($preResolved !== null) {
+            return $preResolved;
+        }
+
+        $defaultPerUnit = $currentFixedPerUnit ?? self::fixedTaxIsPerUnit();
+        if (!is_object($model)) {
+            return $defaultPerUnit;
+        }
+
+        $docLines = $lines;
+        if ($docLines === null) {
+            $docLines = method_exists($model, 'getLines') ? (array) $model->getLines() : [];
+        }
+        if ($docLines === [] || !self::hasFixedLines($docLines) || (!isset($model->totaliva) && !isset($model->total))) {
+            return $defaultPerUnit;
+        }
+
+        $currentMode = self::currentTaxCalculationMethod();
+        $alternateMode = $currentMode === BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED
+            ? BeplyPdfLineAmounts::TAX_METHOD_CLASSIC
+            : BeplyPdfLineAmounts::TAX_METHOD_PRICE_ADJUSTED;
+
+        foreach ([$defaultPerUnit, !$defaultPerUnit] as $fixedOpt) {
+            if (self::matchesPersistedHeader($model, self::computeSubtotalsForMode($model, $docLines, $currentMode, $fixedOpt))) {
+                return $fixedOpt;
+            }
+            if (self::matchesPersistedHeader($model, self::computeSubtotalsForMode($model, $docLines, $alternateMode, $fixedOpt))) {
+                return $fixedOpt;
+            }
+        }
+
+        return $defaultPerUnit;
     }
 
     /**
      * Validate that recalculated tax subtotals match the document's persisted header totals.
      *
-     * When Core's active `taxcalculationmethod` (`classic` vs `price-adjusted`) changed after the
-     * document was issued, re-evaluate using the alternate mode so historical reprints keep a
-     * breakdown whose groups sum to the persisted header. If neither mode reconciles with the
-     * persisted header, fail closed instead of printing contradictory sums.
+     * When Core's active `taxcalculationmethod` (`classic` vs `price-adjusted`) or fixed-tax
+     * semantics (Core <= 2025 per-base vs Core >= 2026 per-unit) changed after the document was
+     * issued, re-evaluate using the alternate combinations so historical reprints keep a breakdown
+     * whose groups sum to the persisted header. If no candidate reconciles with the persisted
+     * header, fail closed instead of printing contradictory sums.
      *
      * @param object $model
      * @param array<int, object> $lines
      * @param array<string, mixed> $subtotals
      * @param null|callable(object, array, string): ?array $alternateCalculator
      * @param string|null $resolvedTaxMethod Output parameter receiving the matched calculation mode
+     * @param bool|null $resolvedFixedPerUnit Output parameter receiving the matched fixed-tax semantics
+     * @param bool|null $currentFixedPerUnit Optional override for running Core fixed-tax semantics (tests)
      * @return array<string, mixed>
      */
     public static function resolveConsistentSubtotals(
@@ -104,11 +194,16 @@ class BeplyPdfTaxSubtotals
         array $lines,
         array $subtotals,
         ?callable $alternateCalculator = null,
-        ?string &$resolvedTaxMethod = null
+        ?string &$resolvedTaxMethod = null,
+        ?bool &$resolvedFixedPerUnit = null,
+        ?bool $currentFixedPerUnit = null
     ): array {
         $currentMode = self::currentTaxCalculationMethod();
+        $runningFixedPerUnit = $currentFixedPerUnit ?? self::fixedTaxIsPerUnit();
+
         if (self::matchesPersistedHeader($model, $subtotals)) {
             $resolvedTaxMethod = $currentMode;
+            $resolvedFixedPerUnit = $runningFixedPerUnit;
             return $subtotals;
         }
 
@@ -120,11 +215,13 @@ class BeplyPdfTaxSubtotals
         if ($alternateCalculator !== null) {
             $candidates[] = [
                 'mode' => $alternateMode,
+                'fixedPerUnit' => $runningFixedPerUnit,
                 'resolver' => static fn(): ?array => $alternateCalculator($model, $lines, $alternateMode),
             ];
         } elseif ($model instanceof BusinessDocument && method_exists(Tools::class, 'settingsSet')) {
             $candidates[] = [
                 'mode' => $alternateMode,
+                'fixedPerUnit' => $runningFixedPerUnit,
                 'resolver' => static function () use ($model, $lines, $currentMode, $alternateMode): ?array {
                     Tools::settingsSet('default', 'taxcalculationmethod', $alternateMode);
                     try {
@@ -138,12 +235,28 @@ class BeplyPdfTaxSubtotals
 
         $candidates[] = [
             'mode' => $alternateMode,
-            'resolver' => static fn(): array => self::computeSubtotalsForMode($model, $lines, $alternateMode),
+            'fixedPerUnit' => $runningFixedPerUnit,
+            'resolver' => static fn(): array => self::computeSubtotalsForMode($model, $lines, $alternateMode, $runningFixedPerUnit),
         ];
         $candidates[] = [
             'mode' => $currentMode,
-            'resolver' => static fn(): array => self::computeSubtotalsForMode($model, $lines, $currentMode),
+            'fixedPerUnit' => $runningFixedPerUnit,
+            'resolver' => static fn(): array => self::computeSubtotalsForMode($model, $lines, $currentMode, $runningFixedPerUnit),
         ];
+
+        if (self::hasFixedLines($lines)) {
+            $alternateFixedPerUnit = !$runningFixedPerUnit;
+            $candidates[] = [
+                'mode' => $currentMode,
+                'fixedPerUnit' => $alternateFixedPerUnit,
+                'resolver' => static fn(): array => self::computeSubtotalsForMode($model, $lines, $currentMode, $alternateFixedPerUnit),
+            ];
+            $candidates[] = [
+                'mode' => $alternateMode,
+                'fixedPerUnit' => $alternateFixedPerUnit,
+                'resolver' => static fn(): array => self::computeSubtotalsForMode($model, $lines, $alternateMode, $alternateFixedPerUnit),
+            ];
+        }
 
         foreach ($candidates as $entry) {
             try {
@@ -157,6 +270,7 @@ class BeplyPdfTaxSubtotals
             }
             if (is_array($candidate) && self::matchesPersistedHeader($model, $candidate)) {
                 $resolvedTaxMethod = $entry['mode'];
+                $resolvedFixedPerUnit = $entry['fixedPerUnit'];
                 return $candidate;
             }
         }
@@ -164,6 +278,33 @@ class BeplyPdfTaxSubtotals
         throw new BeplyPdfInconsistentDocumentException(
             self::unavailableMessage()
         );
+    }
+
+    /** @return array<string, mixed>|null */
+    private static function issuanceBreakdown(object $model): ?array
+    {
+        if (method_exists($model, 'getTaxSubtotals')) {
+            try {
+                $breakdown = $model->getTaxSubtotals();
+                if (is_array($breakdown) && isset($breakdown['iva']) && is_array($breakdown['iva'])) {
+                    return $breakdown;
+                }
+            } catch (\Throwable $e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    /** @param array<int, object> $lines */
+    private static function hasFixedLines(array $lines): bool
+    {
+        foreach ($lines as $line) {
+            if (is_object($line) && empty($line->suplido) && self::isFixedLine($line)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static function unavailableMessage(): string
@@ -234,9 +375,14 @@ class BeplyPdfTaxSubtotals
      * @param array<int, object> $lines
      * @return array<string, mixed>
      */
-    private static function computeSubtotalsForMode(object $model, array $lines, string $mode): array
-    {
+    private static function computeSubtotalsForMode(
+        object $model,
+        array $lines,
+        string $mode,
+        ?bool $fixedPerUnit = null
+    ): array {
         $decimals = self::decimals();
+        $perUnit = $fixedPerUnit ?? self::fixedTaxIsPerUnit();
         $dtopor1 = isset($model->dtopor1) && is_numeric($model->dtopor1) ? (float) $model->dtopor1 : 0.0;
         $dtopor2 = isset($model->dtopor2) && is_numeric($model->dtopor2) ? (float) $model->dtopor2 : 0.0;
         $euDiscount = (100.0 - $dtopor1) / 100.0 * (100.0 - $dtopor2) / 100.0;
@@ -293,7 +439,7 @@ class BeplyPdfTaxSubtotals
             if ($iva > 0.0) {
                 if ($isFixed) {
                     $qty = isset($line->cantidad) && is_numeric($line->cantidad) ? (float) $line->cantidad : 0.0;
-                    $subtotals['iva'][$ivaKey]['totaliva'] += self::fixedTaxIsPerUnit()
+                    $subtotals['iva'][$ivaKey]['totaliva'] += $perUnit
                         ? $qty * $iva
                         : $pvpTotal * $iva;
                 } elseif (
@@ -317,7 +463,7 @@ class BeplyPdfTaxSubtotals
             if ($recargo > 0.0) {
                 if ($isFixed) {
                     $qty = isset($line->cantidad) && is_numeric($line->cantidad) ? (float) $line->cantidad : 0.0;
-                    $subtotals['iva'][$ivaKey]['totalrecargo'] += self::fixedTaxIsPerUnit()
+                    $subtotals['iva'][$ivaKey]['totalrecargo'] += $perUnit
                         ? $qty * $recargo
                         : $pvpTotal * $recargo;
                 } else {
@@ -406,33 +552,44 @@ class BeplyPdfTaxSubtotals
      */
     public static function fixedTaxIsPerUnit(): bool
     {
+        if (!class_exists(\FacturaScripts\Core\Kernel::class) || !method_exists(\FacturaScripts\Core\Kernel::class, 'version')) {
+            return false;
+        }
         return version_compare((string) \FacturaScripts\Core\Kernel::version(), '2026', '>=');
     }
 
     public static function isFixedLine($line): bool
     {
-        if (!$line instanceof BusinessDocumentLine) {
+        if (!is_object($line)) {
             return false;
         }
-        try {
-            return $line->getTax()->tipo === Impuesto::TYPE_FIXED_VALUE;
-        } catch (\Throwable $error) {
-            throw new BeplyPdfInconsistentDocumentException(Tools::trans('beplypdf-tax-subtotals-unavailable'), 0, $error);
+        if ($line instanceof BusinessDocumentLine || method_exists($line, 'getTax')) {
+            try {
+                $tax = $line->getTax();
+                return is_object($tax) && ($tax->tipo ?? null) === Impuesto::TYPE_FIXED_VALUE;
+            } catch (\Throwable $error) {
+                throw new BeplyPdfInconsistentDocumentException(self::unavailableMessage(), 0, $error);
+            }
         }
+        return isset($line->tax_type) && $line->tax_type === Impuesto::TYPE_FIXED_VALUE;
     }
 
-    public static function rateText(array $group, string $field, string $currency, $model = null): string
-    {
+    public static function rateText(
+        array $group,
+        string $field,
+        string $currency,
+        $model = null,
+        ?bool $fixedPerUnit = null
+    ): string {
         $rate = (float) $group[$field];
         $kind = self::rateKind($group, $model);
         if ($kind === 'mixed') {
             return Tools::trans('beplypdf-mixed-tax-rates');
         }
-        // Core2025.71 applies TYPE_FIXED_VALUE as base × value, not value euros.
         return $kind === 'fixed' ? self::fixedRateText($rate) : Tools::number($rate) . '%';
     }
 
-    public static function lineRateText($line, string $field): string
+    public static function lineRateText($line, string $field, ?bool $fixedPerUnit = null): string
     {
         if (!empty($line->suplido)) {
             return '';
