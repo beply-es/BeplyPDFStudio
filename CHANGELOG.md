@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.6 - 2026-12-08
+
+- PDF merge fail-closed (`BEP-3219`, `#68`): falla en cerrado en `mergePdfs()` y omite caché cuando falla la fusión de PDFs.
+
 ## v6.5 - 2026-12-08
 
 - Fiscal PDF (`BEP-3115`, `#66`): alinea las columnas fiscales de línea con el modo de cálculo reconciliado.
