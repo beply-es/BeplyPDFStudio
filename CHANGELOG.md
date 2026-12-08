@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.5 - 2026-12-08
+
+- Fiscal PDF (`BEP-3115`, `#66`): alinea las columnas fiscales de línea con el modo de cálculo reconciliado.
+
 ## v6.4 - 2026-12-08
 
 - Concurrencia P1 (`BEP-3063`, `#65`): actualización parcial con CAS de revisión en `DocumentService::saveStyle()` para no sobrescribir versiones concurrentes del documento.
