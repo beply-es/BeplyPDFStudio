@@ -213,11 +213,16 @@ class PDFExport extends CorePDFExport
                             }
                         }
 
-                        $bytes = (new BeplyHtmlRenderService())->render($config, $model, $format);
+                        $htmlRenderer = new BeplyHtmlRenderService();
+                        $bytes = $htmlRenderer->render($config, $model, $format, false);
                         if ($bytes !== '') {
                             $parts = array_merge([$bytes], $this->printableAttachmentPdfs($config, $model));
                             $finalPdf = count($parts) === 1 ? $parts[0] : $this->mergePdfs($parts);
-                            if (trim($config->pdfPassword) !== '' && !BeplyHtmlRenderService::isEncryptedPdf($finalPdf)) {
+                            $password = trim((string) $config->pdfPassword);
+                            if ($password !== '') {
+                                $finalPdf = $htmlRenderer->encryptPdf($finalPdf, $password);
+                            }
+                            if ($password !== '' && !BeplyHtmlRenderService::isEncryptedPdf($finalPdf)) {
                                 throw new BeplyPdfEncryptionException('beplypdf-encryption-failed');
                             }
                             if ($cacheKey !== null) {

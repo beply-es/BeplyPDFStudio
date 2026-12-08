@@ -97,6 +97,15 @@ class BeplyHtmlRenderService
         return $pdf !== '' && strpos($pdf, '/Encrypt') !== false;
     }
 
+    /**
+     * Cifra un PDF completo con contraseña en modo fail-closed.
+     * Usado por PDFExport tras fusionar anexos para cifrar una única vez el resultado final.
+     */
+    public function encryptPdf(string $pdf, string $password): string
+    {
+        return $this->encrypt($pdf, trim($password));
+    }
+
     private function pluginDir(): string
     {
         return FS_FOLDER . '/Plugins/BeplyPDFStudio';
@@ -121,7 +130,7 @@ class BeplyHtmlRenderService
     private ?int $measuredSpacer = null;
 
     /** Genera los bytes del PDF para el documento con la configuración dada (o '' si falla). */
-    public function render(BeplyPdfConfig $cfg, $model, ?FormatoDocumento $format = null): string
+    public function render(BeplyPdfConfig $cfg, $model, ?FormatoDocumento $format = null, bool $applyPassword = true): string
     {
         try {
             $preciseBottomAnchor = $this->preciseBottomAnchorEnabled($cfg);
@@ -139,7 +148,7 @@ class BeplyHtmlRenderService
                 $this->measuredSpacer = null;
                 $pdf = $this->anchorBottomPrecisely($cfg, $model, $format, $pdf);
             }
-            if (trim((string) $cfg->pdfPassword) !== '') {
+            if ($applyPassword && trim((string) $cfg->pdfPassword) !== '') {
                 $pdf = $this->encrypt($pdf, trim((string) $cfg->pdfPassword));
             }
             return $pdf;
