@@ -742,8 +742,9 @@ class BeplyHtmlRenderService
             $rawLines = $this->documentLines($model);
             $columns = $this->columnsMeta($cfg, $docContext, $rawLines, $coddivisa);
             $resolvedTaxMethod = null;
-            $subtotals = $cfg->showWithoutVat ? null : BeplyPdfTaxSubtotals::forDocument($model, $resolvedTaxMethod);
-            $lines = $this->linesData($cfg, $model, $coddivisa, $docContext, $columns, $rawLines, $resolvedTaxMethod);
+            $resolvedFixedPerUnit = null;
+            $subtotals = $cfg->showWithoutVat ? null : BeplyPdfTaxSubtotals::forDocument($model, $resolvedTaxMethod, $resolvedFixedPerUnit);
+            $lines = $this->linesData($cfg, $model, $coddivisa, $docContext, $columns, $rawLines, $resolvedTaxMethod, $resolvedFixedPerUnit);
             $taxes = $this->taxData($cfg, $model, $coddivisa, $subtotals);
             $totals = $this->totalsData($cfg, $model, $coddivisa, $rawLines);
             $rectification = BeplyPdfRectificationData::resolve($model);
@@ -1692,7 +1693,7 @@ class BeplyHtmlRenderService
         }
     }
 
-    private function linesData(BeplyPdfConfig $cfg, $model, string $coddivisa, ?BeplyPdfDocumentContext $context = null, ?array $cols = null, ?array $lines = null, ?string $taxMethod = null): array
+    private function linesData(BeplyPdfConfig $cfg, $model, string $coddivisa, ?BeplyPdfDocumentContext $context = null, ?array $cols = null, ?array $lines = null, ?string $taxMethod = null, ?bool $fixedPerUnit = null): array
     {
         $lines = $lines ?? $this->documentLines($model);
         $cols = $cols ?? $this->columnsMeta($cfg, $context, $lines, $coddivisa);
@@ -1704,7 +1705,7 @@ class BeplyHtmlRenderService
             }
         }
         if ($needsTaxMethod) {
-            $taxMethod = BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model, $lines, $taxMethod);
+            $taxMethod = BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model, $lines, $taxMethod, $fixedPerUnit);
         }
         $types = $this->lineColumnTypes($cfg);
         $out = [];
@@ -1717,7 +1718,7 @@ class BeplyHtmlRenderService
                 if (!empty($c['external']) && isset($c['column']) && $c['column'] instanceof BeplyPdfLineColumn && $context !== null) {
                     $value = $c['column']->render($line, $n, $context);
                 } else {
-                    $value = $this->cell($c['key'], $types[$c['key']] ?? 'text', $line, $n, $coddivisa, $taxMethod);
+                    $value = $this->cell($c['key'], $types[$c['key']] ?? 'text', $line, $n, $coddivisa, $taxMethod, $fixedPerUnit);
                 }
                 $isRichDescription = empty($c['external'])
                     && ($c['key'] ?? '') === 'descripcion'
@@ -1792,10 +1793,10 @@ class BeplyHtmlRenderService
         return $result;
     }
 
-    private function cell(string $key, string $type, $line, int $n, string $coddivisa, ?string $taxMethod = null): string
+    private function cell(string $key, string $type, $line, int $n, string $coddivisa, ?string $taxMethod = null, ?bool $fixedPerUnit = null): string
     {
         if ($type === 'percentage' && in_array($key, ['iva', 'recargo', 'irpf'], true)) {
-            return BeplyPdfTaxSubtotals::lineRateText($line, $key);
+            return BeplyPdfTaxSubtotals::lineRateText($line, $key, $fixedPerUnit);
         }
         if ($key === 'numlinea') {
             return (string) $n;
@@ -1809,10 +1810,10 @@ class BeplyHtmlRenderService
         }
         if ($key === 'pvpunitarioiva') {
             // Precio unitario con IVA (y recargo): sólo presentación; base y total siguen en la cabecera.
-            return Tools::money(BeplyPdfLineAmounts::unitPriceWithTaxes($line, $taxMethod), $coddivisa);
+            return Tools::money(BeplyPdfLineAmounts::unitPriceWithTaxes($line, $taxMethod, $fixedPerUnit), $coddivisa);
         }
         if ($key === 'totaliva') {
-            return Tools::money(BeplyPdfLineAmounts::totalWithTaxes($line, $taxMethod), $coddivisa);
+            return Tools::money(BeplyPdfLineAmounts::totalWithTaxes($line, $taxMethod, $fixedPerUnit), $coddivisa);
         }
         $v = isset($line->{$key}) && is_numeric($line->{$key}) ? (float) $line->{$key} : 0.0;
         switch ($type) {

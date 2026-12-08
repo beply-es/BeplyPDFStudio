@@ -33,6 +33,8 @@ use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfConfig;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfDocumentCacheService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfGenericReportBuffer;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfRenderService;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfAttachmentRenderException;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfAttachmentService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfCertificationExtension;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentTotalsConsistency;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfEncryptionException;
@@ -1853,73 +1855,22 @@ class PDFExport extends CorePDFExport
                 continue;
             }
 
-            $bytes = $this->attachmentPdfBytes($relation);
-            if ($bytes !== '') {
-                $out[] = $bytes;
-            }
+            $out[] = $this->attachmentPdfBytes($relation);
         }
         return $out;
     }
 
+    /**
+     * Renderiza un anexo marcado como imprimible en modo fail-closed.
+     * Propaga BeplyPdfAttachmentRenderException (subclase de BeplyPdfMergeException)
+     * para evitar entregar o cachear el PDF base incompleto sin sus anexos.
+     *
+     * @throws BeplyPdfAttachmentRenderException
+     */
     private function attachmentPdfBytes(AttachedFileRelation $relation): string
     {
-        try {
-            $file = $relation->getFile();
-            $path = $file->getFullPath();
-            if (!is_file($path) || !is_readable($path)) {
-                return '';
-            }
-
-            if ($file->isPdf()) {
-                $bytes = (string) file_get_contents($path);
-                return strpos($bytes, '%PDF') === 0 ? $bytes : '';
-            }
-
-            if ($file->isImage()) {
-                return $this->imageAttachmentPdfBytes($path, (string) $file->mimetype);
-            }
-        } catch (\Throwable $e) {
-            Tools::log()->warning('beplypdf-attachment-render-error: ' . $e->getMessage());
-        }
-
-        return '';
-    }
-
-    private function imageAttachmentPdfBytes(string $path, string $mime): string
-    {
-        $data = (string) file_get_contents($path);
-        if ($data === '') {
-            return '';
-        }
-
-        $mime = in_array($mime, ['image/jpeg', 'image/png', 'image/gif', 'image/webp'], true) ? $mime : 'image/png';
-        $html = '<!doctype html><html><head><meta charset="utf-8"><style>'
-            . '@page{size:A4;margin:12mm;}html,body{margin:0;padding:0;height:100%;}'
-            . 'body{display:flex;align-items:center;justify-content:center;}'
-            . 'img{max-width:100%;max-height:273mm;object-fit:contain;}'
-            . '</style></head><body><img src="data:' . htmlspecialchars($mime, ENT_QUOTES, 'UTF-8')
-            . ';base64,' . base64_encode($data) . '" alt=""></body></html>';
-
-        return $this->htmlToPdfBytes($html);
-    }
-
-    private function htmlToPdfBytes(string $html): string
-    {
         $this->ensureCacheDir();
-        $cache = FS_FOLDER . '/MyFiles/Cache';
-        $base = $cache . '/beplyattach_' . bin2hex(random_bytes(6));
-        $htmlFile = $base . '.html';
-        $pdfFile = $base . '.pdf';
-        file_put_contents($htmlFile, $html);
-
-        $python = FS_FOLDER . '/Plugins/BeplyPDFStudio/.venv/bin/python';
-        $bin = is_file($python) ? $python . ' -m weasyprint' : 'weasyprint';
-        @exec($bin . ' ' . escapeshellarg($htmlFile) . ' ' . escapeshellarg($pdfFile) . ' 2>/dev/null');
-
-        $pdf = is_file($pdfFile) ? (string) file_get_contents($pdfFile) : '';
-        @unlink($htmlFile);
-        @unlink($pdfFile);
-        return strpos($pdf, '%PDF') === 0 ? $pdf : '';
+        return (new BeplyPdfAttachmentService())->renderRelation($relation);
     }
 
     /**
