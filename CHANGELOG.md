@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.7 - 2026-12-08
+
+- Renderizado de adjuntos imprimibles fail-closed y reconciliación semántica de doble impuesto fijo (`BEP-3301`, `BEP-3373`, `#70`).
+
 ## v6.6 - 2026-12-08
 
 - PDF merge fail-closed (`BEP-3219`, `#68`): falla en cerrado en `mergePdfs()` y omite caché cuando falla la fusión de PDFs.
