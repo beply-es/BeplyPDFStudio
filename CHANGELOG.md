@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.3 - 2026-12-08
+
+- Fiscal & Concurrency (`BEP-2900`, `BEP-2906`, `#63`): reconcilia subtotales fiscales con las cabeceras persistidas y aplica CAS en la inserción de mensajes de chat.
+
 ## v6.2 - 2026-12-07
 
 - Hardening P1 (`BEP-2671`, `#59`): impone alcance obligatorio por `idempresa` y `ownerCanSee()` alineado con `OwnerDataTrait` de Core 2026.8 en `generate_document_pdf` (`PDF-01`), separa el formato explícito del auto-resuelto por documento en exportaciones por lotes de `PDFExport` (`PDF-02`), y envuelve el archivado y actualización de versiones en `ChatDocument/DocumentService` en una transacción atómica (`PDF-03`).
