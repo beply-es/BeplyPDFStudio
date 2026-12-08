@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.4 - 2026-12-08
+
+- Concurrencia P1 (`BEP-3063`, `#65`): actualización parcial con CAS de revisión en `DocumentService::saveStyle()` para no sobrescribir versiones concurrentes del documento.
+
 ## v6.3 - 2026-12-08
 
 - Fiscal & Concurrency (`BEP-2900`, `BEP-2906`, `#63`): reconcilia subtotales fiscales con las cabeceras persistidas y aplica CAS en la inserción de mensajes de chat.
