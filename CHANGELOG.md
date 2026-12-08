@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.8 - 2026-12-08
+
+- Fusión de adjuntos antes de aplicar cifrado `pdfPassword` en exportación (`BEP-3448`, `#72`).
+
 ## v6.7 - 2026-12-08
 
 - Renderizado de adjuntos imprimibles fail-closed y reconciliación semántica de doble impuesto fijo (`BEP-3301`, `BEP-3373`, `#70`).
