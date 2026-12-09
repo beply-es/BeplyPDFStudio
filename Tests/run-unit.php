@@ -130,6 +130,7 @@ namespace {
     $classes = [
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfAssetServiceTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfBrandingLogoServiceTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfWhiteLabelTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfBuyerFiscalIdentityTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfCertificationRenderOnlyTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfConfigTest::class,

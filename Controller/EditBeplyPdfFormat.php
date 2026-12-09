@@ -17,6 +17,7 @@ use FacturaScripts\Core\Plugins;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Model\BeplyPdfFormatoDocumento;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfBrandingLogoService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfFormatStyleService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfInternalFormatGuard;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfPreviewService;
@@ -51,6 +52,9 @@ class EditBeplyPdfFormat extends PanelController
 
     /** @var string motivo visible para el bloqueo */
     public $lockedFormatReason = '';
+
+    /** @var bool true en instalaciones de marca blanca (nunca usar miniaturas estáticas con logo Beply) */
+    public $isWhiteLabel = false;
 
     /** @var BeplyPdfFormatoDocumento|null */
     private $format = null;
@@ -246,6 +250,7 @@ class EditBeplyPdfFormat extends PanelController
             return;
         }
 
+        $this->isWhiteLabel = (new BeplyPdfBrandingLogoService())->isWhiteLabel();
         $this->previewDesign = $config->diseno;
         $this->previewUrl = (new BeplyPdfPreviewService())->realPdfUrlForConfig(
             $config,

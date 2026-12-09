@@ -28,6 +28,47 @@ class BeplyPdfBrandingLogoService
     /** @var array<string, mixed>|null */
     private static ?array $directConfig = null;
     private static string $directConfigLoadedPath = '';
+    private static string $directConfigFingerprint = '';
+
+    public static function resetCache(): void
+    {
+        self::$directConfig = null;
+        self::$directConfigLoadedPath = '';
+        self::$directConfigFingerprint = '';
+    }
+
+    public function appName(): string
+    {
+        $name = $this->runtimeBranding('app_name');
+        if ($name !== '') {
+            return $name;
+        }
+
+        return $this->directConfigBranding('app_name');
+    }
+
+    public function isWhiteLabel(): bool
+    {
+        $appName = $this->appName();
+        if ($appName !== '' && strcasecmp($appName, 'Beply') !== 0) {
+            return true;
+        }
+
+        return $this->brandingLogoUrl(false) !== '';
+    }
+
+    public function brandingSignature(): string
+    {
+        $lightUrl = $this->brandingLogoUrl(false);
+        $darkUrl = $this->brandingLogoUrl(true);
+
+        return implode('|', [
+            'wl:' . ($this->isWhiteLabel() ? '1' : '0'),
+            'app:' . $this->appName(),
+            'light:' . $lightUrl . ':' . $this->cachedFileSizeForUrl($lightUrl),
+            'dark:' . $darkUrl . ':' . $this->cachedFileSizeForUrl($darkUrl),
+        ]);
+    }
 
     public function logoPath(bool $white = false): ?string
     {
@@ -39,9 +80,66 @@ class BeplyPdfBrandingLogoService
         return $this->cachedRemoteLogoPath($url);
     }
 
+    /**
+     * Returns a raster image path (PNG/JPG) suitable for engines like Cezpdf that cannot
+     * embed SVG or WebP directly. Converts cached SVG/WebP logos to PNG once on disk.
+     */
+    public function rasterLogoPath(bool $white = false): ?string
+    {
+        $path = $this->logoPath($white);
+        if ($path === null) {
+            return null;
+        }
+
+        $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+        if (in_array($ext, ['png', 'jpg', 'jpeg'], true)) {
+            return $path;
+        }
+
+        $png = preg_replace('/\.[^.]+$/', '.raster.png', $path);
+        if (!is_string($png) || $png === '') {
+            return null;
+        }
+
+        if (is_file($png) && filesize($png) > 0 && @getimagesize($png) !== false) {
+            return $png;
+        }
+
+        if ($ext === 'svg') {
+            @exec(
+                'timeout 10 rsvg-convert -w 600 '
+                . escapeshellarg($path)
+                . ' -o '
+                . escapeshellarg($png)
+                . ' 2>/dev/null'
+            );
+        }
+
+        if (!is_file($png) || filesize($png) === 0 || @getimagesize($png) === false) {
+            @unlink($png);
+            @exec(
+                'timeout 10 convert -background none '
+                . escapeshellarg($path)
+                . ' -resize ' . escapeshellarg('600x>') . ' '
+                . escapeshellarg($png)
+                . ' 2>/dev/null'
+            );
+        }
+
+        if (is_file($png) && filesize($png) > 0 && @getimagesize($png) !== false) {
+            return $png;
+        }
+
+        @unlink($png);
+        return null;
+    }
+
     public function brandingLogoUrl(bool $white = false): string
     {
-        $keys = $white ? ['logo_login_url', 'logo_url'] : ['logo_url', 'logo_login_url'];
+        // In Beply's tenant branding schema:
+        // - logo_login_url is the dark logo intended for light/white backgrounds (PDF paper, login card).
+        // - logo_url is the light/inverse logo intended for dark backgrounds (sidebar, dark header bands).
+        $keys = $white ? ['logo_url', 'logo_login_url'] : ['logo_login_url', 'logo_url'];
         foreach ($keys as $key) {
             $url = $this->normalizeLogoUrl($this->runtimeBranding($key));
             if ($url !== '') {
@@ -86,12 +184,19 @@ class BeplyPdfBrandingLogoService
     private static function directConfig(): array
     {
         $path = self::directConfigPath();
-        if (self::$directConfig !== null && self::$directConfigLoadedPath === $path) {
+        clearstatcache(true, $path);
+        $exists = is_file($path) && is_readable($path);
+        $fingerprint = $exists ? ((int) @filemtime($path) . ':' . (int) @filesize($path)) : 'missing';
+
+        if (self::$directConfig !== null
+            && self::$directConfigLoadedPath === $path
+            && self::$directConfigFingerprint === $fingerprint) {
             return self::$directConfig;
         }
 
         self::$directConfigLoadedPath = $path;
-        if (!is_file($path) || !is_readable($path)) {
+        self::$directConfigFingerprint = $fingerprint;
+        if (false === $exists) {
             self::$directConfig = [];
             return self::$directConfig;
         }
@@ -134,7 +239,27 @@ class BeplyPdfBrandingLogoService
 
     private function isGenericBeplyLogo(string $url): bool
     {
-        return (bool) preg_match('~^https://cdn\.beply\.es/svg/logo\.svg(?:[?#].*)?$~i', $url);
+        return (bool) preg_match('~^https://cdn\.beply\.es/svg/logo(?:[-_](?:white|claro|dark|login))?\.svg(?:[?#].*)?$~i', $url);
+    }
+
+    private function cachedLogoFilePath(string $url): ?string
+    {
+        if ($url === '' || !defined('FS_FOLDER')) {
+            return null;
+        }
+
+        $ext = $this->extensionFromUrl($url);
+        return FS_FOLDER . '/MyFiles/' . self::CACHE_SUBDIR . '/branding_logo_' . substr(sha1($url), 0, 16) . '.' . $ext;
+    }
+
+    private function cachedFileSizeForUrl(string $url): string
+    {
+        $abs = $this->cachedLogoFilePath($url);
+        if ($abs === null || false === is_file($abs)) {
+            return '0';
+        }
+
+        return (string) ((int) @filesize($abs));
     }
 
     private function cachedRemoteLogoPath(string $url): ?string

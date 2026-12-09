@@ -33,15 +33,19 @@
     {% for d in fsc.designs %}
         {% set isActive = d.key == fsc.activeDesign %}
         {% if isActive and fsc.activePreviewUrl %}
-            {% set imgsrc = asset(fsc.activePreviewUrl) %}
+            {% set imgsrc = fsc.activePreviewUrl starts with 'data:' ? fsc.activePreviewUrl : asset(fsc.activePreviewUrl) %}
         {% elseif fsc.designPreviews[d.key] is defined and fsc.designPreviews[d.key] %}
-            {% set imgsrc = asset(fsc.designPreviews[d.key]) %}
-        {% else %}
+            {% set imgsrc = fsc.designPreviews[d.key] starts with 'data:' ? fsc.designPreviews[d.key] : asset(fsc.designPreviews[d.key]) %}
+        {% elseif not (fsc.isWhiteLabel ?? false) %}
             {% set imgsrc = asset('Dinamic/Assets/Images/beplypdf_' ~ d.key ~ '.webp') ~ '?v=1.19' %}
+        {% else %}
+            {% set imgsrc = '' %}
         {% endif %}
         <div class="bps-card{{ isActive ? ' is-active' : '' }}" data-beply-design="{{ d.key }}">
             <div class="bps-card__thumb">
-                <img src="{{ imgsrc }}" alt="{{ d.name }}" loading="lazy"/>
+                {% if imgsrc %}
+                    <img src="{{ imgsrc }}" alt="{{ d.name }}" loading="lazy"/>
+                {% endif %}
             </div>
             <div class="bps-card__name">
                 <span>{{ d.name }}</span>

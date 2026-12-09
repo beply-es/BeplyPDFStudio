@@ -2259,9 +2259,13 @@ class BeplyHtmlRenderService
         if ($path !== null) {
             return $path;
         }
-        $branding = (new BeplyPdfBrandingLogoService())->logoPath(false);
+        $brandingService = new BeplyPdfBrandingLogoService();
+        $branding = $brandingService->logoPath(false);
         if ($branding !== null) {
             return $branding;
+        }
+        if ($brandingService->isWhiteLabel()) {
+            return null;
         }
         if (is_file(FS_FOLDER . '/Dinamic/Assets/Images/beplypdf_logo_main.png')) {
             return FS_FOLDER . '/Dinamic/Assets/Images/beplypdf_logo_main.png';
@@ -2303,9 +2307,13 @@ class BeplyHtmlRenderService
             return $this->imageDataUri($path);
         }
 
-        $branding = (new BeplyPdfBrandingLogoService())->logoPath(true);
+        $brandingService = new BeplyPdfBrandingLogoService();
+        $branding = $brandingService->logoPath(true);
         if ($branding !== null) {
             return $this->imageDataUri($branding);
+        }
+        if ($brandingService->isWhiteLabel()) {
+            return '';
         }
 
         $white = $this->pluginDir() . '/Assets/Images/logo-beply-white.png';

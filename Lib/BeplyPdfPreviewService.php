@@ -36,7 +36,7 @@ class BeplyPdfPreviewService
     private const SUBDIR = 'beplypdf';
 
     /** Se incrementa cuando cambia la lógica de generación, para invalidar cachés antiguas. */
-    private const VERSION = '71';
+    private const VERSION = '72';
 
     /** Resolución de las miniaturas WebP usadas en galerías y listados. */
     private const THUMBNAIL_DENSITY = 160;
@@ -113,6 +113,10 @@ class BeplyPdfPreviewService
     public function basePdfUrlForDesignKey(string $key): string
     {
         if (AbstractBeplyPdfLayout::find($key) === null) {
+            return '';
+        }
+
+        if ((new BeplyPdfBrandingLogoService())->isWhiteLabel()) {
             return '';
         }
 
@@ -344,9 +348,43 @@ class BeplyPdfPreviewService
         $rel = self::SUBDIR . '/preview_design_' . $key . '_' . $hash . '.webp';
         $abs = FS_FOLDER . '/MyFiles/' . $rel;
         if (false === is_file($abs)) {
+            foreach (glob($base . '/preview_design_' . $key . '_*.webp') ?: [] as $old) {
+                @unlink($old);
+            }
             $this->generateRealImage($config, $idempresa, $abs, 'd' . $key);
+            if (false === is_file($abs)) {
+                $this->generate($this->buildSvg($config, $company), $abs, 'd' . $key);
+            }
         }
         return is_file($abs) ? MyFilesToken::getUrl($rel, true) : '';
+    }
+
+    /**
+     * Fallback ligero en SVG embebido cuando no se pudo materializar el WebP en disco.
+     * Evita caer nunca a las miniaturas estáticas con logo de Beply en marca blanca.
+     */
+    public function svgDataUriForDesignKey(string $key, ?int $idempresa = null): string
+    {
+        $layout = AbstractBeplyPdfLayout::find($key);
+        if ($layout === null) {
+            return '';
+        }
+
+        $config = $layout->defaultConfig();
+        $style = new BeplyPdfStyle();
+        $style->idempresa = $idempresa;
+        $company = $this->companyName($style);
+
+        return 'data:image/svg+xml;base64,' . base64_encode($this->buildSvg($config, $company));
+    }
+
+    /** Fallback ligero en SVG embebido para un estilo personalizado. */
+    public function svgDataUriFor(BeplyPdfStyle $style): string
+    {
+        $config = $style->buildConfig();
+        $company = $this->companyName($style);
+
+        return 'data:image/svg+xml;base64,' . base64_encode($this->buildSvg($config, $company));
     }
 
     /**
@@ -372,16 +410,21 @@ class BeplyPdfPreviewService
 
     private function externalPreviewSignature(?int $idempresa): string
     {
+        $parts = [(new BeplyPdfBrandingLogoService())->brandingSignature()];
+
         $class = '\\FacturaScripts\\Plugins\\BeplyTicketBAI\\Lib\\Pdf\\TbaiPdfPreviewSignature';
-        if (!class_exists($class)) {
-            return '';
+        if (class_exists($class)) {
+            try {
+                $tbai = (string) $class::forCompany($idempresa);
+                if ($tbai !== '') {
+                    $parts[] = $tbai;
+                }
+            } catch (\Throwable $exception) {
+                $parts[] = 'ticketbai:error';
+            }
         }
 
-        try {
-            return (string) $class::forCompany($idempresa);
-        } catch (\Throwable $exception) {
-            return 'ticketbai:error';
-        }
+        return implode('||', $parts);
     }
 
     private function cleanupObsoleteDesignPreviews(string $base): void
@@ -490,12 +533,13 @@ class BeplyPdfPreviewService
         $H = 848;
         $ff = "'" . \FacturaScripts\Plugins\BeplyPDFStudio\Lib\PdfEngine\BeplyPdfFonts::cssFamily($cfg->fontFamily) . "', sans-serif";
 
-        // Logo por defecto: usuario -> marca blanca -> Beply, embebido como data-URI.
+        // Logo por defecto: usuario -> marca blanca -> Beply (nunca Beply en marca blanca), embebido como data-URI.
         $assets = FS_FOLDER . '/Dinamic/Assets/Images';
         $userLogo = $this->logoPathResolver->resolve($cfg->idlogo, $cfg->logoAsset);
         $branding = new BeplyPdfBrandingLogoService();
-        $logoMainPath = $userLogo ?? $branding->logoPath(false) ?? ($assets . '/beplypdf_logo_main.png');
-        $logoWhitePath = $userLogo ?? $branding->logoPath(true) ?? ($assets . '/beplypdf_logo_white.png');
+        $isWhiteLabel = $branding->isWhiteLabel();
+        $logoMainPath = $userLogo ?? $branding->logoPath(false) ?? ($isWhiteLabel ? null : ($assets . '/beplypdf_logo_main.png'));
+        $logoWhitePath = $userLogo ?? $branding->logoPath(true) ?? ($isWhiteLabel ? null : ($assets . '/beplypdf_logo_white.png'));
         $logoMain = $this->dataUri($logoMainPath);
         $logoWhite = $this->dataUri($logoWhitePath);
 
@@ -577,6 +621,7 @@ class BeplyPdfPreviewService
                 break;
 
             case 'corporate':
+            case 'prisma':
                 $s .= "<rect x='0' y='0' width='220' height='120' fill='$ink'/>";
                 $s .= $this->svgLogo($logoWhite, 36, 42, 150, 50, 'xMinYMid');
                 $s .= "<text x='552' y='56' text-anchor='end' fill='$ink' font-family=\"$ff\" font-size='26' font-weight='bold'>FACTURA</text>";

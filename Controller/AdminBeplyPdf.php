@@ -23,6 +23,7 @@ use FacturaScripts\Core\Lib\ExtendedController\ListController;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
 use FacturaScripts\Dinamic\Model\Empresa;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfBrandingLogoService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfPreviewService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyRichDescriptionAssets;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Templates\AbstractBeplyPdfLayout;
@@ -71,6 +72,9 @@ class AdminBeplyPdf extends ListController
 
     /** @var array<int,string> id formato => empresa visible */
     public $formatCompanyNames = [];
+
+    /** @var bool true en instalaciones de marca blanca (nunca usar miniaturas estáticas con logo Beply) */
+    public $isWhiteLabel = false;
 
     public function getPageData(): array
     {
@@ -150,6 +154,7 @@ class AdminBeplyPdf extends ListController
     {
         $this->loadEmpresaContext();
 
+        $this->isWhiteLabel = (new BeplyPdfBrandingLogoService())->isWhiteLabel();
         $preview = new BeplyPdfPreviewService();
         // Solo los diseños vigentes: un diseño retirado sigue renderizando para quien ya
         // lo tenga, pero no debe ofrecerse en la galería.
@@ -159,7 +164,12 @@ class AdminBeplyPdf extends ListController
                 'name' => $layout->name(),
                 'layout' => 'beplypdf-layout-' . $key,
             ];
-            $this->designPreviews[$key] = $preview->cachedUrlForDesignKey($key, $this->selectedEmpresa);
+            if ($this->isWhiteLabel) {
+                $url = $preview->urlForDesignKey($key, $this->selectedEmpresa);
+                $this->designPreviews[$key] = $url !== '' ? $url : $preview->svgDataUriForDesignKey($key, $this->selectedEmpresa);
+            } else {
+                $this->designPreviews[$key] = $preview->cachedUrlForDesignKey($key, $this->selectedEmpresa);
+            }
         }
 
         // estilo de la empresa seleccionada; si no tiene propio, hereda el por defecto
@@ -170,7 +180,16 @@ class AdminBeplyPdf extends ListController
         $shown = $own ?? ($this->selectedEmpresa !== null ? $this->styleForEmpresa(null) : null);
         if ($shown !== null) {
             $this->activeDesign = $shown->diseno;
-            $this->activePreviewUrl = $preview->isCustomized($shown) ? $preview->cachedUrlFor($shown) : '';
+            if ($preview->isCustomized($shown)) {
+                if ($this->isWhiteLabel) {
+                    $url = $preview->urlFor($shown);
+                    $this->activePreviewUrl = $url !== '' ? $url : $preview->svgDataUriFor($shown);
+                } else {
+                    $this->activePreviewUrl = $preview->cachedUrlFor($shown);
+                }
+            } else {
+                $this->activePreviewUrl = '';
+            }
             // solo permitimos "Configurar" si el estilo es realmente de esta empresa
             $this->activeStyleId = $own !== null ? (int) $own->id : null;
             $this->activeInherited = $own === null;

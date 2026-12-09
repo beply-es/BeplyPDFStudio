@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.9 - 2026-12-08
+
+- Soporte completo de marca blanca en galería, previsualizaciones y generación de PDF (`BEP-3756`):
+  - Corrige el orden invertido de logos de marca (`logo_login_url` para fondos claros y `logo_url` para fondos oscuros) en `BeplyPdfBrandingLogoService`, añade `isWhiteLabel()`, `appName()`, `brandingSignature()`, recarga automática al cambiar `tenant-config.json` y rasterización cacheada a PNG (`rasterLogoPath()`) para motores Cezpdf cuando el logo del partner es SVG/WebP.
+  - Elimina cualquier fallback al logo de Beply en modo marca blanca en `BeplyHtmlRenderService`, `HeaderRenderer`, `PDFExport` y `BeplyPdfPreviewService`, y adapta los metadatos `Creator`/`Producer` (PDF y OOXML) al `app_name` del tenant sin modificar el comportamiento por defecto de Beply.
+  - Genera previsualizaciones dinámicas (con respaldo SVG embebido) en galería y panel de configuración en marca blanca, impidiendo caer a las miniaturas estáticas `beplypdf_*.webp` o PDFs estáticos con logo de Beply.
+  - Incluye la firma de branding en las claves de caché de documentos (`BeplyPdfDocumentCacheService`) y previsualizaciones (`BeplyPdfPreviewService`), y neutraliza las cadenas «Diseño Beply» en las 25 traducciones.
+
 ## v6.8 - 2026-12-08
 
 - Fusión de adjuntos antes de aplicar cifrado `pdfPassword` en exportación (`BEP-3448`, `#72`).

@@ -919,9 +919,13 @@ class HeaderRenderer
             return $userPath;
         }
 
-        $branding = (new BeplyPdfBrandingLogoService())->logoPath($white);
+        $brandingService = new BeplyPdfBrandingLogoService();
+        $branding = $brandingService->rasterLogoPath($white);
         if ($branding !== null) {
             return $branding;
+        }
+        if ($brandingService->isWhiteLabel()) {
+            return null;
         }
 
         $default = $white

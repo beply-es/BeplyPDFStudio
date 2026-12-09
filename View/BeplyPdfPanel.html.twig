@@ -23,13 +23,14 @@
             {% endif %}
         </div>
         {% if fsc.previewImageUrl is defined and fsc.previewImageUrl %}
+            {% set previewImgSrc = fsc.previewImageUrl starts with 'data:' ? fsc.previewImageUrl : asset(fsc.previewImageUrl) %}
             {% if fsc.previewUrl %}<a href="{{ asset(fsc.previewUrl) }}" target="_blank" rel="noopener" class="d-block">{% endif %}
-            <img src="{{ asset(fsc.previewImageUrl) }}" alt="{{ trans('beplypdf-preview') }}" class="bps-preview__page"/>
+            <img src="{{ previewImgSrc }}" alt="{{ trans('beplypdf-preview') }}" class="bps-preview__page"/>
             {% if fsc.previewUrl %}</a>{% endif %}
         {% elseif fsc.previewUrl %}
             <iframe src="{{ asset(fsc.previewUrl) }}#toolbar=0&navpanes=0&view=Fit" class="bps-preview__page bps-preview__frame"
                     title="{{ trans('beplypdf-preview') }}" loading="lazy"></iframe>
-        {% elseif fsc.previewDesign %}
+        {% elseif fsc.previewDesign and not (fsc.isWhiteLabel ?? false) %}
             <img src="{{ asset('Dinamic/Assets/Images/beplypdf_' ~ fsc.previewDesign ~ '.webp') ~ '?v=1.19' }}"
                  alt="{{ trans('beplypdf-preview') }}" class="bps-preview__page"/>
         {% endif %}

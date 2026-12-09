@@ -9,11 +9,11 @@
     "beplypdf-base-template": "Temel şablonu kullan",
     "beplypdf-config-invalida": "Stil yapılandırması geçerli değil.",
     "beplypdf-diseno-no-soportado": "Seçilen tasarım desteklenmiyor.",
-    "beplypdf-edit-format-style": "Beply tasarımı",
+    "beplypdf-edit-format-style": "Görsel tasarım",
     "beplypdf-format-not-found": "Yazdırma biçimi bulunamadı.",
-    "beplypdf-format-scope-help": "Bu ekran ana yazdırma biçimini değiştirmez. Yalnızca her biçime bağlı Beply tasarımını açar veya oluşturur.",
-    "beplypdf-format-style-ready": "Biçimin Beply tasarımı düzenlenmeye hazır.",
-    "beplypdf-format-style-scope-help": "Yalnızca bu biçimin Beply tasarımını düzenliyorsunuz. Ana yazdırma biçimi değiştirilmez:",
+    "beplypdf-format-scope-help": "Bu ekran ana yazdırma biçimini değiştirmez. Yalnızca her biçime bağlı görsel tasarımı açar veya oluşturur.",
+    "beplypdf-format-style-ready": "Biçimin görsel tasarımı düzenlenmeye hazır.",
+    "beplypdf-format-style-scope-help": "Yalnızca bu biçimin görsel tasarımını düzenliyorsunuz. Ana yazdırma biçimi değiştirilmez:",
     "beplypdf-formats": "Biçimler",
     "beplypdf-gallery": "Şablonlar",
     "beplypdf-mixed-tax-rates": "(karma)",
@@ -250,6 +250,6 @@
     "beplypdf-layout-azure": "Modern with a blue accent, large title and highlighted total.",
     "beplypdf-layout-prisma": "Geometric two-colour header and boxed total.",
     "beplypdf-layout-studio_quote": "Minimalist quote with typographic brand and signature.",
-    "beplypdf-format-style-scope": "You are editing the Beply design of the «%name%» format. The print format itself does not change.",
+    "beplypdf-format-style-scope": "«%name%» biçiminin görsel tasarımını düzenliyorsunuz. Ana yazdırma biçimi değişmez.",
     "beplypdf-encryption-failed": "PDF yapılandırılan parola ile şifrelenemedi; belgeyi korumasız sunmamak için dışa aktarma iptal edildi."
 }
