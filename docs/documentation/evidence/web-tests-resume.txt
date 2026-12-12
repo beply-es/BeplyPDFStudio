@@ -191,9 +191,9 @@
 test at scripts/test-core-help.mjs:64:1
 ✖ core help publishes the catalog and provider guides: 210 guides in 11 areas, no draft withheld (3.061967ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   214 !== 210
-  
+
       at TestContext.<anonymous> (file:///root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf/scripts/test-core-help.mjs:68:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1325:25)
@@ -212,9 +212,9 @@ test at scripts/test-core-help.mjs:64:1
 test at scripts/test-help-guide-blocks.mjs:126:1
 ✖ Concepto y Problemas conservan imágenes, enlaces, tablas y continuación (14.297184ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   9 !== 8
-  
+
       at TestContext.<anonymous> (file:///root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf/scripts/test-help-guide-blocks.mjs:129:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1325:25)
@@ -233,9 +233,9 @@ test at scripts/test-help-guide-blocks.mjs:126:1
 test at scripts/test-help-guide-blocks.mjs:187:1
 ✖ el diseñador conserva sus cinco pasos y las viñetas dentro del cuarto (6.223862ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   7 !== 5
-  
+
       at TestContext.<anonymous> (file:///root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf/scripts/test-help-guide-blocks.mjs:192:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1325:25)
