@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "page": "exportar-informe-pdf",
+  "path": "programa/informes-tableros/exportar-informe-pdf",
+  "template": "tarea",
+  "chapter": "06",
+  "title": "Imprimir un listado filtrado en PDF",
+  "company": "Suministros Levante, SL",
+  "coreVersion": "2025.71",
+  "login": "Natalia",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "executionStatus": "not-run",
+  "runnable": false,
+  "reason": "El runtime propio no se ha creado por disco inferior a 15 GiB. Selectores, permisos y siembra por validar antes de ejecutar.",
+  "allowedWrites": [],
+  "cover": [
+    [
+      "Hola, ¿qué tal? Hoy vamos a ver cómo imprimir un listado filtrado en PDF.",
+      "Hola, ¿qué tal? Hoy vamos a ver cómo imprimir un listado filtrado en pe de efe."
+    ]
+  ],
+  "segments": [
+    {
+      "id": "step-1",
+      "lines": [
+        [
+          "Abre Ventas → Facturas y selecciona los filtros que necesitas para el listado: por ejemplo, cliente, estado o fechas. Aplica la búsqueda y comprueba qué filas aparecen.",
+          "Abre Ventas → Facturas y selecciona los filtros que necesitas para el listado: por ejemplo, cliente, estado o fechas. Aplica la búsqueda y comprueba qué filas aparecen."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-2",
+      "lines": [
+        [
+          "Revisa las columnas del listado y ajusta las que necesites mediante las opciones disponibles de la tabla. Confirma los filtros y el orden antes de imprimir.",
+          "Revisa las columnas del listado y ajusta las que necesites mediante las opciones disponibles de la tabla. Confirma los filtros y el orden antes de imprimir."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-3",
+      "lines": [
+        [
+          "Pulsa Imprimir en la barra del listado y elige PDF si aparece una selección de salida. Espera a que se abra el archivo.",
+          "Pulsa Imprimir en la barra del listado y elige pe de efe si aparece una selección de salida. Espera a que se abra el archivo."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-4",
+      "lines": [
+        [
+          "Comprueba el resultado: el título y las filas corresponden al listado filtrado. Compara los documentos y los totales visibles con la pantalla; revisa todas las páginas antes de descargar o imprimir el PDF.",
+          "Comprueba el resultado: el título y las filas corresponden al listado filtrado. Compara los documentos y los totales visibles con la pantalla; revisa todas las páginas antes de descargar o imprimir el pe de efe."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    }
+  ],
+  "outro": [
+    [
+      "Gracias por completar este tutorial sobre imprimir un listado filtrado en PDF; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!",
+      "Gracias por completar este tutorial sobre imprimir un listado filtrado en pe de efe; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!"
+    ]
+  ]
+}

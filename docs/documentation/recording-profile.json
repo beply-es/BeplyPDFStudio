@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "status": "planned-not-observed",
+  "core": "2025.71",
+  "plugins": [],
+  "expected": {
+    "BeplyPDFStudio": "6.9",
+    "BeplyTheme": "8.6"
+  },
+  "host": "devtono-e2e",
+  "port": 18502,
+  "profileEvidence": null,
+  "reason": "No existe runtime propio; pendiente de capacidad. Este perfil NO acredita el gate de grabación."
+}

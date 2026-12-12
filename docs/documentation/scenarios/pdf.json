@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "page": "pdf",
+  "path": "programa/documentos-correo-archivos/pdf",
+  "template": "tarea",
+  "chapter": "01",
+  "title": "Descargar e imprimir un documento en PDF",
+  "company": "Suministros Levante, SL",
+  "coreVersion": "2025.71",
+  "login": "Natalia",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "executionStatus": "not-run",
+  "runnable": false,
+  "reason": "El runtime propio no se ha creado por disco inferior a 15 GiB. Selectores, permisos y siembra por validar antes de ejecutar.",
+  "allowedWrites": [],
+  "cover": [
+    [
+      "Hola, ¿qué tal? Hoy vamos a ver cómo descargar e imprimir un documento en PDF.",
+      "Hola, ¿qué tal? Hoy vamos a ver cómo descargar e imprimir un documento en pe de efe."
+    ]
+  ],
+  "segments": [
+    {
+      "id": "step-1",
+      "lines": [
+        [
+          "Abre Ventas → Facturas y localiza la factura que necesitas. Puedes buscar por su número o cliente. Para otros documentos, abre su listado de ventas o compras.",
+          "Abre Ventas → Facturas y localiza la factura que necesitas. Puedes buscar por su número o cliente. Para otros documentos, abre su listado de ventas o compras."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-2",
+      "lines": [
+        [
+          "Abre la factura y revisa la empresa emisora, el cliente, la fecha, el estado, las líneas, los impuestos y el total. El PDF se obtiene del documento guardado: termina cualquier cambio y guarda antes de imprimir.",
+          "Abre la factura y revisa la empresa emisora, el cliente, la fecha, el estado, las líneas, los impuestos y el total. El pe de efe se obtiene del documento guardado: termina cualquier cambio y guarda antes de imprimir."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-3",
+      "lines": [
+        [
+          "Pulsa Imprimir. El navegador abre el PDF. Si bloquea la ventana, permite las ventanas emergentes para el programa y vuelve a pulsar el botón.",
+          "Pulsa Imprimir. El navegador abre el pe de efe. Si bloquea la ventana, permite las ventanas emergentes para el programa y vuelve a pulsar el botón."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-4",
+      "lines": [
+        [
+          "Comprueba el resultado: compara el número, la empresa, el destinatario, las cantidades, los precios, los impuestos y el total del PDF con la ficha. Revisa también los datos y vencimientos de pago que hayas decidido mostrar. Descarga o imprime el archivo desde el visor del navegador.",
+          "Comprueba el resultado: compara el número, la empresa, el destinatario, las cantidades, los precios, los impuestos y el total del pe de efe con la ficha. Revisa también los datos y vencimientos de pago que hayas decidido mostrar. Descarga o imprime el archivo desde el visor del navegador."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    }
+  ],
+  "outro": [
+    [
+      "Gracias por completar este tutorial sobre descargar e imprimir un documento en PDF; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!",
+      "Gracias por completar este tutorial sobre descargar e imprimir un documento en pe de efe; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!"
+    ]
+  ]
+}

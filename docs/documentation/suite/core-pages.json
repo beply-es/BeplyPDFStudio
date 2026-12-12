@@ -1,0 +1,127 @@
+[
+  {
+    "id": "documentos-correo-archivos.pdf",
+    "area": "documentos-correo-archivos",
+    "slug": "pdf",
+    "group": "Imprimir, descargar y exportar",
+    "path": "programa-facturacion/documentos-correo-archivos/pdf",
+    "title": "Descargar e imprimir un documento en PDF",
+    "description": "Descarga un documento guardado y comprueba su número, destinatario, líneas, impuestos y total.",
+    "content": "<article lang=\"es\" data-page-id=\"documentos-correo-archivos.pdf\"><p class=\"lead\">Descarga un documento guardado y compara su PDF con la ficha antes de compartirlo.</p><h2 id=\"pasos\">Pasos</h2><ol><li>Abre <strong>Ventas</strong> → <strong>Facturas</strong> y localiza la factura que necesitas. Puedes buscar por su número o cliente. Para otros documentos, abre su listado de ventas o compras.</li><li>Abre la factura y revisa la empresa emisora, el cliente, la fecha, el estado, las líneas, los impuestos y el total. El PDF se obtiene del documento guardado: termina cualquier cambio y guarda antes de imprimir.</li><li>Pulsa <strong>Imprimir</strong>. El navegador abre el PDF. Si bloquea la ventana, permite las ventanas emergentes para el programa y vuelve a pulsar el botón.</li><li>Comprueba el resultado: compara el número, la empresa, el destinatario, las cantidades, los precios, los impuestos y el total del PDF con la ficha. Revisa también los datos y vencimientos de pago que hayas decidido mostrar. Descarga o imprime el archivo desde el visor del navegador.</li></ol><h2 id=\"errores\">Si algo falla</h2><ul><li>Si el aspecto no es el esperado, consulta <a href=\"/help/programa/documentos-correo-archivos/plantillas-herencia/\">qué estilo tiene prioridad</a>.</li><li>Si los datos son incorrectos, revisa el documento de origen y su último guardado. No corrijas los importes editando el PDF.</li><li>Si no aparece la acción de impresión, pide a la persona administradora que revise tus permisos sobre ese documento.</li></ul><h2 id=\"campos\">Campos y acciones</h2><table><thead><tr><th>Elemento</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><strong>Imprimir</strong></td><td>Genera el PDF con el formato y estilo aplicables.</td></tr><tr><td><strong>Avanzado</strong></td><td>Permite elegir formato e idioma desde el desplegable de impresión.</td></tr><tr><td>Visor del navegador</td><td>Ofrece descarga e impresión del archivo generado.</td></tr></tbody></table><h2 id=\"otras-situaciones\">Variantes</h2><ul><li>Para elegir otro formato o idioma, abre el desplegable junto a <strong>Imprimir</strong> y entra en <strong>Avanzado</strong>. Elige el <strong>Formato</strong> y el <strong>Idioma</strong> y genera el archivo.</li><li>La impresión también está disponible en presupuestos, pedidos y albaranes de cliente y proveedor, y en facturas de proveedor.</li><li>Si el archivo pide contraseña, usa la clave acordada con quien configuró la protección. No la envíes junto con el PDF.</li></ul><h2 id=\"siguiente\">Siguiente paso</h2><p><a href=\"/help/programa/documentos-correo-archivos/pdf-adjuntos/\">Añadir archivos al PDF</a>.</p></article>"
+  },
+  {
+    "id": "documentos-correo-archivos.disenar-plantilla-pdf",
+    "area": "documentos-correo-archivos",
+    "slug": "disenar-plantilla-pdf",
+    "group": "Personalización de documentos",
+    "path": "programa-facturacion/documentos-correo-archivos/disenar-plantilla-pdf",
+    "title": "Diseñar la plantilla PDF de tus documentos",
+    "description": "Elige un diseño y ajusta logotipo, colores, página, datos visibles, columnas y textos.",
+    "content": "<article lang=\"es\" data-page-id=\"documentos-correo-archivos.disenar-plantilla-pdf\"><p class=\"lead\">Personaliza el aspecto de tus documentos desde <strong>Plantillas PDF</strong>. Los cambios afectan a quienes imprimen con ese estilo.</p><h2 id=\"pasos\">Pasos</h2><ol><li>Abre <strong>Ajustes</strong> → <strong>Plantillas PDF</strong>. En <strong>Plantillas</strong> revisa la galería. Si aparece <strong>Empresa</strong>, selecciona la que vas a configurar.</li><li>En el diseño activo, pulsa <strong>Configurar</strong>. Para elegir otro diseño, pulsa <strong>Usar esta plantilla</strong>. Esta acción sustituye la configuración visual por los valores iniciales del nuevo diseño: anota antes tus ajustes si quieres conservarlos.</li><li>En <strong>Logo</strong>, elige el logotipo, la posición y el tamaño. En <strong>Colores</strong>, ajusta los colores del documento. Guarda cada pestaña modificada y revisa la vista previa.</li><li>Abre las pestañas horizontales <strong>Página y tipografía</strong> y <strong>Datos visibles</strong>. Configura papel, orientación, márgenes y fuente; marca solo los datos que quieres imprimir. Guarda los cambios.</li><li>En <strong>Líneas</strong>, revisa las columnas que necesitas: campo, orden, alineación, tipo y ancho relativo. Ajusta los anchos para que la descripción y los importes sean legibles. Guarda.</li><li>En <strong>Textos</strong>, prepara el texto final, el pie, la imagen de pie y el agradecimiento que necesites. Guarda y comprueba la vista previa. La contraseña se configura aparte en <a href=\"/help/programa/documentos-correo-archivos/pdf-proteger/\">proteger un PDF</a>.</li><li>Comprueba el resultado: abre una factura guardada y pulsa <strong>Imprimir</strong>. Revisa en el PDF el diseño, el logotipo, los textos y las columnas con los datos reales del documento. Si hay un formato específico, comprueba también sus ajustes porque pueden prevalecer.</li></ol><h2 id=\"errores\">Si algo falla</h2><ul><li>Si el PDF no refleja el estilo, revisa <a href=\"/help/programa/documentos-correo-archivos/plantillas-herencia/\">la prioridad de formatos y estilos</a>.</li><li>Si has elegido otro diseño y desaparecieron tus ajustes, vuelve a introducirlos en el nuevo estilo.</li><li>Si las columnas se amontonan, reduce su número o ajusta los anchos y el papel.</li><li>Si el logo sale borroso, usa un archivo de mayor resolución y revisa el tamaño configurado.</li></ul><h2 id=\"campos\">Campos y acciones</h2><table><thead><tr><th>Elemento</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><strong>Plantillas</strong></td><td>Galería de Clásico, Resumen, Cajas, Marco, Banda, Corporativo, Moderno y Prisma.</td></tr><tr><td><strong>Logo</strong></td><td>Archivo, posición y tamaño del logotipo.</td></tr><tr><td><strong>Colores</strong></td><td>Colores primario, secundario, terciario y de texto.</td></tr><tr><td><strong>Página y tipografía</strong></td><td>Papel, orientación, márgenes, fuente y tamaños.</td></tr><tr><td><strong>Datos visibles</strong></td><td>Datos que se muestran en el documento, como destinatario, recibos, vencimientos, pago, observaciones y adjuntos.</td></tr><tr><td><strong>Líneas</strong></td><td>Columnas y orden de la tabla de líneas.</td></tr><tr><td><strong>Textos</strong></td><td>Textos final y de pie, imagen y agradecimiento.</td></tr><tr><td><strong>Avanzado</strong></td><td>Protección por contraseña y fechas de creación y modificación de consulta.</td></tr></tbody></table><h2 id=\"otras-situaciones\">Variantes</h2><ul><li>En móvil, desplaza la fila de pestañas para acceder a las que quedan fuera de la vista. Guarda antes de cambiar de pestaña.</li><li>Cada empresa puede tener un estilo propio. La guía <a href=\"/help/programa/documentos-correo-archivos/plantillas-herencia/\">elegir un diseño para una empresa</a> explica la selección y la herencia.</li><li>Los diseños guardados que ya no están en la galería pueden seguir imprimiéndose; la galería ofrece ocho diseños seleccionables.</li></ul><h2 id=\"siguiente\">Siguiente paso</h2><p><a href=\"/help/programa/documentos-correo-archivos/formatos-impresion/\">Crear un formato para un tipo de documento o serie</a>.</p></article>"
+  },
+  {
+    "id": "documentos-correo-archivos.formatos-impresion",
+    "area": "documentos-correo-archivos",
+    "slug": "formatos-impresion",
+    "group": "Personalización de documentos",
+    "path": "programa-facturacion/documentos-correo-archivos/formatos-impresion",
+    "title": "Crear y editar formatos de impresión",
+    "description": "Prepara un formato con sus textos, datos visibles y columnas para un documento, empresa o serie.",
+    "content": "<article lang=\"es\" data-page-id=\"documentos-correo-archivos.formatos-impresion\"><p class=\"lead\">Crea un formato de impresión para adaptar la salida de un documento sin cambiar sus datos guardados.</p><h2 id=\"pasos\">Pasos</h2><ol><li>Abre <strong>Ajustes</strong> → <strong>Plantillas PDF</strong> y entra en <strong>Formatos</strong>. Pulsa <strong>Nuevo</strong> o abre un formato existente que puedas editar.</li><li>En <strong>Formato de impresión</strong>, completa el <strong>Nombre</strong> y el <strong>Título</strong> que aparecerá en el PDF, con un máximo de treinta caracteres cada uno. Puedes elegir un <strong>Logotipo</strong> y escribir un <strong>Texto adicional</strong>.</li><li>En <strong>Aplicar</strong>, elige el <strong>Tipo de documento</strong>, la <strong>Empresa</strong> si aparece y la <strong>Serie</strong> si quieres limitarlo. Marca <strong>Aplicar automáticamente a</strong> si quieres usarlo al imprimir los documentos que coincidan. Guarda.</li><li>Revisa <strong>Datos visibles</strong>, <strong>Textos</strong> y <strong>Líneas</strong>. Decide qué bloques se imprimen, prepara el agradecimiento o la imagen de pie y ajusta las columnas. Guarda cada pestaña modificada.</li><li>Abre una factura u otro documento guardado que coincida con el ámbito del formato. Para probarlo manualmente, abre el desplegable de <strong>Imprimir</strong> → <strong>Avanzado</strong> y selecciona el <strong>Formato</strong>. Genera el PDF.</li><li>Comprueba el resultado: el PDF conserva los datos y totales del documento y muestra el título, los textos, los bloques visibles y las columnas elegidos. Si marcaste el uso automático, repite con <strong>Imprimir</strong> y comprueba que se aplica sin elegirlo manualmente.</li></ol><h2 id=\"errores\">Si algo falla</h2><ul><li>Si no se aplica automáticamente, revisa el tipo de documento, empresa, serie y la casilla de aplicación automática.</li><li>Los formatos protegidos se pueden consultar y usar, pero no modificar ni eliminar. Crea uno nuevo para preparar una variante.</li><li>Si el título se corta, acórtalo y revisa márgenes y fuente en el estilo.</li></ul><h2 id=\"campos\">Campos y acciones</h2><table><thead><tr><th>Elemento</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><strong>Nombre</strong></td><td>Identifica el formato en el selector de impresión; hasta treinta caracteres.</td></tr><tr><td><strong>Título</strong></td><td>Rótulo de la cabecera impresa; hasta treinta caracteres.</td></tr><tr><td><strong>Logotipo</strong> y <strong>Texto adicional</strong></td><td>Personalización propia de este formato.</td></tr><tr><td><strong>Aplicar automáticamente a</strong></td><td>Activa el uso automático para documentos de ese tipo, empresa y serie.</td></tr><tr><td><strong>Datos visibles</strong></td><td>Muestra u oculta bloques sin alterar los datos del documento.</td></tr><tr><td><strong>Textos</strong></td><td>Agradecimiento e imagen de pie.</td></tr><tr><td><strong>Líneas</strong></td><td>Campo, orden, alineación, tipo y ancho de cada columna.</td></tr></tbody></table><h2 id=\"otras-situaciones\">Variantes</h2><ul><li>Un formato sin serie puede aplicarse a todas las series de su ámbito; cuando hay varios candidatos, el que coincide con la serie tiene prioridad sobre el que no la limita.</li><li>La opción de documento sin IVA modifica la representación impresa; no cambia los impuestos guardados.</li><li>Los ajustes del formato tienen prioridad sobre el estilo de empresa y el global. Consulta <a href=\"/help/programa/documentos-correo-archivos/plantillas-herencia/\">formatos, empresas y herencia</a>.</li></ul><h2 id=\"siguiente\">Siguiente paso</h2><p><a href=\"/help/programa/documentos-correo-archivos/pdf/\">Descargar y revisar el PDF</a>.</p></article>"
+  },
+  {
+    "id": "documentos-correo-archivos.pdf-adjuntos",
+    "area": "documentos-correo-archivos",
+    "slug": "pdf-adjuntos",
+    "group": "Imprimir, descargar y exportar",
+    "path": "programa-facturacion/documentos-correo-archivos/pdf-adjuntos",
+    "title": "Añadir archivos al PDF de un documento",
+    "description": "Incluye un PDF o una imagen como páginas adicionales del documento impreso.",
+    "content": "<article lang=\"es\" data-page-id=\"documentos-correo-archivos.pdf-adjuntos\"><p class=\"lead\">Añade un archivo al documento y marca si debe acompañarlo en el PDF.</p><h2 id=\"pasos\">Pasos</h2><ol><li>Abre el documento guardado desde su listado de ventas o compras y entra en <strong>Archivos</strong>.</li><li>Añade el PDF o la imagen que necesitas incluir. Comprueba que se puede abrir y corresponde al documento antes de continuar.</li><li>En la relación del archivo con el documento, activa <strong>Imprimir en el documento</strong> y guarda. Revisa también que el estilo o formato permita imprimir adjuntos en <strong>Datos visibles</strong>.</li><li>Vuelve a la ficha y pulsa <strong>Imprimir</strong> para generar el PDF completo.</li><li>Comprueba el resultado: primero aparecen las páginas del documento y después el archivo añadido. Revisa todas las páginas, su orden y legibilidad; el total del documento debe seguir coincidiendo con la ficha.</li></ol><h2 id=\"errores\">Si algo falla</h2><ul><li>Si el archivo no aparece, comprueba la marca <strong>Imprimir en el documento</strong> y la opción de adjuntos del estilo o formato aplicado.</li><li>Si no se genera el PDF, abre el adjunto original y comprueba que es un PDF válido o una imagen compatible. Sustituye el archivo dañado antes de reintentar.</li><li>Guardar un archivo en la Biblioteca no lo incorpora automáticamente a todas las impresiones: comprueba su relación con este documento.</li></ul><h2 id=\"campos\">Campos y acciones</h2><table><thead><tr><th>Elemento</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><strong>Archivos</strong></td><td>Archivos asociados al documento actual.</td></tr><tr><td><strong>Imprimir en el documento</strong></td><td>Incluye ese archivo al generar la salida, si el estilo permite adjuntos.</td></tr><tr><td><strong>Datos visibles</strong></td><td>Controla si se imprimen adjuntos en el estilo o formato.</td></tr></tbody></table><h2 id=\"otras-situaciones\">Variantes</h2><ul><li>Para mantener un archivo asociado sin imprimirlo, desmarca <strong>Imprimir en el documento</strong> y guarda.</li><li>Comprueba de nuevo el resultado si proteges el PDF con contraseña o cambias el formato.</li></ul><h2 id=\"siguiente\">Siguiente paso</h2><p><a href=\"/help/programa/documentos-correo-archivos/pdf-proteger/\">Proteger el PDF con contraseña</a>.</p></article>"
+  },
+  {
+    "id": "documentos-correo-archivos.pdf-proteger",
+    "area": "documentos-correo-archivos",
+    "slug": "pdf-proteger",
+    "group": "Personalización de documentos",
+    "path": "programa-facturacion/documentos-correo-archivos/pdf-proteger",
+    "title": "Proteger un PDF con contraseña",
+    "description": "Configura una contraseña en el estilo y comprueba que el PDF la solicita al abrirse.",
+    "content": "<article lang=\"es\" data-page-id=\"documentos-correo-archivos.pdf-proteger\"><p class=\"lead\">Protege la apertura del PDF con una contraseña. El ajuste pertenece al estilo y puede afectar a otros documentos que lo utilicen: comprueba su alcance antes de guardarlo.</p><h2 id=\"pasos\">Pasos</h2><ol><li>Abre <strong>Ajustes</strong> → <strong>Plantillas PDF</strong>, elige la empresa si aparece y pulsa <strong>Configurar</strong> en el diseño activo.</li><li>Entra en <strong>Avanzado</strong>. Escribe una clave en <strong>Contraseña del PDF</strong> y pulsa <strong>Guardar</strong>. Evita que otras personas vean la clave mientras la escribes.</li><li>Abre una factura guardada de esa empresa que use el estilo y pulsa <strong>Imprimir</strong>. Descarga el archivo si el visor del navegador lo requiere.</li><li>Abre el PDF. Comprueba que pide una contraseña antes de mostrar su contenido. Introduce la clave por el canal seguro de tu visor.</li><li>Comprueba el resultado: el archivo se abre con la clave correcta y conserva las páginas, datos e importes del documento. Si lleva adjuntos, revisa también esas páginas. Comunica la contraseña por un canal separado del archivo.</li></ol><h2 id=\"errores\">Si algo falla</h2><ul><li>Si no pide clave, comprueba el estilo que realmente aplica el documento: un formato propio puede tener prioridad.</li><li>Si no abre, vuelve a escribir la clave respetando mayúsculas y espacios. Pide a quien configuró el estilo que revise el ajuste si no la conoces.</li><li>Si falla la generación, no compartas un archivo anterior suponiendo que tiene la protección nueva.</li></ul><h2 id=\"campos\">Campos y acciones</h2><table><thead><tr><th>Elemento</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><strong>Contraseña del PDF</strong></td><td>Clave para abrir los PDF que se generan con ese estilo.</td></tr><tr><td><strong>Guardar</strong></td><td>Aplica el ajuste al estilo.</td></tr><tr><td>Petición de contraseña del visor</td><td>Comprueba la protección del archivo generado.</td></tr></tbody></table><h2 id=\"otras-situaciones\">Variantes</h2><ul><li>Para retirar la contraseña de nuevas impresiones, vacía el campo y guarda. Los archivos ya descargados mantienen su protección.</li><li>La contraseña protege la apertura del archivo; los permisos del programa se administran por separado.</li></ul><h2 id=\"siguiente\">Siguiente paso</h2><p><a href=\"/help/programa/documentos-correo-archivos/plantillas-herencia/\">Revisar el alcance de formatos y estilos</a>.</p></article>"
+  },
+  {
+    "id": "informes-tableros.exportar-informe-pdf",
+    "area": "informes-tableros",
+    "slug": "exportar-informe-pdf",
+    "group": "Informes del core",
+    "path": "programa-facturacion/informes-tableros/exportar-informe-pdf",
+    "title": "Imprimir un listado filtrado en PDF",
+    "description": "Aplica filtros a un listado y comprueba sus filas en el PDF generado.",
+    "content": "<article lang=\"es\" data-page-id=\"informes-tableros.exportar-informe-pdf\"><p class=\"lead\">Imprime un listado con los filtros y columnas que necesitas. El PDF debe corresponder al resultado que has revisado en pantalla.</p><h2 id=\"pasos\">Pasos</h2><ol><li>Abre <strong>Ventas → Facturas</strong> y selecciona los filtros que necesitas para el listado: por ejemplo, cliente, estado o fechas. Aplica la búsqueda y comprueba qué filas aparecen.</li><li>Revisa las columnas del listado y ajusta las que necesites mediante las opciones disponibles de la tabla. Confirma los filtros y el orden antes de imprimir.</li><li>Pulsa <strong>Imprimir</strong> en la barra del listado y elige PDF si aparece una selección de salida. Espera a que se abra el archivo.</li><li>Comprueba el resultado: el título y las filas corresponden al listado filtrado. Compara los documentos y los totales visibles con la pantalla; revisa todas las páginas antes de descargar o imprimir el PDF.</li></ol><h2 id=\"errores\">Si algo falla</h2><ul><li>Si aparecen otras filas, vuelve al listado, comprueba que los filtros se aplicaron y genera un archivo nuevo.</li><li>Si no ves la opción de impresión, pide que revisen tus permisos y si esa pantalla permite exportar.</li></ul><h2 id=\"campos\">Campos y acciones</h2><table><thead><tr><th>Elemento</th><th>Para qué sirve</th></tr></thead><tbody><tr><td>Filtros</td><td>Acotan las filas que vas a consultar.</td></tr><tr><td>Columnas</td><td>Determinan los datos que consultas en la tabla.</td></tr><tr><td><strong>Imprimir</strong></td><td>Genera la salida del listado que admite impresión.</td></tr></tbody></table><h2 id=\"otras-situaciones\">Variantes</h2><ul><li>Los informes con formulario propio pueden tener filtros y acciones distintos. Aplica sus filtros y revisa el resultado antes de imprimir.</li><li>Esta guía imprime un listado; no implica que todos los widgets de un tablero tengan salida PDF.</li></ul><h2 id=\"siguiente\">Siguiente paso</h2><p><a href=\"/help/programa/documentos-correo-archivos/pdf/\">Imprimir una sola factura</a>.</p></article>"
+  },
+  {
+    "id": "documentos-correo-archivos.plantillas-herencia",
+    "area": "documentos-correo-archivos",
+    "slug": "plantillas-herencia",
+    "group": "Personalización de documentos",
+    "path": "programa-facturacion/documentos-correo-archivos/plantillas-herencia",
+    "title": "Cómo se elige el estilo de un PDF",
+    "description": "Entiende la prioridad del formato de impresión, el estilo de empresa y el estilo global.",
+    "template": "concepto",
+    "guide": {
+      "diagram": {
+        "lanes": [
+          {
+            "title": "¿Hay estilo del formato?",
+            "items": [
+              "Sí: se utiliza el formato",
+              "No: revisar la empresa"
+            ]
+          },
+          {
+            "title": "¿Hay estilo de empresa?",
+            "items": [
+              "Sí: se utiliza la empresa",
+              "No: se utiliza el global"
+            ]
+          },
+          {
+            "title": "Comprobación",
+            "items": [
+              "Imprimir un documento del ámbito",
+              "Comparar diseño, textos y columnas"
+            ]
+          }
+        ]
+      },
+      "elements": [
+        {
+          "title": "Formato de impresión",
+          "html": "<p>Es la primera opción cuando el formato dispone de estilo propio.</p>",
+          "states": []
+        },
+        {
+          "title": "Estilo de empresa",
+          "html": "<p>Se usa cuando no prevalece el formato.</p>",
+          "states": []
+        },
+        {
+          "title": "Estilo global",
+          "html": "<p>Se hereda si no existe un estilo propio de empresa.</p>",
+          "states": []
+        }
+      ],
+      "next": [
+        {
+          "href": "/help/programa/documentos-correo-archivos/disenar-plantilla-pdf/",
+          "title": "Personalizar el diseño"
+        },
+        {
+          "href": "/help/programa/documentos-correo-archivos/formatos-impresion/",
+          "title": "Crear un formato"
+        }
+      ]
+    },
+    "content": "<article lang=\"es\" data-page-id=\"documentos-correo-archivos.plantillas-herencia\"><p>El aspecto del PDF depende del formato aplicable y de los estilos configurados. Cambiar el estilo general no modifica un formato que ya tiene sus propios ajustes.</p><p>La selección se hace al imprimir el documento. Primero se busca el estilo de su formato; después el de su empresa y, si no existe, el global.</p><h2 id=\"elementos\">Qué hace cada elemento</h2><h3 id=\"formato\">Formato de impresión</h3><p>Adapta un tipo de documento, empresa y serie. Puede seleccionarse manualmente o aplicarse automáticamente. Sus ajustes tienen prioridad cuando dispone de estilo propio.</p><h3 id=\"empresa\">Estilo de empresa</h3><p>Define el diseño para los documentos de esa empresa cuando no prevalece un estilo de formato. La galería permite seleccionar la empresa y personalizar su diseño.</p><h3 id=\"global\">Estilo global</h3><p>Sirve de base para las empresas sin estilo propio. La tarjeta de una empresa que lo utiliza indica <strong>Heredado</strong>. Personalizar esa empresa crea una configuración independiente.</p><h2 id=\"referencia\">Referencia</h2><table><thead><tr><th>Necesitas</th><th>Revisa</th></tr></thead><tbody><tr><td>Solo una serie con otro título</td><td>Formato por serie</td></tr><tr><td>Identidad visual de una empresa</td><td>Estilo de empresa</td></tr><tr><td>Base compartida sin personalización de empresa</td><td>Estilo global</td></tr></tbody></table><h2 id=\"errores\">Si algo falla</h2><p>Si un cambio no se refleja, comprueba el formato elegido y su aplicación automática antes de volver a cambiar el diseño de toda la empresa. Guarda y genera un PDF nuevo.</p><h2 id=\"siguiente\">Siguiente paso</h2><p><a href=\"/help/programa/documentos-correo-archivos/formatos-impresion/\">Configurar un formato</a></p></article>"
+  }
+]

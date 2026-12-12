@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "inventoryReviewed": false,
+  "status": "static-review-pending-ui",
+  "elements": [
+    {
+      "id": "documentos-correo-archivos.pdf:pasos",
+      "guide": "documentos-correo-archivos.pdf",
+      "anchor": "pasos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf:errores",
+      "guide": "documentos-correo-archivos.pdf",
+      "anchor": "errores",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf:campos",
+      "guide": "documentos-correo-archivos.pdf",
+      "anchor": "campos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf:otras-situaciones",
+      "guide": "documentos-correo-archivos.pdf",
+      "anchor": "otras-situaciones",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf:siguiente",
+      "guide": "documentos-correo-archivos.pdf",
+      "anchor": "siguiente",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.disenar-plantilla-pdf:pasos",
+      "guide": "documentos-correo-archivos.disenar-plantilla-pdf",
+      "anchor": "pasos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.disenar-plantilla-pdf:errores",
+      "guide": "documentos-correo-archivos.disenar-plantilla-pdf",
+      "anchor": "errores",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.disenar-plantilla-pdf:campos",
+      "guide": "documentos-correo-archivos.disenar-plantilla-pdf",
+      "anchor": "campos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.disenar-plantilla-pdf:otras-situaciones",
+      "guide": "documentos-correo-archivos.disenar-plantilla-pdf",
+      "anchor": "otras-situaciones",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.disenar-plantilla-pdf:siguiente",
+      "guide": "documentos-correo-archivos.disenar-plantilla-pdf",
+      "anchor": "siguiente",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.formatos-impresion:pasos",
+      "guide": "documentos-correo-archivos.formatos-impresion",
+      "anchor": "pasos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.formatos-impresion:errores",
+      "guide": "documentos-correo-archivos.formatos-impresion",
+      "anchor": "errores",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.formatos-impresion:campos",
+      "guide": "documentos-correo-archivos.formatos-impresion",
+      "anchor": "campos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.formatos-impresion:otras-situaciones",
+      "guide": "documentos-correo-archivos.formatos-impresion",
+      "anchor": "otras-situaciones",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.formatos-impresion:siguiente",
+      "guide": "documentos-correo-archivos.formatos-impresion",
+      "anchor": "siguiente",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-adjuntos:pasos",
+      "guide": "documentos-correo-archivos.pdf-adjuntos",
+      "anchor": "pasos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-adjuntos:errores",
+      "guide": "documentos-correo-archivos.pdf-adjuntos",
+      "anchor": "errores",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-adjuntos:campos",
+      "guide": "documentos-correo-archivos.pdf-adjuntos",
+      "anchor": "campos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-adjuntos:otras-situaciones",
+      "guide": "documentos-correo-archivos.pdf-adjuntos",
+      "anchor": "otras-situaciones",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-adjuntos:siguiente",
+      "guide": "documentos-correo-archivos.pdf-adjuntos",
+      "anchor": "siguiente",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-proteger:pasos",
+      "guide": "documentos-correo-archivos.pdf-proteger",
+      "anchor": "pasos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-proteger:errores",
+      "guide": "documentos-correo-archivos.pdf-proteger",
+      "anchor": "errores",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-proteger:campos",
+      "guide": "documentos-correo-archivos.pdf-proteger",
+      "anchor": "campos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-proteger:otras-situaciones",
+      "guide": "documentos-correo-archivos.pdf-proteger",
+      "anchor": "otras-situaciones",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-proteger:siguiente",
+      "guide": "documentos-correo-archivos.pdf-proteger",
+      "anchor": "siguiente",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "informes-tableros.exportar-informe-pdf:pasos",
+      "guide": "informes-tableros.exportar-informe-pdf",
+      "anchor": "pasos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "informes-tableros.exportar-informe-pdf:errores",
+      "guide": "informes-tableros.exportar-informe-pdf",
+      "anchor": "errores",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "informes-tableros.exportar-informe-pdf:campos",
+      "guide": "informes-tableros.exportar-informe-pdf",
+      "anchor": "campos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "informes-tableros.exportar-informe-pdf:otras-situaciones",
+      "guide": "informes-tableros.exportar-informe-pdf",
+      "anchor": "otras-situaciones",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "informes-tableros.exportar-informe-pdf:siguiente",
+      "guide": "informes-tableros.exportar-informe-pdf",
+      "anchor": "siguiente",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.plantillas-herencia:elementos",
+      "guide": "documentos-correo-archivos.plantillas-herencia",
+      "anchor": "elementos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.plantillas-herencia:formato",
+      "guide": "documentos-correo-archivos.plantillas-herencia",
+      "anchor": "formato",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.plantillas-herencia:empresa",
+      "guide": "documentos-correo-archivos.plantillas-herencia",
+      "anchor": "empresa",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.plantillas-herencia:global",
+      "guide": "documentos-correo-archivos.plantillas-herencia",
+      "anchor": "global",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.plantillas-herencia:referencia",
+      "guide": "documentos-correo-archivos.plantillas-herencia",
+      "anchor": "referencia",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.plantillas-herencia:errores",
+      "guide": "documentos-correo-archivos.plantillas-herencia",
+      "anchor": "errores",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.plantillas-herencia:siguiente",
+      "guide": "documentos-correo-archivos.plantillas-herencia",
+      "anchor": "siguiente",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977000:orientarse",
+      "guide": "-977000",
+      "anchor": "orientarse",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977000:capitulos",
+      "guide": "-977000",
+      "anchor": "capitulos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977001:pasos",
+      "guide": "-977001",
+      "anchor": "pasos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977001:errores",
+      "guide": "-977001",
+      "anchor": "errores",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977001:campos",
+      "guide": "-977001",
+      "anchor": "campos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977001:otras-situaciones",
+      "guide": "-977001",
+      "anchor": "otras-situaciones",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977001:siguiente",
+      "guide": "-977001",
+      "anchor": "siguiente",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977002:capitulos",
+      "guide": "-977002",
+      "anchor": "capitulos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977003:capitulos",
+      "guide": "-977003",
+      "anchor": "capitulos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977004:capitulos",
+      "guide": "-977004",
+      "anchor": "capitulos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977005:sintomas",
+      "guide": "-977005",
+      "anchor": "sintomas",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977005:datos",
+      "guide": "-977005",
+      "anchor": "datos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977005:texto-enriquecido",
+      "guide": "-977005",
+      "anchor": "texto-enriquecido",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977005:datos-bancarios",
+      "guide": "-977005",
+      "anchor": "datos-bancarios",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "-977005:si-sigue",
+      "guide": "-977005",
+      "anchor": "si-sigue",
+      "status": "pending-ui-and-independent-review"
+    }
+  ]
+}

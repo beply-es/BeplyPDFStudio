@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "plugin": "BeplyPDFStudio",
+  "version": "6.9",
+  "status": "candidate-not-published",
+  "pages": [
+    {
+      "id": "documentos-correo-archivos.pdf",
+      "url": "https://beply.es/help/programa/documentos-correo-archivos/pdf/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "documentos-correo-archivos.disenar-plantilla-pdf",
+      "url": "https://beply.es/help/programa/documentos-correo-archivos/disenar-plantilla-pdf/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "documentos-correo-archivos.formatos-impresion",
+      "url": "https://beply.es/help/programa/documentos-correo-archivos/formatos-impresion/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-adjuntos",
+      "url": "https://beply.es/help/programa/documentos-correo-archivos/pdf-adjuntos/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "documentos-correo-archivos.pdf-proteger",
+      "url": "https://beply.es/help/programa/documentos-correo-archivos/pdf-proteger/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "informes-tableros.exportar-informe-pdf",
+      "url": "https://beply.es/help/programa/informes-tableros/exportar-informe-pdf/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "documentos-correo-archivos.plantillas-herencia",
+      "url": "https://beply.es/help/programa/documentos-correo-archivos/plantillas-herencia/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "-977000",
+      "url": "https://beply.es/help/plantillas-pdf/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "-977001",
+      "url": "https://beply.es/help/plantillas-pdf/primeros-pasos/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "-977002",
+      "url": "https://beply.es/help/plantillas-pdf/formatos-y-estilos/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "-977003",
+      "url": "https://beply.es/help/plantillas-pdf/exportacion-adjuntos-e-informes/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "-977004",
+      "url": "https://beply.es/help/plantillas-pdf/asistente-ia-y-documentos-chat/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    },
+    {
+      "id": "-977005",
+      "url": "https://beply.es/help/plantillas-pdf/glosario-y-preguntas-frecuentes/",
+      "publication": "not-published-by-this-worker",
+      "candidateRevision": "BEP-3879"
+    }
+  ]
+}

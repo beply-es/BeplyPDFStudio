@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "page": "primeros-pasos",
+  "path": "plantillas-pdf/primeros-pasos",
+  "template": "tarea",
+  "chapter": "08",
+  "title": "Elegir un diseño PDF para una empresa",
+  "company": "Suministros Levante, SL",
+  "coreVersion": "2025.71",
+  "login": "Natalia",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "executionStatus": "not-run",
+  "runnable": false,
+  "reason": "El runtime propio no se ha creado por disco inferior a 15 GiB. Selectores, permisos y siembra por validar antes de ejecutar.",
+  "allowedWrites": [],
+  "cover": [
+    [
+      "Hola, ¿qué tal? Hoy vamos a ver cómo elegir un diseño PDF para una empresa.",
+      "Hola, ¿qué tal? Hoy vamos a ver cómo elegir un diseño pe de efe para una empresa."
+    ]
+  ],
+  "segments": [
+    {
+      "id": "step-1",
+      "lines": [
+        [
+          "Abre Ajustes → Plantillas PDF y entra en Plantillas. Si gestionas varias empresas, elige la que necesitas en Empresa.",
+          "Abre Ajustes → Plantillas pe de efe y entra en Plantillas. Si gestionas varias empresas, elige la que necesitas en Empresa."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-2",
+      "lines": [
+        [
+          "Revisa la tarjeta del diseño activo. En uso identifica un estilo propio. Heredado indica que la empresa utiliza el estilo por defecto.",
+          "Revisa la tarjeta del diseño activo. En uso identifica un estilo propio. Heredado indica que la empresa utiliza el estilo por defecto."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-3",
+      "lines": [
+        [
+          "Si el estilo es heredado, pulsa Personalizar para esta empresa para crear su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla en su tarjeta. El cambio aplica los valores iniciales del diseño y sustituye los ajustes anteriores del ámbito elegido.",
+          "Si el estilo es heredado, pulsa Personalizar para esta empresa para crear su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla en su tarjeta. El cambio aplica los valores iniciales del diseño y sustituye los ajustes anteriores del ámbito elegido."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-4",
+      "lines": [
+        [
+          "El editor se abre para que puedas personalizar el estilo. Ajusta lo que necesites, guarda y sigue la guía del editor para conocer sus pestañas.",
+          "El editor se abre para que puedas personalizar el estilo. Ajusta lo que necesites, guarda y sigue la guía del editor para conocer sus pestañas."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-5",
+      "lines": [
+        [
+          "Comprueba el resultado: vuelve a la galería y verifica la empresa y el diseño activo. Abre una factura guardada de esa empresa, pulsa Imprimir y revisa el diseño en el PDF. Si conserva otra apariencia, revisa la prioridad del formato.",
+          "Comprueba el resultado: vuelve a la galería y verifica la empresa y el diseño activo. Abre una factura guardada de esa empresa, pulsa Imprimir y revisa el diseño en el pe de efe. Si conserva otra apariencia, revisa la prioridad del formato."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    }
+  ],
+  "outro": [
+    [
+      "Gracias por completar este tutorial sobre elegir un diseño PDF para una empresa; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!",
+      "Gracias por completar este tutorial sobre elegir un diseño pe de efe para una empresa; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!"
+    ]
+  ]
+}

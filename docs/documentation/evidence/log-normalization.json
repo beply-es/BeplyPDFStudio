@@ -1,0 +1,14 @@
+{
+  "web-prepublish-resume.txt": {
+    "originalSha256": "10219e0ec631816f39aeb35f5fea2849cb67addf984fd68cc379f6c976a770d6",
+    "normalization": "Trailing whitespace removed only; raw originals retained in worker bundle/evidence."
+  },
+  "web-build-retry.txt": {
+    "originalSha256": "37a8dff975a3c01b227a9fe367b46024f43eb9dabcf14c465210f500f1d098ef",
+    "normalization": "Trailing whitespace removed only; raw originals retained in worker bundle/evidence."
+  },
+  "web-tests-resume.txt": {
+    "originalSha256": "a718410f5e65836fbf4313889f092247969498f1e005a6a7646c735e83e337af",
+    "normalization": "Trailing whitespace removed only; raw originals retained in worker bundle/evidence."
+  }
+}

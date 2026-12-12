@@ -1,0 +1,7 @@
+Original: /tmp/beply-agent-artifacts/claude-docs-modulos-20261209/modules/core-plantillas-pdf/evidence/review-package.log
+SHA256: fb34f0f10dab93f1f33bd9d15b2c3245990136a4961043fbc9a3545f1ac0bc54
+
+ERROR: You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 19th, 2026 5:01 AM.
+ERROR: You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 19th, 2026 5:01 AM.
+
+No revisión completada; no PASS. No se ha repetido la operación por otra vía.

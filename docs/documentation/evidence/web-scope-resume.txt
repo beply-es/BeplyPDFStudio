@@ -1,0 +1,5 @@
+Alcance del PR: 7 ficheros, 0 protegidos, 4 de datos de ayuda; etiquetas: (ninguna)
+  datos      src/data/core-help-guides.json
+  datos      src/data/core-help.json
+  datos      src/data/help-guide-registry.json
+  datos      src/data/plugin-help-plantillas-pdf.json

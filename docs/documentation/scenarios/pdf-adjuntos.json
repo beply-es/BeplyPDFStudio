@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "page": "pdf-adjuntos",
+  "path": "programa/documentos-correo-archivos/pdf-adjuntos",
+  "template": "tarea",
+  "chapter": "04",
+  "title": "Añadir archivos al PDF de un documento",
+  "company": "Suministros Levante, SL",
+  "coreVersion": "2025.71",
+  "login": "Natalia",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "executionStatus": "not-run",
+  "runnable": false,
+  "reason": "El runtime propio no se ha creado por disco inferior a 15 GiB. Selectores, permisos y siembra por validar antes de ejecutar.",
+  "allowedWrites": [],
+  "cover": [
+    [
+      "Hola, ¿qué tal? Hoy vamos a ver cómo añadir archivos al PDF de un documento.",
+      "Hola, ¿qué tal? Hoy vamos a ver cómo añadir archivos al pe de efe de un documento."
+    ]
+  ],
+  "segments": [
+    {
+      "id": "step-1",
+      "lines": [
+        [
+          "Abre el documento guardado desde su listado de ventas o compras y entra en Archivos.",
+          "Abre el documento guardado desde su listado de ventas o compras y entra en Archivos."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-2",
+      "lines": [
+        [
+          "Añade el PDF o la imagen que necesitas incluir. Comprueba que se puede abrir y corresponde al documento antes de continuar.",
+          "Añade el pe de efe o la imagen que necesitas incluir. Comprueba que se puede abrir y corresponde al documento antes de continuar."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-3",
+      "lines": [
+        [
+          "En la relación del archivo con el documento, activa Imprimir en el documento y guarda. Revisa también que el estilo o formato permita imprimir adjuntos en Datos visibles.",
+          "En la relación del archivo con el documento, activa Imprimir en el documento y guarda. Revisa también que el estilo o formato permita imprimir adjuntos en Datos visibles."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-4",
+      "lines": [
+        [
+          "Vuelve a la ficha y pulsa Imprimir para generar el PDF completo.",
+          "Vuelve a la ficha y pulsa Imprimir para generar el pe de efe completo."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-5",
+      "lines": [
+        [
+          "Comprueba el resultado: primero aparecen las páginas del documento y después el archivo añadido. Revisa todas las páginas, su orden y legibilidad; el total del documento debe seguir coincidiendo con la ficha.",
+          "Comprueba el resultado: primero aparecen las páginas del documento y después el archivo añadido. Revisa todas las páginas, su orden y legibilidad; el total del documento debe seguir coincidiendo con la ficha."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    }
+  ],
+  "outro": [
+    [
+      "Gracias por completar este tutorial sobre añadir archivos al PDF de un documento; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!",
+      "Gracias por completar este tutorial sobre añadir archivos al pe de efe de un documento; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!"
+    ]
+  ]
+}
