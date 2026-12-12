@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "producer": "Codex-core-plantillas-pdf",
+  "reviewer": "",
+  "catalog": "docs/documentation/catalog.json",
+  "coverage": "docs/documentation/coverage.json",
+  "inputs": {},
+  "pages": {},
+  "reason": "No existe revisión final de texto/medios; gate deliberadamente cerrado."
+}

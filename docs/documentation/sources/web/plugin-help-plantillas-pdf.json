@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "plugin": "BeplyPDFStudio",
+  "version": "6.9",
+  "root": "plantillas-pdf",
+  "topicGroups": [
+    {
+      "id": "diseno",
+      "title": "Diseño y formatos",
+      "paths": [
+        "primeros-pasos",
+        "formatos-y-estilos"
+      ]
+    },
+    {
+      "id": "impresion",
+      "title": "Impresión y archivos",
+      "paths": [
+        "exportacion-adjuntos-e-informes",
+        "asistente-ia-y-documentos-chat",
+        "glosario-y-preguntas-frecuentes"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": -977000,
+      "path": "plantillas-pdf",
+      "title": "Plantillas PDF",
+      "description": "Elige el aspecto de tus documentos y aprende a imprimirlos, protegerlos y acompañarlos de archivos.",
+      "content": "<div data-docs-content-hash=\"3da872f58202462c2b60c4bb3a14ce613f5ce8feb533c70f4117a4b81dda56b0\"><p>Personaliza el aspecto de tus documentos y comprueba cada PDF antes de compartirlo.</p><h2 id=\"orientarse\">Orientarse</h2><p>Configura el diseño en <strong>Ajustes → Plantillas PDF</strong>. Abre un documento desde su listado y usa <strong>Imprimir</strong> para obtener el PDF.</p><h2 id=\"capitulos\">Capítulos</h2><ul><li><a href=\"/help/programa/documentos-correo-archivos/disenar-plantilla-pdf/\">Personalizar el diseño</a></li><li><a href=\"/help/programa/documentos-correo-archivos/formatos-impresion/\">Crear un formato</a></li><li><a href=\"/help/programa/documentos-correo-archivos/pdf/\">Descargar y revisar un PDF</a></li><li><a href=\"/help/programa/documentos-correo-archivos/pdf-adjuntos/\">Añadir archivos al PDF</a></li><li><a href=\"/help/programa/documentos-correo-archivos/pdf-proteger/\">Proteger la apertura del PDF</a></li><li><a href=\"/help/programa/informes-tableros/exportar-informe-pdf/\">Imprimir un listado filtrado</a></li></ul></div>",
+      "isPublished": true,
+      "isPrivate": false,
+      "authorName": "Equipo Beply",
+      "locale": "es",
+      "createdAt": "2026-12-08T15:15:00.000Z",
+      "updatedAt": "2026-12-12T00:00:00Z",
+      "template": "recorrido",
+      "guide": {
+        "intro": {
+          "points": [
+            {
+              "title": "Para qué sirve",
+              "text": "Plantillas PDF reúne el estilo visual y los formatos de impresión."
+            },
+            {
+              "title": "Dónde está",
+              "text": "En <strong>Ajustes → Plantillas PDF</strong> y en <strong>Imprimir</strong> dentro de cada documento."
+            }
+          ]
+        },
+        "orientation": {
+          "text": "Entra en panel.beply.es con tu email y contraseña para llegar al programa. Desde el menú superior accedes a las áreas; la lupa busca pantallas y registros y el icono de Bep abre la ayuda del asistente. Abre Ajustes para configurar Plantillas PDF."
+        },
+        "chapters": [
+          {
+            "id": "capitulo-1",
+            "title": "Documentos y diseño",
+            "steps": [
+              {
+                "title": "Personalizar el diseño",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/disenar-plantilla-pdf/",
+                "minutes": 4
+              },
+              {
+                "title": "Crear un formato",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/formatos-impresion/",
+                "minutes": 4
+              },
+              {
+                "title": "Descargar y revisar un PDF",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/pdf/",
+                "minutes": 4
+              },
+              {
+                "title": "Añadir archivos al PDF",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/pdf-adjuntos/",
+                "minutes": 4
+              },
+              {
+                "title": "Proteger la apertura del PDF",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/pdf-proteger/",
+                "minutes": 4
+              },
+              {
+                "title": "Imprimir un listado filtrado",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/informes-tableros/exportar-informe-pdf/",
+                "minutes": 4
+              }
+            ]
+          }
+        ],
+        "storageKey": "core-pdf-documentos-y-diseño"
+      }
+    },
+    {
+      "id": -977001,
+      "path": "plantillas-pdf/primeros-pasos",
+      "title": "Elegir un diseño PDF para una empresa",
+      "description": "Selecciona un diseño y comprueba cuándo la empresa usa un estilo propio o heredado.",
+      "content": "<div data-docs-content-hash=\"09c75a0fbfa0adc844b4f45608ea4a45942a8d64af7a8d03b6c28e586d955f98\"><p class=\"lead\">Selecciona el diseño que utilizará una empresa y comprueba su resultado sin modificar los estilos de las demás.</p><h2 id=\"pasos\">Pasos</h2><ol><li>Abre <strong>Ajustes → Plantillas PDF</strong> y entra en <strong>Plantillas</strong>. Si gestionas varias empresas, elige la que necesitas en <strong>Empresa</strong>.</li><li>Revisa la tarjeta del diseño activo. <strong>En uso</strong> identifica un estilo propio. <strong>Heredado</strong> indica que la empresa utiliza el estilo por defecto.</li><li>Si el estilo es heredado, pulsa <strong>Personalizar para esta empresa</strong> para crear su configuración propia. Para elegir otro diseño, pulsa <strong>Usar esta plantilla</strong> en su tarjeta. El cambio aplica los valores iniciales del diseño y sustituye los ajustes anteriores del ámbito elegido.</li><li>El editor se abre para que puedas personalizar el estilo. Ajusta lo que necesites, guarda y sigue <a href=\"/help/programa/documentos-correo-archivos/disenar-plantilla-pdf/\">la guía del editor</a> para conocer sus pestañas.</li><li>Comprueba el resultado: vuelve a la galería y verifica la empresa y el diseño activo. Abre una factura guardada de esa empresa, pulsa <strong>Imprimir</strong> y revisa el diseño en el PDF. Si conserva otra apariencia, revisa <a href=\"/help/programa/documentos-correo-archivos/plantillas-herencia/\">la prioridad del formato</a>.</li></ol><h2 id=\"errores\">Si algo falla</h2><ul><li>Necesitas permiso para modificar Plantillas PDF; pide a la persona administradora que revise tu rol si las acciones no están disponibles.</li><li>Si no aparece <strong>Empresa</strong>, la instalación tiene una sola empresa y se configura el estilo por defecto.</li><li>Antes de cambiar de diseño, anota las personalizaciones que quieres conservar.</li></ul><h2 id=\"campos\">Campos y acciones</h2><table><thead><tr><th>Elemento</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><strong>Empresa</strong></td><td>Ámbito de la configuración que estás consultando.</td></tr><tr><td><strong>Heredado</strong></td><td>La empresa no tiene estilo propio y utiliza el predeterminado.</td></tr><tr><td><strong>En uso</strong></td><td>Diseño activo del ámbito seleccionado.</td></tr><tr><td><strong>Personalizar para esta empresa</strong></td><td>Crea un estilo propio para la empresa seleccionada.</td></tr></tbody></table><h2 id=\"otras-situaciones\">Variantes</h2><ul><li>El estilo de una empresa no sustituye al de otras empresas. Comprueba siempre la empresa del documento usado para la prueba.</li><li>En móvil, abre <strong>Ajustes</strong> desde el menú y desplaza la fila de pestañas cuando sea necesario.</li></ul><h2 id=\"siguiente\">Siguiente paso</h2><p><a href=\"/help/programa/documentos-correo-archivos/plantillas-herencia/\">Entender formatos, empresas y herencia</a>.</p></div>",
+      "isPublished": true,
+      "isPrivate": false,
+      "authorName": "Equipo Beply",
+      "locale": "es",
+      "createdAt": "2026-12-08T15:15:00.000Z",
+      "updatedAt": "2026-12-12T00:00:00Z",
+      "template": "tarea"
+    },
+    {
+      "id": -977002,
+      "path": "plantillas-pdf/formatos-y-estilos",
+      "title": "Formatos y estilos de impresión",
+      "description": "Elige qué configuración necesitas antes de cambiar un PDF.",
+      "content": "<div data-docs-content-hash=\"996622da7fd5fdbe28367b939e8fd9de2145dfc8b91ad62e52c518ac44785099\"><p>Elige qué configuración necesitas antes de cambiar un PDF.</p><h2 id=\"capitulos\">Guías prácticas</h2><ul><li><a href=\"/help/programa/documentos-correo-archivos/plantillas-herencia/\">Entender la prioridad de estilos</a></li><li><a href=\"/help/programa/documentos-correo-archivos/disenar-plantilla-pdf/\">Personalizar el diseño</a></li><li><a href=\"/help/programa/documentos-correo-archivos/formatos-impresion/\">Crear un formato</a></li></ul></div>",
+      "isPublished": true,
+      "isPrivate": false,
+      "authorName": "Equipo Beply",
+      "locale": "es",
+      "createdAt": "2026-12-08T15:15:00.000Z",
+      "updatedAt": "2026-12-12T00:00:00Z",
+      "template": "recorrido",
+      "guide": {
+        "intro": {
+          "points": [
+            {
+              "title": "Para qué sirve",
+              "text": "Elige qué configuración necesitas antes de cambiar un PDF."
+            },
+            {
+              "title": "Dónde está",
+              "text": "En <strong>Ajustes → Plantillas PDF</strong> y en <strong>Imprimir</strong> dentro de cada documento."
+            }
+          ]
+        },
+        "orientation": {
+          "text": "Entra en panel.beply.es con tu email y contraseña para llegar al programa. Desde el menú superior accedes a las áreas; la lupa busca pantallas y registros y el icono de Bep abre la ayuda del asistente. Abre Ajustes para configurar Plantillas PDF."
+        },
+        "chapters": [
+          {
+            "id": "capitulo-1",
+            "title": "Formatos y estilos de impresión",
+            "steps": [
+              {
+                "title": "Entender la prioridad de estilos",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/plantillas-herencia/",
+                "minutes": 4
+              },
+              {
+                "title": "Personalizar el diseño",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/disenar-plantilla-pdf/",
+                "minutes": 4
+              },
+              {
+                "title": "Crear un formato",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/formatos-impresion/",
+                "minutes": 4
+              }
+            ]
+          }
+        ],
+        "storageKey": "core-pdf-formatos-y-estilos-de-impresión"
+      }
+    },
+    {
+      "id": -977003,
+      "path": "plantillas-pdf/exportacion-adjuntos-e-informes",
+      "title": "Imprimir documentos, adjuntos y listados",
+      "description": "Genera un PDF y revisa sus páginas y datos antes de compartirlo.",
+      "content": "<div data-docs-content-hash=\"822cb751cef217c05010dc147a60835cf69f313dfbeb9c202d9dc17da1a63522\"><p>Genera un PDF y revisa sus páginas y datos antes de compartirlo.</p><h2 id=\"capitulos\">Guías prácticas</h2><ul><li><a href=\"/help/programa/documentos-correo-archivos/pdf/\">Descargar y revisar un PDF</a></li><li><a href=\"/help/programa/documentos-correo-archivos/pdf-adjuntos/\">Añadir archivos al PDF</a></li><li><a href=\"/help/programa/documentos-correo-archivos/pdf-proteger/\">Proteger la apertura del PDF</a></li><li><a href=\"/help/programa/informes-tableros/exportar-informe-pdf/\">Imprimir un listado filtrado</a></li></ul></div>",
+      "isPublished": true,
+      "isPrivate": false,
+      "authorName": "Equipo Beply",
+      "locale": "es",
+      "createdAt": "2026-12-08T15:15:00.000Z",
+      "updatedAt": "2026-12-12T00:00:00Z",
+      "template": "recorrido",
+      "guide": {
+        "intro": {
+          "points": [
+            {
+              "title": "Para qué sirve",
+              "text": "Genera un PDF y revisa sus páginas y datos antes de compartirlo."
+            },
+            {
+              "title": "Dónde está",
+              "text": "En <strong>Ajustes → Plantillas PDF</strong> y en <strong>Imprimir</strong> dentro de cada documento."
+            }
+          ]
+        },
+        "orientation": {
+          "text": "Entra en panel.beply.es con tu email y contraseña para llegar al programa. Desde el menú superior accedes a las áreas; la lupa busca pantallas y registros y el icono de Bep abre la ayuda del asistente. Abre Ajustes para configurar Plantillas PDF."
+        },
+        "chapters": [
+          {
+            "id": "capitulo-1",
+            "title": "Imprimir documentos, adjuntos y listados",
+            "steps": [
+              {
+                "title": "Descargar y revisar un PDF",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/pdf/",
+                "minutes": 4
+              },
+              {
+                "title": "Añadir archivos al PDF",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/pdf-adjuntos/",
+                "minutes": 4
+              },
+              {
+                "title": "Proteger la apertura del PDF",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/pdf-proteger/",
+                "minutes": 4
+              },
+              {
+                "title": "Imprimir un listado filtrado",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/informes-tableros/exportar-informe-pdf/",
+                "minutes": 4
+              }
+            ]
+          }
+        ],
+        "storageKey": "core-pdf-imprimir-documentos,-adjuntos-y-listados"
+      }
+    },
+    {
+      "id": -977004,
+      "path": "plantillas-pdf/asistente-ia-y-documentos-chat",
+      "title": "Orientarse entre documentos y archivos",
+      "description": "Encuentra la impresión de documentos y los archivos asociados a cada operación.",
+      "content": "<div data-docs-content-hash=\"6e46c3ab6d3447247297d2bb0362afd7e8c18aafb17b3b32ba88fc53c3eacc20\"><p>La ficha de cada documento reúne su impresión y sus archivos asociados. Usa las guías prácticas para revisar el PDF y decidir qué archivos lo acompañan.</p><h2 id=\"capitulos\">Guías de documentos</h2><ul><li><a href=\"/help/programa/documentos-correo-archivos/pdf/\">Descargar y revisar un PDF</a></li><li><a href=\"/help/programa/documentos-correo-archivos/pdf-adjuntos/\">Añadir archivos al PDF</a></li></ul></div>",
+      "isPublished": true,
+      "isPrivate": false,
+      "authorName": "Equipo Beply",
+      "locale": "es",
+      "createdAt": "2026-12-08T15:15:00.000Z",
+      "updatedAt": "2026-12-12T00:00:00Z",
+      "template": "recorrido",
+      "guide": {
+        "intro": {
+          "points": [
+            {
+              "title": "Para qué sirve",
+              "text": "Consulta el documento guardado y sus archivos antes de compartirlo."
+            },
+            {
+              "title": "Dónde está",
+              "text": "En <strong>Ajustes → Plantillas PDF</strong> y en <strong>Imprimir</strong> dentro de cada documento."
+            }
+          ]
+        },
+        "orientation": {
+          "text": "Entra en panel.beply.es con tu email y contraseña para llegar al programa. Desde el menú superior accedes a las áreas; la lupa busca pantallas y registros y el icono de Bep abre la ayuda del asistente. Abre Ajustes para configurar Plantillas PDF."
+        },
+        "chapters": [
+          {
+            "id": "capitulo-1",
+            "title": "Documentos y archivos",
+            "steps": [
+              {
+                "title": "Descargar y revisar un PDF",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/pdf/",
+                "minutes": 4
+              },
+              {
+                "title": "Añadir archivos al PDF",
+                "description": "Abre la guía y comprueba el resultado en el documento.",
+                "href": "/help/programa/documentos-correo-archivos/pdf-adjuntos/",
+                "minutes": 4
+              }
+            ]
+          }
+        ],
+        "storageKey": "core-pdf-documentos-y-archivos"
+      }
+    },
+    {
+      "id": -977005,
+      "path": "plantillas-pdf/glosario-y-preguntas-frecuentes",
+      "title": "Resolver problemas al imprimir un PDF",
+      "description": "Revisa diseño, adjuntos, protección y permisos cuando el PDF no sale como esperas.",
+      "content": "<div data-docs-content-hash=\"c807570674680868f11d314465abe1118608333672e5923853ee32a31f9c35ff\"><p>Empieza por el síntoma que ves al imprimir. Antes de reintentar, comprueba que has guardado el documento y sus ajustes.</p><h2 id=\"sintomas\">Qué ocurre</h2><table><thead><tr><th>Síntoma</th><th>Qué revisar</th><th>Cómo resolverlo</th></tr></thead><tbody><tr><td>El PDF conserva otro diseño</td><td>Formato elegido y aplicación automática</td><td>Revisa <a href=\"/help/programa/documentos-correo-archivos/plantillas-herencia/\">la prioridad de estilos</a> y genera un archivo nuevo.</td></tr><tr><td>No aparece un adjunto</td><td>Relación del archivo y visibilidad del estilo</td><td>Activa <strong>Imprimir en el documento</strong> y revisa <strong>Imprimir adjuntos</strong> en el estilo o formato.</td></tr><tr><td>El PDF pide una clave</td><td>Protección configurada en el estilo</td><td>Pide la contraseña a quien configuró la protección. No la publiques junto al archivo.</td></tr><tr><td>No puedes modificar el diseño</td><td>Permiso de acceso y modificación</td><td>Pide a la persona administradora que revise tu rol sobre Plantillas PDF.</td></tr><tr><td>No puedes guardar un formato</td><td>Formato protegido</td><td>Crea uno nuevo y configura la variante que necesitas.</td></tr></tbody></table><h2 id=\"datos\">Datos y presentación</h2><p>Los datos e importes se corrigen en el documento, no retocando el PDF. Si una factura ya no es editable, sigue el procedimiento de corrección de facturas de tu empresa.</p><h2 id=\"texto-enriquecido\">Texto enriquecido</h2><p>Puedes dar formato a la descripción del producto, a las descripciones de líneas de venta y a las observaciones de documentos. Comprueba negritas, listas y saltos de línea en el PDF final. Si aparece como texto plano, conserva los datos y consulta con soporte antes de compartirlo si necesitas esa presentación.</p><h2 id=\"datos-bancarios\">Datos bancarios</h2><p>En pagos domiciliados, la cuenta del cliente se muestra enmascarada: primero se toma la del recibo y, si falta, una cuenta elegible del cliente. Si no hay cuenta, se mantiene la descripción de la forma de pago. No se sustituye por la cuenta de la empresa emisora. La visibilidad depende de la configuración de impresión de la forma de pago.</p><h2 id=\"si-sigue\">Si sigue fallando</h2><p>Indica a soporte el documento y la operación que has intentado. No envíes contraseñas ni claves. Puedes pedir ayuda a Bep o contactar con el equipo de soporte desde los accesos del programa.</p></div>",
+      "isPublished": true,
+      "isPrivate": false,
+      "authorName": "Equipo Beply",
+      "locale": "es",
+      "createdAt": "2026-12-08T15:15:00.000Z",
+      "updatedAt": "2026-12-12T00:00:00Z",
+      "template": "problemas"
+    }
+  ],
+  "sourceRepository": "beply-es/BeplyPDFStudio",
+  "releaseTag": "v6.9",
+  "themeVersion": "8.6"
+}

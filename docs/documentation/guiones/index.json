@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "draft-not-rehearsed",
+  "narrator": "Natalia",
+  "model": "eleven_v4_turbo",
+  "totalChars": 8987,
+  "guides": {
+    "programa/documentos-correo-archivos/pdf": {
+      "title": "Descargar e imprimir un documento en PDF",
+      "template": "tarea",
+      "chapter": "01",
+      "chars": 1140,
+      "status": "draft-not-rehearsed"
+    },
+    "programa/documentos-correo-archivos/disenar-plantilla-pdf": {
+      "title": "Diseñar la plantilla PDF de tus documentos",
+      "template": "tarea",
+      "chapter": "02",
+      "chars": 1649,
+      "status": "draft-not-rehearsed"
+    },
+    "programa/documentos-correo-archivos/formatos-impresion": {
+      "title": "Crear y editar formatos de impresión",
+      "template": "tarea",
+      "chapter": "03",
+      "chars": 1438,
+      "status": "draft-not-rehearsed"
+    },
+    "programa/documentos-correo-archivos/pdf-adjuntos": {
+      "title": "Añadir archivos al PDF de un documento",
+      "template": "tarea",
+      "chapter": "04",
+      "chars": 987,
+      "status": "draft-not-rehearsed"
+    },
+    "programa/documentos-correo-archivos/pdf-proteger": {
+      "title": "Proteger un PDF con contraseña",
+      "template": "tarea",
+      "chapter": "05",
+      "chars": 1052,
+      "status": "draft-not-rehearsed"
+    },
+    "programa/informes-tableros/exportar-informe-pdf": {
+      "title": "Imprimir un listado filtrado en PDF",
+      "template": "tarea",
+      "chapter": "06",
+      "chars": 980,
+      "status": "draft-not-rehearsed"
+    },
+    "programa/documentos-correo-archivos/plantillas-herencia": {
+      "title": "Cómo se elige el estilo de un PDF",
+      "template": "concepto",
+      "chapter": "07",
+      "chars": 508,
+      "status": "draft-not-rehearsed"
+    },
+    "plantillas-pdf/primeros-pasos": {
+      "title": "Elegir un diseño PDF para una empresa",
+      "template": "tarea",
+      "chapter": "08",
+      "chars": 1233,
+      "status": "draft-not-rehearsed"
+    }
+  }
+}

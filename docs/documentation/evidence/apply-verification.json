@@ -1,0 +1,8 @@
+{
+  "status": "PASS-mechanical-only",
+  "idempotent": true,
+  "unrelatedKeysPreserved": true,
+  "editorialConflictRejected": true,
+  "noWritesOnConflict": true,
+  "finalDelivery": "NOT_READY"
+}

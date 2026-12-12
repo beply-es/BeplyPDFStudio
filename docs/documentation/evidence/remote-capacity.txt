@@ -1,0 +1,7 @@
+2026-12-12T17:58:45Z
+      Avail
+15023788032
+               total        used        free      shared  buff/cache   available
+Mem:              23           9           0           1          16          14
+Swap:             49           3          46
+4	/home/ubuntu/beply-docs-mod-20261209/core-plantillas-pdf

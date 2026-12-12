@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "page": "pdf-proteger",
+  "path": "programa/documentos-correo-archivos/pdf-proteger",
+  "template": "tarea",
+  "chapter": "05",
+  "title": "Proteger un PDF con contraseña",
+  "company": "Suministros Levante, SL",
+  "coreVersion": "2025.71",
+  "login": "Natalia",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "executionStatus": "not-run",
+  "runnable": false,
+  "reason": "El runtime propio no se ha creado por disco inferior a 15 GiB. Selectores, permisos y siembra por validar antes de ejecutar.",
+  "allowedWrites": [],
+  "cover": [
+    [
+      "Hola, ¿qué tal? Hoy vamos a ver cómo proteger un PDF con contraseña.",
+      "Hola, ¿qué tal? Hoy vamos a ver cómo proteger un pe de efe con contraseña."
+    ]
+  ],
+  "segments": [
+    {
+      "id": "step-1",
+      "lines": [
+        [
+          "Abre Ajustes → Plantillas PDF, elige la empresa si aparece y pulsa Configurar en el diseño activo.",
+          "Abre Ajustes → Plantillas pe de efe, elige la empresa si aparece y pulsa Configurar en el diseño activo."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-2",
+      "lines": [
+        [
+          "Entra en Avanzado. Escribe una clave en Contraseña del PDF y pulsa Guardar. Evita que otras personas vean la clave mientras la escribes.",
+          "Entra en Avanzado. Escribe una clave en Contraseña del pe de efe y pulsa Guardar. Evita que otras personas vean la clave mientras la escribes."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-3",
+      "lines": [
+        [
+          "Abre una factura guardada de esa empresa que use el estilo y pulsa Imprimir. Descarga el archivo si el visor del navegador lo requiere.",
+          "Abre una factura guardada de esa empresa que use el estilo y pulsa Imprimir. Descarga el archivo si el visor del navegador lo requiere."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-4",
+      "lines": [
+        [
+          "Abre el PDF. Comprueba que pide una contraseña antes de mostrar su contenido. Introduce la clave por el canal seguro de tu visor.",
+          "Abre el pe de efe. Comprueba que pide una contraseña antes de mostrar su contenido. Introduce la clave por el canal seguro de tu visor."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-5",
+      "lines": [
+        [
+          "Comprueba el resultado: el archivo se abre con la clave correcta y conserva las páginas, datos e importes del documento. Si lleva adjuntos, revisa también esas páginas. Comunica la contraseña por un canal separado del archivo.",
+          "Comprueba el resultado: el archivo se abre con la clave correcta y conserva las páginas, datos e importes del documento. Si lleva adjuntos, revisa también esas páginas. Comunica la contraseña por un canal separado del archivo."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    }
+  ],
+  "outro": [
+    [
+      "Gracias por completar este tutorial sobre proteger un PDF con contraseña; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!",
+      "Gracias por completar este tutorial sobre proteger un pe de efe con contraseña; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!"
+    ]
+  ]
+}

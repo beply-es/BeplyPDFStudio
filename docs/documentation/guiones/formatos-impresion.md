@@ -1,0 +1,55 @@
+# Guion · Crear y editar formatos de impresión
+
+Estado: borrador no ensayado; no autorizado para TTS hasta cerrar texto y ensayo real.
+
+Plantilla: tarea. Capítulo: Plantillas PDF 03. Narradora: Natalia. Modelo: eleven_v4_turbo.
+
+Intro original sin voz → portada/entrada → recorrido → resultado → cierre original.
+
+## Portada y entrada
+
+Texto visible/VTT: Hola, ¿qué tal? Hoy vamos a ver cómo crear y editar formatos de impresión.
+
+Voz fonética: Hola, ¿qué tal? Hoy vamos a ver cómo crear y editar formatos de impresión.
+
+## Paso 1
+
+Texto visible/VTT: Abre Ajustes → Plantillas PDF y entra en Formatos. Pulsa Nuevo o abre un formato existente que puedas editar.
+
+Voz fonética: Abre Ajustes → Plantillas pe de efe y entra en Formatos. Pulsa Nuevo o abre un formato existente que puedas editar.
+
+## Paso 2
+
+Texto visible/VTT: En Formato de impresión, completa el Nombre y el Título que aparecerá en el PDF, con un máximo de treinta caracteres cada uno. Puedes elegir un Logotipo y escribir un Texto adicional.
+
+Voz fonética: En Formato de impresión, completa el Nombre y el Título que aparecerá en el pe de efe, con un máximo de treinta caracteres cada uno. Puedes elegir un Logotipo y escribir un Texto adicional.
+
+## Paso 3
+
+Texto visible/VTT: En Aplicar, elige el Tipo de documento, la Empresa si aparece y la Serie si quieres limitarlo. Marca Aplicar automáticamente a si quieres usarlo al imprimir los documentos que coincidan. Guarda.
+
+Voz fonética: En Aplicar, elige el Tipo de documento, la Empresa si aparece y la Serie si quieres limitarlo. Marca Aplicar automáticamente a si quieres usarlo al imprimir los documentos que coincidan. Guarda.
+
+## Paso 4
+
+Texto visible/VTT: Revisa Datos visibles, Textos y Líneas. Decide qué bloques se imprimen, prepara el agradecimiento o la imagen de pie y ajusta las columnas. Guarda cada pestaña modificada.
+
+Voz fonética: Revisa Datos visibles, Textos y Líneas. Decide qué bloques se imprimen, prepara el agradecimiento o la imagen de pie y ajusta las columnas. Guarda cada pestaña modificada.
+
+## Paso 5
+
+Texto visible/VTT: Abre una factura u otro documento guardado que coincida con el ámbito del formato. Para probarlo manualmente, abre el desplegable de Imprimir → Avanzado y selecciona el Formato. Genera el PDF.
+
+Voz fonética: Abre una factura u otro documento guardado que coincida con el ámbito del formato. Para probarlo manualmente, abre el desplegable de Imprimir → Avanzado y selecciona el Formato. Genera el pe de efe.
+
+## Resultado
+
+Texto visible/VTT: Comprueba el resultado: el PDF conserva los datos y totales del documento y muestra el título, los textos, los bloques visibles y las columnas elegidos. Si marcaste el uso automático, repite con Imprimir y comprueba que se aplica sin elegirlo manualmente.
+
+Voz fonética: Comprueba el resultado: el pe de efe conserva los datos y totales del documento y muestra el título, los textos, los bloques visibles y las columnas elegidos. Si marcaste el uso automático, repite con Imprimir y comprueba que se aplica sin elegirlo manualmente.
+
+## Cierre
+
+Texto visible/VTT: Gracias por completar este tutorial sobre crear y editar formatos de impresión; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!
+
+Voz fonética: Gracias por completar este tutorial sobre crear y editar formatos de impresión; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!
