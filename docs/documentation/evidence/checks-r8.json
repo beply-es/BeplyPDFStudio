@@ -9,33 +9,33 @@
   "build": {
     "exitCode": 0,
     "pages": 1217,
-    "log": "web-build-r8.log"
+    "log": "web-build-r8.txt"
   },
   "guardrails": {
     "exitCode": 0,
-    "log": "guardrails-r8.log"
+    "log": "guardrails-r8.txt"
   },
   "scopeDataOnly": {
     "exitCode": 0,
-    "log": "scope-r8.log"
+    "log": "scope-r8.txt"
   },
   "prepublish": {
     "exitCode": 0,
     "pages": 866,
     "incidents": 0,
-    "log": "prepublish-r8.log"
+    "log": "prepublish-r8.txt"
   },
   "editorial": {
     "exitCode": 0,
     "pages": 866,
-    "log": "editorial-r8.log"
+    "log": "editorial-r8.txt"
   },
   "tests": {
     "exitCode": 1,
     "total": 179,
     "passed": 174,
     "failed": 5,
-    "log": "web-tests-r8.log"
+    "log": "web-tests-r8.txt"
   },
   "pluginGateUnitTests": {
     "passed": 14
