@@ -1,0 +1,335 @@
+{
+  "route": "EditBeplyPdfStyle?code=2",
+  "url": "http://empresa.beply.es:18502/EditBeplyPdfStyle?code=2",
+  "status": 200,
+  "pdfs": [],
+  "title": "Estilo PDF",
+  "text": "Saltar al contenido\nSuministros Levante\nInicio\nAlmacén\nCompras\nContabilidad\nInformes\nTesorería\nVentas\nAdministrador\nEstilo PDF\nBuscar o ir a…\nCtrl K\nCrear\nAyuda\nN\nTodos\nOpciones\nVolver a plantillas\nFormatos\nNuevo\nEstilo PDF\n\nResumen\n\nLogo\nColores\nPágina y tipografía\nDatos visibles\nLíneas\n4\nTextos\nAvanzado\nLogo\nLogo (ruta en MyFiles)\nlogo-levante.png\nPosición del logo\n------\nIzquierda\nCentro\nDerecha\nDerecha\nTamaño del logo (px)\nEliminar\nGuardar\nVista previa\n\nSe actualiza al guardar los cambios.",
+  "controls": [
+    {
+      "tag": "A",
+      "text": "Saltar al contenido",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#main-content"
+    },
+    {
+      "tag": "A",
+      "text": "Suministros Levante",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Plegar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Inicio",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Almacén",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-warehouse",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Compras",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-purchases",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Contabilidad",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-accounting",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Informes",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-reports",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Tesorería",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-tesoreria",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Ventas",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-sales",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Beply · beply.es",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "https://beply.es"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Personalizar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Buscar o ir a…\nCtrl K",
+      "name": "",
+      "type": "button",
+      "id": "menuIconSearch",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Crear",
+      "name": "",
+      "type": "button",
+      "id": "beplyCreateBtn",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Bep, asistente",
+      "name": "",
+      "type": "",
+      "id": "menuIconChat",
+      "href": "/ChatFullscreen"
+    },
+    {
+      "tag": "A",
+      "text": "Ayuda",
+      "name": "",
+      "type": "",
+      "id": "menuIconHelp",
+      "href": "https://beply.es/help/"
+    },
+    {
+      "tag": "A",
+      "text": "Ajustes",
+      "name": "",
+      "type": "",
+      "id": "menuIconSettings",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "N",
+      "name": "",
+      "type": "",
+      "id": "menuIconUser",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "Todos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "AdminBeplyPdf"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Opciones",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Volver a plantillas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/AdminBeplyPdf"
+    },
+    {
+      "tag": "A",
+      "text": "Formatos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/AdminBeplyPdf?activetab=ListBeplyPdfFormatoDocumento"
+    },
+    {
+      "tag": "A",
+      "text": "Nuevo",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditBeplyPdfStyle"
+    },
+    {
+      "tag": "A",
+      "text": "Logo",
+      "name": "",
+      "type": "",
+      "id": "BpsLogo-tab",
+      "href": "#BpsLogo"
+    },
+    {
+      "tag": "A",
+      "text": "Colores",
+      "name": "",
+      "type": "",
+      "id": "BpsColores-tab",
+      "href": "#BpsColores"
+    },
+    {
+      "tag": "A",
+      "text": "Página y tipografía",
+      "name": "",
+      "type": "",
+      "id": "BpsPagina-tab",
+      "href": "#BpsPagina"
+    },
+    {
+      "tag": "A",
+      "text": "Datos visibles",
+      "name": "",
+      "type": "",
+      "id": "BpsDatos-tab",
+      "href": "#BpsDatos"
+    },
+    {
+      "tag": "A",
+      "text": "Líneas\n4",
+      "name": "",
+      "type": "",
+      "id": "BpsLineas-tab",
+      "href": "#BpsLineas"
+    },
+    {
+      "tag": "A",
+      "text": "Textos",
+      "name": "",
+      "type": "",
+      "id": "BpsTextos-tab",
+      "href": "#BpsTextos"
+    },
+    {
+      "tag": "A",
+      "text": "Avanzado",
+      "name": "",
+      "type": "",
+      "id": "BpsAvanzado-tab",
+      "href": "#BpsAvanzado"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "logo-levante.png",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nIzquierda\nCentro\nDerecha",
+      "name": "logo_position",
+      "type": "select-one",
+      "id": "beply-f-formBpsLogo-logo_position",
+      "value": "right",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Izquierda",
+          "value": "left"
+        },
+        {
+          "text": "Centro",
+          "value": "center"
+        },
+        {
+          "text": "Derecha",
+          "value": "right"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "logo_size",
+      "type": "number",
+      "id": "beply-f-formBpsLogo-logo_size",
+      "value": "150",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Eliminar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Guardar",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Vista previa",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/MyFiles/beplypdf/preview_real_2.pdf?myft=[redacted]&v=58c30b69f9"
+    },
+    {
+      "tag": "A",
+      "text": "",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/MyFiles/beplypdf/preview_real_2.pdf?myft=[redacted]&v=58c30b69f9"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Abrir chat",
+      "name": "",
+      "type": "button",
+      "id": "beply-chat-launcher",
+      "href": null
+    }
+  ],
+  "brokenImages": []
+}

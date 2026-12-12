@@ -82,6 +82,12 @@
       "status": "pending-ui-and-independent-review"
     },
     {
+      "id": "documentos-correo-archivos.disenar-plantilla-pdf:texto-enriquecido",
+      "guide": "documentos-correo-archivos.disenar-plantilla-pdf",
+      "anchor": "texto-enriquecido",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
       "id": "documentos-correo-archivos.disenar-plantilla-pdf:siguiente",
       "guide": "documentos-correo-archivos.disenar-plantilla-pdf",
       "anchor": "siguiente",
@@ -145,12 +151,6 @@
       "id": "documentos-correo-archivos.pdf-adjuntos:campos",
       "guide": "documentos-correo-archivos.pdf-adjuntos",
       "anchor": "campos",
-      "status": "pending-ui-and-independent-review"
-    },
-    {
-      "id": "documentos-correo-archivos.pdf-adjuntos:otras-situaciones",
-      "guide": "documentos-correo-archivos.pdf-adjuntos",
-      "anchor": "otras-situaciones",
       "status": "pending-ui-and-independent-review"
     },
     {

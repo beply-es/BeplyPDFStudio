@@ -32,9 +32,9 @@ Voz fonética: Pulsa Imprimir. El navegador abre el pe de efe. Si bloquea la ven
 
 ## Resultado
 
-Texto visible/VTT: Comprueba el resultado: compara el número, la empresa, el destinatario, las cantidades, los precios, los impuestos y el total del PDF con la ficha. Revisa también los datos y vencimientos de pago que hayas decidido mostrar. Descarga o imprime el archivo desde el visor del navegador.
+Texto visible/VTT: Comprueba el resultado: compara el número, la empresa, el destinatario, las cantidades, los precios y los importes del PDF con la ficha. Con Ocultar IVA desactivado, compara los impuestos y el total. Con Ocultar IVA, comprueba que el PDF muestra el neto como total y que omite el desglose y las columnas fiscales. Si aparecen recibos, compara sus importes por separado con los recibos de la ficha. Revisa también los datos y vencimientos de pago que hayas decidido mostrar. Descarga o imprime el archivo desde el visor del navegador.
 
-Voz fonética: Comprueba el resultado: compara el número, la empresa, el destinatario, las cantidades, los precios, los impuestos y el total del pe de efe con la ficha. Revisa también los datos y vencimientos de pago que hayas decidido mostrar. Descarga o imprime el archivo desde el visor del navegador.
+Voz fonética: Comprueba el resultado: compara el número, la empresa, el destinatario, las cantidades, los precios y los importes del pe de efe con la ficha. Con Ocultar iva desactivado, compara los impuestos y el total. Con Ocultar iva, comprueba que el pe de efe muestra el neto como total y que omite el desglose y las columnas fiscales. Si aparecen recibos, compara sus importes por separado con los recibos de la ficha. Revisa también los datos y vencimientos de pago que hayas decidido mostrar. Descarga o imprime el archivo desde el visor del navegador.
 
 ## Cierre
 

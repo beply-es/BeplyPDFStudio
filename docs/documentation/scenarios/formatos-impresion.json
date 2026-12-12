@@ -60,8 +60,8 @@
       "id": "step-4",
       "lines": [
         [
-          "Revisa Datos visibles, Textos y Líneas. Decide qué bloques se imprimen, prepara el agradecimiento o la imagen de pie y ajusta las columnas. Guarda cada pestaña modificada.",
-          "Revisa Datos visibles, Textos y Líneas. Decide qué bloques se imprimen, prepara el agradecimiento o la imagen de pie y ajusta las columnas. Guarda cada pestaña modificada."
+          "Revisa Datos visibles, Textos y Líneas. Decide qué bloques se imprimen, prepara el agradecimiento o la imagen de pie y ajusta las columnas. Guarda cada pestaña de ficha modificada. En Líneas, pulsa Guardar en cada fila que cambies; Añadir abre la ficha de una columna nueva: guárdala, vuelve a abrir la ficha del formato y comprueba el orden en Líneas.",
+          "Revisa Datos visibles, Textos y Líneas. Decide qué bloques se imprimen, prepara el agradecimiento o la imagen de pie y ajusta las columnas. Guarda cada pestaña de ficha modificada. En Líneas, pulsa Guardar en cada fila que cambies; Añadir abre la ficha de una columna nueva: guárdala, vuelve a abrir la ficha del formato y comprueba el orden en Líneas."
         ]
       ],
       "actions": [],
@@ -71,8 +71,8 @@
       "id": "step-5",
       "lines": [
         [
-          "Abre una factura u otro documento guardado que coincida con el ámbito del formato. Para probarlo manualmente, abre el desplegable de Imprimir → Avanzado y selecciona el Formato. Genera el PDF.",
-          "Abre una factura u otro documento guardado que coincida con el ámbito del formato. Para probarlo manualmente, abre el desplegable de Imprimir → Avanzado y selecciona el Formato. Genera el pe de efe."
+          "Abre una factura u otro documento guardado que coincida con el ámbito del formato. Para probarlo manualmente, abre Más → Avanzado, selecciona el Formato, elige Imprimir en Opción y pulsa Aceptar. La selección manual prevalece sobre la aplicación automática.",
+          "Abre una factura u otro documento guardado que coincida con el ámbito del formato. Para probarlo manualmente, abre Más → Avanzado, selecciona el Formato, elige Imprimir en Opción y pulsa Aceptar. La selección manual prevalece sobre la aplicación automática."
         ]
       ],
       "actions": [],
@@ -82,8 +82,8 @@
       "id": "step-6",
       "lines": [
         [
-          "Comprueba el resultado: el PDF conserva los datos y totales del documento y muestra el título, los textos, los bloques visibles y las columnas elegidos. Si marcaste el uso automático, repite con Imprimir y comprueba que se aplica sin elegirlo manualmente.",
-          "Comprueba el resultado: el pe de efe conserva los datos y totales del documento y muestra el título, los textos, los bloques visibles y las columnas elegidos. Si marcaste el uso automático, repite con Imprimir y comprueba que se aplica sin elegirlo manualmente."
+          "Comprueba el resultado: el PDF muestra el título, los textos, los bloques visibles y las columnas aplicables; Ocultar IVA también retira las columnas fiscales. Con Ocultar IVA desactivado, compara los impuestos y el total con la ficha. Con Ocultar IVA, comprueba que el PDF muestra el neto como total y que omite el desglose y las columnas fiscales. Si aparecen recibos, compara sus importes por separado con los recibos de la ficha. Si marcaste el uso automático, repite con Imprimir y comprueba que se aplica sin elegirlo manualmente.",
+          "Comprueba el resultado: el pe de efe muestra el título, los textos, los bloques visibles y las columnas aplicables; Ocultar iva también retira las columnas fiscales. Con Ocultar iva desactivado, compara los impuestos y el total con la ficha. Con Ocultar iva, comprueba que el pe de efe muestra el neto como total y que omite el desglose y las columnas fiscales. Si aparecen recibos, compara sus importes por separado con los recibos de la ficha. Si marcaste el uso automático, repite con Imprimir y comprueba que se aplica sin elegirlo manualmente."
         ]
       ],
       "actions": [],

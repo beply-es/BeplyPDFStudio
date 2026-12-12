@@ -1,0 +1,11 @@
+{
+  "sha256": "176182c9faba965c03f9a71e8c78433918df90595405d7c8872f54d129b94099",
+  "bytes": 765051,
+  "nativeStatus": 200,
+  "rowsCorrect": true,
+  "sumCorrect": true,
+  "pages": 2,
+  "selectedRows": 0,
+  "query": "F2026A",
+  "scope": "all four rows match this query; narrower filter pending; no final media"
+}

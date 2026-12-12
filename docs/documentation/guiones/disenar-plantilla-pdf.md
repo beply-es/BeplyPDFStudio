@@ -20,9 +20,9 @@ Voz fonética: Abre Ajustes → Plantillas pe de efe. En Plantillas revisa la ga
 
 ## Paso 2
 
-Texto visible/VTT: En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Esta acción sustituye la configuración visual por los valores iniciales del nuevo diseño: anota antes tus ajustes si quieres conservarlos.
+Texto visible/VTT: En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Tanto Personalizar para esta empresa como Usar esta plantilla parten de los valores iniciales del diseño elegido: anota antes los ajustes que quieras volver a introducir.
 
-Voz fonética: En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Esta acción sustituye la configuración visual por los valores iniciales del nuevo diseño: anota antes tus ajustes si quieres conservarlos.
+Voz fonética: En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Tanto Personalizar para esta empresa como Usar esta plantilla parten de los valores iniciales del diseño elegido: anota antes los ajustes que quieras volver a introducir.
 
 ## Paso 3
 
@@ -38,9 +38,9 @@ Voz fonética: Abre las pestañas horizontales Página y tipografía y Datos vis
 
 ## Paso 5
 
-Texto visible/VTT: En Líneas, revisa las columnas que necesitas: campo, orden, alineación, tipo y ancho relativo. Ajusta los anchos para que la descripción y los importes sean legibles. Guarda.
+Texto visible/VTT: En Líneas, revisa las columnas que necesitas: campo, orden, alineación, tipo y ancho relativo. Ajusta los anchos para que la descripción y los importes sean legibles. Pulsa Guardar en cada fila modificada. Añadir abre el formulario de una columna nueva; guárdala, vuelve a abrir la ficha y comprueba el orden en Líneas.
 
-Voz fonética: En Líneas, revisa las columnas que necesitas: campo, orden, alineación, tipo y ancho relativo. Ajusta los anchos para que la descripción y los importes sean legibles. Guarda.
+Voz fonética: En Líneas, revisa las columnas que necesitas: campo, orden, alineación, tipo y ancho relativo. Ajusta los anchos para que la descripción y los importes sean legibles. Pulsa Guardar en cada fila modificada. Añadir abre el formulario de una columna nueva; guárdala, vuelve a abrir la ficha y comprueba el orden en Líneas.
 
 ## Paso 6
 

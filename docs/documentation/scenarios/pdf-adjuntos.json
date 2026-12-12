@@ -4,7 +4,7 @@
   "path": "programa/documentos-correo-archivos/pdf-adjuntos",
   "template": "tarea",
   "chapter": "06",
-  "title": "Añadir archivos al PDF de un documento",
+  "title": "Revisar los archivos asociados y las páginas del PDF",
   "company": "Suministros Levante, SL",
   "coreVersion": "2025.71",
   "login": "Natalia",
@@ -18,8 +18,8 @@
   "allowedWrites": [],
   "cover": [
     [
-      "Hola, ¿qué tal? ¿Necesitas que unas condiciones acompañen a la factura? Vamos a añadirlas como páginas del PDF y a comprobar el archivo completo.",
-      "Hola, ¿qué tal? ¿Necesitas que unas condiciones acompañen a la factura? Vamos a añadirlas como páginas del pe de efe y a comprobar el archivo completo."
+      "Hola, ¿qué tal? ¿Vas a compartir una factura con archivos asociados? Vamos a revisar los archivos de su ficha y a comprobar las páginas del PDF.",
+      "Hola, ¿qué tal? ¿Vas a compartir una factura con archivos asociados? Vamos a revisar los archivos de su ficha y a comprobar las páginas del pe de efe."
     ]
   ],
   "segments": [
@@ -27,8 +27,8 @@
       "id": "step-1",
       "lines": [
         [
-          "Abre el documento guardado desde su listado de ventas o compras y entra en Archivos.",
-          "Abre el documento guardado desde su listado de ventas o compras y entra en Archivos."
+          "Abre el documento guardado que quieres compartir y entra en Archivos.",
+          "Abre el documento guardado que quieres compartir y entra en Archivos."
         ]
       ],
       "actions": [],
@@ -38,8 +38,8 @@
       "id": "step-2",
       "lines": [
         [
-          "Añade el PDF o la imagen que necesitas incluir. Comprueba que se puede abrir y corresponde al documento antes de continuar.",
-          "Añade el pe de efe o la imagen que necesitas incluir. Comprueba que se puede abrir y corresponde al documento antes de continuar."
+          "Comprueba el nombre de cada archivo asociado. Abre el que necesites revisar y confirma que corresponde al documento. Vuelve a la ficha.",
+          "Comprueba el nombre de cada archivo asociado. Abre el que necesites revisar y confirma que corresponde al documento. Vuelve a la ficha."
         ]
       ],
       "actions": [],
@@ -49,8 +49,8 @@
       "id": "step-3",
       "lines": [
         [
-          "En la relación del archivo con el documento, activa Imprimir en el documento y guarda. Revisa también que el estilo o formato permita imprimir adjuntos en Datos visibles.",
-          "En la relación del archivo con el documento, activa Imprimir en el documento y guarda. Revisa también que el estilo o formato permita imprimir adjuntos en Datos visibles."
+          "Pulsa Imprimir para generar un PDF nuevo.",
+          "Pulsa Imprimir para generar un pe de efe nuevo."
         ]
       ],
       "actions": [],
@@ -60,19 +60,8 @@
       "id": "step-4",
       "lines": [
         [
-          "Vuelve a la ficha y pulsa Imprimir para generar el PDF completo.",
-          "Vuelve a la ficha y pulsa Imprimir para generar el pe de efe completo."
-        ]
-      ],
-      "actions": [],
-      "status": "pending-real-ui-selectors"
-    },
-    {
-      "id": "step-5",
-      "lines": [
-        [
-          "Comprueba el resultado: primero aparecen las páginas del documento y después el archivo añadido. Revisa todas las páginas, su orden y legibilidad; el total del documento debe seguir coincidiendo con la ficha.",
-          "Comprueba el resultado: primero aparecen las páginas del documento y después el archivo añadido. Revisa todas las páginas, su orden y legibilidad; el total del documento debe seguir coincidiendo con la ficha."
+          "Comprueba el resultado: revisa todas las páginas del PDF, su orden y legibilidad. Confirma qué archivos aparecen antes de compartirlo. Con Ocultar IVA desactivado, compara los impuestos y el total con la ficha. Si está activado, comprueba el neto como total y la ausencia del desglose y las columnas fiscales; compara por separado los importes de los recibos si aparecen.",
+          "Comprueba el resultado: revisa todas las páginas del pe de efe, su orden y legibilidad. Confirma qué archivos aparecen antes de compartirlo. Con Ocultar iva desactivado, compara los impuestos y el total con la ficha. Si está activado, comprueba el neto como total y la ausencia del desglose y las columnas fiscales; compara por separado los importes de los recibos si aparecen."
         ]
       ],
       "actions": [],
@@ -81,8 +70,8 @@
   ],
   "outro": [
     [
-      "Gracias por completar este tutorial sobre añadir archivos al PDF de un documento; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!",
-      "Gracias por completar este tutorial sobre añadir archivos al pe de efe de un documento; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!"
+      "Gracias por completar este tutorial sobre revisar los archivos asociados y las páginas del PDF; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!",
+      "Gracias por completar este tutorial sobre revisar los archivos asociados y las páginas del pe de efe; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!"
     ]
   ]
 }

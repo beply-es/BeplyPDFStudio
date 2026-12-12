@@ -1,11 +1,11 @@
-# Siembra pendiente de ejecución
+# Siembra del caso propio
 
-Usar solo el runtime propio en devtono-e2e y el toolkit compartido de beply-doc. La base autorizada es FS 2025.71. Empresa: Suministros Levante, SL; narradora Natalia.
+Base: dump autorizado seeded-clean.dump, core real2025.71 en el runtime propio18502. seed-own.php añade con modelos la segunda empresa Levante Servicios, SL y cambia el nombre del estilo general. No toca plugins ni contenedores ajenos. El modelo id2 es el estilo de empresa1; la segunda empresa es id2 y se utiliza para herencia.
 
-Antes de sembrar: disponer de al menos 8 GB libres y tomar el candado global para la restauración. No tocar los contenedores de plantilla ni cambiar código de plugins.
+Caso comprobado: Suministros Levante, SL; Clínica Alameda, SL; factura guardada F2026A4, cuatro unidades de papel a24,50 y cuatro de tóner a49,00; neto294,00, IVA61,74, recargo15,29, total371,03. Las IDs son del dump propio; hay que verificar antes de operar en otra base. Formato id12 Factura Levante; aplicación automática desactivada después de probar. El ancho de Descripción queda60 tras guardado/reapertura. Logo cargado desde fixture SVG renderizado fuera de Git.
 
-Preparar y verificar con modelos del core una factura guardada coherente y una segunda empresa para la variante de herencia. Fijar número, líneas, precios, impuestos, recargos y total en un recibo privado sin credenciales. Exportar el mismo documento en PDF y comprobar importes, logo y páginas antes de escribir cifras en texto o voz.
+Las condiciones se subieron y un logo se eligió de Biblioteca para comprobar D06: ambas relaciones conservan desmarcada la impresión pese al intento de marcar. No se corrige por SQL ni se presenta inclusión de anexos como hecha. Contraseña temporal guardada solo fuera de Git y retirada del estilo al acabar la sonda.
 
-Añadir PDF e imagen de prueba mediante el flujo de Archivos; marcar la relación de impresión en la interfaz real. Crear una serie/formato de prueba sin tocar documentos de otras guías. El secreto para la contraseña solo se establece fuera de cámara y no se versiona.
+Falta congelar y verificar el estado definitivo antes de ensayo. Restaurar BD/capturar/render pesado bajo lock, Docker siempre sudo -n y mínimo8GB antes de grabar. No ejecutar el seed sobre producción ni tocar la plantilla. Fixtures fuente SVG sí se versionan; binarios, credenciales y clave privada no.
 
-La segunda empresa y el nombre público del estilo se prepararon con modelos del core durante la exploración. Hay que volver a comprobar la siembra y todos los resultados en 2025.71; los escenarios siguen siendo storyboards no ejecutables hasta completar esa validación.
+Tras la sonda diagnóstica se completó el formato id12 con Descripción, Cantidad, Precio unitario, Importe e IVA. Reabierto y exportado con neto294,00, IVA61,74, recargo15,29 y total371,03. La versión con soloIVA no es el estado final. Véase SEED-VALIDACION.md para la base estable412,61 del presupuesto de texto enriquecido.

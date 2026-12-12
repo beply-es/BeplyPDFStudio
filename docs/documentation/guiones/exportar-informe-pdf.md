@@ -20,21 +20,21 @@ Voz fonética: Abre Ventas → Facturas y selecciona los filtros que necesitas p
 
 ## Paso 2
 
-Texto visible/VTT: Revisa las columnas del listado y ajusta las que necesites mediante las opciones disponibles de la tabla. Confirma los filtros y el orden antes de imprimir.
+Texto visible/VTT: Confirma los filtros y el orden, desmarca todas las filas y vuelve a la primera página antes de imprimir. Con filas marcadas se imprimen los documentos seleccionados en lugar de la tabla del listado.
 
-Voz fonética: Revisa las columnas del listado y ajusta las que necesites mediante las opciones disponibles de la tabla. Confirma los filtros y el orden antes de imprimir.
+Voz fonética: Confirma los filtros y el orden, desmarca todas las filas y vuelve a la primera página antes de imprimir. Con filas marcadas se imprimen los documentos seleccionados en lugar de la tabla del listado.
 
 ## Paso 3
 
-Texto visible/VTT: Pulsa Imprimir en la barra del listado y elige PDF si aparece una selección de salida. Espera a que se abra el archivo.
+Texto visible/VTT: Abre Exportar o imprimir en la barra del listado y elige Imprimir. Espera a que se abra el PDF de la tabla.
 
-Voz fonética: Pulsa Imprimir en la barra del listado y elige pe de efe si aparece una selección de salida. Espera a que se abra el archivo.
+Voz fonética: Abre Exportar o imprimir en la barra del listado y elige Imprimir. Espera a que se abra el pe de efe de la tabla.
 
 ## Resultado
 
-Texto visible/VTT: Comprueba el resultado: el título y las filas corresponden al listado filtrado. Compara los documentos y los totales visibles con la pantalla; revisa todas las páginas antes de descargar o imprimir el PDF.
+Texto visible/VTT: Comprueba el resultado: el título y las filas corresponden al listado filtrado. Comprueba las columnas incluidas en el archivo: el selector Columnas de la pantalla no configura las columnas del PDF. Compara los documentos y los totales visibles con la pantalla; revisa todas las páginas antes de descargar o imprimir el PDF.
 
-Voz fonética: Comprueba el resultado: el título y las filas corresponden al listado filtrado. Compara los documentos y los totales visibles con la pantalla; revisa todas las páginas antes de descargar o imprimir el pe de efe.
+Voz fonética: Comprueba el resultado: el título y las filas corresponden al listado filtrado. Comprueba las columnas incluidas en el archivo: el selector Columnas de la pantalla no configura las columnas del pe de efe. Compara los documentos y los totales visibles con la pantalla; revisa todas las páginas antes de descargar o imprimir el pe de efe.
 
 ## Cierre
 

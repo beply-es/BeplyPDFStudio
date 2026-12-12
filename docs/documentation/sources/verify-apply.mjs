@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const B=path.dirname(fileURLToPath(import.meta.url));
 const source=process.argv[2];if(!source)throw new Error('Uso: node verify-apply.mjs <web-worktree>');
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'pdf-apply-'));
-const files=['core-help.json','core-help-guides.json','help-guide-registry.json','plugin-help-plantillas-pdf.json','help-videos.json'];
+const files=['core-help.json','core-help-guides.json','help-guide-registry.json','plugin-help-plantillas-pdf.json','help-videos.json','help-media-manifest.json','core-help-step-captures.json'];
 const baseline=JSON.parse(fs.readFileSync(path.join(B,'baseline.json'),'utf8'));
 const root=path.join(tmp,'src/data');fs.mkdirSync(root,{recursive:true});
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));

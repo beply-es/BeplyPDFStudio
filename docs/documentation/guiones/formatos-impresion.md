@@ -32,21 +32,21 @@ Voz fonética: En Aplicar, elige el Tipo de documento, la Empresa cuando aparezc
 
 ## Paso 4
 
-Texto visible/VTT: Revisa Datos visibles, Textos y Líneas. Decide qué bloques se imprimen, prepara el agradecimiento o la imagen de pie y ajusta las columnas. Guarda cada pestaña modificada.
+Texto visible/VTT: Revisa Datos visibles, Textos y Líneas. Decide qué bloques se imprimen, prepara el agradecimiento o la imagen de pie y ajusta las columnas. Guarda cada pestaña de ficha modificada. En Líneas, pulsa Guardar en cada fila que cambies; Añadir abre la ficha de una columna nueva: guárdala, vuelve a abrir la ficha del formato y comprueba el orden en Líneas.
 
-Voz fonética: Revisa Datos visibles, Textos y Líneas. Decide qué bloques se imprimen, prepara el agradecimiento o la imagen de pie y ajusta las columnas. Guarda cada pestaña modificada.
+Voz fonética: Revisa Datos visibles, Textos y Líneas. Decide qué bloques se imprimen, prepara el agradecimiento o la imagen de pie y ajusta las columnas. Guarda cada pestaña de ficha modificada. En Líneas, pulsa Guardar en cada fila que cambies; Añadir abre la ficha de una columna nueva: guárdala, vuelve a abrir la ficha del formato y comprueba el orden en Líneas.
 
 ## Paso 5
 
-Texto visible/VTT: Abre una factura u otro documento guardado que coincida con el ámbito del formato. Para probarlo manualmente, abre el desplegable de Imprimir → Avanzado y selecciona el Formato. Genera el PDF.
+Texto visible/VTT: Abre una factura u otro documento guardado que coincida con el ámbito del formato. Para probarlo manualmente, abre Más → Avanzado, selecciona el Formato, elige Imprimir en Opción y pulsa Aceptar. La selección manual prevalece sobre la aplicación automática.
 
-Voz fonética: Abre una factura u otro documento guardado que coincida con el ámbito del formato. Para probarlo manualmente, abre el desplegable de Imprimir → Avanzado y selecciona el Formato. Genera el pe de efe.
+Voz fonética: Abre una factura u otro documento guardado que coincida con el ámbito del formato. Para probarlo manualmente, abre Más → Avanzado, selecciona el Formato, elige Imprimir en Opción y pulsa Aceptar. La selección manual prevalece sobre la aplicación automática.
 
 ## Resultado
 
-Texto visible/VTT: Comprueba el resultado: el PDF conserva los datos y totales del documento y muestra el título, los textos, los bloques visibles y las columnas elegidos. Si marcaste el uso automático, repite con Imprimir y comprueba que se aplica sin elegirlo manualmente.
+Texto visible/VTT: Comprueba el resultado: el PDF muestra el título, los textos, los bloques visibles y las columnas aplicables; Ocultar IVA también retira las columnas fiscales. Con Ocultar IVA desactivado, compara los impuestos y el total con la ficha. Con Ocultar IVA, comprueba que el PDF muestra el neto como total y que omite el desglose y las columnas fiscales. Si aparecen recibos, compara sus importes por separado con los recibos de la ficha. Si marcaste el uso automático, repite con Imprimir y comprueba que se aplica sin elegirlo manualmente.
 
-Voz fonética: Comprueba el resultado: el pe de efe conserva los datos y totales del documento y muestra el título, los textos, los bloques visibles y las columnas elegidos. Si marcaste el uso automático, repite con Imprimir y comprueba que se aplica sin elegirlo manualmente.
+Voz fonética: Comprueba el resultado: el pe de efe muestra el título, los textos, los bloques visibles y las columnas aplicables; Ocultar iva también retira las columnas fiscales. Con Ocultar iva desactivado, compara los impuestos y el total con la ficha. Con Ocultar iva, comprueba que el pe de efe muestra el neto como total y que omite el desglose y las columnas fiscales. Si aparecen recibos, compara sus importes por separado con los recibos de la ficha. Si marcaste el uso automático, repite con Imprimir y comprueba que se aplica sin elegirlo manualmente.
 
 ## Cierre
 

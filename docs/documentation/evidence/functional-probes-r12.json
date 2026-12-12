@@ -1,0 +1,41 @@
+{
+  "scope": "native functional probes, no final screenshots/video or audiovisual approval",
+  "richText": {
+    "baseStable": true,
+    "sources": [
+      "rich-stable-baseline-r12.json",
+      "rich-stable-save-r12.json",
+      "rich-stable-restore-r12.json"
+    ],
+    "pdfSha256": "050765b194619baab4b1f715b011b4cf2939ea963e883e4756787ebcb0af907c",
+    "total": "412.61",
+    "presentationRestored": true,
+    "initialTemplateRecalculation": "430.34 to412.61 on first save, separately recorded; no plugin attribution"
+  },
+  "formatColumns": {
+    "savedAndReopened": [
+      "iva"
+    ],
+    "ownListReplacesBase": true,
+    "taxShown": {
+      "sha256": "33cfebd66e8939f9d1b48e8943c4edb709ca5111b1c66cb7485e02e3d57a272f",
+      "fiscalTotal": "371.03"
+    },
+    "taxHidden": {
+      "sha256": "fca006eb3089fc84bc85983d062594f6c0262c28a4480d45ddc7cf1afc455179",
+      "printedTotal": "294.00",
+      "receiptAmount": "371.03",
+      "taxAmountsOmitted": true
+    }
+  },
+  "companyCards": {
+    "inherited": {
+      "selectedCompany": "2",
+      "stateVisible": true
+    },
+    "own": {
+      "selectedCompany": "1",
+      "stateVisible": true
+    }
+  }
+}

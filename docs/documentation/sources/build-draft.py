@@ -121,4 +121,5 @@ import runpy
 runpy.run_path(str(B/'enrich-suite.py'), run_name='__main__')
 
 import subprocess
+subprocess.run(['python3',str(B/'repair-review.py')],check=True)
 subprocess.run(['node',str(B/'normalize-concept.mjs')],check=True)

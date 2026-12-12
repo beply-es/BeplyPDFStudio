@@ -1,0 +1,36 @@
+{
+  "manual": {
+    "sha256": "239b1923b4810324a4cb9dedb2cffb1c828cd6d2b051ef139fdf7ac6fd428725",
+    "bytes": 23325,
+    "titleCorrect": true,
+    "netCorrect": true,
+    "totalCorrect": true,
+    "attachmentTextPresent": false,
+    "nativeStatus": 200
+  },
+  "automatic": {
+    "sha256": "505780c533d10e1dd2186f7f175c19c2c6adb0092118c4b5df99254fd9215f99",
+    "bytes": 23324,
+    "titleCorrect": true,
+    "netCorrect": true,
+    "totalCorrect": true,
+    "attachmentTextPresent": false,
+    "nativeStatus": 200
+  },
+  "columns": {
+    "widthSaved": "60",
+    "reopened": true,
+    "source": "column-reopen-r5.json"
+  },
+  "attachments": {
+    "uploadMarkReopened": false,
+    "editMarkReopened": false,
+    "source": [
+      "attach-upload-reopen-r5.json",
+      "attach-edit-reopen-r5.json"
+    ],
+    "libraryPickerPath": "pending",
+    "fullWorkflow": "blocked-product-defect-D06"
+  },
+  "scope": "functional probes only; no final screenshots, recording or review approval"
+}

@@ -1,14 +1,61 @@
 {
   "schema": 1,
-  "status": "planned-not-observed",
-  "core": "2025.71",
-  "plugins": [],
-  "expected": {
-    "BeplyPDFStudio": "6.9",
-    "BeplyTheme": "8.6"
+  "profile": "Core FS 2025.71, plantilla core-bt8 aislada y tags solicitados; regla 2",
+  "coreVersion": "2025.71",
+  "plugins": {
+    "BeplyBiblioteca": {
+      "version": "2.0",
+      "source": "release ZIP oficial",
+      "fileCount": 354,
+      "treeSha256": "0bbc0bc63a16a05e2cee5e03a8f0a86ff23ef79fcb4e09a56708ccff74b1bd66"
+    },
+    "BeplyChatAI": {
+      "version": "8.7",
+      "source": "plantilla core-bt8 autorizada",
+      "fileCount": 2589,
+      "treeSha256": "d3bf03be659c3614d83cbb55bc62653fc270735dced181bd6abc7fbb1e5c038e"
+    },
+    "BeplyCore": {
+      "version": "6.0",
+      "source": "plantilla core-bt8 autorizada",
+      "fileCount": 395,
+      "treeSha256": "8f77a212d671d04e2420ba6cab7c0a07433e02902cb943739f14afd75863596a"
+    },
+    "BeplyInformes": {
+      "version": "6.1",
+      "source": "plantilla core-bt8 autorizada",
+      "fileCount": 527,
+      "treeSha256": "93d1f2388a7cf50f6dbca082d6e6de7e1d8c4093c13efba9ed0ca43644a94782"
+    },
+    "BeplyOCR": {
+      "version": "22.6",
+      "source": "release ZIP oficial",
+      "fileCount": 385,
+      "treeSha256": "28aa026afd0e5d0b9a1d21493340b8566e58892848a544a67c4803d5b2fa1c74"
+    },
+    "BeplyPDFStudio": {
+      "version": "6.9",
+      "source": "release ZIP oficial",
+      "fileCount": 235,
+      "treeSha256": "9294ac6857c26ee711ccacebb3f5c260a60bff9f58f6052919b6249531e2fdad"
+    },
+    "BeplyTesoreria": {
+      "version": "2.0",
+      "source": "plantilla core-bt8 autorizada",
+      "fileCount": 695,
+      "treeSha256": "3ced0e1f3d28d87da93b0173387262381651829b33360e9f4f847263f9a039ef"
+    },
+    "BeplyTheme": {
+      "version": "8.6",
+      "source": "release ZIP oficial",
+      "fileCount": 384,
+      "treeSha256": "f66f4fae1abcf02f181a8e4bb110007bc4166674fe9fe717ebe996196c040c09"
+    }
   },
   "host": "devtono-e2e",
   "port": 18502,
-  "profileEvidence": null,
-  "reason": "El perfil real se conserva en evidence/recording-profile-observed.json; verificar el core exacto antes de usarlo. Este objeto previsto no acredita el gate."
+  "source": "Core 2025.71 de release oficial; perfil aislado con PDF 6.9, Theme 8.6, Biblioteca 2.0 y OCR 22.6 de ZIP oficiales",
+  "status": "observed-functional-probes-only",
+  "finalMediaProfile": "pending",
+  "coreProvenance": "evidence/core-provenance.json"
 }

@@ -26,9 +26,9 @@ Voz fonética: Revisa la tarjeta del diseño activo. En uso identifica un estilo
 
 ## Paso 3
 
-Texto visible/VTT: Si el estilo es heredado, pulsa Personalizar para esta empresa para crear su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla en su tarjeta. El cambio aplica los valores iniciales del diseño y sustituye los ajustes anteriores del ámbito elegido.
+Texto visible/VTT: Si el estilo es heredado, pulsa Personalizar para esta empresa para crear su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla en su tarjeta. Ambas acciones parten de los valores iniciales del diseño. Al personalizar una empresa que hereda, se conserva el diseño elegido, pero tendrás que volver a introducir las personalizaciones del estilo heredado que quieras mantener.
 
-Voz fonética: Si el estilo es heredado, pulsa Personalizar para esta empresa para crear su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla en su tarjeta. El cambio aplica los valores iniciales del diseño y sustituye los ajustes anteriores del ámbito elegido.
+Voz fonética: Si el estilo es heredado, pulsa Personalizar para esta empresa para crear su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla en su tarjeta. Ambas acciones parten de los valores iniciales del diseño. Al personalizar una empresa que hereda, se conserva el diseño elegido, pero tendrás que volver a introducir las personalizaciones del estilo heredado que quieras mantener.
 
 ## Paso 4
 

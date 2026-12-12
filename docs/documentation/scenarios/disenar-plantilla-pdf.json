@@ -38,8 +38,8 @@
       "id": "step-2",
       "lines": [
         [
-          "En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Esta acción sustituye la configuración visual por los valores iniciales del nuevo diseño: anota antes tus ajustes si quieres conservarlos.",
-          "En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Esta acción sustituye la configuración visual por los valores iniciales del nuevo diseño: anota antes tus ajustes si quieres conservarlos."
+          "En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Tanto Personalizar para esta empresa como Usar esta plantilla parten de los valores iniciales del diseño elegido: anota antes los ajustes que quieras volver a introducir.",
+          "En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Tanto Personalizar para esta empresa como Usar esta plantilla parten de los valores iniciales del diseño elegido: anota antes los ajustes que quieras volver a introducir."
         ]
       ],
       "actions": [],
@@ -71,8 +71,8 @@
       "id": "step-5",
       "lines": [
         [
-          "En Líneas, revisa las columnas que necesitas: campo, orden, alineación, tipo y ancho relativo. Ajusta los anchos para que la descripción y los importes sean legibles. Guarda.",
-          "En Líneas, revisa las columnas que necesitas: campo, orden, alineación, tipo y ancho relativo. Ajusta los anchos para que la descripción y los importes sean legibles. Guarda."
+          "En Líneas, revisa las columnas que necesitas: campo, orden, alineación, tipo y ancho relativo. Ajusta los anchos para que la descripción y los importes sean legibles. Pulsa Guardar en cada fila modificada. Añadir abre el formulario de una columna nueva; guárdala, vuelve a abrir la ficha y comprueba el orden en Líneas.",
+          "En Líneas, revisa las columnas que necesitas: campo, orden, alineación, tipo y ancho relativo. Ajusta los anchos para que la descripción y los importes sean legibles. Pulsa Guardar en cada fila modificada. Añadir abre el formulario de una columna nueva; guárdala, vuelve a abrir la ficha y comprueba el orden en Líneas."
         ]
       ],
       "actions": [],

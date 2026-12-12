@@ -10,6 +10,10 @@ const draft=process.argv.includes('--allow-draft');
 if(!draft&&(!fs.existsSync(path.join(B,'READY'))||!fs.existsSync(path.join(B,'review-PASS.md'))))throw new Error('Bundle NO READY: faltan medios y revisión independiente. --allow-draft solo para probar en un worktree desechable.');
 if(!draft&&!/^PASS$/m.test(fs.readFileSync(path.join(B,'review-PASS.md'),'utf8')))throw new Error('Falta PASS literal de la revisión independiente.');
 const W=fs.realpathSync(process.argv[ix+1]);
+if(!draft){
+ const loader=fs.readFileSync(path.join(W,'src/content.config.ts'),'utf8');
+ if(!/\[\s*['"]plugin-help-plantillas-pdf\.json['"]\s*,\s*['"]BeplyPDFStudio['"]/.test(loader))throw new Error('Falta el cableado del PR #472: el cargador debe aceptar BeplyPDFStudio antes de aplicar la entrega. No se ha escrito ningún fichero.');
+}
 const read=f=>JSON.parse(fs.readFileSync(path.join(W,f),'utf8'));
 const own=f=>JSON.parse(fs.readFileSync(path.join(B,f),'utf8'));
 const baseline=own('baseline.json').files;

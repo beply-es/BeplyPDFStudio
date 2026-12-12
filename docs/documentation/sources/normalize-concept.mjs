@@ -17,14 +17,15 @@ p.guide={
  referenceTables:kept.flatMap(s=>[...s.html.matchAll(/<table\b[\s\S]*?<\/table>/gi)].map((m,i)=>({id:i?s.id+'-'+(i+1):s.id,title:s.title,...parseTable(m[0])}))),
  disclosures:kept.filter(s=>s.kind==='errores').map(body),
  flow:{
-  title:'Qué estilo se utiliza al imprimir',
-  intro:'Se utiliza el primer estilo activo disponible, de izquierda a derecha.',
-  label:'Prioridad del estilo del formato, de empresa y general',
-  caption:'Un estilo del formato tiene prioridad. Si no existe, se utiliza el de la empresa; si tampoco existe, se hereda el general.',
-  modes:[{key:'prioridad',label:'Prioridad',
-   docs:[{title:'Formato',state:'Primera opción'},{title:'Empresa',state:'Segunda opción'},{title:'General',state:'Si se hereda'}],
-   lanes:[{title:'Se utiliza si',cells:[{text:'El formato tiene estilo activo'},{text:'No hay estilo de formato y sí de empresa'},{text:'No hay estilo de formato ni de empresa'}]},{title:'Cómo comprobarlo',cells:[{text:'Revisar el formato de la impresión'},{text:'Seleccionar la empresa y su diseño'},{text:'La empresa muestra Heredado'}]}]
+  title:'Del formato al diseño final',
+  intro:'Primero se elige el formato. El PDF combina sus ajustes con la base de empresa o general.',
+  label:'Formato elegido y ajustes sobre la base de empresa o general',
+  caption:'El formato aporta los campos que controla. Diseño, papel, colores, tipografía y contraseña permanecen en la base de empresa o en la general heredada.',
+  modes:[{key:'combinacion',label:'Cómo se combina',
+   docs:[{title:'Formato elegido',state:'Manual o automático'},{title:'Base',state:'Empresa o general'},{title:'PDF combinado',state:'Base más ajustes del formato'}],
+   lanes:[{title:'De la base',cells:[null,{text:'Diseño, papel, colores, tipografía y contraseña'},{text:'Diseño propio o heredado'}]},{title:'Del formato',cells:[{text:'Título y ámbito; logo y texto si se configuran'},null,{text:'Visibilidad, agradecimiento y columnas; imagen de pie si se configura'}]},{title:'Comprobación',cells:[{text:'Tipo, empresa y serie'},{text:'Empresa emisora y estado Heredado'},{text:'Datos y aspecto del mismo documento'}]}]
   }]
+
  },next
 };
 fs.writeFileSync(file,JSON.stringify(pages,null,2)+'\n');

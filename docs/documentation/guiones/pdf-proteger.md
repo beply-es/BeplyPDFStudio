@@ -14,9 +14,9 @@ Voz fonética: Hola, ¿qué tal? ¿Vas a enviar un pe de efe protegido? Vamos a 
 
 ## Paso 1
 
-Texto visible/VTT: Abre Ajustes → Plantillas PDF, elige la empresa si aparece y pulsa Configurar en el diseño activo.
+Texto visible/VTT: Abre Ajustes → Plantillas PDF y elige la empresa si aparece. Si el diseño está En uso, pulsa Configurar. Si muestra Heredado, consulta cómo se combinan formato y estilo y anota los ajustes que quieras conservar. Pulsa Personalizar para esta empresa: se abre el editor con los valores iniciales del diseño y tendrás que volver a introducir esos ajustes.
 
-Voz fonética: Abre Ajustes → Plantillas pe de efe, elige la empresa si aparece y pulsa Configurar en el diseño activo.
+Voz fonética: Abre Ajustes → Plantillas pe de efe y elige la empresa si aparece. Si el diseño está En uso, pulsa Configurar. Si muestra Heredado, consulta cómo se combinan formato y estilo y anota los ajustes que quieras conservar. Pulsa Personalizar para esta empresa: se abre el editor con los valores iniciales del diseño y tendrás que volver a introducir esos ajustes.
 
 ## Paso 2
 

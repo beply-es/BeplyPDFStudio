@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "profile": "Core FS 2025.71, plantilla core-bt8 aislada y tags solicitados; regla 2",
-  "coreVersion": "2026.72",
+  "coreVersion": "2025.71",
   "plugins": {
     "BeplyBiblioteca": {
       "version": "2.0",
-      "source": "plantilla core-bt8 autorizada",
+      "source": "release ZIP oficial",
       "fileCount": 354,
       "treeSha256": "0bbc0bc63a16a05e2cee5e03a8f0a86ff23ef79fcb4e09a56708ccff74b1bd66"
     },
@@ -29,13 +29,13 @@
     },
     "BeplyOCR": {
       "version": "22.6",
-      "source": "plantilla core-bt8 autorizada",
+      "source": "release ZIP oficial",
       "fileCount": 385,
       "treeSha256": "28aa026afd0e5d0b9a1d21493340b8566e58892848a544a67c4803d5b2fa1c74"
     },
     "BeplyPDFStudio": {
       "version": "6.9",
-      "source": "release ZIP",
+      "source": "release ZIP oficial",
       "fileCount": 235,
       "treeSha256": "9294ac6857c26ee711ccacebb3f5c260a60bff9f58f6052919b6249531e2fdad"
     },
@@ -47,14 +47,12 @@
     },
     "BeplyTheme": {
       "version": "8.6",
-      "source": "release ZIP",
+      "source": "release ZIP oficial",
       "fileCount": 384,
       "treeSha256": "f66f4fae1abcf02f181a8e4bb110007bc4166674fe9fe717ebe996196c040c09"
     }
   },
   "host": "devtono-e2e",
   "port": 18502,
-  "source": "copia aislada de plantilla autorizada; PDF v6.9 y Theme v8.6 reemplazados por ZIP oficiales",
-  "coreVerification": "Corrección por lectura de Core/Kernel.php; no válido como perfil de entrega 2025.71",
-  "status": "withdrawn-for-core-mismatch"
+  "source": "Core 2025.71 de release oficial; perfil aislado con PDF 6.9, Theme 8.6, Biblioteca 2.0 y OCR 22.6 de ZIP oficiales"
 }

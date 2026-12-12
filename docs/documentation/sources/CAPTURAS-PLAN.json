@@ -289,9 +289,10 @@
       "ui": "Relación del archivo con factura",
       "target": "Imprimir en el documento",
       "requiredProof": "Marca guardada y estilo permite Imprimir adjuntos",
-      "status": "planned-not-captured",
+      "status": "blocked-product-D06",
       "core": "2025.71",
-      "theme": "8.6"
+      "theme": "8.6",
+      "reason": "La marca no persiste con Biblioteca2.0; no se producirá una captura que aparente éxito."
     },
     {
       "name": "adjunto-pdf",
@@ -301,7 +302,7 @@
       "device": "desktop",
       "ui": "PDF final de dos páginas",
       "target": "documento PDF",
-      "requiredProof": "Primera página factura y segunda condiciones; total sin cambios",
+      "requiredProof": "PDF nativo completo revisado; no atribuir inclusión de anexos al flujo bloqueado D06.",
       "status": "planned-not-captured",
       "core": "2025.71",
       "theme": "8.6"
@@ -381,6 +382,32 @@
       "ui": "Editor móvil, desplazamiento de pestañas",
       "target": "fila de pestañas y campos",
       "requiredProof": "Controles accesibles, guardar probado, sin desbordamiento de la página",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "texto-enriquecido-editor",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "desktop",
+      "ui": "Presupuesto editable → Editor de Observaciones",
+      "target": "#beply-rich-desc-modal",
+      "requiredProof": "Editor real, modos Visual/Markdown y Aceptar; sin confundir el documento con una factura emitida.",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "texto-enriquecido-pdf",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "desktop",
+      "ui": "PDF del presupuesto editado",
+      "target": "PDF nativo",
+      "requiredProof": "Negrita, lista, saltos y total del mismo presupuesto, tras guardar y reabrir.",
       "status": "planned-not-captured",
       "core": "2025.71",
       "theme": "8.6"

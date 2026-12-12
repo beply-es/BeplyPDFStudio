@@ -38,8 +38,8 @@
       "id": "step-2",
       "lines": [
         [
-          "Revisa las columnas del listado y ajusta las que necesites mediante las opciones disponibles de la tabla. Confirma los filtros y el orden antes de imprimir.",
-          "Revisa las columnas del listado y ajusta las que necesites mediante las opciones disponibles de la tabla. Confirma los filtros y el orden antes de imprimir."
+          "Confirma los filtros y el orden, desmarca todas las filas y vuelve a la primera página antes de imprimir. Con filas marcadas se imprimen los documentos seleccionados en lugar de la tabla del listado.",
+          "Confirma los filtros y el orden, desmarca todas las filas y vuelve a la primera página antes de imprimir. Con filas marcadas se imprimen los documentos seleccionados en lugar de la tabla del listado."
         ]
       ],
       "actions": [],
@@ -49,8 +49,8 @@
       "id": "step-3",
       "lines": [
         [
-          "Pulsa Imprimir en la barra del listado y elige PDF si aparece una selección de salida. Espera a que se abra el archivo.",
-          "Pulsa Imprimir en la barra del listado y elige pe de efe si aparece una selección de salida. Espera a que se abra el archivo."
+          "Abre Exportar o imprimir en la barra del listado y elige Imprimir. Espera a que se abra el PDF de la tabla.",
+          "Abre Exportar o imprimir en la barra del listado y elige Imprimir. Espera a que se abra el pe de efe de la tabla."
         ]
       ],
       "actions": [],
@@ -60,8 +60,8 @@
       "id": "step-4",
       "lines": [
         [
-          "Comprueba el resultado: el título y las filas corresponden al listado filtrado. Compara los documentos y los totales visibles con la pantalla; revisa todas las páginas antes de descargar o imprimir el PDF.",
-          "Comprueba el resultado: el título y las filas corresponden al listado filtrado. Compara los documentos y los totales visibles con la pantalla; revisa todas las páginas antes de descargar o imprimir el pe de efe."
+          "Comprueba el resultado: el título y las filas corresponden al listado filtrado. Comprueba las columnas incluidas en el archivo: el selector Columnas de la pantalla no configura las columnas del PDF. Compara los documentos y los totales visibles con la pantalla; revisa todas las páginas antes de descargar o imprimir el PDF.",
+          "Comprueba el resultado: el título y las filas corresponden al listado filtrado. Comprueba las columnas incluidas en el archivo: el selector Columnas de la pantalla no configura las columnas del pe de efe. Compara los documentos y los totales visibles con la pantalla; revisa todas las páginas antes de descargar o imprimir el pe de efe."
         ]
       ],
       "actions": [],
