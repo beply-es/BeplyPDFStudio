@@ -10,5 +10,5 @@
   "host": "devtono-e2e",
   "port": 18502,
   "profileEvidence": null,
-  "reason": "No existe runtime propio; pendiente de capacidad. Este perfil NO acredita el gate de grabación."
+  "reason": "El perfil real se conserva en evidence/recording-profile-observed.json; verificar el core exacto antes de usarlo. Este objeto previsto no acredita el gate."
 }

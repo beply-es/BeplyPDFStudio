@@ -3,7 +3,7 @@
   "page": "pdf",
   "path": "programa/documentos-correo-archivos/pdf",
   "template": "tarea",
-  "chapter": "01",
+  "chapter": "04",
   "title": "Descargar e imprimir un documento en PDF",
   "company": "Suministros Levante, SL",
   "coreVersion": "2025.71",
@@ -14,12 +14,12 @@
   },
   "executionStatus": "not-run",
   "runnable": false,
-  "reason": "El runtime propio no se ha creado por disco inferior a 15 GiB. Selectores, permisos y siembra por validar antes de ejecutar.",
+  "reason": "Runtime propio preparado; faltan validar todos los selectores y resultados del recorrido antes del ensayo.",
   "allowedWrites": [],
   "cover": [
     [
-      "Hola, ¿qué tal? Hoy vamos a ver cómo descargar e imprimir un documento en PDF.",
-      "Hola, ¿qué tal? Hoy vamos a ver cómo descargar e imprimir un documento en pe de efe."
+      "Hola, ¿qué tal? ¿Vas a compartir una factura con tu cliente? Vamos a generar su PDF y a comprobar que corresponde al documento guardado.",
+      "Hola, ¿qué tal? ¿Vas a compartir una factura con tu cliente? Vamos a generar su pe de efe y a comprobar que corresponde al documento guardado."
     ]
   ],
   "segments": [

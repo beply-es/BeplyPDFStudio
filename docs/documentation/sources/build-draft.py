@@ -64,7 +64,7 @@ def page(path,title,desc,template,body,guide=None):
  return p
 links=[(base+'disenar-plantilla-pdf/','Personalizar el diseño'),(base+'formatos-impresion/','Crear un formato'),(base+'pdf/','Descargar y revisar un PDF'),(base+'pdf-adjuntos/','Añadir archivos al PDF'),(base+'pdf-proteger/','Proteger la apertura del PDF'),('/help/programa/informes-tableros/exportar-informe-pdf/','Imprimir un listado filtrado')]
 def recorrido(title,intro,items):
- return dict(intro={'points':[{'title':'Para qué sirve','text':intro},{'title':'Dónde está','text':'En <strong>Ajustes → Plantillas PDF</strong> y en <strong>Imprimir</strong> dentro de cada documento.'}]},orientation={'text':'Entra en panel.beply.es con tu email y contraseña para llegar al programa. Desde el menú superior accedes a las áreas; la lupa busca pantallas y registros y el icono de Bep abre la ayuda del asistente. Abre Ajustes para configurar Plantillas PDF.'},chapters=[{'id':'capitulo-1','title':title,'steps':[{'title':label,'description':'Abre la guía y comprueba el resultado en el documento.','href':url,'minutes':4} for url,label in items]}],storageKey='core-pdf-'+title.lower().replace(' ','-'))
+ return dict(intro={'points':[{'title':'Para qué sirve','text':intro},{'title':'Dónde está','text':'En <strong>Ajustes → Plantillas PDF</strong> y en <strong>Imprimir</strong> dentro de cada documento.'}]},orientation={'text':'Entra en panel.beply.es con tu email y contraseña para llegar al programa. Desde el menú accedes a las áreas y la lupa busca pantallas y registros. Abre Ajustes para configurar Plantillas PDF.'},chapters=[{'id':'capitulo-1','title':title,'steps':[{'title':label,'description':'Abre la guía y comprueba el resultado en el documento.','href':url,'minutes':4} for url,label in items]}],storageKey='core-pdf-'+title.lower().replace(' ','-'))
 P=[]
 P.append(page('plantillas-pdf','Plantillas PDF','Elige el aspecto de tus documentos y aprende a imprimirlos, protegerlos y acompañarlos de archivos.','recorrido','<p>Personaliza el aspecto de tus documentos y comprueba cada PDF antes de compartirlo.</p><h2 id="orientarse">Orientarse</h2><p>Configura el diseño en <strong>Ajustes → Plantillas PDF</strong>. Abre un documento desde su listado y usa <strong>Imprimir</strong> para obtener el PDF.</p><h2 id="capitulos">Capítulos</h2>'+ul([a(u,t) for u,t in links]),recorrido('Documentos y diseño','Plantillas PDF reúne el estilo visual y los formatos de impresión.',links)))
 first=task('Selecciona el diseño que utilizará una empresa y comprueba su resultado sin modificar los estilos de las demás.',[
@@ -115,3 +115,10 @@ suite['pages']=P
 for g in suite['topicGroups']:g['paths']=[v for v in g['paths'] if v!='plantillas-herencia']
 (B/'web/plugin-help-plantillas-pdf.json').write_text(json.dumps(suite,ensure_ascii=False,indent=2)+'\n')
 (B/'web/core-pages.json').write_text(json.dumps(pages,ensure_ascii=False,indent=2)+'\n')
+
+# Keep reviewed field explanations when regenerating the suite.
+import runpy
+runpy.run_path(str(B/'enrich-suite.py'), run_name='__main__')
+
+import subprocess
+subprocess.run(['node',str(B/'normalize-concept.mjs')],check=True)

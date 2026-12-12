@@ -22,6 +22,12 @@
       "status": "pending-ui-and-independent-review"
     },
     {
+      "id": "documentos-correo-archivos.pdf:salida-sin-iva",
+      "guide": "documentos-correo-archivos.pdf",
+      "anchor": "salida-sin-iva",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
       "id": "documentos-correo-archivos.pdf:otras-situaciones",
       "guide": "documentos-correo-archivos.pdf",
       "anchor": "otras-situaciones",
@@ -52,6 +58,24 @@
       "status": "pending-ui-and-independent-review"
     },
     {
+      "id": "documentos-correo-archivos.disenar-plantilla-pdf:datos-visibles",
+      "guide": "documentos-correo-archivos.disenar-plantilla-pdf",
+      "anchor": "datos-visibles",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.disenar-plantilla-pdf:columnas",
+      "guide": "documentos-correo-archivos.disenar-plantilla-pdf",
+      "anchor": "columnas",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.disenar-plantilla-pdf:textos-finales",
+      "guide": "documentos-correo-archivos.disenar-plantilla-pdf",
+      "anchor": "textos-finales",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
       "id": "documentos-correo-archivos.disenar-plantilla-pdf:otras-situaciones",
       "guide": "documentos-correo-archivos.disenar-plantilla-pdf",
       "anchor": "otras-situaciones",
@@ -79,6 +103,18 @@
       "id": "documentos-correo-archivos.formatos-impresion:campos",
       "guide": "documentos-correo-archivos.formatos-impresion",
       "anchor": "campos",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.formatos-impresion:visibilidad-del-formato",
+      "guide": "documentos-correo-archivos.formatos-impresion",
+      "anchor": "visibilidad-del-formato",
+      "status": "pending-ui-and-independent-review"
+    },
+    {
+      "id": "documentos-correo-archivos.formatos-impresion:columnas-del-formato",
+      "guide": "documentos-correo-archivos.formatos-impresion",
+      "anchor": "columnas-del-formato",
       "status": "pending-ui-and-independent-review"
     },
     {

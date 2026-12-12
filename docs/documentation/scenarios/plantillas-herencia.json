@@ -3,7 +3,7 @@
   "page": "plantillas-herencia",
   "path": "programa/documentos-correo-archivos/plantillas-herencia",
   "template": "concepto",
-  "chapter": "07",
+  "chapter": "05",
   "title": "Cómo se elige el estilo de un PDF",
   "company": "Suministros Levante, SL",
   "coreVersion": "2025.71",
@@ -14,12 +14,12 @@
   },
   "executionStatus": "not-run",
   "runnable": false,
-  "reason": "El runtime propio no se ha creado por disco inferior a 15 GiB. Selectores, permisos y siembra por validar antes de ejecutar.",
+  "reason": "Runtime propio preparado; faltan validar todos los selectores y resultados del recorrido antes del ensayo.",
   "allowedWrites": [],
   "cover": [
     [
-      "Hola, ¿qué tal? ¿Por qué un documento conserva otro diseño? Hoy vamos a ver cómo se elige el estilo de un PDF.",
-      "Hola, ¿qué tal? ¿Por qué un documento conserva otro diseño? Hoy vamos a ver cómo se elige el estilo de un pe de efe."
+      "Hola, ¿qué tal? ¿Has cambiado el diseño y una factura conserva otro aspecto? Vamos a comprobar la prioridad del formato, la empresa y el estilo general.",
+      "Hola, ¿qué tal? ¿Has cambiado el diseño y una factura conserva otro aspecto? Vamos a comprobar la prioridad del formato, la empresa y el estilo general."
     ]
   ],
   "segments": [
@@ -27,30 +27,8 @@
       "id": "step-1",
       "lines": [
         [
-          "Es la primera opción cuando el formato dispone de estilo propio.",
-          "Es la primera opción cuando el formato dispone de estilo propio."
-        ]
-      ],
-      "actions": [],
-      "status": "pending-real-ui-selectors"
-    },
-    {
-      "id": "step-2",
-      "lines": [
-        [
-          "Se usa cuando no prevalece el formato.",
-          "Se usa cuando no prevalece el formato."
-        ]
-      ],
-      "actions": [],
-      "status": "pending-real-ui-selectors"
-    },
-    {
-      "id": "step-3",
-      "lines": [
-        [
-          "Se hereda si no existe un estilo propio de empresa.",
-          "Se hereda si no existe un estilo propio de empresa."
+          "Formato de impresiónAdapta un tipo de documento, empresa y serie. Puede seleccionarse manualmente o aplicarse automáticamente. Sus ajustes tienen prioridad cuando dispone de estilo propio.Estilo de empresaDefine el diseño para los documentos de esa empresa cuando no prevalece un estilo de formato. La galería permite seleccionar la empresa y personalizar su diseño.Estilo globalSirve de base para las empresas sin estilo propio. La tarjeta de una empresa que lo utiliza indica Heredado. Personalizar esa empresa crea una configuración independiente.",
+          "Formato de impresiónAdapta un tipo de documento, empresa y serie. Puede seleccionarse manualmente o aplicarse automáticamente. Sus ajustes tienen prioridad cuando dispone de estilo propio.Estilo de empresaDefine el diseño para los documentos de esa empresa cuando no prevalece un estilo de formato. La galería permite seleccionar la empresa y personalizar su diseño.Estilo globalSirve de base para las empresas sin estilo propio. La tarjeta de una empresa que lo utiliza indica Heredado. Personalizar esa empresa crea una configuración independiente."
         ]
       ],
       "actions": [],

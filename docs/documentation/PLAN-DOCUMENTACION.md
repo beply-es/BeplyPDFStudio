@@ -47,3 +47,20 @@ Perfil real con excepción autorizada si el catálogo va detrás; OCR marcadores
 
 ## Registro de capacidad
 Preflight inicial: 17 GB; al retomar producción: 14 GB (14.838.857.728 bytes), debajo del mínimo. No existe trabajo pesado propio que limpiar. Medio pendiente por capacidad compartida; se conserva el orden de fases y se sigue con texto.
+
+## REGLA 25 aplicada
+El umbral vigente es 8 GB. Con 12.939.993.088 bytes disponibles, queda retirado el bloqueo de disco anterior. Docker verificado con sudo -n. Narrador/estilo aprobados; se retoma el runtime propio en 18502. Las entradas previas describen comprobaciones históricas, no bloqueos vigentes.
+
+## Perfil y revisión estática tras REGLA 25
+Runtime propio creado, core 2025.71, PDF 6.9 y tema 8.6. Biblioteca 2.0 y Escáner 22.6 sustituyen las copias anteriores de la plantilla para coincidir con catálogo; el resto conserva el perfil autorizado. Gate real: OK, ocho plugins. La imagen escribía FS_DEBUG=true; se corrige únicamente la configuración del runtime propio a false y se comprueba su valor real. Se conservan los ZIP originales localmente; se retiraron las copias remotas comprimidas ya extraídas para recuperar espacio.
+
+La candidata consta de siete páginas core (incluido el Concepto canónico plantillas-herencia) y seis complementarias: 13 en total. Ocho requieren vídeo. El inventario mecánico independiente no aprueba cobertura: el productor ha contrastado modelos, validadores y render para ampliar unidades, límites y efectos de Datos visibles/Líneas/Textos. Se rechazan falsos positivos del inventario sobre el noveno diseño no seleccionable y traducciones heredadas del core.
+
+Punto financiero a comprobar en UI/PDF: Ocultar IVA presenta neto como total de la salida y omite impuestos; no altera factura ni impuestos guardados. Las guías ya explican la comparación con neto para esta variante. No basta inferirlo de la etiqueta.
+
+## Orden de capítulos y fixtures
+Capítulos únicos del ámbito: 01 elegir diseño para la empresa; 02 diseñar plantilla; 03 formatos; 04 imprimir documento; 05 prioridad y herencia; 06 adjuntos; 07 contraseña; 08 imprimir listado. Narradora fija Natalia, aprobada por regla 25.
+
+La segunda empresa Levante Servicios, SL ya está creada con modelos del core; el estilo global tiene nombre público «Resumen general». Las fuentes vectoriales propias fixtures/logo-levante.svg y fixtures/condiciones-suministro.svg generan únicamente archivos de entrada del caso (PNG y PDF), nunca un vídeo simulado. No son recursos de intro/cierre/música. Se guardarán sus fuentes y hashes en seed; no se versionan los binarios.
+
+El recurso favicon.ico responde 200 y existe en el tag. La imagen visible fallaba al activar routing en Playwright 1.58.2: se aplica el helper oficial favicon-routing.mjs del kit (el helper comprueba versión y hash del clasificador antes de actuar), sin sustituir DOM, URL ni bytes del producto. Se repetirá el chequeo de imágenes cargadas antes de usar ninguna captura.

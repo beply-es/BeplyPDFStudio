@@ -8,9 +8,9 @@ Intro original sin voz → portada/entrada → recorrido → resultado → cierr
 
 ## Portada y entrada
 
-Texto visible/VTT: Hola, ¿qué tal? Hoy vamos a ver cómo crear y editar formatos de impresión.
+Texto visible/VTT: Hola, ¿qué tal? ¿Necesitas un título o unas columnas diferentes para una serie? Vamos a crear un formato de impresión y a comprobar cómo queda la factura.
 
-Voz fonética: Hola, ¿qué tal? Hoy vamos a ver cómo crear y editar formatos de impresión.
+Voz fonética: Hola, ¿qué tal? ¿Necesitas un título o unas columnas diferentes para una serie? Vamos a crear un formato de impresión y a comprobar cómo queda la factura.
 
 ## Paso 1
 
@@ -26,9 +26,9 @@ Voz fonética: En Formato de impresión, completa el Nombre y el Título que apa
 
 ## Paso 3
 
-Texto visible/VTT: En Aplicar, elige el Tipo de documento, la Empresa si aparece y la Serie si quieres limitarlo. Marca Aplicar automáticamente a si quieres usarlo al imprimir los documentos que coincidan. Guarda.
+Texto visible/VTT: En Aplicar, elige el Tipo de documento, la Empresa cuando aparezca: es obligatoria si gestionas varias empresas y la Serie si quieres limitarlo. Marca Aplicar automáticamente a si quieres usarlo al imprimir los documentos que coincidan. Guarda.
 
-Voz fonética: En Aplicar, elige el Tipo de documento, la Empresa si aparece y la Serie si quieres limitarlo. Marca Aplicar automáticamente a si quieres usarlo al imprimir los documentos que coincidan. Guarda.
+Voz fonética: En Aplicar, elige el Tipo de documento, la Empresa cuando aparezca: es obligatoria si gestionas varias empresas y la Serie si quieres limitarlo. Marca Aplicar automáticamente a si quieres usarlo al imprimir los documentos que coincidan. Guarda.
 
 ## Paso 4
 

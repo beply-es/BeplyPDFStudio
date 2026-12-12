@@ -3,7 +3,7 @@
   "page": "primeros-pasos",
   "path": "plantillas-pdf/primeros-pasos",
   "template": "tarea",
-  "chapter": "08",
+  "chapter": "01",
   "title": "Elegir un diseño PDF para una empresa",
   "company": "Suministros Levante, SL",
   "coreVersion": "2025.71",
@@ -14,12 +14,12 @@
   },
   "executionStatus": "not-run",
   "runnable": false,
-  "reason": "El runtime propio no se ha creado por disco inferior a 15 GiB. Selectores, permisos y siembra por validar antes de ejecutar.",
+  "reason": "Runtime propio preparado; faltan validar todos los selectores y resultados del recorrido antes del ensayo.",
   "allowedWrites": [],
   "cover": [
     [
-      "Hola, ¿qué tal? Hoy vamos a ver cómo elegir un diseño PDF para una empresa.",
-      "Hola, ¿qué tal? Hoy vamos a ver cómo elegir un diseño pe de efe para una empresa."
+      "Hola, ¿qué tal? ¿Quieres un diseño propio para las facturas de tu empresa? Vamos a elegirlo para Suministros Levante y a comprobar el PDF.",
+      "Hola, ¿qué tal? ¿Quieres un diseño propio para las facturas de tu empresa? Vamos a elegirlo para Suministros Levante y a comprobar el pe de efe."
     ]
   ],
   "segments": [

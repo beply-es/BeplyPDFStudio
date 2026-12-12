@@ -300,6 +300,85 @@
           "updatedAt": "2026-12-08T15:15:00.000Z"
         }
       ]
-    }
+    },
+    "src/data/help-videos.json": {
+      "programa/documentos-correo-archivos/pdf": {
+        "title": "Descargar e imprimir un documento en PDF",
+        "src": "/help-media/core/videos-bt8/docu-pdf-4d79e2bbd93d.mp4",
+        "poster": "/help-media/core/videos-bt8/docu-pdf-3dc80bbf92fe.webp",
+        "captions": "/help-media/core/videos-bt8/docu-pdf-c6f3762f1b2d.vtt"
+      },
+      "programa/documentos-correo-archivos/disenar-plantilla-pdf": {
+        "title": "Diseñar la plantilla PDF de tus documentos",
+        "src": "/help-media/core/videos-bt8/disenar-plantilla-pdf-a72da122ea1e.mp4",
+        "captions": "/help-media/core/videos-bt8/disenar-plantilla-pdf-da8a3d2232ff.vtt",
+        "poster": "/help-media/core/videos-bt8/disenar-plantilla-pdf-3e1087a51f82.webp"
+      },
+      "programa/documentos-correo-archivos/formatos-impresion": {
+        "title": "Crear y editar formatos de impresión",
+        "src": "/help-media/core/videos-bt8/docu-formatos-impresion-4979450760c5.mp4",
+        "poster": "/help-media/core/videos-bt8/docu-formatos-impresion-7256faea2579.webp",
+        "captions": "/help-media/core/videos-bt8/docu-formatos-impresion-b05b2e86467b.vtt"
+      }
+    },
+    "src/data/core-help-step-captures.json": {
+      "documentos-correo-archivos.pdf": {
+        "1": {
+          "path": "core/pasos-bt8/dc-out-fac-listado-16e1d8131844.webp",
+          "alt": "Listado de facturas de venta con la factura F2026A4 de Clínica Alameda, SL.",
+          "caption": "Listado de facturas de venta con la factura F2026A4 de Clínica Alameda, SL."
+        },
+        "2": {
+          "path": "core/pasos-bt8/dc-out-fac-imprimir-ce35c4b550bd.webp",
+          "alt": "Botón Imprimir en la cabecera de la factura para generar el PDF.",
+          "caption": "Botón Imprimir en la cabecera de la factura para generar el PDF."
+        },
+        "3": {
+          "path": "core/pasos-bt8/dc-out-fac-pdf-a66656e89b00.webp",
+          "alt": "Factura F2026A4 en PDF con los datos del cliente, las líneas, los impuestos y el total.",
+          "caption": "PDF de la factura F2026A4 de Suministros Levante, SL."
+        }
+      },
+      "documentos-correo-archivos.disenar-plantilla-pdf": {
+        "1": {
+          "path": "core/pasos/bt8/dc-pdf-galeria-958e67aa98d6.webp",
+          "alt": "Galería del Diseñador de plantillas en Ajustes.",
+          "caption": "Galería del Diseñador de plantillas en Ajustes."
+        },
+        "2": {
+          "path": "core/pasos/bt8/dc-pdf-galeria-958e67aa98d6.webp",
+          "alt": "Tarjeta del diseño activo en la galería con el botón Configurar.",
+          "caption": "El diseño activo aparece destacado con Configurar."
+        },
+        "3": {
+          "path": "core/pasos/bt8/dc-pdf-logo-e4314a6defc0.webp",
+          "alt": "Editor abierto tras pulsar Configurar en el diseño activo.",
+          "caption": "Configurar abre las pestañas del editor del diseño activo."
+        },
+        "4": {
+          "path": "core/pasos-bt8/dc-pdf-logo-e4314a6defc0.webp",
+          "alt": "Pestaña Logo con posición, tamaño y vista previa lateral del PDF.",
+          "caption": "Pestaña Logo con posición, tamaño y vista previa lateral del PDF."
+        }
+      },
+      "documentos-correo-archivos.formatos-impresion": {
+        "1": {
+          "path": "core/pasos-bt8/dc-fmt-listado-9c158d76fefd.webp",
+          "alt": "Pestaña Formatos en Plantillas PDF con la lista de formatos y el botón Nuevo.",
+          "caption": "Pestaña Formatos en Plantillas PDF con la lista de formatos y el botón Nuevo."
+        },
+        "2": {
+          "path": "core/pasos-bt8/dc-fmt-datos-88be69c95837.webp",
+          "alt": "Ficha de formato de impresión con nombre, título, tipo de documento y serie.",
+          "caption": "Ficha de formato de impresión con nombre, título, tipo de documento y serie."
+        },
+        "4": {
+          "path": "core/pasos-bt8/dc-fmt-pestanas-321539e56d40.webp",
+          "alt": "Pestañas Datos visibles, Textos y Líneas del formato de impresión.",
+          "caption": "Pestañas Datos visibles, Textos y Líneas del formato de impresión."
+        }
+      }
+    },
+    "src/data/help-media-manifest.json": {}
   }
 }

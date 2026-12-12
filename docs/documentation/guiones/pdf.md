@@ -2,15 +2,15 @@
 
 Estado: borrador no ensayado; no autorizado para TTS hasta cerrar texto y ensayo real.
 
-Plantilla: tarea. Capítulo: Plantillas PDF 01. Narradora: Natalia. Modelo: eleven_v4_turbo.
+Plantilla: tarea. Capítulo: Plantillas PDF 04. Narradora: Natalia. Modelo: eleven_v4_turbo.
 
 Intro original sin voz → portada/entrada → recorrido → resultado → cierre original.
 
 ## Portada y entrada
 
-Texto visible/VTT: Hola, ¿qué tal? Hoy vamos a ver cómo descargar e imprimir un documento en PDF.
+Texto visible/VTT: Hola, ¿qué tal? ¿Vas a compartir una factura con tu cliente? Vamos a generar su PDF y a comprobar que corresponde al documento guardado.
 
-Voz fonética: Hola, ¿qué tal? Hoy vamos a ver cómo descargar e imprimir un documento en pe de efe.
+Voz fonética: Hola, ¿qué tal? ¿Vas a compartir una factura con tu cliente? Vamos a generar su pe de efe y a comprobar que corresponde al documento guardado.
 
 ## Paso 1
 

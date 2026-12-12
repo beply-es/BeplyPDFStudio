@@ -3,7 +3,7 @@
   "page": "pdf-proteger",
   "path": "programa/documentos-correo-archivos/pdf-proteger",
   "template": "tarea",
-  "chapter": "05",
+  "chapter": "07",
   "title": "Proteger un PDF con contraseña",
   "company": "Suministros Levante, SL",
   "coreVersion": "2025.71",
@@ -14,12 +14,12 @@
   },
   "executionStatus": "not-run",
   "runnable": false,
-  "reason": "El runtime propio no se ha creado por disco inferior a 15 GiB. Selectores, permisos y siembra por validar antes de ejecutar.",
+  "reason": "Runtime propio preparado; faltan validar todos los selectores y resultados del recorrido antes del ensayo.",
   "allowedWrites": [],
   "cover": [
     [
-      "Hola, ¿qué tal? Hoy vamos a ver cómo proteger un PDF con contraseña.",
-      "Hola, ¿qué tal? Hoy vamos a ver cómo proteger un pe de efe con contraseña."
+      "Hola, ¿qué tal? ¿Vas a enviar un PDF protegido? Vamos a ver dónde se configura la contraseña y a comprobar la apertura sin mostrar la clave.",
+      "Hola, ¿qué tal? ¿Vas a enviar un pe de efe protegido? Vamos a ver dónde se configura la contraseña y a comprobar la apertura sin mostrar la clave."
     ]
   ],
   "segments": [

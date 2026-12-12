@@ -6,7 +6,7 @@ Fuente de las guías: `suite/core-pages.json` y `suite/plugin-help-plantillas-pd
 
 Los binarios finales vivirán en RustFS. `media.json` está vacío porque aún no hay captura o vídeo nuevos. Los storyboards y guiones no equivalen a escenarios ejecutados ni a voz generada. El perfil declara expectativas, no observaciones.
 
-El disco de devtono-e2e impide crear el entorno propio: véase `evidence/remote-capacity.txt`. Las funciones de IA quedan fuera por la regla 14. La deuda preexistente D01–D05 de DEUDA.md no se marca pagada con este PR.
+Ya existe un entorno propio en 18502. La plantilla contenía 2026.72 y se sustituye únicamente la copia propia por la release oficial 2025.71; no se atribuye compatibilidad al recorrido anterior. La regla 25 fija 8 GB mínimos antes de capturar. Véanse PLAN-DOCUMENTACION.md y las evidencias del core. Las funciones de IA quedan fuera por la regla 14. La deuda preexistente D01–D05 de DEUDA.md no se marca pagada con este PR.
 
 La regeneración debe conservar correcciones del panel: comparar revisión base y contenido, resolver conflictos y comprobar lectura de vuelta en el CMS antes de la entrega. El paquete contiene un rechazo de sobrescritura para cambios en las claves de la web; esto no acredita todavía sincronización ni editabilidad real en el panel.
 

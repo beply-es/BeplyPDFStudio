@@ -2,15 +2,15 @@
 
 Estado: borrador no ensayado; no autorizado para TTS hasta cerrar texto y ensayo real.
 
-Plantilla: tarea. Capítulo: Plantillas PDF 08. Narradora: Natalia. Modelo: eleven_v4_turbo.
+Plantilla: tarea. Capítulo: Plantillas PDF 01. Narradora: Natalia. Modelo: eleven_v4_turbo.
 
 Intro original sin voz → portada/entrada → recorrido → resultado → cierre original.
 
 ## Portada y entrada
 
-Texto visible/VTT: Hola, ¿qué tal? Hoy vamos a ver cómo elegir un diseño PDF para una empresa.
+Texto visible/VTT: Hola, ¿qué tal? ¿Quieres un diseño propio para las facturas de tu empresa? Vamos a elegirlo para Suministros Levante y a comprobar el PDF.
 
-Voz fonética: Hola, ¿qué tal? Hoy vamos a ver cómo elegir un diseño pe de efe para una empresa.
+Voz fonética: Hola, ¿qué tal? ¿Quieres un diseño propio para las facturas de tu empresa? Vamos a elegirlo para Suministros Levante y a comprobar el pe de efe.
 
 ## Paso 1
 

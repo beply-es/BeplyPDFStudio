@@ -3,7 +3,7 @@
   "page": "pdf-adjuntos",
   "path": "programa/documentos-correo-archivos/pdf-adjuntos",
   "template": "tarea",
-  "chapter": "04",
+  "chapter": "06",
   "title": "Añadir archivos al PDF de un documento",
   "company": "Suministros Levante, SL",
   "coreVersion": "2025.71",
@@ -14,12 +14,12 @@
   },
   "executionStatus": "not-run",
   "runnable": false,
-  "reason": "El runtime propio no se ha creado por disco inferior a 15 GiB. Selectores, permisos y siembra por validar antes de ejecutar.",
+  "reason": "Runtime propio preparado; faltan validar todos los selectores y resultados del recorrido antes del ensayo.",
   "allowedWrites": [],
   "cover": [
     [
-      "Hola, ¿qué tal? Hoy vamos a ver cómo añadir archivos al PDF de un documento.",
-      "Hola, ¿qué tal? Hoy vamos a ver cómo añadir archivos al pe de efe de un documento."
+      "Hola, ¿qué tal? ¿Necesitas que unas condiciones acompañen a la factura? Vamos a añadirlas como páginas del PDF y a comprobar el archivo completo.",
+      "Hola, ¿qué tal? ¿Necesitas que unas condiciones acompañen a la factura? Vamos a añadirlas como páginas del pe de efe y a comprobar el archivo completo."
     ]
   ],
   "segments": [

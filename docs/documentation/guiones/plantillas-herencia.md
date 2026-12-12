@@ -2,33 +2,21 @@
 
 Estado: borrador no ensayado; no autorizado para TTS hasta cerrar texto y ensayo real.
 
-Plantilla: concepto. Capítulo: Plantillas PDF 07. Narradora: Natalia. Modelo: eleven_v4_turbo.
+Plantilla: concepto. Capítulo: Plantillas PDF 05. Narradora: Natalia. Modelo: eleven_v4_turbo.
 
 Intro original sin voz → portada/entrada → recorrido → resultado → cierre original.
 
 ## Portada y entrada
 
-Texto visible/VTT: Hola, ¿qué tal? ¿Por qué un documento conserva otro diseño? Hoy vamos a ver cómo se elige el estilo de un PDF.
+Texto visible/VTT: Hola, ¿qué tal? ¿Has cambiado el diseño y una factura conserva otro aspecto? Vamos a comprobar la prioridad del formato, la empresa y el estilo general.
 
-Voz fonética: Hola, ¿qué tal? ¿Por qué un documento conserva otro diseño? Hoy vamos a ver cómo se elige el estilo de un pe de efe.
-
-## Paso 1
-
-Texto visible/VTT: Es la primera opción cuando el formato dispone de estilo propio.
-
-Voz fonética: Es la primera opción cuando el formato dispone de estilo propio.
-
-## Paso 2
-
-Texto visible/VTT: Se usa cuando no prevalece el formato.
-
-Voz fonética: Se usa cuando no prevalece el formato.
+Voz fonética: Hola, ¿qué tal? ¿Has cambiado el diseño y una factura conserva otro aspecto? Vamos a comprobar la prioridad del formato, la empresa y el estilo general.
 
 ## Resultado
 
-Texto visible/VTT: Se hereda si no existe un estilo propio de empresa.
+Texto visible/VTT: Formato de impresiónAdapta un tipo de documento, empresa y serie. Puede seleccionarse manualmente o aplicarse automáticamente. Sus ajustes tienen prioridad cuando dispone de estilo propio.Estilo de empresaDefine el diseño para los documentos de esa empresa cuando no prevalece un estilo de formato. La galería permite seleccionar la empresa y personalizar su diseño.Estilo globalSirve de base para las empresas sin estilo propio. La tarjeta de una empresa que lo utiliza indica Heredado. Personalizar esa empresa crea una configuración independiente.
 
-Voz fonética: Se hereda si no existe un estilo propio de empresa.
+Voz fonética: Formato de impresiónAdapta un tipo de documento, empresa y serie. Puede seleccionarse manualmente o aplicarse automáticamente. Sus ajustes tienen prioridad cuando dispone de estilo propio.Estilo de empresaDefine el diseño para los documentos de esa empresa cuando no prevalece un estilo de formato. La galería permite seleccionar la empresa y personalizar su diseño.Estilo globalSirve de base para las empresas sin estilo propio. La tarjeta de una empresa que lo utiliza indica Heredado. Personalizar esa empresa crea una configuración independiente.
 
 ## Cierre
 

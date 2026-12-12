@@ -8,9 +8,9 @@ Intro original sin voz → portada/entrada → recorrido → resultado → cierr
 
 ## Portada y entrada
 
-Texto visible/VTT: Hola, ¿qué tal? Hoy vamos a ver cómo diseñar la plantilla PDF de tus documentos.
+Texto visible/VTT: Hola, ¿qué tal? ¿Necesitas cambiar el logo, los colores o las columnas del PDF? Vamos a ajustar el diseño de Suministros Levante y a comprobar una factura.
 
-Voz fonética: Hola, ¿qué tal? Hoy vamos a ver cómo diseñar la plantilla pe de efe de tus documentos.
+Voz fonética: Hola, ¿qué tal? ¿Necesitas cambiar el logo, los colores o las columnas del pe de efe? Vamos a ajustar el diseño de Suministros Levante y a comprobar una factura.
 
 ## Paso 1
 
@@ -20,9 +20,9 @@ Voz fonética: Abre Ajustes → Plantillas pe de efe. En Plantillas revisa la ga
 
 ## Paso 2
 
-Texto visible/VTT: En el diseño activo, pulsa Configurar. Para elegir otro diseño, pulsa Usar esta plantilla. Esta acción sustituye la configuración visual por los valores iniciales del nuevo diseño: anota antes tus ajustes si quieres conservarlos.
+Texto visible/VTT: En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Esta acción sustituye la configuración visual por los valores iniciales del nuevo diseño: anota antes tus ajustes si quieres conservarlos.
 
-Voz fonética: En el diseño activo, pulsa Configurar. Para elegir otro diseño, pulsa Usar esta plantilla. Esta acción sustituye la configuración visual por los valores iniciales del nuevo diseño: anota antes tus ajustes si quieres conservarlos.
+Voz fonética: En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Esta acción sustituye la configuración visual por los valores iniciales del nuevo diseño: anota antes tus ajustes si quieres conservarlos.
 
 ## Paso 3
 

@@ -2,15 +2,15 @@
 
 Estado: borrador no ensayado; no autorizado para TTS hasta cerrar texto y ensayo real.
 
-Plantilla: tarea. Capítulo: Plantillas PDF 06. Narradora: Natalia. Modelo: eleven_v4_turbo.
+Plantilla: tarea. Capítulo: Plantillas PDF 08. Narradora: Natalia. Modelo: eleven_v4_turbo.
 
 Intro original sin voz → portada/entrada → recorrido → resultado → cierre original.
 
 ## Portada y entrada
 
-Texto visible/VTT: Hola, ¿qué tal? Hoy vamos a ver cómo imprimir un listado filtrado en PDF.
+Texto visible/VTT: Hola, ¿qué tal? ¿Necesitas imprimir solo las facturas que estás consultando? Vamos a filtrar el listado y a comparar sus filas con el PDF.
 
-Voz fonética: Hola, ¿qué tal? Hoy vamos a ver cómo imprimir un listado filtrado en pe de efe.
+Voz fonética: Hola, ¿qué tal? ¿Necesitas imprimir solo las facturas que estás consultando? Vamos a filtrar el listado y a comparar sus filas con el pe de efe.
 
 ## Paso 1
 

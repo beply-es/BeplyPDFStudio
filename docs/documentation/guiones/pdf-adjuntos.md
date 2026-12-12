@@ -2,15 +2,15 @@
 
 Estado: borrador no ensayado; no autorizado para TTS hasta cerrar texto y ensayo real.
 
-Plantilla: tarea. Capítulo: Plantillas PDF 04. Narradora: Natalia. Modelo: eleven_v4_turbo.
+Plantilla: tarea. Capítulo: Plantillas PDF 06. Narradora: Natalia. Modelo: eleven_v4_turbo.
 
 Intro original sin voz → portada/entrada → recorrido → resultado → cierre original.
 
 ## Portada y entrada
 
-Texto visible/VTT: Hola, ¿qué tal? Hoy vamos a ver cómo añadir archivos al PDF de un documento.
+Texto visible/VTT: Hola, ¿qué tal? ¿Necesitas que unas condiciones acompañen a la factura? Vamos a añadirlas como páginas del PDF y a comprobar el archivo completo.
 
-Voz fonética: Hola, ¿qué tal? Hoy vamos a ver cómo añadir archivos al pe de efe de un documento.
+Voz fonética: Hola, ¿qué tal? ¿Necesitas que unas condiciones acompañen a la factura? Vamos a añadirlas como páginas del pe de efe y a comprobar el archivo completo.
 
 ## Paso 1
 

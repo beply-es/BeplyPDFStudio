@@ -3,7 +3,7 @@
   "page": "exportar-informe-pdf",
   "path": "programa/informes-tableros/exportar-informe-pdf",
   "template": "tarea",
-  "chapter": "06",
+  "chapter": "08",
   "title": "Imprimir un listado filtrado en PDF",
   "company": "Suministros Levante, SL",
   "coreVersion": "2025.71",
@@ -14,12 +14,12 @@
   },
   "executionStatus": "not-run",
   "runnable": false,
-  "reason": "El runtime propio no se ha creado por disco inferior a 15 GiB. Selectores, permisos y siembra por validar antes de ejecutar.",
+  "reason": "Runtime propio preparado; faltan validar todos los selectores y resultados del recorrido antes del ensayo.",
   "allowedWrites": [],
   "cover": [
     [
-      "Hola, ¿qué tal? Hoy vamos a ver cómo imprimir un listado filtrado en PDF.",
-      "Hola, ¿qué tal? Hoy vamos a ver cómo imprimir un listado filtrado en pe de efe."
+      "Hola, ¿qué tal? ¿Necesitas imprimir solo las facturas que estás consultando? Vamos a filtrar el listado y a comparar sus filas con el PDF.",
+      "Hola, ¿qué tal? ¿Necesitas imprimir solo las facturas que estás consultando? Vamos a filtrar el listado y a comparar sus filas con el pe de efe."
     ]
   ],
   "segments": [

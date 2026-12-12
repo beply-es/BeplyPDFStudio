@@ -2,15 +2,15 @@
 
 Estado: borrador no ensayado; no autorizado para TTS hasta cerrar texto y ensayo real.
 
-Plantilla: tarea. Capítulo: Plantillas PDF 05. Narradora: Natalia. Modelo: eleven_v4_turbo.
+Plantilla: tarea. Capítulo: Plantillas PDF 07. Narradora: Natalia. Modelo: eleven_v4_turbo.
 
 Intro original sin voz → portada/entrada → recorrido → resultado → cierre original.
 
 ## Portada y entrada
 
-Texto visible/VTT: Hola, ¿qué tal? Hoy vamos a ver cómo proteger un PDF con contraseña.
+Texto visible/VTT: Hola, ¿qué tal? ¿Vas a enviar un PDF protegido? Vamos a ver dónde se configura la contraseña y a comprobar la apertura sin mostrar la clave.
 
-Voz fonética: Hola, ¿qué tal? Hoy vamos a ver cómo proteger un pe de efe con contraseña.
+Voz fonética: Hola, ¿qué tal? ¿Vas a enviar un pe de efe protegido? Vamos a ver dónde se configura la contraseña y a comprobar la apertura sin mostrar la clave.
 
 ## Paso 1
 
