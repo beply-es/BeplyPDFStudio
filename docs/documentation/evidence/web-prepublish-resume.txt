@@ -1,0 +1,15 @@
+Control previo de la ayuda: 866 páginas, 0 incidencias {
+  marker: 0,
+  credential: 0,
+  'generic-alt': 0,
+  'internal-code': 0,
+  'duplicate-id': 0,
+  'broken-link': 0,
+  registry: 0,
+  'internal-note': 0,
+  'internal-name': 0
+}
+  excepción sin uso: internal-note /help/obras-y-certificaciones/referencia-campos/ ya no está disponible
+  excepción sin uso: generic-alt /help/programa-facturacion/api-integraciones/importacion-facturas/ 
+  excepción sin uso: generic-alt /help/programa-facturacion/api-integraciones/vinculacion-productos/ 
+  excepción sin uso: generic-alt /help/programa-facturacion/productos-stock-almacen/transferencia-stock/ 

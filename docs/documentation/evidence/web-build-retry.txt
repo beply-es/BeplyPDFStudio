@@ -1,0 +1,2041 @@
+
+> beply-astro@1.0.0 prebuild /root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf
+> [ "$SKIP_PRE_ASSETS" = 1 ] || (pnpm beplysync:validate && pnpm cms:help-images && pnpm cms:blog-images && pnpm images:dimensions)
+
+
+> beply-astro@1.0.0 beplysync:validate /root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf
+> node scripts/validate-beplysync-downloads.mjs
+
+BeplySync download contract OK
+
+> beply-astro@1.0.0 cms:help-images /root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf
+> node scripts/generate-cms-help-images.mjs
+
+{"baseUrl":"https://api.services.devbeply.es","pages":293,"images":2,"downloaded":0,"reused":2,"snapshotSha256":"sha256:0f229ba3e38ac0b5064f8569ce60efecd9af25ff3da5fccb60ccf5e93272f08b","manifestSha256":"sha256:06d4985268b906695ca8544fc947d48f8fc17421fa682decb8782632c8fe7a62"}
+
+> beply-astro@1.0.0 cms:blog-images /root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf
+> node scripts/generate-cms-blog-images.mjs
+
+Prepared 8 responsive variants for 2 CMS blog covers (downloaded 0 bytes; optimized output 224192 bytes).
+
+> beply-astro@1.0.0 images:dimensions /root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf
+> node scripts/generate-image-dimensions.mjs
+
+Measured 6360 local images not covered by the responsive manifest.
+
+> beply-astro@1.0.0 build /root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf
+> astro build
+
+19:12:05 [content] Syncing content
+19:12:55 [content] Synced content
+19:12:55 [types] Generated 53.27s
+19:12:55 [build] output: "static"
+19:12:55 [build] mode: "static"
+19:12:55 [build] directory: /root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf/dist/
+19:12:55 [build] Collecting build info...
+19:12:55 [build] ✓ Completed in 53.39s.
+19:12:55 [build] Building static entrypoints...
+19:13:31 [vite] ✓ built in 35.16s
+19:13:31 [build] ✓ Completed in 35.31s.
+
+ building client (vite) 
+19:13:31 [vite] transforming...
+19:13:37 [vite] ✓ 1222 modules transformed.
+19:13:39 [vite] rendering chunks...
+19:13:41 [vite] computing gzip size...
+19:13:41 [vite] dist/_astro/CookieBanner.BgpRdqZ-.css                                               4.23 kB │ gzip:   1.27 kB
+19:13:41 [vite] dist/_astro/hoteles.BqkM8KMk.css                                                    4.48 kB │ gzip:   1.10 kB
+19:13:41 [vite] dist/_astro/comparativas.S8MB-MFW.css                                               4.78 kB │ gzip:   1.28 kB
+19:13:41 [vite] dist/_astro/chatgpt-y-claude.yWRql20X.css                                           4.93 kB │ gzip:   0.97 kB
+19:13:41 [vite] dist/_astro/novedades.BxE8Cxhr.css                                                  5.17 kB │ gzip:   1.21 kB
+19:13:41 [vite] dist/_astro/aliexpress.Du1A7nV8.css                                                 5.40 kB │ gzip:   1.41 kB
+19:13:41 [vite] dist/_astro/agente-ia-email.Dn1zN_-V.css                                            5.59 kB │ gzip:   1.38 kB
+19:13:41 [vite] dist/_astro/index.xTWzQ_Tm.css                                                      5.94 kB │ gzip:   1.38 kB
+19:13:41 [vite] dist/_astro/agencias.DpaXJIT9.css                                                   6.37 kB │ gzip:   1.32 kB
+19:13:41 [vite] dist/_astro/opiniones.60lXvc6q.css                                                  7.10 kB │ gzip:   1.72 kB
+19:13:41 [vite] dist/_astro/index.DJw_Qqbu.css                                                      7.20 kB │ gzip:   1.60 kB
+19:13:41 [vite] dist/_astro/banca-con-ia.wxnAgZZC.css                                               8.58 kB │ gzip:   2.19 kB
+19:13:41 [vite] dist/_astro/partners.Cf7bx0MT.css                                                   8.59 kB │ gzip:   1.70 kB
+19:13:41 [vite] dist/_astro/index.RJ3OM44L.css                                                      8.82 kB │ gzip:   2.23 kB
+19:13:41 [vite] dist/_astro/contacto.B8S0W5KK.css                                                   9.60 kB │ gzip:   2.22 kB
+19:13:41 [vite] dist/_astro/contacto.DU7Xb7j0.css                                                  10.45 kB │ gzip:   2.19 kB
+19:13:41 [vite] dist/_astro/chatgpt-y-claude.DcBf5Xxt.css                                          11.18 kB │ gzip:   2.12 kB
+19:13:41 [vite] dist/_astro/_slug_.nd-zdlBp.css                                                    11.46 kB │ gzip:   2.44 kB
+19:13:41 [vite] dist/_astro/empresa.gNev5VdC.css                                                   11.47 kB │ gzip:   2.33 kB
+19:13:41 [vite] dist/_astro/remote.DxvtZtKr.css                                                    11.74 kB │ gzip:   2.14 kB
+19:13:41 [vite] dist/_astro/agente-ia-email.CEqUKjZt.css                                           16.67 kB │ gzip:   3.27 kB
+19:13:41 [vite] dist/_astro/agente-ia-whatsapp.B5tmAPEx.css                                        17.33 kB │ gzip:   3.11 kB
+19:13:41 [vite] dist/_astro/agente-ia-web.BmWc0U4D.css                                             20.12 kB │ gzip:   4.00 kB
+19:13:41 [vite] dist/_astro/beply-vs-a3factura.R7e7W12x.css                                        21.19 kB │ gzip:   3.90 kB
+19:13:41 [vite] dist/_astro/llamadas-con-ia.ClFaFDKP.css                                           22.59 kB │ gzip:   4.63 kB
+19:13:41 [vite] dist/_astro/agentes-ia.jUqcCPbg.css                                                23.55 kB │ gzip:   4.14 kB
+19:13:41 [vite] dist/_astro/precios.DeU43Hmx.css                                                   25.08 kB │ gzip:   4.46 kB
+19:13:41 [vite] dist/_astro/desarrolladores.CbUmlRT-.css                                           25.79 kB │ gzip:   3.95 kB
+19:13:41 [vite] dist/_astro/beplysync.CKN2CcEP.css                                                 34.38 kB │ gzip:   5.14 kB
+19:13:41 [vite] dist/_astro/index.DJU-RMg4.css                                                     39.99 kB │ gzip:   6.86 kB
+19:13:41 [vite] dist/_astro/Widget.D-wmpJzj.css                                                    46.89 kB │ gzip:   7.93 kB
+19:13:41 [vite] dist/_astro/useBeplyMeta.DEUbLPxf.js                                                0.03 kB │ gzip:   0.05 kB
+19:13:41 [vite] dist/_astro/_plugin-vue_export-helper.DlAUqK2U.js                                   0.09 kB │ gzip:   0.10 kB
+19:13:41 [vite] dist/_astro/usePanelUrls.CI3StS59.js                                                0.20 kB │ gzip:   0.17 kB
+19:13:41 [vite] dist/_astro/ShikiBlock.-5i--9fv.js                                                  0.21 kB │ gzip:   0.17 kB
+19:13:41 [vite] dist/_astro/meta-ads-config.CQ8uQRZo.js                                             0.22 kB │ gzip:   0.16 kB
+19:13:41 [vite] dist/_astro/usePreloadHeroImage.D-KQ-Jmn.js                                         0.29 kB │ gzip:   0.24 kB
+19:13:41 [vite] dist/_astro/api-urls.CbI3_eQy.js                                                    0.31 kB │ gzip:   0.19 kB
+19:13:41 [vite] dist/_astro/useChatMessages.B2sqe2q4.js                                             0.49 kB │ gzip:   0.31 kB
+19:13:41 [vite] dist/_astro/panel.CB2DSwNq.js                                                       0.50 kB │ gzip:   0.31 kB
+19:13:41 [vite] dist/_astro/oaiq-client.CMFA0DaD.js                                                 0.52 kB │ gzip:   0.32 kB
+19:13:41 [vite] dist/_astro/codeowners.Bp6g37R7.js                                                  0.55 kB │ gzip:   0.32 kB
+19:13:41 [vite] dist/_astro/Badge.BRTSYZMd.js                                                       0.67 kB │ gzip:   0.45 kB
+19:13:41 [vite] dist/_astro/sector-demo.DNkoJGxX.js                                                 0.71 kB │ gzip:   0.44 kB
+19:13:41 [vite] dist/_astro/shellsession.caH0oxFO.js                                                0.71 kB │ gzip:   0.43 kB
+19:13:41 [vite] dist/_astro/TopBar.astro_astro_type_script_index_0_lang.CoiXlXhO.js                 0.73 kB │ gzip:   0.42 kB
+19:13:41 [vite] dist/_astro/tsv.B_m7g4N7.js                                                         0.74 kB │ gzip:   0.34 kB
+19:13:41 [vite] dist/_astro/BtnGoogle.Cz2LeANS.js                                                   0.76 kB │ gzip:   0.52 kB
+19:13:41 [vite] dist/_astro/SectionHeader.BkQD6sll.js                                               0.87 kB │ gzip:   0.54 kB
+19:13:41 [vite] dist/_astro/CanalesPedido.D9G8EjBS.js                                               0.90 kB │ gzip:   0.56 kB
+19:13:41 [vite] dist/_astro/html-derivative.BKW2YC-x.js                                             0.90 kB │ gzip:   0.49 kB
+19:13:41 [vite] dist/_astro/ContactNoticeStrip.C11WBhUK.js                                          0.94 kB │ gzip:   0.60 kB
+19:13:41 [vite] dist/_astro/git-rebase.CgB5NAD0.js                                                  0.98 kB │ gzip:   0.44 kB
+19:13:41 [vite] dist/_astro/Switch.DDy_2Ztr.js                                                      1.00 kB │ gzip:   0.59 kB
+19:13:41 [vite] dist/_astro/qmldir.C8lEn-DE.js                                                      1.00 kB │ gzip:   0.45 kB
+19:13:41 [vite] dist/_astro/AppLink.CV5jCdXq.js                                                     1.02 kB │ gzip:   0.63 kB
+19:13:41 [vite] dist/_astro/client.D0lNC7rj.js                                                      1.06 kB │ gzip:   0.65 kB
+19:13:41 [vite] dist/_astro/BtnOutline.DsuG4QCy.js                                                  1.10 kB │ gzip:   0.60 kB
+19:13:41 [vite] dist/_astro/BtnText.CtTVgU6x.js                                                     1.11 kB │ gzip:   0.61 kB
+19:13:41 [vite] dist/_astro/BtnSecondary.Br_5W2DV.js                                                1.12 kB │ gzip:   0.61 kB
+19:13:41 [vite] dist/_astro/csv.fuZLfV_i.js                                                         1.14 kB │ gzip:   0.37 kB
+19:13:41 [vite] dist/_astro/searchIndexLoader.BSzyEwyC.js                                           1.19 kB │ gzip:   0.61 kB
+19:13:41 [vite] dist/_astro/git-commit.ZvBw70vl.js                                                  1.23 kB │ gzip:   0.53 kB
+19:13:41 [vite] dist/_astro/chat.astro_astro_type_script_index_0_lang.CGfuWrCg.js                   1.31 kB │ gzip:   0.74 kB
+19:13:41 [vite] dist/_astro/TrustedCompanies.C-EoxZn1.js                                            1.33 kB │ gzip:   0.75 kB
+19:13:41 [vite] dist/_astro/PruebaFacturacion.astro_astro_type_script_index_0_lang.GWcpS9e7.js      1.36 kB │ gzip:   0.74 kB
+19:13:41 [vite] dist/_astro/xsl.BYxnvhpS.js                                                         1.39 kB │ gzip:   0.52 kB
+19:13:41 [vite] dist/_astro/dotenv.Da5cRb03.js                                                      1.42 kB │ gzip:   0.53 kB
+19:13:41 [vite] dist/_astro/BtnPrimary.CZvA-dVa.js                                                  1.45 kB │ gzip:   0.77 kB
+19:13:41 [vite] dist/_astro/Radio.CGeeKJhg.js                                                       1.48 kB │ gzip:   0.80 kB
+19:13:41 [vite] dist/_astro/sparql.DjVdNVty.js                                                      1.48 kB │ gzip:   0.82 kB
+19:13:41 [vite] dist/_astro/BandaInformativa.DrG2PhiN.js                                            1.50 kB │ gzip:   0.74 kB
+19:13:41 [vite] dist/_astro/ini.BEwlwnbL.js                                                         1.53 kB │ gzip:   0.50 kB
+19:13:41 [vite] dist/_astro/PainFlowBlock.Bth6ACGv.js                                               1.58 kB │ gzip:   0.84 kB
+19:13:41 [vite] dist/_astro/Checkbox.C88umMRm.js                                                    1.58 kB │ gzip:   0.85 kB
+19:13:41 [vite] dist/_astro/FormField.CFzMFQbb.js                                                   1.61 kB │ gzip:   0.83 kB
+19:13:41 [vite] dist/_astro/FaqAccordion.arYAbaEQ.js                                                1.63 kB │ gzip:   0.89 kB
+19:13:41 [vite] dist/_astro/fortran-fixed-form.VAL6vgx9.js                                          1.67 kB │ gzip:   0.69 kB
+19:13:41 [vite] dist/_astro/HowItWorks.Cjg3BUSs.js                                                  1.73 kB │ gzip:   0.84 kB
+19:13:41 [vite] dist/_astro/docker.BcOcwvcX.js                                                      1.74 kB │ gzip:   0.60 kB
+19:13:41 [vite] dist/_astro/hxml.D1AJYkwz.js                                                        1.74 kB │ gzip:   0.88 kB
+19:13:41 [vite] dist/_astro/SectorToolsShowcase.ByIJb18r.js                                         1.76 kB │ gzip:   0.95 kB
+19:13:41 [vite] dist/_astro/desktop.BmXAJ9_W.js                                                     1.83 kB │ gzip:   0.76 kB
+19:13:41 [vite] dist/_astro/IconCardGrid.CmZJm7FD.js                                                2.02 kB │ gzip:   1.14 kB
+19:13:41 [vite] dist/_astro/AppImg.DS5xfZr3.js                                                      2.02 kB │ gzip:   0.89 kB
+19:13:41 [vite] dist/_astro/ResponsiveImage.CWAbqkW6.js                                             2.04 kB │ gzip:   0.90 kB
+19:13:41 [vite] dist/_astro/CtaWaves.DmxhhcFL.js                                                    2.11 kB │ gzip:   1.11 kB
+19:13:41 [vite] dist/_astro/integrationsGrid.D0KvPx0F.js                                            2.13 kB │ gzip:   0.73 kB
+19:13:41 [vite] dist/_astro/Tabs.CqmoazKi.js                                                        2.13 kB │ gzip:   1.16 kB
+19:13:41 [vite] dist/_astro/embedBridge.BiV_n7A6.js                                                 2.14 kB │ gzip:   1.02 kB
+19:13:41 [vite] dist/_astro/wenyan.BV7otONQ.js                                                      2.16 kB │ gzip:   1.09 kB
+19:13:41 [vite] dist/_astro/jssm.C2t-YnRu.js                                                        2.24 kB │ gzip:   0.62 kB
+19:13:41 [vite] dist/_astro/page.DGRhADao.js                                                        2.25 kB │ gzip:   1.01 kB
+19:13:41 [vite] dist/_astro/FaqGrouped.CmR1HlNZ.js                                                  2.31 kB │ gzip:   1.16 kB
+19:13:41 [vite] dist/_astro/reg.C-SQnVFl.js                                                         2.35 kB │ gzip:   0.70 kB
+19:13:41 [vite] dist/_astro/edge.MkbK9FOR.js                                                        2.36 kB │ gzip:   0.70 kB
+19:13:41 [vite] dist/_astro/ShikiBlock.BOMol29V.js                                                  2.39 kB │ gzip:   1.29 kB
+19:13:41 [vite] dist/_astro/AgentChannelsNav.k909XFOF.js                                            2.41 kB │ gzip:   1.31 kB
+19:13:41 [vite] dist/_astro/PacksGrid.DsX1uAbx.js                                                   2.43 kB │ gzip:   1.31 kB
+19:13:41 [vite] dist/_astro/diff.D97Zzqfu.js                                                        2.57 kB │ gzip:   0.70 kB
+19:13:41 [vite] dist/_astro/gleam.BspZqrRM.js                                                       2.58 kB │ gzip:   0.82 kB
+19:13:41 [vite] dist/_astro/HeroImageRight.D9jqsmMR.js                                              2.59 kB │ gzip:   1.34 kB
+19:13:41 [vite] dist/_astro/erb.lQ_b5VkD.js                                                         2.61 kB │ gzip:   0.84 kB
+19:13:41 [vite] dist/_astro/hy.DFXneXwc.js                                                          2.65 kB │ gzip:   1.18 kB
+19:13:41 [vite] dist/_astro/json.Cp-IABpG.js                                                        2.82 kB │ gzip:   0.78 kB
+19:13:41 [vite] dist/_astro/openscad.C4EeE6gA.js                                                    2.82 kB │ gzip:   1.01 kB
+19:13:41 [vite] dist/_astro/log.2UxHyX5q.js                                                         2.85 kB │ gzip:   0.90 kB
+19:13:41 [vite] dist/_astro/cairo.B2qsAHtI.js                                                       2.94 kB │ gzip:   0.80 kB
+19:13:41 [vite] dist/_astro/FeaturesChecklist._68Jtm4t.js                                           2.94 kB │ gzip:   1.43 kB
+19:13:41 [vite] dist/_astro/berry.uYugtg8r.js                                                       3.01 kB │ gzip:   0.81 kB
+19:13:41 [vite] dist/_astro/jsonl.DcaNXYhu.js                                                       3.01 kB │ gzip:   0.79 kB
+19:13:41 [vite] dist/_astro/index.astro_astro_type_script_index_0_lang.BNSI18gt.js                  3.01 kB │ gzip:   1.30 kB
+19:13:41 [vite] dist/_astro/SectorPack.SMHPA2Py.js                                                  3.09 kB │ gzip:   1.47 kB
+19:13:41 [vite] dist/_astro/jsonc.Des-eS-w.js                                                       3.11 kB │ gzip:   0.80 kB
+19:13:41 [vite] dist/_astro/logo.BtOb2qkB.js                                                        3.13 kB │ gzip:   1.47 kB
+19:13:41 [vite] dist/_astro/po.BTJTHyun.js                                                          3.24 kB │ gzip:   0.91 kB
+19:13:41 [vite] dist/_astro/json5.C9tS-k6U.js                                                       3.25 kB │ gzip:   0.83 kB
+19:13:41 [vite] dist/_astro/mipsasm.CKIfxQSi.js                                                     3.26 kB │ gzip:   1.18 kB
+19:13:41 [vite] dist/_astro/tasl.QIJgUcNo.js                                                        3.29 kB │ gzip:   0.85 kB
+19:13:41 [vite] dist/_astro/genie.D0YGMca9.js                                                       3.36 kB │ gzip:   1.21 kB
+19:13:41 [vite] dist/_astro/rel.C3B-1QV4.js                                                         3.37 kB │ gzip:   1.11 kB
+19:13:41 [vite] dist/_astro/vala.CsfeWuGM.js                                                        3.37 kB │ gzip:   1.19 kB
+19:13:41 [vite] dist/_astro/Oferta.astro_astro_type_script_index_0_lang.CiPm46jf.js                 3.39 kB │ gzip:   1.54 kB
+19:13:41 [vite] dist/_astro/splunk.BtCnVYZw.js                                                      3.44 kB │ gzip:   1.52 kB
+19:13:41 [vite] dist/_astro/fluent.C4IJs8-o.js                                                      3.61 kB │ gzip:   0.90 kB
+19:13:41 [vite] dist/_astro/ssh-config._ykCGR6B.js                                                  3.62 kB │ gzip:   1.60 kB
+19:13:41 [vite] dist/_astro/jsonnet.DFQXde-d.js                                                     3.62 kB │ gzip:   1.05 kB
+19:13:41 [vite] dist/_astro/equipo-persona.CuT0MeU6.js                                              3.63 kB │ gzip:   1.50 kB
+19:13:41 [vite] dist/_astro/kdl.DV7GczEv.js                                                         3.63 kB │ gzip:   1.04 kB
+19:13:41 [vite] dist/_astro/glsl.DyqZbVRN.js                                                        3.63 kB │ gzip:   1.41 kB
+19:13:41 [vite] dist/_astro/hurl.xqe7P31G.js                                                        3.65 kB │ gzip:   1.16 kB
+19:13:41 [vite] dist/_astro/narrat.DRg8JJMk.js                                                      3.67 kB │ gzip:   1.11 kB
+19:13:41 [vite] dist/_astro/turtle.BsS91CYL.js                                                      3.70 kB │ gzip:   0.98 kB
+19:13:41 [vite] dist/_astro/HeroFullBleed.D4vjDEQN.js                                               3.72 kB │ gzip:   1.70 kB
+19:13:41 [vite] dist/_astro/zenscript.DVFEvuxE.js                                                   3.91 kB │ gzip:   1.28 kB
+19:13:41 [vite] dist/_astro/ron.D8l8udqQ.js                                                         3.91 kB │ gzip:   0.98 kB
+19:13:41 [vite] dist/_astro/delivery-restaurantes.SCOUwbBU.js                                       3.98 kB │ gzip:   1.73 kB
+19:13:41 [vite] dist/_astro/gn.n2N0HUVH.js                                                          4.00 kB │ gzip:   1.49 kB
+19:13:41 [vite] dist/_astro/TeamSection.Dw-90-4Z.js                                                 4.13 kB │ gzip:   1.84 kB
+19:13:41 [vite] dist/_astro/pascal.D93ZcfNL.js                                                      4.15 kB │ gzip:   1.67 kB
+19:13:41 [vite] dist/_astro/agentChannels.CczvU0-W.js                                               4.20 kB │ gzip:   1.67 kB
+19:13:41 [vite] dist/_astro/llamadas.D0PqSo_P.js                                                    4.21 kB │ gzip:   1.93 kB
+19:13:41 [vite] dist/_astro/tcl.dwOrl1Do.js                                                         4.43 kB │ gzip:   1.52 kB
+19:13:41 [vite] dist/_astro/comandero-movil.CjJkkF6Z.js                                             4.47 kB │ gzip:   1.91 kB
+19:13:41 [vite] dist/_astro/SiteSearch.astro_astro_type_script_index_0_lang.B4Uvlqdp.js             4.50 kB │ gzip:   1.76 kB
+19:13:41 [vite] dist/_astro/nextflow.BnhEdoKF.js                                                    4.51 kB │ gzip:   1.17 kB
+19:13:41 [vite] dist/_astro/PlanCardP2.CqAst0bq.js                                                  4.51 kB │ gzip:   1.81 kB
+19:13:41 [vite] dist/_astro/rosmsg.BJDFO7_C.js                                                      4.52 kB │ gzip:   1.06 kB
+19:13:41 [vite] dist/_astro/http.CF3aaTnG.js                                                        4.55 kB │ gzip:   1.12 kB
+19:13:41 [vite] dist/_astro/correos-automatizados.C1iQXdP_.js                                       4.55 kB │ gzip:   1.93 kB
+19:13:41 [vite] dist/_astro/carta-digital-restaurantes.D6czS8DR.js                                  4.60 kB │ gzip:   1.96 kB
+19:13:41 [vite] dist/_astro/multiples-cuentas-email.B_Nd3vSs.js                                     4.65 kB │ gzip:   2.02 kB
+19:13:41 [vite] dist/_astro/polar.C0HS_06l.js                                                       4.67 kB │ gzip:   1.12 kB
+19:13:41 [vite] dist/_astro/sdbl.DVxCFoDh.js                                                        4.70 kB │ gzip:   2.01 kB
+19:13:41 [vite] dist/_astro/web.DULko0PJ.js                                                         4.73 kB │ gzip:   2.05 kB
+19:13:41 [vite] dist/_astro/fennel.BYunw83y.js                                                      4.77 kB │ gzip:   1.53 kB
+19:13:41 [vite] dist/_astro/bibtex.CHM0blh-.js                                                      4.80 kB │ gzip:   0.83 kB
+19:13:41 [vite] dist/_astro/email.gshigt_c.js                                                       4.86 kB │ gzip:   2.06 kB
+19:13:41 [vite] dist/_astro/acquisition-client.CKFoGVkL.js                                          4.87 kB │ gzip:   2.10 kB
+19:13:41 [vite] dist/_astro/llvm.DjAJT7YJ.js                                                        5.05 kB │ gzip:   2.01 kB
+19:13:41 [vite] dist/_astro/agentes.0SbnZdMi.js                                                     5.06 kB │ gzip:   2.16 kB
+19:13:41 [vite] dist/_astro/wgsl.Dx-B1_4e.js                                                        5.14 kB │ gzip:   1.39 kB
+19:13:41 [vite] dist/_astro/BlogAudioPlayer.C4fCIOWL.js                                             5.24 kB │ gzip:   2.43 kB
+19:13:41 [vite] dist/_astro/gdresource.iFKcIJq0.js                                                  5.29 kB │ gzip:   1.34 kB
+19:13:41 [vite] dist/_astro/qml.Bn7K45KN.js                                                         5.34 kB │ gzip:   1.38 kB
+19:13:41 [vite] dist/_astro/zig.VOosw3JB.js                                                         5.34 kB │ gzip:   1.55 kB
+19:13:41 [vite] dist/_astro/dax.CEL-wOlO.js                                                         5.37 kB │ gzip:   2.23 kB
+19:13:41 [vite] dist/_astro/bicep.Bmn6On1c.js                                                       5.38 kB │ gzip:   1.15 kB
+19:13:41 [vite] dist/_astro/xml.CzC_-KeP.js                                                         5.38 kB │ gzip:   1.22 kB
+19:13:41 [vite] dist/_astro/awk.DMzUqQB5.js                                                         5.46 kB │ gzip:   1.38 kB
+19:13:41 [vite] dist/_astro/whatsapp.j1FFZc7t.js                                                    5.52 kB │ gzip:   2.23 kB
+19:13:41 [vite] dist/_astro/coq.DkFqJrB1.js                                                         5.53 kB │ gzip:   1.92 kB
+19:13:41 [vite] dist/_astro/jinja.FHi28KpQ.js                                                       5.69 kB │ gzip:   1.39 kB
+19:13:41 [vite] dist/_astro/plazos-de-pago.ChqHjxRw.js                                              5.71 kB │ gzip:   2.30 kB
+19:13:41 [vite] dist/_astro/carta-de-portes.m-Lm5VjN.js                                             5.77 kB │ gzip:   2.33 kB
+19:13:41 [vite] dist/_astro/lean.BZvkOJ9d.js                                                        5.78 kB │ gzip:   1.92 kB
+19:13:41 [vite] dist/_astro/calendario-compartido.CaJt_K7T.js                                       5.84 kB │ gzip:   2.31 kB
+19:13:41 [vite] dist/_astro/tesoreria.Bw19s4m4.js                                                   5.88 kB │ gzip:   2.35 kB
+19:13:41 [vite] dist/_astro/modelo-349.DFMd419U.js                                                  5.88 kB │ gzip:   2.35 kB
+19:13:41 [vite] dist/_astro/moonbit._H4v1dQx.js                                                     5.90 kB │ gzip:   1.68 kB
+19:13:41 [vite] dist/_astro/powerquery.CEu0bR-o.js                                                  5.90 kB │ gzip:   1.52 kB
+19:13:41 [vite] dist/_astro/shaderlab.yPvxg9J0.js                                                   5.92 kB │ gzip:   2.08 kB
+19:13:41 [vite] dist/_astro/verilog.BQ8w6xss.js                                                     5.93 kB │ gzip:   1.89 kB
+19:13:41 [vite] dist/_astro/llamadas-con-ia-recepcion-hoteles.Ddd9yEQS.js                           5.94 kB │ gzip:   2.70 kB
+19:13:41 [vite] dist/_astro/openai-ads-browser.DCZS6iK-.js                                          5.95 kB │ gzip:   2.40 kB
+19:13:41 [vite] dist/_astro/cypher.COkxafJQ.js                                                      5.96 kB │ gzip:   1.73 kB
+19:13:41 [vite] dist/_astro/historial-clinico.Jwy5UGIp.js                                           5.98 kB │ gzip:   2.47 kB
+19:13:41 [vite] dist/_astro/caracteristicas-de-producto.CPYpQzFI.js                                 6.06 kB │ gzip:   2.37 kB
+19:13:41 [vite] dist/_astro/cajon-inteligente.DodXOvob.js                                           6.06 kB │ gzip:   2.46 kB
+19:13:41 [vite] dist/_astro/vb.D17OF-Vu.js                                                          6.09 kB │ gzip:   2.34 kB
+19:13:41 [vite] dist/_astro/amortizaciones.DfI7WAuD.js                                              6.13 kB │ gzip:   2.42 kB
+19:13:41 [vite] dist/_astro/tickets-de-venta.DsFoUN20.js                                            6.19 kB │ gzip:   2.44 kB
+19:13:41 [vite] dist/_astro/produccion-agricola.CcSqbDnm.js                                         6.21 kB │ gzip:   2.50 kB
+19:13:41 [vite] dist/_astro/precursores-de-explosivos.Dvl-ymZW.js                                   6.22 kB │ gzip:   2.53 kB
+19:13:41 [vite] dist/_astro/red.bN70gL4F.js                                                         6.26 kB │ gzip:   1.60 kB
+19:13:41 [vite] dist/_astro/min-dark.CafNBF8u.js                                                    6.29 kB │ gzip:   1.71 kB
+19:13:41 [vite] dist/_astro/salesContact.740nMBhE.js                                                6.30 kB │ gzip:   2.33 kB
+19:13:41 [vite] dist/_astro/gdshader.DkwncUOv.js                                                    6.33 kB │ gzip:   1.73 kB
+19:13:41 [vite] dist/_astro/prisma.Dd19v3D-.js                                                      6.33 kB │ gzip:   1.39 kB
+19:13:41 [vite] dist/_astro/ara.BRHolxvo.js                                                         6.36 kB │ gzip:   1.81 kB
+19:13:41 [vite] dist/_astro/clojure.P80f7IUj.js                                                     6.41 kB │ gzip:   1.42 kB
+19:13:41 [vite] dist/_astro/postcss.CXtECtnM.js                                                     6.42 kB │ gzip:   1.91 kB
+19:13:41 [vite] dist/_astro/toml.vGWfd6FD.js                                                        6.43 kB │ gzip:   1.28 kB
+19:13:41 [vite] dist/_astro/solarized-light.L9t79GZl.js                                             6.48 kB │ gzip:   1.73 kB
+19:13:41 [vite] dist/_astro/r.Dspwwk_N.js                                                           6.54 kB │ gzip:   1.78 kB
+19:13:41 [vite] dist/_astro/proto.C7zT0LnQ.js                                                       6.55 kB │ gzip:   1.42 kB
+19:13:41 [vite] dist/_astro/smalltalk.BERRCDM3.js                                                   6.59 kB │ gzip:   1.62 kB
+19:13:41 [vite] dist/_astro/IllustrationSection.BQ6byq2u.js                                         6.64 kB │ gzip:   2.26 kB
+19:13:41 [vite] dist/_astro/talonscript.CkByrt1z.js                                                 6.76 kB │ gzip:   1.49 kB
+19:13:41 [vite] dist/_astro/ocr.BnewkONF.js                                                         6.78 kB │ gzip:   2.68 kB
+19:13:41 [vite] dist/_astro/modulo-sii-aeat.DKYVmj1v.js                                             6.80 kB │ gzip:   2.91 kB
+19:13:41 [vite] dist/_astro/solarized-dark.DXbdFlpD.js                                              6.85 kB │ gzip:   1.80 kB
+19:13:41 [vite] dist/_astro/modelo-111-190.LDzV4OLC.js                                              6.91 kB │ gzip:   2.83 kB
+19:13:41 [vite] dist/_astro/tpv-restaurantes.C6ND0o1p.js                                            6.91 kB │ gzip:   2.88 kB
+19:13:41 [vite] dist/_astro/riscv.BM1_JUlF.js                                                       6.91 kB │ gzip:   1.98 kB
+19:13:41 [vite] dist/_astro/recursos-humanos.DEqPgQBA.js                                            6.94 kB │ gzip:   2.90 kB
+19:13:41 [vite] dist/_astro/gestion-prepagos.Du-n1ZTZ.js                                            6.95 kB │ gzip:   2.84 kB
+19:13:41 [vite] dist/_astro/min-light.CTRr51gU.js                                                   6.97 kB │ gzip:   1.89 kB
+19:13:41 [vite] dist/_astro/soy.B9N8wvJ7.js                                                         6.98 kB │ gzip:   1.65 kB
+19:13:41 [vite] dist/_astro/modelo-347.DCBnFVqL.js                                                  6.98 kB │ gzip:   2.87 kB
+19:13:41 [vite] dist/_astro/promofarma.Bo-BXLfQ.js                                                  6.99 kB │ gzip:   2.83 kB
+19:13:41 [vite] dist/_astro/gestion-ispa.Dt6SZ1cf.js                                                6.99 kB │ gzip:   2.93 kB
+19:13:41 [vite] dist/_astro/modulo-peso-etiquetas.DlyOqHdM.js                                       7.00 kB │ gzip:   2.88 kB
+19:13:41 [vite] dist/_astro/modelo-303-390.1IZdWSWj.js                                              7.01 kB │ gzip:   2.81 kB
+19:13:41 [vite] dist/_astro/instaladores.BpoeQdzH.js                                                7.03 kB │ gzip:   2.57 kB
+19:13:41 [vite] dist/_astro/gestion-packs.CX8fXvdQ.js                                               7.09 kB │ gzip:   3.01 kB
+19:13:41 [vite] dist/_astro/modelo-130.lzy8COpn.js                                                  7.09 kB │ gzip:   2.95 kB
+19:13:41 [vite] dist/_astro/produccion.Da6F-ZYH.js                                                  7.10 kB │ gzip:   2.96 kB
+19:13:41 [vite] dist/_astro/modelo-115.DBZ1sf7j.js                                                  7.11 kB │ gzip:   2.93 kB
+19:13:41 [vite] dist/_astro/SiteSearchModal.astro_astro_type_script_index_0_lang.C33Bc4hQ.js        7.12 kB │ gzip:   2.81 kB
+19:13:41 [vite] dist/_astro/declaracion-intrastat.DSI0oY4I.js                                       7.13 kB │ gzip:   3.05 kB
+19:13:41 [vite] dist/_astro/gestion-comisiones.DQdQnFwy.js                                          7.15 kB │ gzip:   2.90 kB
+19:13:41 [vite] dist/_astro/scheme.C98Dy4si.js                                                      7.17 kB │ gzip:   2.05 kB
+19:13:41 [vite] dist/_astro/gestion-remesas-sepa.CahjSw8L.js                                        7.20 kB │ gzip:   3.10 kB
+19:13:41 [vite] dist/_astro/gestion-ubicaciones-almacen.Bz1LkRCU.js                                 7.20 kB │ gzip:   3.00 kB
+19:13:41 [vite] dist/_astro/inventario-valorado-contable.CQhCQ4fq.js                                7.22 kB │ gzip:   2.94 kB
+19:13:41 [vite] dist/_astro/tpvneo-vales.Dc2v_9En.js                                                7.24 kB │ gzip:   3.00 kB
+19:13:41 [vite] dist/_astro/hlsl.D3lLCCz7.js                                                        7.26 kB │ gzip:   2.19 kB
+19:13:41 [vite] dist/_astro/GlobalCallRequestModal.BWCNCueG.js                                      7.27 kB │ gzip:   3.36 kB
+19:13:41 [vite] dist/_astro/importador-facturas-stripe.0PwigEPr.js                                  7.28 kB │ gzip:   2.99 kB
+19:13:41 [vite] dist/_astro/control-trazabilidad.DB4V8EPx.js                                        7.28 kB │ gzip:   2.98 kB
+19:13:41 [vite] dist/_astro/tpvneo.B3KGYfFO.js                                                      7.35 kB │ gzip:   3.17 kB
+19:13:41 [vite] dist/_astro/miravia.DGxxd1aN.js                                                     7.35 kB │ gzip:   2.94 kB
+19:13:41 [vite] dist/_astro/facturacion-documentos-recurrentes.B9P-umAY.js                          7.38 kB │ gzip:   3.10 kB
+19:13:41 [vite] dist/_astro/tarifas-avanzadas.DRgLgWab.js                                           7.42 kB │ gzip:   3.09 kB
+19:13:41 [vite] dist/_astro/gestion-servicio-asistencia-tecnica-sat.CfwMfVFM.js                     7.47 kB │ gzip:   3.11 kB
+19:13:41 [vite] dist/_astro/qss.IeuSbFQv.js                                                         7.47 kB │ gzip:   2.58 kB
+19:13:41 [vite] dist/_astro/gestion-proyectos.DTq5lcy9.js                                           7.56 kB │ gzip:   3.20 kB
+19:13:41 [vite] dist/_astro/crm.62wuYF7L.js                                                         7.58 kB │ gzip:   3.29 kB
+19:13:41 [vite] dist/_astro/wayfair.C2d0WP9y.js                                                     7.67 kB │ gzip:   3.08 kB
+19:13:41 [vite] dist/_astro/Controles.9brdgaOb.js                                                   7.70 kB │ gzip:   2.66 kB
+19:13:41 [vite] dist/_astro/gimnasios.CLS79EP2.js                                                   7.72 kB │ gzip:   3.01 kB
+19:13:41 [vite] dist/_astro/dart.CF10PKvl.js                                                        7.81 kB │ gzip:   1.91 kB
+19:13:41 [vite] dist/_astro/gestion-taller-mecanico.BYBc0Thk.js                                     7.82 kB │ gzip:   3.12 kB
+19:13:41 [vite] dist/_astro/academias.FSaa7ecO.js                                                   7.87 kB │ gzip:   2.96 kB
+19:13:41 [vite] dist/_astro/systemd.4A_iFExJ.js                                                     7.87 kB │ gzip:   2.55 kB
+19:13:41 [vite] dist/_astro/maisons-du-monde.Ubosggv3.js                                            7.87 kB │ gzip:   3.15 kB
+19:13:41 [vite] dist/_astro/monokai.D4h5O-jR.js                                                     7.88 kB │ gzip:   1.91 kB
+19:13:41 [vite] dist/_astro/gestion-stock-avanzado.DO4EjgZJ.js                                      7.91 kB │ gzip:   3.25 kB
+19:13:41 [vite] dist/_astro/factura-electronica-facturae.CDuHoeBy.js                                7.92 kB │ gzip:   3.25 kB
+19:13:41 [vite] dist/_astro/PageFeedback.OEOJwhln.js                                                7.93 kB │ gzip:   3.47 kB
+19:13:41 [vite] dist/_astro/CookieBanner.e3drv4iu.js                                                7.96 kB │ gzip:   3.54 kB
+19:13:41 [vite] dist/_astro/regexp.CDVJQ6XC.js                                                      7.99 kB │ gzip:   1.42 kB
+19:13:41 [vite] dist/_astro/industria.vac4u-tM.js                                                   7.99 kB │ gzip:   3.07 kB
+19:13:41 [vite] dist/_astro/transporte.DTMNYTh1.js                                                  8.03 kB │ gzip:   3.10 kB
+19:13:41 [vite] dist/_astro/BepChatDemo.BxumPe1m.js                                                 8.09 kB │ gzip:   3.17 kB
+19:13:41 [vite] dist/_astro/haml.DB8FAn2y.js                                                        8.26 kB │ gzip:   1.81 kB
+19:13:41 [vite] dist/_astro/beply-vs-contasimple.DPUQsqbB.js                                        8.36 kB │ gzip:   3.35 kB
+19:13:41 [vite] dist/_astro/typst.DHCkPAjA.js                                                       8.39 kB │ gzip:   1.67 kB
+19:13:41 [vite] dist/_astro/pinkconnect.CtJm3bvf.js                                                 8.44 kB │ gzip:   3.24 kB
+19:13:41 [vite] dist/_astro/gestion-de-servicios.BWNob6qB.js                                        8.47 kB │ gzip:   3.43 kB
+19:13:41 [vite] dist/_astro/vue-html.Bn4RB85F.js                                                    8.47 kB │ gzip:   1.68 kB
+19:13:41 [vite] dist/_astro/plsql.ChMvpjG-.js                                                       8.51 kB │ gzip:   3.00 kB
+19:13:41 [vite] dist/_astro/leroy-merlin.CfSKdtYx.js                                                8.55 kB │ gzip:   3.27 kB
+19:13:41 [vite] dist/_astro/ChannelPackCalculator.BsqZMuLA.js                                       8.66 kB │ gzip:   3.60 kB
+19:13:41 [vite] dist/_astro/worten.D-8KSB9N.js                                                      8.67 kB │ gzip:   3.36 kB
+19:13:41 [vite] dist/_astro/aliexpress.BqU7C7GD.js                                                  8.71 kB │ gzip:   3.33 kB
+19:13:41 [vite] dist/_astro/ecommerce.Cn7GkBl6.js                                                   8.71 kB │ gzip:   3.46 kB
+19:13:41 [vite] dist/_astro/horizon.BUw7H-hv.js                                                     8.78 kB │ gzip:   1.96 kB
+19:13:41 [vite] dist/_astro/kotlin.BdnUsdx6.js                                                      8.79 kB │ gzip:   2.13 kB
+19:13:41 [vite] dist/_astro/horizon-bright.Cn-bp-IR.js                                              8.79 kB │ gzip:   1.97 kB
+19:13:41 [vite] dist/_astro/informes.BNnOjRSx.js                                                    8.87 kB │ gzip:   3.69 kB
+19:13:41 [vite] dist/_astro/beply-vs-quipu.BnY0XVIM.js                                              8.92 kB │ gzip:   3.54 kB
+19:13:41 [vite] dist/_astro/beply-vs-sage.DG1B-V1h.js                                               8.93 kB │ gzip:   3.40 kB
+19:13:41 [vite] dist/_astro/ts-tags.BxRApIEP.js                                                     8.95 kB │ gzip:   1.22 kB
+19:13:41 [vite] dist/_astro/make.CHLpvVh8.js                                                        8.96 kB │ gzip:   1.77 kB
+19:13:41 [vite] dist/_astro/carrefour.D1wdpxpA.js                                                   8.98 kB │ gzip:   3.60 kB
+19:13:41 [vite] dist/_astro/amazon.D74vbH-c.js                                                      9.00 kB │ gzip:   3.54 kB
+19:13:41 [vite] dist/_astro/beply-vs-holded.B_Rq07kl.js                                             9.01 kB │ gzip:   3.70 kB
+19:13:41 [vite] dist/_astro/andromeeda.C4gqWexZ.js                                                  9.02 kB │ gzip:   2.36 kB
+19:13:41 [vite] dist/_astro/ticketbai.B3_GwGQZ.js                                                   9.02 kB │ gzip:   3.50 kB
+19:13:41 [vite] dist/_astro/carethy.BZuo-mjx.js                                                     9.06 kB │ gzip:   3.52 kB
+19:13:41 [vite] dist/_astro/sas.DdhshEKr.js                                                         9.06 kB │ gzip:   3.81 kB
+19:13:41 [vite] dist/_astro/ChatBlogScript.DWSNvJMy.js                                              9.08 kB │ gzip:   3.40 kB
+19:13:41 [vite] dist/_astro/dark-plus.C3mMm8J8.js                                                   9.10 kB │ gzip:   2.10 kB
+19:13:41 [vite] dist/_astro/slack-dark.BthQWCQV.js                                                  9.12 kB │ gzip:   1.97 kB
+19:13:41 [vite] dist/_astro/asistente-personalizado.FvRiUzGl.js                                     9.18 kB │ gzip:   3.96 kB
+19:13:41 [vite] dist/_astro/beply-vs-a3factura.CaJS-mZb.js                                          9.20 kB │ gzip:   3.56 kB
+19:13:41 [vite] dist/_astro/sass.Cj5Yp3dK.js                                                        9.29 kB │ gzip:   2.49 kB
+19:13:41 [vite] dist/_astro/plastic.3e1v2bzS.js                                                     9.30 kB │ gzip:   1.98 kB
+19:13:41 [vite] dist/_astro/index.0WAn_SO2.js                                                       9.30 kB │ gzip:   3.70 kB
+19:13:41 [vite] dist/_astro/alimentacion.DVTMvNZn.js                                                9.32 kB │ gzip:   3.72 kB
+19:13:41 [vite] dist/_astro/beply-vs-qonto.CKBSJ_fa.js                                              9.32 kB │ gzip:   3.59 kB
+19:13:41 [vite] dist/_astro/beply-vs-aplicacion-gratuita-verifactu-aeat.V1221Qbz.js                 9.37 kB │ gzip:   3.71 kB
+19:13:41 [vite] dist/_astro/ia-ventas.DT6fYQy9.js                                                   9.38 kB │ gzip:   3.80 kB
+19:13:41 [vite] dist/_astro/beply-vs-alegra.BWcNweGz.js                                             9.39 kB │ gzip:   3.47 kB
+19:13:41 [vite] dist/_astro/slack-ochin.DqwNpetd.js                                                 9.43 kB │ gzip:   2.10 kB
+19:13:41 [vite] dist/_astro/beply-vs-billin.DFTuGuI7.js                                             9.45 kB │ gzip:   3.60 kB
+19:13:41 [vite] dist/_astro/beply-vs-odoo.C3cLrbZi.js                                               9.48 kB │ gzip:   3.86 kB
+19:13:41 [vite] dist/_astro/index.CwrpaEkY.js                                                       9.56 kB │ gzip:   3.85 kB
+19:13:41 [vite] dist/_astro/toolIcons.BAtCw68B.js                                                   9.60 kB │ gzip:   2.97 kB
+19:13:41 [vite] dist/_astro/beply-vs-zoho-books.Q0PvDuEY.js                                         9.61 kB │ gzip:   3.60 kB
+19:13:41 [vite] dist/_astro/beply-vs-declarando.BnR6TFMb.js                                         9.63 kB │ gzip:   3.67 kB
+19:13:41 [vite] dist/_astro/beply-vs-anfix.C_sRGwif.js                                              9.64 kB │ gzip:   3.63 kB
+19:13:41 [vite] dist/_astro/tex.NTV6TB-1.js                                                         9.67 kB │ gzip:   3.06 kB
+19:13:41 [vite] dist/_astro/jison.DVLNWbJO.js                                                       9.69 kB │ gzip:   1.85 kB
+19:13:41 [vite] dist/_astro/beply-vs-mygestion.BaVIeHko.js                                          9.81 kB │ gzip:   3.81 kB
+19:13:41 [vite] dist/_astro/prestashop.DDEfyqAs.js                                                  9.82 kB │ gzip:   3.73 kB
+19:13:41 [vite] dist/_astro/cmake.D1j8_8rp.js                                                       9.86 kB │ gzip:   3.37 kB
+19:13:41 [vite] dist/_astro/startups.B-059HDo.js                                                    9.88 kB │ gzip:   4.29 kB
+19:13:41 [vite] dist/_astro/textil.CX1HdVHA.js                                                      9.89 kB │ gzip:   3.87 kB
+19:13:41 [vite] dist/_astro/beply-vs-facturadirecta.CPI5EZf7.js                                     9.91 kB │ gzip:   3.71 kB
+19:13:41 [vite] dist/_astro/light-plus.B7mTdjB0.js                                                  9.94 kB │ gzip:   2.27 kB
+19:13:41 [vite] dist/_astro/shopify.WFDvxxCi.js                                                     9.99 kB │ gzip:   3.75 kB
+19:13:41 [vite] dist/_astro/beply-vs-xolo.CjqJCZEG.js                                              10.03 kB │ gzip:   3.99 kB
+19:13:41 [vite] dist/_astro/hcl.BWvSN4gD.js                                                        10.05 kB │ gzip:   1.93 kB
+19:13:41 [vite] dist/_astro/beply-vs-facturascripts.BkgQSYGm.js                                    10.12 kB │ gzip:   3.79 kB
+19:13:41 [vite] dist/_astro/beply-vs-excel.WKkz4A2V.js                                             10.19 kB │ gzip:   4.16 kB
+19:13:41 [vite] dist/_astro/talleres.XZYOkYxQ.js                                                   10.24 kB │ gzip:   4.35 kB
+19:13:41 [vite] dist/_astro/beply-vs-stel-order.xFVtWUqN.js                                        10.29 kB │ gzip:   3.82 kB
+19:13:41 [vite] dist/_astro/BaseLayout.astro_astro_type_script_index_1_lang.BAgUaDoH.js            10.31 kB │ gzip:   3.82 kB
+19:13:41 [vite] dist/_astro/novedades.CpxFi4uE.js                                                  10.35 kB │ gzip:   4.02 kB
+19:13:41 [vite] dist/_astro/gestion-agua.BrdOnE5G.js                                               10.36 kB │ gzip:   4.05 kB
+19:13:41 [vite] dist/_astro/pkl.u5AG7uiY.js                                                        10.37 kB │ gzip:   1.38 kB
+19:13:41 [vite] dist/_astro/beancount.k_qm7-4y.js                                                  10.37 kB │ gzip:   1.44 kB
+19:13:41 [vite] dist/_astro/nextflow-groovy.BeH2EWoN.js                                            10.41 kB │ gzip:   2.13 kB
+19:13:41 [vite] dist/_astro/distribucion.J1nDpWec.js                                               10.42 kB │ gzip:   4.14 kB
+19:13:41 [vite] dist/_astro/dream-maker.BtqSS_iP.js                                                10.47 kB │ gzip:   2.25 kB
+19:13:41 [vite] dist/_astro/raku.DXvB9xmW.js                                                       10.47 kB │ gzip:   2.94 kB
+19:13:41 [vite] dist/_astro/beply-vs-factusol-contasol.-D-MRz9T.js                                 10.50 kB │ gzip:   4.12 kB
+19:13:41 [vite] dist/_astro/yaml.Buea-lGh.js                                                       10.51 kB │ gzip:   2.27 kB
+19:13:41 [vite] dist/_astro/hosteleria.paNna7Ri.js                                                 10.51 kB │ gzip:   3.85 kB
+19:13:41 [vite] dist/_astro/comparativas.BLwa6E8M.js                                               10.53 kB │ gzip:   3.92 kB
+19:13:41 [vite] dist/_astro/agencias.CVZ5a8Jd.js                                                   10.66 kB │ gzip:   4.34 kB
+19:13:41 [vite] dist/_astro/rst.DmkSgw49.js                                                        10.67 kB │ gzip:   2.42 kB
+19:13:41 [vite] dist/_astro/belleza.BXY5sYqK.js                                                    10.68 kB │ gzip:   4.32 kB
+19:13:41 [vite] dist/_astro/beply-vs-glop.Cwpp0opv.js                                              10.74 kB │ gzip:   4.16 kB
+19:13:41 [vite] dist/_astro/remote.Cmi1p8gU.js                                                     10.75 kB │ gzip:   4.19 kB
+19:13:41 [vite] dist/_astro/comercio.DL31sz-x.js                                                   10.77 kB │ gzip:   4.43 kB
+19:13:41 [vite] dist/_astro/kaufland.CTzj9IPx.js                                                   10.78 kB │ gzip:   4.30 kB
+19:13:41 [vite] dist/_astro/beply-vs-agora-tpv.BM7R7m2i.js                                         10.78 kB │ gzip:   4.12 kB
+19:13:41 [vite] dist/_astro/agrario.Ck_myYJE.js                                                    10.81 kB │ gzip:   4.36 kB
+19:13:41 [vite] dist/_astro/beply-vs-revo-xef.CNyOJZng.js                                          10.82 kB │ gzip:   4.15 kB
+19:13:41 [vite] dist/_astro/salud.C0FL6Q-t.js                                                      10.84 kB │ gzip:   4.43 kB
+19:13:41 [vite] dist/_astro/agenda-citas-clientes.CHxnmMCr.js                                      10.85 kB │ gzip:   4.03 kB
+19:13:41 [vite] dist/_astro/elm.DbGDORWF.js                                                        10.97 kB │ gzip:   2.12 kB
+19:13:41 [vite] dist/_astro/construccion.2YjH0pDO.js                                               11.06 kB │ gzip:   4.47 kB
+19:13:41 [vite] dist/_astro/beply-vs-channable.DUr2vwvz.js                                         11.10 kB │ gzip:   4.10 kB
+19:13:41 [vite] dist/_astro/just.Dq01lDgV.js                                                       11.16 kB │ gzip:   2.78 kB
+19:13:41 [vite] dist/_astro/github-light.DAi9KRSo.js                                               11.18 kB │ gzip:   2.51 kB
+19:13:41 [vite] dist/_astro/beply-vs-shoppingfeed.CRHMV5GQ.js                                      11.35 kB │ gzip:   4.12 kB
+19:13:41 [vite] dist/_astro/prolog.CbFg5uaA.js                                                     11.36 kB │ gzip:   3.83 kB
+19:13:41 [vite] dist/_astro/terraform.BETggiCN.js                                                  11.39 kB │ gzip:   2.51 kB
+19:13:41 [vite] dist/_astro/github-dark.DHJKELXO.js                                                11.41 kB │ gzip:   2.55 kB
+19:13:41 [vite] dist/_astro/puppet.BMWR74SV.js                                                     11.44 kB │ gzip:   2.11 kB
+19:13:41 [vite] dist/_astro/laserwave.DUszq2jm.js                                                  11.50 kB │ gzip:   2.58 kB
+19:13:41 [vite] dist/_astro/BaseLayout.astro_astro_type_script_index_0_lang.C6lNLI3f.js            11.50 kB │ gzip:   4.02 kB
+19:13:41 [vite] dist/_astro/opiniones.D0itnz9a.js                                                  11.87 kB │ gzip:   4.37 kB
+19:13:41 [vite] dist/_astro/contabilidad.ne5O3Xbo.js                                               11.92 kB │ gzip:   4.64 kB
+19:13:41 [vite] dist/_astro/gherkin.DyxjwDmM.js                                                    11.95 kB │ gzip:   5.05 kB
+19:13:41 [vite] dist/_astro/wasm.MzD3tlZU.js                                                       12.01 kB │ gzip:   2.19 kB
+19:13:41 [vite] dist/_astro/hjson.D5-asLiD.js                                                      12.05 kB │ gzip:   1.64 kB
+19:13:41 [vite] dist/_astro/handlebars.CqcQwGw0.js                                                 12.15 kB │ gzip:   2.37 kB
+19:13:41 [vite] dist/_astro/ComparativaCta.CqMYFLf1.js                                             12.26 kB │ gzip:   3.40 kB
+19:13:41 [vite] dist/_astro/llamadasIaPacks.DrwINGLC.js                                            12.39 kB │ gzip:   4.38 kB
+19:13:41 [vite] dist/_astro/apache.Pmp26Uib.js                                                     12.46 kB │ gzip:   3.72 kB
+19:13:41 [vite] dist/_astro/BepWhatsappDemo.PIbro6b9.js                                            12.57 kB │ gzip:   4.37 kB
+19:13:41 [vite] dist/_astro/vesper.DU1UobuO.js                                                     12.69 kB │ gzip:   1.97 kB
+19:13:41 [vite] dist/_astro/bat.BkioyH1T.js                                                        12.89 kB │ gzip:   3.22 kB
+19:13:41 [vite] dist/_astro/index.DjxUyVd3.js                                                      12.99 kB │ gzip:   5.23 kB
+19:13:41 [vite] dist/_astro/fish.BvzEVeQv.js                                                       13.04 kB │ gzip:   1.74 kB
+19:13:41 [vite] dist/_astro/autonomos.DnkxCagc.js                                                  13.06 kB │ gzip:   5.46 kB
+19:13:41 [vite] dist/_astro/moduleRecommendations.c1fKwxm1.js                                      13.18 kB │ gzip:   4.90 kB
+19:13:41 [vite] dist/_astro/v.BcVCzyr7.js                                                          13.21 kB │ gzip:   2.74 kB
+19:13:41 [vite] dist/_astro/sectorPacks.cBlGijry.js                                                13.47 kB │ gzip:   4.52 kB
+19:13:41 [vite] dist/_astro/vitesse-light.CVO1_9PV.js                                              13.62 kB │ gzip:   3.04 kB
+19:13:41 [vite] dist/_astro/aurora-x.D-2ljcwZ.js                                                   13.66 kB │ gzip:   2.28 kB
+19:13:41 [vite] dist/_astro/vitesse-black.Bkuqu6BP.js                                              13.68 kB │ gzip:   3.06 kB
+19:13:41 [vite] dist/_astro/vitesse-dark.D0r3Knsf.js                                               13.76 kB │ gzip:   3.06 kB
+19:13:41 [vite] dist/_astro/pug.Bugb9Bl6.js                                                        13.84 kB │ gzip:   2.58 kB
+19:13:41 [vite] dist/_astro/search-ui.BUJtIn1c.js                                                  13.85 kB │ gzip:   5.95 kB
+19:13:41 [vite] dist/_astro/ia-soporte.sXZhMppR.js                                                 13.87 kB │ gzip:   5.64 kB
+19:13:41 [vite] dist/_astro/luau.C-HG3fhB.js                                                       13.96 kB │ gzip:   3.18 kB
+19:13:41 [vite] dist/_astro/synthwave-84.CbfX1IO0.js                                               14.04 kB │ gzip:   2.87 kB
+19:13:41 [vite] dist/_astro/github-light-default.D7oLnXFd.js                                       14.16 kB │ gzip:   3.04 kB
+19:13:41 [vite] dist/_astro/chatgpt-y-claude.4Io0Arxz.js                                           14.26 kB │ gzip:   6.10 kB
+19:13:41 [vite] dist/_astro/clarity.D53aC0YG.js                                                    14.28 kB │ gzip:   2.46 kB
+19:13:41 [vite] dist/_astro/github-light-high-contrast.BfjtVDDH.js                                 14.28 kB │ gzip:   3.02 kB
+19:13:41 [vite] dist/_astro/github-dark-dimmed.DH5Ifo-i.js                                         14.43 kB │ gzip:   3.13 kB
+19:13:41 [vite] dist/_astro/github-dark-default.Cuk6v7N8.js                                        14.44 kB │ gzip:   3.13 kB
+19:13:41 [vite] dist/_astro/banca-con-ia.B7tLxF36.js                                               14.59 kB │ gzip:   5.47 kB
+19:13:41 [vite] dist/_astro/github-dark-high-contrast.E3gJ1_iC.js                                  14.60 kB │ gzip:   3.09 kB
+19:13:41 [vite] dist/_astro/gnuplot.DdkO51Og.js                                                    14.78 kB │ gzip:   3.27 kB
+19:13:41 [vite] dist/_astro/runtime-dom.esm-bundler.C1117Cbm.js                                    14.82 kB │ gzip:   6.34 kB
+19:13:41 [vite] dist/_astro/asesorias.D3GYfUv0.js                                                  15.02 kB │ gzip:   5.96 kB
+19:13:41 [vite] dist/_astro/rust.B1yitclQ.js                                                       15.07 kB │ gzip:   2.72 kB
+19:13:41 [vite] dist/_astro/kit-digital.CrgQNwdD.js                                                15.11 kB │ gzip:   5.62 kB
+19:13:41 [vite] dist/_astro/partners.BjbpWJTh.js                                                   15.15 kB │ gzip:   5.89 kB
+19:13:41 [vite] dist/_astro/kusto.DZf3V79B.js                                                      15.17 kB │ gzip:   3.92 kB
+19:13:41 [vite] dist/_astro/actionscript-3.CoDkCxhg.js                                             15.21 kB │ gzip:   2.66 kB
+19:13:41 [vite] dist/_astro/nix.CwoSXNpI.js                                                        15.51 kB │ gzip:   2.48 kB
+19:13:41 [vite] dist/_astro/lua.DRn5k6VU.js                                                        15.54 kB │ gzip:   3.16 kB
+19:13:41 [vite] dist/_astro/hoteles.C8yVzh4R.js                                                    15.58 kB │ gzip:   6.02 kB
+19:13:41 [vite] dist/_astro/empresa.B5yhNjg_.js                                                    15.75 kB │ gzip:   6.34 kB
+19:13:41 [vite] dist/_astro/abap.BdImnpbu.js                                                       15.85 kB │ gzip:   5.91 kB
+19:13:41 [vite] dist/_astro/solidity.rGO070M0.js                                                   16.07 kB │ gzip:   3.11 kB
+19:13:41 [vite] dist/_astro/matlab.D7o27uSR.js                                                     16.09 kB │ gzip:   3.06 kB
+19:13:41 [vite] dist/_astro/cue.D82EKSYY.js                                                        16.20 kB │ gzip:   2.06 kB
+19:13:41 [vite] dist/_astro/elixir.6BSQlbSC.js                                                     16.32 kB │ gzip:   2.80 kB
+19:13:41 [vite] dist/_astro/almacen.BSvNuy-Q.js                                                    16.49 kB │ gzip:   5.99 kB
+19:13:41 [vite] dist/_astro/odin.BBf5iR-q.js                                                       16.51 kB │ gzip:   2.94 kB
+19:13:41 [vite] dist/_astro/useFloatingChat.ZRyeHhwN.js                                            16.88 kB │ gzip:   6.01 kB
+19:13:41 [vite] dist/_astro/bird2.DPOp833l.js                                                      16.97 kB │ gzip:   3.85 kB
+19:13:41 [vite] dist/_astro/kanagawa-wave.DWedfzmr.js                                              17.12 kB │ gzip:   2.93 kB
+19:13:41 [vite] dist/_astro/kanagawa-lotus.CfQXZHmo.js                                             17.13 kB │ gzip:   2.93 kB
+19:13:41 [vite] dist/_astro/kanagawa-dragon.CkXjmgJE.js                                            17.13 kB │ gzip:   2.95 kB
+19:13:41 [vite] dist/_astro/productImages.q0kgl_TB.js                                              17.15 kB │ gzip:   6.10 kB
+19:13:41 [vite] dist/_astro/move.IF9eRakj.js                                                       17.51 kB │ gzip:   3.07 kB
+19:13:41 [vite] dist/_astro/graphql.BG5Wfmbq.js                                                    18.00 kB │ gzip:   2.52 kB
+19:13:41 [vite] dist/_astro/liquid.BlU4_Ni7.js                                                     18.09 kB │ gzip:   3.16 kB
+19:13:41 [vite] dist/_astro/svelte.Bf3eABz4.js                                                     18.24 kB │ gzip:   3.14 kB
+19:13:41 [vite] dist/_astro/material-theme.D5KoaKCx.js                                             18.62 kB │ gzip:   3.11 kB
+19:13:41 [vite] dist/_astro/material-theme-darker.BfHTSMKl.js                                      18.63 kB │ gzip:   3.11 kB
+19:13:41 [vite] dist/_astro/material-theme-ocean.CyktbL80.js                                       18.63 kB │ gzip:   3.14 kB
+19:13:41 [vite] dist/_astro/material-theme-lighter.B0m2ddpp.js                                     18.63 kB │ gzip:   3.11 kB
+19:13:41 [vite] dist/_astro/material-theme-palenight.Csfq5Kiy.js                                   18.64 kB │ gzip:   3.13 kB
+19:13:41 [vite] dist/_astro/gdscript.C5YyOfLZ.js                                                   18.99 kB │ gzip:   3.75 kB
+19:13:41 [vite] dist/_astro/verifactu.DYcgl0g4.js                                                  19.12 kB │ gzip:   6.95 kB
+19:13:41 [vite] dist/_astro/groovy.gcz8RCvz.js                                                     19.18 kB │ gzip:   3.60 kB
+19:13:41 [vite] dist/_astro/funcionalidadesGrid.Ba3UmWFB.js                                        19.18 kB │ gzip:   5.35 kB
+19:13:41 [vite] dist/_astro/facturacion.RYwpRdvb.js                                                19.33 kB │ gzip:   7.15 kB
+19:13:41 [vite] dist/_astro/mdc.hsO6-OO4.js                                                        19.63 kB │ gzip:   6.66 kB
+19:13:41 [vite] dist/_astro/glimmer-js.cFcAouY8.js                                                 20.07 kB │ gzip:   2.95 kB
+19:13:41 [vite] dist/_astro/glimmer-ts.CprFVBm7.js                                                 20.07 kB │ gzip:   2.94 kB
+19:13:41 [vite] dist/_astro/ayu-dark.DYE7WIF3.js                                                   20.08 kB │ gzip:   3.94 kB
+19:13:41 [vite] dist/_astro/ayu-mirage.32ctXXKs.js                                                 20.09 kB │ gzip:   3.94 kB
+19:13:41 [vite] dist/_astro/powershell.Dpen1YoG.js                                                 20.15 kB │ gzip:   4.07 kB
+19:13:41 [vite] dist/_astro/ayu-light.BA47KaF1.js                                                  20.15 kB │ gzip:   3.93 kB
+19:13:41 [vite] dist/_astro/viml.CJc9bBzg.js                                                       20.37 kB │ gzip:   6.73 kB
+19:13:41 [vite] dist/_astro/nushell.Cz2AlsmD.js                                                    20.41 kB │ gzip:   5.22 kB
+19:13:41 [vite] dist/_astro/snazzy-light.Bw305WKR.js                                               20.77 kB │ gzip:   3.83 kB
+19:13:41 [vite] dist/_astro/dracula.BzJJZx-M.js                                                    21.07 kB │ gzip:   4.00 kB
+19:13:41 [vite] dist/_astro/dracula-soft.BXkSAIEj.js                                               21.08 kB │ gzip:   4.04 kB
+19:13:41 [vite] dist/_astro/contacto.Xn18UczP.js                                                   21.21 kB │ gzip:   7.94 kB
+19:13:41 [vite] dist/_astro/twig.DUZtGjlU.js                                                       21.36 kB │ gzip:   3.88 kB
+19:13:41 [vite] dist/_astro/wit.5i3qLPDT.js                                                        21.47 kB │ gzip:   2.89 kB
+19:13:41 [vite] dist/_astro/rose-pine.qdsjHGoJ.js                                                  21.74 kB │ gzip:   3.87 kB
+19:13:41 [vite] dist/_astro/rose-pine-moon.D4_iv3hh.js                                             21.75 kB │ gzip:   3.89 kB
+19:13:41 [vite] dist/_astro/rose-pine-dawn.DHQR4-dF.js                                             21.75 kB │ gzip:   3.89 kB
+19:13:41 [vite] dist/_astro/nim.Cr2imQLJ.js                                                        22.46 kB │ gzip:   3.15 kB
+19:13:41 [vite] dist/_astro/common-lisp.Cg-RD9OK.js                                                22.58 kB │ gzip:   6.06 kB
+19:13:41 [vite] dist/_astro/surrealql.BJ-4anmD.js                                                  22.58 kB │ gzip:   4.32 kB
+19:13:41 [vite] dist/_astro/gruvbox-dark-hard.CFHQjOhq.js                                          22.63 kB │ gzip:   4.18 kB
+19:13:41 [vite] dist/_astro/gruvbox-dark-soft.CVdnzihN.js                                          22.63 kB │ gzip:   4.17 kB
+19:13:41 [vite] dist/_astro/gruvbox-light-hard.CH1njM8p.js                                         22.64 kB │ gzip:   4.18 kB
+19:13:41 [vite] dist/_astro/gruvbox-light-soft.hJgmCMqR.js                                         22.64 kB │ gzip:   4.18 kB
+19:13:41 [vite] dist/_astro/gruvbox-dark-medium.GsRaNv29.js                                        22.64 kB │ gzip:   4.18 kB
+19:13:41 [vite] dist/_astro/gruvbox-light-medium.DRw_LuNl.js                                       22.64 kB │ gzip:   4.18 kB
+19:13:41 [vite] dist/_astro/beplysync.23PnTjwi.js                                                  23.23 kB │ gzip:   7.44 kB
+19:13:41 [vite] dist/_astro/sql.BLtJtn59.js                                                        23.41 kB │ gzip:   7.40 kB
+19:13:41 [vite] dist/_astro/cadence.Bv_4Rxtq.js                                                    23.67 kB │ gzip:   3.67 kB
+19:13:41 [vite] dist/_astro/astro.BykyiR6i.js                                                      24.01 kB │ gzip:   7.54 kB
+19:13:41 [vite] dist/_astro/typespec.BGHnOYBU.js                                                   24.02 kB │ gzip:   2.59 kB
+19:13:41 [vite] dist/_astro/apl.k_NP5JKR.js                                                        24.04 kB │ gzip:   4.20 kB
+19:13:41 [vite] dist/_astro/templ.CahfAYtB.js                                                      24.06 kB │ gzip:   5.40 kB
+19:13:41 [vite] dist/_astro/vhdl.CeAyd5Ju.js                                                       24.26 kB │ gzip:   3.87 kB
+19:13:41 [vite] dist/_astro/angular-html.CMnObbHM.js                                               24.29 kB │ gzip:   4.01 kB
+19:13:41 [vite] dist/_astro/vue.CwXPxl_3.js                                                        24.48 kB │ gzip:   2.97 kB
+19:13:41 [vite] dist/_astro/purescript.CklMAg4u.js                                                 24.69 kB │ gzip:   3.25 kB
+19:13:41 [vite] dist/_astro/TheHeader.Dd3hnpb_.js                                                  25.24 kB │ gzip:   6.75 kB
+19:13:41 [vite] dist/_astro/one-light.C3Wv6jpd.js                                                  25.30 kB │ gzip:   3.67 kB
+19:13:41 [vite] dist/_astro/fsharp.DtkzXLn2.js                                                     25.31 kB │ gzip:   4.13 kB
+19:13:41 [vite] dist/_astro/marko.rjKJ9vrz.js                                                      25.48 kB │ gzip:   3.59 kB
+19:13:41 [vite] dist/_astro/c3.eo99z4R2.js                                                         25.63 kB │ gzip:   3.87 kB
+19:13:41 [vite] dist/_astro/night-owl-light.CMTm3GFP.js                                            25.90 kB │ gzip:   4.26 kB
+19:13:41 [vite] dist/_astro/system-verilog.CnnmHF94.js                                             26.20 kB │ gzip:   4.85 kB
+19:13:41 [vite] dist/_astro/agente-ia-email.CyvMAQQY.js                                            26.29 kB │ gzip:   9.62 kB
+19:13:41 [vite] dist/_astro/nord.Ddv68eIx.js                                                       26.72 kB │ gzip:   4.40 kB
+19:13:41 [vite] dist/_astro/codeql.DsOJ9woJ.js                                                     26.88 kB │ gzip:   3.79 kB
+19:13:41 [vite] dist/_astro/precios2.DnpBfHrn.js                                                   27.09 kB │ gzip:   9.10 kB
+19:13:41 [vite] dist/_astro/scss.Dd55VJtY.js                                                       27.20 kB │ gzip:   4.20 kB
+19:13:41 [vite] dist/_astro/java.CylS5w8V.js                                                       27.22 kB │ gzip:   4.26 kB
+19:13:41 [vite] dist/_astro/coffee.DKmKaF_c.js                                                     27.42 kB │ gzip:   6.35 kB
+19:13:41 [vite] dist/_astro/razor.D0R0S8ta.js                                                      27.51 kB │ gzip:   3.56 kB
+19:13:41 [vite] dist/_astro/scala.C151Ov-r.js                                                      28.88 kB │ gzip:   3.94 kB
+19:13:41 [vite] dist/_astro/night-owl.C39BiMTA.js                                                  28.91 kB │ gzip:   5.16 kB
+19:13:41 [vite] dist/_astro/agentes-ia.CGQ2osaN.js                                                 29.28 kB │ gzip:  10.58 kB
+19:13:41 [vite] dist/_astro/crystal.DKofdfDr.js                                                    29.39 kB │ gzip:   4.44 kB
+19:13:41 [vite] dist/_astro/mermaid.mWjccvbQ.js                                                    29.51 kB │ gzip:   3.66 kB
+19:13:41 [vite] dist/_astro/applescript.Co6uUVPk.js                                                29.57 kB │ gzip:   5.93 kB
+19:13:41 [vite] dist/_astro/agente-ia-web.zUdPtms5.js                                              30.63 kB │ gzip:  11.29 kB
+19:13:41 [vite] dist/_astro/flagshipFaqs.BaJW9zMp.js                                               30.82 kB │ gzip:  10.63 kB
+19:13:41 [vite] dist/_astro/julia.DIFqMLJM.js                                                      31.07 kB │ gzip:   4.33 kB
+19:13:41 [vite] dist/_astro/stylus.BEDo0Tqx.js                                                     31.07 kB │ gzip:   7.99 kB
+19:13:41 [vite] dist/_astro/AppointmentBooking.B7K1jheb.js                                         31.87 kB │ gzip:  11.22 kB
+19:13:41 [vite] dist/_astro/agente-ia-whatsapp.BBIAMXPw.js                                         32.05 kB │ gzip:  11.32 kB
+19:13:41 [vite] dist/_astro/poimandres.CS3Unz2-.js                                                 33.49 kB │ gzip:   5.50 kB
+19:13:41 [vite] dist/_astro/llamadas-con-ia.D41uF2zL.js                                            33.68 kB │ gzip:  12.32 kB
+19:13:41 [vite] dist/_astro/one-dark-pro.DVMEJ2y_.js                                               33.79 kB │ gzip:   5.52 kB
+19:13:41 [vite] dist/_astro/bsl.CQ-hWmPL.js                                                        33.87 kB │ gzip:   8.35 kB
+19:13:41 [vite] dist/_astro/haxe.CzTSHFRz.js                                                       35.16 kB │ gzip:   5.91 kB
+19:13:41 [vite] dist/_astro/nginx.Do2DEIyX.js                                                      35.37 kB │ gzip:   4.43 kB
+19:13:41 [vite] dist/_astro/houston.DnULxvSX.js                                                    35.42 kB │ gzip:   5.78 kB
+19:13:41 [vite] dist/_astro/tokyo-night.hegEt444.js                                                35.67 kB │ gzip:   6.24 kB
+19:13:41 [vite] dist/_astro/entrada.astro_astro_type_script_index_0_lang.y6VEKOwM.js               37.02 kB │ gzip:  14.29 kB
+19:13:41 [vite] dist/_astro/erlang.ImAjNfjq.js                                                     37.48 kB │ gzip:   4.40 kB
+19:13:41 [vite] dist/_astro/cobol.iJnzY4NG.js                                                      39.15 kB │ gzip:  10.87 kB
+19:13:41 [vite] dist/_astro/asm.D_Q5rh1f.js                                                        40.72 kB │ gzip:   8.21 kB
+19:13:41 [vite] dist/_astro/shellscript.Yzrsuije.js                                                41.48 kB │ gzip:   6.09 kB
+19:13:41 [vite] dist/_astro/haskell.Df6bDoY_.js                                                    41.49 kB │ gzip:   6.44 kB
+19:13:41 [vite] dist/_astro/perl.-byXnlwh.js                                                       43.16 kB │ gzip:   4.67 kB
+19:13:41 [vite] dist/_astro/d.85-TOEBH.js                                                          43.80 kB │ gzip:   8.47 kB
+19:13:41 [vite] dist/_astro/ruby.DiQTiG3T.js                                                       45.95 kB │ gzip:   5.68 kB
+19:13:41 [vite] dist/_astro/go.CxLEBnE3.js                                                         46.81 kB │ gzip:   5.18 kB
+19:13:41 [vite] dist/_astro/desarrolladores.BeJTCvLB.js                                            46.83 kB │ gzip:  16.03 kB
+19:13:41 [vite] dist/_astro/apex.D8_7TLub.js                                                       46.99 kB │ gzip:   6.77 kB
+19:13:41 [vite] dist/_astro/catppuccin-mocha.D87Tk5Gz.js                                           47.26 kB │ gzip:   8.00 kB
+19:13:41 [vite] dist/_astro/catppuccin-latte.C9dUb6Cb.js                                           47.26 kB │ gzip:   8.00 kB
+19:13:41 [vite] dist/_astro/catppuccin-frappe.DFWUc33u.js                                          47.26 kB │ gzip:   8.02 kB
+19:13:41 [vite] dist/_astro/catppuccin-macchiato.DQyhUUbL.js                                       47.26 kB │ gzip:   8.01 kB
+19:13:41 [vite] dist/_astro/ada.bCR0ucgS.js                                                        48.08 kB │ gzip:   6.03 kB
+19:13:41 [vite] dist/_astro/css.DPfMkruS.js                                                        49.02 kB │ gzip:  11.85 kB
+19:13:41 [vite] dist/_astro/imba.DGztddWO.js                                                       49.93 kB │ gzip:   9.46 kB
+19:13:41 [vite] dist/_astro/home.XPym9Ca2.js                                                       52.91 kB │ gzip:  16.90 kB
+19:13:41 [vite] dist/_astro/everforest-dark.BgDCqdQA.js                                            53.75 kB │ gzip:   8.42 kB
+19:13:41 [vite] dist/_astro/everforest-light.C8M2exoo.js                                           53.75 kB │ gzip:   8.42 kB
+19:13:41 [vite] dist/_astro/wikitext.BhOHFoWU.js                                                   55.89 kB │ gzip:   4.76 kB
+19:13:41 [vite] dist/_astro/stata.CHb5Z2Qa.js                                                      56.99 kB │ gzip:  12.36 kB
+19:13:41 [vite] dist/_astro/html.Ba7gwcmN.js                                                       57.25 kB │ gzip:  11.69 kB
+19:13:41 [vite] dist/_astro/ballerina.BFfxhgS-.js                                                  58.69 kB │ gzip:   8.15 kB
+19:13:41 [vite] dist/_astro/markdown.Cvjx9yec.js                                                   59.34 kB │ gzip:   5.64 kB
+19:13:41 [vite] dist/_astro/ocaml.C0hk2d4L.js                                                      62.45 kB │ gzip:   5.02 kB
+19:13:41 [vite] dist/_astro/funcionalidadesFaqs.CMtfRUnj.js                                        66.18 kB │ gzip:  20.19 kB
+19:13:41 [vite] dist/_astro/mojo.rZm6bMo-.js                                                       69.80 kB │ gzip:   9.27 kB
+19:13:41 [vite] dist/_astro/python.B6aJPvgy.js                                                     69.95 kB │ gzip:   9.13 kB
+19:13:41 [vite] dist/_astro/c.BIGW1oBm.js                                                          72.11 kB │ gzip:  10.51 kB
+19:13:41 [vite] dist/_astro/latex.C8Av6x4e.js                                                      72.64 kB │ gzip:   6.72 kB
+19:13:41 [vite] dist/_astro/runtime-core.esm-bundler.Bo2xeMXR.js                                   73.20 kB │ gzip:  28.91 kB
+19:13:41 [vite] dist/_astro/vyper.CDx5xZoG.js                                                      74.65 kB │ gzip:  10.74 kB
+19:13:41 [vite] dist/_astro/hack.BldGDK54.js                                                       80.24 kB │ gzip:  26.20 kB
+19:13:41 [vite] dist/_astro/swift.D82vCrfD.js                                                      86.69 kB │ gzip:  14.73 kB
+19:13:41 [vite] dist/_astro/fortran-free-form.BxgE0vQu.js                                          88.97 kB │ gzip:  11.27 kB
+19:13:41 [vite] dist/_astro/csharp.COcwbKMJ.js                                                     89.69 kB │ gzip:  10.69 kB
+19:13:41 [vite] dist/_astro/racket.BqYA7rlc.js                                                     92.39 kB │ gzip:  15.02 kB
+19:13:41 [vite] dist/_astro/less.B1dDrJ26.js                                                       97.63 kB │ gzip:  14.70 kB
+19:13:41 [vite] dist/_astro/Widget.Bk8GuVgM.js                                                    101.78 kB │ gzip:  32.11 kB
+19:13:41 [vite] dist/_astro/blade.BErXrr7c.js                                                     104.98 kB │ gzip:  28.20 kB
+19:13:41 [vite] dist/_astro/objective-c.DXmwc3jG.js                                               105.41 kB │ gzip:  23.33 kB
+19:13:41 [vite] dist/_astro/php.k8SU4aWp.js                                                       111.06 kB │ gzip:  28.52 kB
+19:13:41 [vite] dist/_astro/asciidoc.Ve4PFQV2.js                                                  131.53 kB │ gzip:   9.34 kB
+19:13:41 [vite] dist/_astro/mdx.Cmh6b_Ma.js                                                       136.11 kB │ gzip:  23.35 kB
+19:13:41 [vite] dist/_astro/objective-cpp.CLxacb5B.js                                             171.97 kB │ gzip:  30.62 kB
+19:13:41 [vite] dist/_astro/javascript.wDzz0qaB.js                                                174.83 kB │ gzip:  16.51 kB
+19:13:41 [vite] dist/_astro/tsx.COt5Ahok.js                                                       175.54 kB │ gzip:  16.51 kB
+19:13:41 [vite] dist/_astro/jsx.g9-lgVsj.js                                                       177.79 kB │ gzip:  16.61 kB
+19:13:41 [vite] dist/_astro/typescript.BPQ3VLAy.js                                                181.08 kB │ gzip:  16.04 kB
+19:13:41 [vite] dist/_astro/angular-ts.BP95hQjW.js                                                183.82 kB │ gzip:  16.63 kB
+19:13:41 [vite] dist/_astro/vue-vine.DvCU7VMU.js                                                  190.05 kB │ gzip:  17.98 kB
+19:13:41 [vite] dist/_astro/index.ChytYujP.js                                                     213.64 kB │ gzip:  69.06 kB
+19:13:41 [vite] dist/_astro/wolfram.lXgVvXCa.js                                                   262.39 kB │ gzip:  77.14 kB
+19:13:41 [vite] dist/_astro/wasm.CG6Dc4jp.js                                                      622.34 kB │ gzip: 230.29 kB
+19:13:41 [vite] dist/_astro/cpp.wd-Fnpl7.js                                                       626.08 kB │ gzip:  44.82 kB
+19:13:41 [vite] dist/_astro/emacs-lisp.C9XAeP06.js                                                779.85 kB │ gzip: 196.03 kB
+19:13:41 [vite] dist/_astro/imageVariants.generated.BvigB2Zw.js                                 1,141.93 kB │ gzip:  59.85 kB
+19:13:41 [vite] dist/_astro/visualWorkflowIllustrations.ChVnNsjM.js                             1,197.68 kB │ gzip: 316.70 kB
+19:13:41 [WARN] [vite] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+19:13:41 [vite] ✓ built in 10.78s
+
+ generating static routes 
+19:13:42 ▶ src/pages/404.astro
+19:13:42   └─ /404.html (+41ms) 
+19:13:42 ▶ src/pages/agente-ia-email.astro
+19:13:42   └─ /agente-ia-email/index.html (+43ms) 
+19:13:42 ▶ src/pages/agente-ia-web.astro
+19:13:42   └─ /agente-ia-web/index.html (+24ms) 
+19:13:42 ▶ src/pages/agente-ia-whatsapp.astro
+19:13:42   └─ /agente-ia-whatsapp/index.html (+36ms) 
+19:13:42 ▶ src/pages/agentes-ia.astro
+19:13:42   └─ /agentes-ia/index.html (+10ms) 
+19:13:42 ▶ src/pages/alimentacion.astro
+19:13:42   └─ /alimentacion/index.html (+171ms) 
+19:13:42 ▶ src/pages/almacen.astro
+19:13:42   └─ /almacen/index.html (+127ms) 
+19:13:42 ▶ src/pages/asesorias.astro
+19:13:42   └─ /asesorias/index.html (+12ms) 
+19:13:42 ▶ src/pages/asistente-personalizado.astro
+19:13:42   └─ /asistente-personalizado/index.html (+142ms) 
+19:13:43 ▶ src/pages/autonomos.astro
+19:13:43   └─ /autonomos/index.html (+127ms) 
+19:13:43 ▶ src/pages/aviso-legal.md
+19:13:43   └─ /aviso-legal/index.html (+12ms) 
+19:13:43 ▶ src/pages/beply-vs-a3factura.astro
+19:13:43   └─ /beply-vs-a3factura/index.html (+18ms) 
+19:13:43 ▶ src/pages/beply-vs-agora-tpv.astro
+19:13:43   └─ /beply-vs-agora-tpv/index.html (+7ms) 
+19:13:43 ▶ src/pages/beply-vs-alegra.astro
+19:13:43   └─ /beply-vs-alegra/index.html (+11ms) 
+19:13:43 ▶ src/pages/beply-vs-anfix.astro
+19:13:43   └─ /beply-vs-anfix/index.html (+10ms) 
+19:13:43 ▶ src/pages/beply-vs-aplicacion-gratuita-verifactu-aeat.astro
+19:13:43   └─ /beply-vs-aplicacion-gratuita-verifactu-aeat/index.html (+7ms) 
+19:13:43 ▶ src/pages/beply-vs-billin.astro
+19:13:43   └─ /beply-vs-billin/index.html (+7ms) 
+19:13:43 ▶ src/pages/beply-vs-channable.astro
+19:13:43   └─ /beply-vs-channable/index.html (+12ms) 
+19:13:43 ▶ src/pages/beply-vs-contasimple.astro
+19:13:43   └─ /beply-vs-contasimple/index.html (+7ms) 
+19:13:43 ▶ src/pages/beply-vs-declarando.astro
+19:13:43   └─ /beply-vs-declarando/index.html (+7ms) 
+19:13:43 ▶ src/pages/beply-vs-excel.astro
+19:13:43   └─ /beply-vs-excel/index.html (+7ms) 
+19:13:43 ▶ src/pages/beply-vs-facturadirecta.astro
+19:13:43   └─ /beply-vs-facturadirecta/index.html (+5ms) 
+19:13:43 ▶ src/pages/beply-vs-facturascripts.astro
+19:13:43   └─ /beply-vs-facturascripts/index.html (+6ms) 
+19:13:43 ▶ src/pages/beply-vs-factusol-contasol.astro
+19:13:43   └─ /beply-vs-factusol-contasol/index.html (+16ms) 
+19:13:43 ▶ src/pages/beply-vs-glop.astro
+19:13:43   └─ /beply-vs-glop/index.html (+6ms) 
+19:13:43 ▶ src/pages/beply-vs-holded.astro
+19:13:43   └─ /beply-vs-holded/index.html (+5ms) 
+19:13:43 ▶ src/pages/beply-vs-mygestion.astro
+19:13:43   └─ /beply-vs-mygestion/index.html (+5ms) 
+19:13:43 ▶ src/pages/beply-vs-odoo.astro
+19:13:43   └─ /beply-vs-odoo/index.html (+8ms) 
+19:13:43 ▶ src/pages/beply-vs-qonto.astro
+19:13:43   └─ /beply-vs-qonto/index.html (+5ms) 
+19:13:43 ▶ src/pages/beply-vs-quipu.astro
+19:13:43   └─ /beply-vs-quipu/index.html (+4ms) 
+19:13:43 ▶ src/pages/beply-vs-revo-xef.astro
+19:13:43   └─ /beply-vs-revo-xef/index.html (+5ms) 
+19:13:43 ▶ src/pages/beply-vs-sage.astro
+19:13:43   └─ /beply-vs-sage/index.html (+5ms) 
+19:13:43 ▶ src/pages/beply-vs-shoppingfeed.astro
+19:13:43   └─ /beply-vs-shoppingfeed/index.html (+4ms) 
+19:13:43 ▶ src/pages/beply-vs-stel-order.astro
+19:13:43   └─ /beply-vs-stel-order/index.html (+11ms) 
+19:13:43 ▶ src/pages/beply-vs-xolo.astro
+19:13:43   └─ /beply-vs-xolo/index.html (+8ms) 
+19:13:43 ▶ src/pages/beply-vs-zoho-books.astro
+19:13:43   └─ /beply-vs-zoho-books/index.html (+9ms) 
+19:13:43 ▶ src/pages/beplysync.astro
+19:13:43   └─ /beplysync/index.html (+11ms) 
+19:13:43 ▶ src/pages/blog/categoria/[cat]/page/[page].astro
+19:13:43   ├─ /blog/categoria/guias-fiscales/page/2/index.html (+10ms) 
+19:13:43   ├─ /blog/categoria/normativa/page/2/index.html (+4ms) 
+19:13:43   └─ /blog/categoria/general/page/2/index.html (+4ms) 
+19:13:43 ▶ src/pages/blog/categoria/[cat].astro
+19:13:43   ├─ /blog/categoria/guias-fiscales/index.html (+6ms) 
+19:13:43   ├─ /blog/categoria/normativa/index.html (+5ms) 
+19:13:43   └─ /blog/categoria/general/index.html (+5ms) 
+19:13:43 ▶ src/pages/blog/entrada.astro
+19:13:43   └─ /blog/entrada/index.html (+4ms) 
+19:13:43 λ src/pages/blog/feed.xml.ts
+19:13:43   └─ /blog/feed.xml (+4ms) 
+19:13:43 ▶ src/pages/blog/page/[page].astro
+19:13:43   ├─ /blog/page/2/index.html (+23ms) 
+19:13:43   ├─ /blog/page/3/index.html (+7ms) 
+19:13:43   ├─ /blog/page/4/index.html (+4ms) 
+19:13:43   └─ /blog/page/5/index.html (+4ms) 
+19:13:43 λ src/pages/blog/posts.json.ts
+19:13:43   └─ /blog/posts.json (+3ms) 
+19:13:43 ▶ src/pages/blog/tag/[tag]/page/[page].astro
+19:13:43 ▶ src/pages/blog/tag/[tag].astro
+19:13:43   ├─ /blog/tag/eventos/index.html (+6ms) 
+19:13:43   ├─ /blog/tag/fempa/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/creama/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/parque-cientifico-alicante/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/pedreguer/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/marina-alta/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/ia/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/acelera-pyme/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/villena/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/verifactu/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/aeat/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/facturacion/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/normativa-2026/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/modelo-303/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/iva/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/autonomos/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/trimestral/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/ticketbai/index.html (+8ms) 
+19:13:43   ├─ /blog/tag/euskadi/index.html (+6ms) 
+19:13:43   ├─ /blog/tag/haciendas-forales/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/cierre-ejercicio/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/contabilidad/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/modelo-390/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/factura-electronica/index.html (+16ms) 
+19:13:43   ├─ /blog/tag/b2b/index.html (+6ms) 
+19:13:43   ├─ /blog/tag/facturae/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/crea-y-crece/index.html (+9ms) 
+19:13:43   ├─ /blog/tag/reta/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/cuotas/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/cotizacion/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/agentes/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/novedad/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/producto/index.html (+6ms) 
+19:13:43   ├─ /blog/tag/modelo-130/index.html (+6ms) 
+19:13:43   ├─ /blog/tag/irpf/index.html (+7ms) 
+19:13:43   ├─ /blog/tag/estimacion-directa/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/caso-de-uso/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/asesorias/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/productividad/index.html (+5ms) 
+19:13:43   ├─ /blog/tag/testimonio/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/kit-digital/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/ayudas/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/digitalizacion/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/subvenciones/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/modelo-100/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/renta/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/campana-renta/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/tendencias/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/2026/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/automatizacion/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/sii/index.html (+9ms) 
+19:13:43   ├─ /blog/tag/redeme/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/modelo-200/index.html (+4ms) 
+19:13:43   ├─ /blog/tag/impuesto-sociedades/index.html (+3ms) 
+19:13:43   ├─ /blog/tag/sociedades-limitadas/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/black-friday/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/comercio/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/tpv/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/campanas/index.html (+22ms) 
+19:13:44   ├─ /blog/tag/real-decreto/index.html (+6ms) 
+19:13:44   ├─ /blog/tag/normativa/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/i-d-i/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/deducciones/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/innovacion/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/pymes/index.html (+6ms) 
+19:13:44   ├─ /blog/tag/remoto/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/equipos/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/gestion/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/rd-1055/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/envases/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/reciclaje/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/spr/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/modelo-349/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/intracomunitarias/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/roi/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/restauracion/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/kds/index.html (+8ms) 
+19:13:44   ├─ /blog/tag/lopdgdd/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/rgpd/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/proteccion-datos/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/cumplimiento/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/recargo-equivalencia/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/minorista/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/errores/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/consejos/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/modelo-111/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/retenciones/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/nominas/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/talleres/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/sat/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/whatsapp/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/modelo-115/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/arrendamientos/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/locales/index.html (+18ms) 
+19:13:44   ├─ /blog/tag/reforma-laboral/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/contratos/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/meco/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/rrhh/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/alta/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/tarifa-plana/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/guia/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/ecommerce/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/comercio-electronico/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/modelo-347/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/informativa/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/whistleblowing/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/compliance/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/ley-2-2023/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/denuncias/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/clinica-dental/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/crm/index.html (+20ms) 
+19:13:44   ├─ /blog/tag/no-show/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/prorrata/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/procesos/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/cookies/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/aepd/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/consentimiento/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/amortizaciones/index.html (+6ms) 
+19:13:44   ├─ /blog/tag/agrario/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/cooperativa/index.html (+10ms) 
+19:13:44   ├─ /blog/tag/trazabilidad/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/efectivo/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/pagos/index.html (+5ms) 
+19:13:44   ├─ /blog/tag/sanciones/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/presupuestos/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/comercial/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/conversion/index.html (+3ms) 
+19:13:44   ├─ /blog/tag/modelo-180/index.html (+4ms) 
+19:13:44   ├─ /blog/tag/anual/index.html (+19ms) 
+19:13:44   ├─ /blog/tag/kpis/index.html (+6ms) 
+19:13:44   ├─ /blog/tag/finanzas/index.html (+3ms) 
+19:13:44   └─ /blog/tag/control-gestion/index.html (+3ms) 
+19:13:44 ▶ src/pages/blog/index.astro
+19:13:44   └─ /blog/index.html (+22ms) 
+19:13:44 ▶ src/pages/blog/[...slug].astro
+19:13:44   ├─ /blog/acelera-pyme-pedreguer-marina-alta-ia-junio-2026/index.html (+21ms) 
+19:13:44   ├─ /blog/acelera-pyme-villena-fempa-mayo-2026/index.html (+8ms) 
+19:13:44   ├─ /blog/verifactu-todo-lo-que-debes-saber/index.html (+16ms) 
+19:13:44   ├─ /blog/modelo-303-iva-trimestral-paso-a-paso/index.html (+15ms) 
+19:13:44   ├─ /blog/ticketbai-euskadi-guia-2026/index.html (+9ms) 
+19:13:44   ├─ /blog/cierre-ejercicio-2025-checklist-contable/index.html (+9ms) 
+19:13:44   ├─ /blog/factura-electronica-empresas-2026/index.html (+10ms) 
+19:13:44   ├─ /blog/autonomo-cuotas-2026-tramos/index.html (+15ms) 
+19:13:44   ├─ /blog/novedad-agentes-ia-beply/index.html (+10ms) 
+19:13:44   ├─ /blog/modelo-130-pago-fraccionado-irpf/index.html (+21ms) 
+19:13:44   ├─ /blog/caso-de-uso-asesoria-cierra-mes-7-dias-antes/index.html (+10ms) 
+19:13:44   ├─ /blog/kit-digital-segunda-convocatoria-como-aplicar/index.html (+9ms) 
+19:13:44   ├─ /blog/modelo-100-renta-2025-novedades/index.html (+13ms) 
+19:13:44   ├─ /blog/tendencias-gestion-2026-que-viene/index.html (+16ms) 
+19:13:44   ├─ /blog/sii-suministro-inmediato-informacion/index.html (+7ms) 
+19:13:44   ├─ /blog/modelo-200-impuesto-sociedades/index.html (+13ms) 
+19:13:44   ├─ /blog/black-friday-comercio-checklist-fiscal/index.html (+11ms) 
+19:13:44   ├─ /blog/real-decreto-facturacion-2025/index.html (+8ms) 
+19:13:44   ├─ /blog/deducciones-i-d-i-pymes/index.html (+7ms) 
+19:13:44   ├─ /blog/gestion-equipos-remotos-pymes/index.html (+22ms) 
+19:13:44   ├─ /blog/reciclaje-envases-spr-rd-1055/index.html (+11ms) 
+19:13:44   ├─ /blog/modelo-349-operaciones-intracomunitarias/index.html (+22ms) 
+19:13:44   ├─ /blog/caso-uso-restaurante-comandas-cocina/index.html (+12ms) 
+19:13:44   ├─ /blog/lopdgdd-proteccion-datos-pymes/index.html (+8ms) 
+19:13:44   ├─ /blog/iva-recargo-equivalencia-comercio/index.html (+11ms) 
+19:13:44   ├─ /blog/errores-comunes-facturacion-pymes/index.html (+8ms) 
+19:13:44   ├─ /blog/modelo-111-retenciones-trabajo/index.html (+8ms) 
+19:13:44   ├─ /blog/caso-uso-taller-mecanico-presupuestos/index.html (+8ms) 
+19:13:44   ├─ /blog/modelo-115-arrendamientos-locales/index.html (+10ms) 
+19:13:44   ├─ /blog/reforma-laboral-pymes-resumen/index.html (+7ms) 
+19:13:44   ├─ /blog/guia-empezar-autonomo-2025/index.html (+9ms) 
+19:13:44   ├─ /blog/tendencias-ecommerce-2025/index.html (+19ms) 
+19:13:44   ├─ /blog/modelo-347-operaciones-terceros/index.html (+16ms) 
+19:13:44   ├─ /blog/whistleblowing-canal-denuncias-pymes/index.html (+12ms) 
+19:13:44   ├─ /blog/caso-uso-clinica-dental-citas/index.html (+11ms) 
+19:13:44   ├─ /blog/modelo-303-claves-error/index.html (+6ms) 
+19:13:44   ├─ /blog/productividad-asesorias-procesos/index.html (+26ms) 
+19:13:44   ├─ /blog/normativa-cookies-consentimiento/index.html (+14ms) 
+19:13:44   ├─ /blog/amortizaciones-fiscales-pymes/index.html (+10ms) 
+19:13:44   ├─ /blog/caso-uso-cooperativa-agraria-trazabilidad/index.html (+8ms) 
+19:13:44   ├─ /blog/normativa-cni-medios-pago/index.html (+8ms) 
+19:13:44   ├─ /blog/guia-presupuestos-comerciales-conversion/index.html (+8ms) 
+19:13:44   ├─ /blog/modelo-180-arrendamientos-anual/index.html (+7ms) 
+19:13:44   └─ /blog/kpis-financieros-pymes-imprescindibles/index.html (+7ms) 
+19:13:44 ▶ src/pages/carta-digital-restaurantes.astro
+19:13:44   └─ /carta-digital-restaurantes/index.html (+6ms) 
+19:13:45 λ src/pages/chat-knowledge.json.ts
+19:13:45   └─ /chat-knowledge.json (+234ms) 
+19:13:45 ▶ src/pages/chatgpt-y-claude.astro
+19:13:45   └─ /chatgpt-y-claude/index.html (+7ms) 
+19:13:45 ▶ src/pages/comandero-movil.astro
+19:13:45   └─ /comandero-movil/index.html (+6ms) 
+19:13:45 ▶ src/pages/comparativas.astro
+19:13:45   └─ /comparativas/index.html (+7ms) 
+19:13:45 ▶ src/pages/condiciones-sepa/2026-11-21.md
+19:13:45   └─ /condiciones-sepa/2026-11-21/index.html (+11ms) 
+19:13:45 ▶ src/pages/condiciones-verifactu/2026-10-02.md
+19:13:45   └─ /condiciones-verifactu/2026-10-02/index.html (+5ms) 
+19:13:45 ▶ src/pages/condiciones-verifactu/2026-11-26.md
+19:13:45   └─ /condiciones-verifactu/2026-11-26/index.html (+4ms) 
+19:13:45 ▶ src/pages/contacto.astro
+19:13:45   └─ /contacto/index.html (+16ms) 
+19:13:45 ▶ src/pages/correos-automatizados.astro
+19:13:45   └─ /correos-automatizados/index.html (+129ms) 
+19:13:45 ▶ src/pages/desarrolladores.astro
+19:13:45   └─ /desarrolladores/index.html (+130ms) 
+19:13:45 ▶ src/pages/dev/controles.astro
+19:13:45   └─ /dev/controles/index.html (+9ms) 
+19:13:45 λ src/pages/doc-versions.json.ts
+19:13:45   └─ /doc-versions.json (+48ms) 
+19:13:45 ▶ src/pages/embed/chat.astro
+19:13:45   └─ /embed/chat/index.html (+10ms) 
+19:13:45 ▶ src/pages/empresa.astro
+19:13:45   └─ /empresa/index.html (+17ms) 
+19:13:45 ▶ src/pages/empresas/index.astro
+19:13:45   └─ /empresas/index.html (+146ms) 
+19:13:46 ▶ src/pages/equipo/[slug].astro
+19:13:46   ├─ /equipo/ba9387c68aee/index.html (+10ms) 
+19:13:46   ├─ /equipo/115937a248bd/index.html (+6ms) 
+19:13:46   ├─ /equipo/baa3421d14cf/index.html (+4ms) 
+19:13:46   ├─ /equipo/26a8f66a6b89/index.html (+8ms) 
+19:13:46   └─ /equipo/b10a3174537c/index.html (+7ms) 
+19:13:46 ▶ src/pages/facturacion.astro
+19:13:46   └─ /facturacion/index.html (+151ms) 
+19:13:46 λ src/pages/favicon.ico.ts
+19:13:46   └─ /favicon.ico (+1ms) 
+19:13:46 ▶ src/pages/funcionalidades/agenda-citas-clientes.astro
+19:13:46   └─ /funcionalidades/agenda-citas-clientes/index.html (+8ms) 
+19:13:46 ▶ src/pages/funcionalidades/amortizaciones.astro
+19:13:46   └─ /funcionalidades/amortizaciones/index.html (+8ms) 
+19:13:46 ▶ src/pages/funcionalidades/banca-con-ia.astro
+19:13:46   └─ /funcionalidades/banca-con-ia/index.html (+15ms) 
+19:13:46 ▶ src/pages/funcionalidades/cajon-inteligente.astro
+19:13:46   └─ /funcionalidades/cajon-inteligente/index.html (+8ms) 
+19:13:46 ▶ src/pages/funcionalidades/calendario-compartido.astro
+19:13:46   └─ /funcionalidades/calendario-compartido/index.html (+8ms) 
+19:13:46 ▶ src/pages/funcionalidades/caracteristicas-de-producto.astro
+19:13:46   └─ /funcionalidades/caracteristicas-de-producto/index.html (+10ms) 
+19:13:46 ▶ src/pages/funcionalidades/carta-de-portes.astro
+19:13:46   └─ /funcionalidades/carta-de-portes/index.html (+8ms) 
+19:13:46 ▶ src/pages/funcionalidades/contabilidad.astro
+19:13:46   └─ /funcionalidades/contabilidad/index.html (+7ms) 
+19:13:46 ▶ src/pages/funcionalidades/control-trazabilidad.astro
+19:13:46   └─ /funcionalidades/control-trazabilidad/index.html (+8ms) 
+19:13:46 ▶ src/pages/funcionalidades/crm.astro
+19:13:46   └─ /funcionalidades/crm/index.html (+7ms) 
+19:13:46 ▶ src/pages/funcionalidades/declaracion-intrastat.astro
+19:13:46   └─ /funcionalidades/declaracion-intrastat/index.html (+8ms) 
+19:13:46 ▶ src/pages/funcionalidades/factura-electronica-facturae.astro
+19:13:46   └─ /funcionalidades/factura-electronica-facturae/index.html (+8ms) 
+19:13:46 ▶ src/pages/funcionalidades/facturacion-documentos-recurrentes.astro
+19:13:46   └─ /funcionalidades/facturacion-documentos-recurrentes/index.html (+8ms) 
+19:13:46 ▶ src/pages/funcionalidades/gestion-comisiones.astro
+19:13:46   └─ /funcionalidades/gestion-comisiones/index.html (+7ms) 
+19:13:46 ▶ src/pages/funcionalidades/gestion-ispa.astro
+19:13:46   └─ /funcionalidades/gestion-ispa/index.html (+7ms) 
+19:13:46 ▶ src/pages/funcionalidades/gestion-packs.astro
+19:13:46   └─ /funcionalidades/gestion-packs/index.html (+7ms) 
+19:13:46 ▶ src/pages/funcionalidades/gestion-prepagos.astro
+19:13:46   └─ /funcionalidades/gestion-prepagos/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/gestion-proyectos.astro
+19:13:46   └─ /funcionalidades/gestion-proyectos/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/gestion-remesas-sepa.astro
+19:13:46   └─ /funcionalidades/gestion-remesas-sepa/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/gestion-servicio-asistencia-tecnica-sat.astro
+19:13:46   └─ /funcionalidades/gestion-servicio-asistencia-tecnica-sat/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/gestion-stock-avanzado.astro
+19:13:46   └─ /funcionalidades/gestion-stock-avanzado/index.html (+6ms) 
+19:13:46 ▶ src/pages/funcionalidades/gestion-taller-mecanico.astro
+19:13:46   └─ /funcionalidades/gestion-taller-mecanico/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/gestion-ubicaciones-almacen.astro
+19:13:46   └─ /funcionalidades/gestion-ubicaciones-almacen/index.html (+17ms) 
+19:13:46 ▶ src/pages/funcionalidades/historial-clinico.astro
+19:13:46   └─ /funcionalidades/historial-clinico/index.html (+6ms) 
+19:13:46 ▶ src/pages/funcionalidades/importador-facturas-stripe.astro
+19:13:46   └─ /funcionalidades/importador-facturas-stripe/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/informes.astro
+19:13:46   └─ /funcionalidades/informes/index.html (+7ms) 
+19:13:46 ▶ src/pages/funcionalidades/inventario-valorado-contable.astro
+19:13:46   └─ /funcionalidades/inventario-valorado-contable/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/modelo-111-190.astro
+19:13:46   └─ /funcionalidades/modelo-111-190/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/modelo-115.astro
+19:13:46   └─ /funcionalidades/modelo-115/index.html (+6ms) 
+19:13:46 ▶ src/pages/funcionalidades/modelo-130.astro
+19:13:46   └─ /funcionalidades/modelo-130/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/modelo-303-390.astro
+19:13:46   └─ /funcionalidades/modelo-303-390/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/modelo-347.astro
+19:13:46   └─ /funcionalidades/modelo-347/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/modelo-349.astro
+19:13:46   └─ /funcionalidades/modelo-349/index.html (+4ms) 
+19:13:46 ▶ src/pages/funcionalidades/modulo-peso-etiquetas.astro
+19:13:46   └─ /funcionalidades/modulo-peso-etiquetas/index.html (+4ms) 
+19:13:46 ▶ src/pages/funcionalidades/modulo-sii-aeat.astro
+19:13:46   └─ /funcionalidades/modulo-sii-aeat/index.html (+4ms) 
+19:13:46 ▶ src/pages/funcionalidades/multiples-cuentas-email.astro
+19:13:46   └─ /funcionalidades/multiples-cuentas-email/index.html (+4ms) 
+19:13:46 ▶ src/pages/funcionalidades/plazos-de-pago.astro
+19:13:46   └─ /funcionalidades/plazos-de-pago/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/precursores-de-explosivos.astro
+19:13:46   └─ /funcionalidades/precursores-de-explosivos/index.html (+4ms) 
+19:13:46 ▶ src/pages/funcionalidades/produccion.astro
+19:13:46   └─ /funcionalidades/produccion/index.html (+4ms) 
+19:13:46 ▶ src/pages/funcionalidades/produccion-agricola.astro
+19:13:46   └─ /funcionalidades/produccion-agricola/index.html (+4ms) 
+19:13:46 ▶ src/pages/funcionalidades/recursos-humanos.astro
+19:13:46   └─ /funcionalidades/recursos-humanos/index.html (+6ms) 
+19:13:46 ▶ src/pages/funcionalidades/tarifas-avanzadas.astro
+19:13:46   └─ /funcionalidades/tarifas-avanzadas/index.html (+4ms) 
+19:13:46 ▶ src/pages/funcionalidades/tesoreria.astro
+19:13:46   └─ /funcionalidades/tesoreria/index.html (+5ms) 
+19:13:46 ▶ src/pages/funcionalidades/tickets-de-venta.astro
+19:13:46   └─ /funcionalidades/tickets-de-venta/index.html (+4ms) 
+19:13:46 ▶ src/pages/funcionalidades/tpvneo-vales.astro
+19:13:46   └─ /funcionalidades/tpvneo-vales/index.html (+4ms) 
+19:13:46 ▶ src/pages/funcionalidades/index.astro
+19:13:46   └─ /funcionalidades/index.html (+6ms) 
+19:13:46 ▶ src/pages/gestion-de-servicios.astro
+19:13:46   └─ /gestion-de-servicios/index.html (+123ms) 
+19:13:46 ▶ src/pages/help/programa/[area]/[guide].astro
+19:13:46   ├─ /help/programa/primeros-pasos/entrar/index.html (+32ms) 
+19:13:46   ├─ /help/programa/primeros-pasos/orientarse/index.html (+7ms) 
+19:13:46   ├─ /help/programa/primeros-pasos/buscar/index.html (+20ms) 
+19:13:46   ├─ /help/programa/primeros-pasos/listados/index.html (+6ms) 
+19:13:46   ├─ /help/programa/primeros-pasos/filtros/index.html (+6ms) 
+19:13:46   ├─ /help/programa/primeros-pasos/formularios/index.html (+5ms) 
+19:13:46   ├─ /help/programa/primeros-pasos/preferencias/index.html (+6ms) 
+19:13:46   ├─ /help/programa/primeros-pasos/movil/index.html (+7ms) 
+19:13:46   ├─ /help/programa/clientes-proveedores/crear-cliente/index.html (+7ms) 
+19:13:46   ├─ /help/programa/clientes-proveedores/contactos-cliente/index.html (+8ms) 
+19:13:47   ├─ /help/programa/clientes-proveedores/actualizar-direcciones-documentos/index.html (+6ms) 
+19:13:47   ├─ /help/programa/clientes-proveedores/bancos-cliente/index.html (+6ms) 
+19:13:47   ├─ /help/programa/clientes-proveedores/historial-cliente/index.html (+5ms) 
+19:13:47   ├─ /help/programa/clientes-proveedores/crear-proveedor/index.html (+5ms) 
+19:13:47   ├─ /help/programa/clientes-proveedores/contactos-proveedor/index.html (+5ms) 
+19:13:47   ├─ /help/programa/clientes-proveedores/bancos-proveedor/index.html (+7ms) 
+19:13:47   ├─ /help/programa/clientes-proveedores/historial-proveedor/index.html (+6ms) 
+19:13:47   ├─ /help/programa/clientes-proveedores/grupos-clientes/index.html (+5ms) 
+19:13:47   ├─ /help/programa/clientes-proveedores/contactos/index.html (+5ms) 
+19:13:47   ├─ /help/programa/clientes-proveedores/bajas/index.html (+4ms) 
+19:13:47   ├─ /help/programa/ventas/presupuesto/index.html (+6ms) 
+19:13:47   ├─ /help/programa/ventas/pedido/index.html (+5ms) 
+19:13:47   ├─ /help/programa/ventas/albaran/index.html (+4ms) 
+19:13:47   ├─ /help/programa/ventas/crear-factura/index.html (+4ms) 
+19:13:47   ├─ /help/programa/ventas/lineas-condiciones/index.html (+18ms) 
+19:13:47   ├─ /help/programa/ventas/consultar-facturas/index.html (+8ms) 
+19:13:47   ├─ /help/programa/ventas/rectificar/index.html (+8ms) 
+19:13:47   ├─ /help/programa/ventas/transformar/index.html (+7ms) 
+19:13:47   ├─ /help/programa/ventas/agrupar-dividir/index.html (+7ms) 
+19:13:47   ├─ /help/programa/ventas/modificar/index.html (+4ms) 
+19:13:47   ├─ /help/programa/ventas/eliminar/index.html (+6ms) 
+19:13:47   ├─ /help/programa/ventas/copiar/index.html (+6ms) 
+19:13:47   ├─ /help/programa/compras/presupuesto/index.html (+7ms) 
+19:13:47   ├─ /help/programa/compras/pedido/index.html (+4ms) 
+19:13:47   ├─ /help/programa/compras/albaran/index.html (+4ms) 
+19:13:47   ├─ /help/programa/compras/registrar-factura/index.html (+5ms) 
+19:13:47   ├─ /help/programa/compras/lineas-condiciones/index.html (+5ms) 
+19:13:47   ├─ /help/programa/compras/consultar-facturas/index.html (+10ms) 
+19:13:47   ├─ /help/programa/compras/rectificar/index.html (+5ms) 
+19:13:47   ├─ /help/programa/compras/transformar/index.html (+8ms) 
+19:13:47   ├─ /help/programa/compras/agrupar-parcial/index.html (+10ms) 
+19:13:47   ├─ /help/programa/compras/modificar/index.html (+7ms) 
+19:13:47   ├─ /help/programa/compras/eliminar/index.html (+9ms) 
+19:13:47   ├─ /help/programa/compras/copiar/index.html (+9ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/crear/index.html (+13ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/imagenes/index.html (+6ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/variantes/index.html (+9ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/familias/index.html (+5ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/fabricantes/index.html (+8ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/proveedores-producto/index.html (+22ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/copiar/index.html (+9ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/precios/index.html (+9ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/tarifas/index.html (+9ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/consultar-stock/index.html (+15ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/ajustar-stock/index.html (+14ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/reservas-recepciones/index.html (+9ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/almacenes/index.html (+10ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/transporte/index.html (+9ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/baja-producto/index.html (+6ms) 
+19:13:47   ├─ /help/programa/tesoreria/formas-pago/index.html (+6ms) 
+19:13:47   ├─ /help/programa/tesoreria/cuentas-empresa/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/recibos-cliente/index.html (+4ms) 
+19:13:47   ├─ /help/programa/tesoreria/cobrar/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/cobrar-parcial/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/pendientes-cliente/index.html (+4ms) 
+19:13:47   ├─ /help/programa/tesoreria/recibos-proveedor/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/pagar/index.html (+4ms) 
+19:13:47   ├─ /help/programa/tesoreria/pagar-parcial/index.html (+6ms) 
+19:13:47   ├─ /help/programa/tesoreria/pendientes-proveedor/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/corregir-operacion/index.html (+4ms) 
+19:13:47   ├─ /help/programa/contabilidad/ejercicio/index.html (+4ms) 
+19:13:47   ├─ /help/programa/contabilidad/plan-contable/index.html (+5ms) 
+19:13:47   ├─ /help/programa/contabilidad/cuentas/index.html (+4ms) 
+19:13:47   ├─ /help/programa/contabilidad/subcuentas/index.html (+4ms) 
+19:13:47   ├─ /help/programa/contabilidad/cuentas-especiales/index.html (+15ms) 
+19:13:47   ├─ /help/programa/contabilidad/asiento/index.html (+5ms) 
+19:13:47   ├─ /help/programa/contabilidad/asientos-documentos/index.html (+4ms) 
+19:13:47   ├─ /help/programa/contabilidad/consultar-asientos/index.html (+6ms) 
+19:13:47   ├─ /help/programa/contabilidad/asiento-descuadrado/index.html (+4ms) 
+19:13:47   ├─ /help/programa/contabilidad/diarios/index.html (+5ms) 
+19:13:47   ├─ /help/programa/contabilidad/conceptos/index.html (+4ms) 
+19:13:47   ├─ /help/programa/contabilidad/modificar-asientos/index.html (+4ms) 
+19:13:47   ├─ /help/programa/contabilidad/copiar/index.html (+4ms) 
+19:13:47   ├─ /help/programa/contabilidad/cerrar/index.html (+6ms) 
+19:13:47   ├─ /help/programa/contabilidad/reabrir/index.html (+4ms) 
+19:13:47   ├─ /help/programa/informes-tableros/consultar-tablero/index.html (+5ms) 
+19:13:47   ├─ /help/programa/informes-tableros/inicio-restaurar/index.html (+6ms) 
+19:13:47   ├─ /help/programa/informes-tableros/productos/index.html (+5ms) 
+19:13:47   ├─ /help/programa/informes-tableros/impuestos/index.html (+5ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/configurar-correo/index.html (+4ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/notificaciones/index.html (+6ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/enviar/index.html (+7ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/historial/index.html (+7ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/formatos-impresion/index.html (+9ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/pdf/index.html (+5ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/exportar-listados/index.html (+4ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/problemas-salida/index.html (+6ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/adjuntar/index.html (+6ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/historial-documento/index.html (+9ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/empresa/index.html (+17ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/preferencias-generales/index.html (+7ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/series/index.html (+6ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/numeracion/index.html (+6ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/estados/index.html (+6ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/impuestos/index.html (+6ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/retenciones/index.html (+5ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/divisas/index.html (+7ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/identificadores-fiscales/index.html (+5ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/agentes/index.html (+5ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/geografia/index.html (+7ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/mi-usuario/index.html (+6ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/2fa-programa/index.html (+7ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/usuarios/index.html (+5ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/roles/index.html (+6ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/no-veo-pantalla/index.html (+5ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/api-acceso/index.html (+10ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/registros-actividad/index.html (+6ms) 
+19:13:47   ├─ /help/programa/primeros-pasos/itinerario/index.html (+7ms) 
+19:13:47   ├─ /help/programa/primeros-pasos/asistente-inicial/index.html (+8ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/atributos/index.html (+7ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/archivos/index.html (+5ms) 
+19:13:47   ├─ /help/programa/contabilidad/informes/index.html (+8ms) 
+19:13:47   ├─ /help/programa/clientes-proveedores/inicio/index.html (+6ms) 
+19:13:47   ├─ /help/programa/ventas/inicio/index.html (+5ms) 
+19:13:47   ├─ /help/programa/compras/inicio/index.html (+18ms) 
+19:13:47   ├─ /help/programa/productos-almacenes/inicio/index.html (+9ms) 
+19:13:47   ├─ /help/programa/tesoreria/inicio/index.html (+6ms) 
+19:13:47   ├─ /help/programa/contabilidad/inicio/index.html (+6ms) 
+19:13:47   ├─ /help/programa/informes-tableros/inicio/index.html (+6ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/inicio/index.html (+6ms) 
+19:13:47   ├─ /help/programa/configuracion-usuarios/inicio/index.html (+7ms) 
+19:13:47   ├─ /help/programa/tesoreria/anticipo-aplicar/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/anticipo-cliente/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/anticipo-consultar/index.html (+4ms) 
+19:13:47   ├─ /help/programa/tesoreria/anticipo-proveedor/index.html (+6ms) 
+19:13:47   ├─ /help/programa/tesoreria/conciliacion-revisar/index.html (+6ms) 
+19:13:47   ├─ /help/programa/tesoreria/conciliar-otro-movimiento/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/conciliar-recibos/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/conciliar-registrados/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/conciliar-remesa/index.html (+4ms) 
+19:13:47   ├─ /help/programa/tesoreria/desconciliar/index.html (+4ms) 
+19:13:47   ├─ /help/programa/tesoreria/devolucion-cobro/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/devolucion-pago/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/entidades-sucursales/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/extracto-cerrar/index.html (+6ms) 
+19:13:47   ├─ /help/programa/tesoreria/extracto-importar/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/lote-cobros/index.html (+4ms) 
+19:13:47   ├─ /help/programa/tesoreria/lote-pagos/index.html (+4ms) 
+19:13:47   ├─ /help/programa/tesoreria/lote-revertir/index.html (+14ms) 
+19:13:47   ├─ /help/programa/tesoreria/pagare-cobrar/index.html (+6ms) 
+19:13:47   ├─ /help/programa/tesoreria/pagare-crear/index.html (+6ms) 
+19:13:47   ├─ /help/programa/tesoreria/pagare-devolver/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/recibo-bloqueado/index.html (+4ms) 
+19:13:47   ├─ /help/programa/tesoreria/remesa-clientes/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/remesa-completar/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/remesa-devoluciones/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/remesa-proveedores/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/remesa-rectificar/index.html (+5ms) 
+19:13:47   ├─ /help/programa/tesoreria/remesa-xml/index.html (+5ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/biblioteca/index.html (+5ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/biblioteca-visor/index.html (+4ms) 
+19:13:47   ├─ /help/programa/documentos-correo-archivos/biblioteca-compartir/index.html (+4ms) 
+19:13:47   ├─ /help/programa/portal-clientes/inicio/index.html (+4ms) 
+19:13:47   ├─ /help/programa/portal-clientes/acceso/index.html (+4ms) 
+19:13:47   ├─ /help/programa/portal-clientes/accesos/index.html (+4ms) 
+19:13:48   ├─ /help/programa/portal-clientes/permisos/index.html (+4ms) 
+19:13:48   ├─ /help/programa/portal-clientes/diseno/index.html (+5ms) 
+19:13:48   ├─ /help/programa/portal-clientes/funcionalidades/index.html (+7ms) 
+19:13:48   ├─ /help/programa/portal-clientes/resumen/index.html (+6ms) 
+19:13:48   ├─ /help/programa/portal-clientes/documentos/index.html (+6ms) 
+19:13:48   ├─ /help/programa/portal-clientes/perfil/index.html (+6ms) 
+19:13:48   ├─ /help/programa/configuracion-usuarios/autorizar-aplicacion/index.html (+5ms) 
+19:13:48   ├─ /help/programa/configuracion-usuarios/vincular-dispositivo/index.html (+5ms) 
+19:13:48   ├─ /help/programa/contabilidad/asientos-predefinidos/index.html (+13ms) 
+19:13:48   ├─ /help/programa/contabilidad/generar-predefinido/index.html (+7ms) 
+19:13:48   ├─ /help/programa/contabilidad/modelo-303/index.html (+6ms) 
+19:13:48   ├─ /help/programa/contabilidad/modelo-390/index.html (+5ms) 
+19:13:48   ├─ /help/programa/contabilidad/regularizar-iva/index.html (+4ms) 
+19:13:48   ├─ /help/programa/tesoreria/conciliacion-reparto/index.html (+7ms) 
+19:13:48   ├─ /help/programa/ventas/devolucion-cliente/index.html (+5ms) 
+19:13:48   ├─ /help/programa/ventas/facturar-albaranes/index.html (+5ms) 
+19:13:48   ├─ /help/programa/ventas/fiscalidad-operaciones/index.html (+4ms) 
+19:13:48   ├─ /help/programa/ventas/envio-entrega/index.html (+6ms) 
+19:13:48   ├─ /help/programa/ventas/escaner-importar-emitidas/index.html (+5ms) 
+19:13:48   ├─ /help/programa/ventas/pendiente-servir/index.html (+5ms) 
+19:13:48   ├─ /help/programa/compras/escaner-revisar-importar/index.html (+5ms) 
+19:13:48   ├─ /help/programa/compras/escaner-subir/index.html (+6ms) 
+19:13:48   ├─ /help/programa/compras/facturar-albaranes/index.html (+5ms) 
+19:13:48   ├─ /help/programa/compras/operaciones-fiscales/index.html (+4ms) 
+19:13:48   ├─ /help/programa/compras/acciones-masivas-facturas/index.html (+4ms) 
+19:13:48   ├─ /help/programa/tesoreria/vencimientos-factura/index.html (+5ms) 
+19:13:48   ├─ /help/programa/primeros-pasos/asistente-bep/index.html (+6ms) 
+19:13:48   ├─ /help/programa/primeros-pasos/recuperar-contrasena/index.html (+8ms) 
+19:13:48   ├─ /help/programa/productos-almacenes/movimientos-stock/index.html (+5ms) 
+19:13:48   ├─ /help/programa/productos-almacenes/traspasar-stock/index.html (+5ms) 
+19:13:48   ├─ /help/programa/contabilidad/saldos-balance/index.html (+4ms) 
+19:13:48   ├─ /help/programa/informes-tableros/personalizar-compartir/index.html (+4ms) 
+19:13:48   ├─ /help/programa/documentos-correo-archivos/disenar-plantilla-pdf/index.html (+4ms) 
+19:13:48   ├─ /help/programa/documentos-correo-archivos/biblioteca-organizar/index.html (+10ms) 
+19:13:48   ├─ /help/programa/configuracion-usuarios/escaner-ajustes/index.html (+6ms) 
+19:13:48   ├─ /help/programa/configuracion-usuarios/limites-plan/index.html (+5ms) 
+19:13:48   ├─ /help/programa/configuracion-usuarios/varias-empresas/index.html (+4ms) 
+19:13:48   ├─ /help/programa/ventas/estados-efectos/index.html (+5ms) 
+19:13:48   ├─ /help/programa/tesoreria/sin-asiento/index.html (+4ms) 
+19:13:48   ├─ /help/programa/tesoreria/ajustes/index.html (+4ms) 
+19:13:48   ├─ /help/programa/tesoreria/reglas-conciliacion/index.html (+4ms) 
+19:13:48   ├─ /help/programa/documentos-correo-archivos/correo-gmail/index.html (+4ms) 
+19:13:48   ├─ /help/programa/documentos-correo-archivos/correo-microsoft/index.html (+4ms) 
+19:13:48   ├─ /help/programa/documentos-correo-archivos/correo-hosting/index.html (+4ms) 
+19:13:48   ├─ /help/programa/configuracion-usuarios/usuario-solo-tpv/index.html (+4ms) 
+19:13:48   ├─ /help/programa/documentos-correo-archivos/pdf-adjuntos/index.html (+4ms) 
+19:13:48   ├─ /help/programa/documentos-correo-archivos/pdf-proteger/index.html (+4ms) 
+19:13:48   ├─ /help/programa/informes-tableros/exportar-informe-pdf/index.html (+4ms) 
+19:13:48   ├─ /help/programa/documentos-correo-archivos/plantillas-herencia/index.html (+5ms) 
+19:13:48   ├─ /help/programa/compras/ocr-subir/index.html (+14ms) 
+19:13:48   ├─ /help/programa/compras/ocr-bandeja/index.html (+15ms) 
+19:13:48   ├─ /help/programa/compras/ocr-tercero/index.html (+10ms) 
+19:13:48   ├─ /help/programa/compras/ocr-lineas/index.html (+8ms) 
+19:13:48   ├─ /help/programa/compras/ocr-cabecera/index.html (+8ms) 
+19:13:48   ├─ /help/programa/compras/ocr-totales/index.html (+12ms) 
+19:13:48   ├─ /help/programa/compras/ocr-asiento-recibos/index.html (+9ms) 
+19:13:48   ├─ /help/programa/compras/ocr-importar-compras/index.html (+8ms) 
+19:13:48   ├─ /help/programa/ventas/ocr-importar-ventas/index.html (+8ms) 
+19:13:48   ├─ /help/programa/compras/ocr-incidencias/index.html (+10ms) 
+19:13:48   ├─ /help/programa/configuracion-usuarios/ocr-politicas/index.html (+8ms) 
+19:13:48   ├─ /help/programa/configuracion-usuarios/ocr-instrucciones/index.html (+8ms) 
+19:13:48   ├─ /help/programa/configuracion-usuarios/ocr-drive/index.html (+8ms) 
+19:13:48   └─ /help/programa/configuracion-usuarios/ocr-automatizaciones/index.html (+10ms) 
+19:13:48 ▶ src/pages/help/programa/[area].astro
+19:13:48   ├─ /help/programa/primeros-pasos/index.html (+12ms) 
+19:13:48   ├─ /help/programa/clientes-proveedores/index.html (+9ms) 
+19:13:48   ├─ /help/programa/ventas/index.html (+11ms) 
+19:13:48   ├─ /help/programa/compras/index.html (+9ms) 
+19:13:48   ├─ /help/programa/productos-almacenes/index.html (+11ms) 
+19:13:48   ├─ /help/programa/tesoreria/index.html (+9ms) 
+19:13:48   ├─ /help/programa/contabilidad/index.html (+8ms) 
+19:13:48   ├─ /help/programa/informes-tableros/index.html (+11ms) 
+19:13:48   ├─ /help/programa/documentos-correo-archivos/index.html (+8ms) 
+19:13:48   ├─ /help/programa/configuracion-usuarios/index.html (+11ms) 
+19:13:48   └─ /help/programa/portal-clientes/index.html (+8ms) 
+19:13:48 ▶ src/pages/help/prototipo/[slug].astro
+19:13:48 ▶ src/pages/help/index.astro
+19:13:48   └─ /help/index.html (+22ms) 
+19:13:48 ▶ src/pages/help/[...slug].astro
+19:13:48   ├─ /help/aplicacion-movil/index.html (+38ms) 
+19:13:48   ├─ /help/bep/index.html (+8ms) 
+19:13:48   ├─ /help/desarrolladores/index.html (+8ms) 
+19:13:48   ├─ /help/errores-frecuentes/index.html (+13ms) 
+19:13:48   ├─ /help/empezar/restricciones-api/index.html (+18ms) 
+19:13:48   ├─ /help/empezar/restricciones-contables/index.html (+13ms) 
+19:13:48   ├─ /help/empezar/restricciones-correo/index.html (+13ms) 
+19:13:48   ├─ /help/empezar/restricciones-documentos/index.html (+13ms) 
+19:13:48   ├─ /help/empezar/restricciones-mantenimiento/index.html (+16ms) 
+19:13:48   ├─ /help/empezar/restricciones-permisos-programa/index.html (+17ms) 
+19:13:48   ├─ /help/empezar/restricciones-stock-producto/index.html (+13ms) 
+19:13:48   ├─ /help/panel-beply/index.html (+8ms) 
+19:13:48   ├─ /help/programa-facturacion/plugins-y-actualizaciones/plugins/cartaportes/index.html (+15ms) 
+19:13:48   ├─ /help/programa-facturacion/productos-stock-almacen/packs-de-productos/index.html (+12ms) 
+19:13:48   ├─ /help/programa-partners/index.html (+7ms) 
+19:13:48   ├─ /help/programa-facturacion/informes/intrastat/index.html (+12ms) 
+19:13:48   ├─ /help/programa-facturacion/contabilidad/anticipos/index.html (+19ms) 
+19:13:48   ├─ /help/programa-facturacion/informes/trazabilidad/index.html (+18ms) 
+19:13:48   ├─ /help/documentos-recurrentes/index.html (+12ms) 
+19:13:48   ├─ /help/documentos-recurrentes/crear-plantilla/index.html (+12ms) 
+19:13:48   ├─ /help/documentos-recurrentes/ajustes/index.html (+12ms) 
+19:13:48   ├─ /help/documentos-recurrentes/lineas/index.html (+9ms) 
+19:13:48   ├─ /help/documentos-recurrentes/compras/index.html (+8ms) 
+19:13:48   ├─ /help/documentos-recurrentes/periodos/index.html (+8ms) 
+19:13:48   ├─ /help/documentos-recurrentes/periodos/dias-personalizados/index.html (+8ms) 
+19:13:48   ├─ /help/documentos-recurrentes/periodos/pausas-y-vencimientos/index.html (+12ms) 
+19:13:48   ├─ /help/documentos-recurrentes/generacion-automatica/index.html (+8ms) 
+19:13:48   ├─ /help/documentos-recurrentes/generacion-manual/index.html (+8ms) 
+19:13:48   ├─ /help/documentos-recurrentes/generacion-historial/index.html (+7ms) 
+19:13:48   ├─ /help/documentos-recurrentes/pdf-correo/index.html (+7ms) 
+19:13:48   ├─ /help/documentos-recurrentes/grupos/index.html (+8ms) 
+19:13:48   ├─ /help/documentos-recurrentes/grupos-miembros/index.html (+8ms) 
+19:13:48   ├─ /help/documentos-recurrentes/grupos-planificacion/index.html (+8ms) 
+19:13:48   ├─ /help/documentos-recurrentes/generacion-lotes/index.html (+8ms) 
+19:13:48   ├─ /help/documentos-recurrentes/csv/index.html (+10ms) 
+19:13:48   ├─ /help/documentos-recurrentes/convertir-documentos/index.html (+8ms) 
+19:13:48   ├─ /help/documentos-recurrentes/buscar-duplicar/index.html (+8ms) 
+19:13:48   ├─ /help/documentos-recurrentes/listados-filtros/index.html (+13ms) 
+19:13:48   ├─ /help/documentos-recurrentes/preguntas-frecuentes/index.html (+8ms) 
+19:13:48   ├─ /help/taller/index.html (+7ms) 
+19:13:48   ├─ /help/taller/vehiculos/index.html (+8ms) 
+19:13:49   ├─ /help/taller/llaveros/index.html (+8ms) 
+19:13:49   ├─ /help/taller/notas/index.html (+8ms) 
+19:13:49   ├─ /help/taller/ordenes/index.html (+8ms) 
+19:13:49   ├─ /help/taller/documentos/venta/index.html (+8ms) 
+19:13:49   ├─ /help/taller/documentos/crear/index.html (+11ms) 
+19:13:49   ├─ /help/taller/cliente/index.html (+10ms) 
+19:13:49   ├─ /help/taller/buscar/index.html (+10ms) 
+19:13:49   ├─ /help/taller/dgt/index.html (+15ms) 
+19:13:49   ├─ /help/taller/cierre/index.html (+18ms) 
+19:13:49   ├─ /help/taller/documentos/pedidos/index.html (+11ms) 
+19:13:49   ├─ /help/taller/errores/index.html (+11ms) 
+19:13:49   ├─ /help/taller/permisos/index.html (+10ms) 
+19:13:49   ├─ /help/taller/pdf-vehiculo/index.html (+10ms) 
+19:13:49   ├─ /help/taller/estados/index.html (+9ms) 
+19:13:49   ├─ /help/taller/copia-historica/index.html (+10ms) 
+19:13:49   ├─ /help/taller/documentos/cliente/index.html (+10ms) 
+19:13:49   ├─ /help/taller/documentos/albaranes/index.html (+9ms) 
+19:13:49   ├─ /help/taller/documentos/facturas/index.html (+9ms) 
+19:13:49   ├─ /help/taller/detectar-vehiculo/index.html (+9ms) 
+19:13:49   ├─ /help/taller/configurar-deteccion/index.html (+10ms) 
+19:13:49   ├─ /help/miravia/index.html (+16ms) 
+19:13:49   ├─ /help/miravia/primeros-pasos/index.html (+11ms) 
+19:13:49   ├─ /help/miravia/como-funciona/index.html (+16ms) 
+19:13:49   ├─ /help/miravia/productos/index.html (+8ms) 
+19:13:49   ├─ /help/miravia/stock-y-precios/index.html (+9ms) 
+19:13:49   ├─ /help/miravia/pedidos/index.html (+9ms) 
+19:13:49   ├─ /help/miravia/etiquetas-y-envios/index.html (+14ms) 
+19:13:49   ├─ /help/miravia/cancelaciones-y-devoluciones/index.html (+8ms) 
+19:13:49   ├─ /help/miravia/facturas/index.html (+9ms) 
+19:13:49   ├─ /help/miravia/que-se-puede-y-que-no/index.html (+12ms) 
+19:13:49   ├─ /help/miravia/referencia-cuenta/index.html (+9ms) 
+19:13:49   ├─ /help/miravia/referencia-pantallas/index.html (+8ms) 
+19:13:49   ├─ /help/miravia/glosario/index.html (+14ms) 
+19:13:49   ├─ /help/miravia/preguntas-frecuentes/index.html (+8ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/conceptos/index.html (+8ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/oportunidades/nueva/index.html (+9ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/pipelines/index.html (+8ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/actividades/index.html (+8ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/kanban/index.html (+9ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/panel/index.html (+9ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/oportunidades/productos/index.html (+9ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/presupuestos/index.html (+8ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/notas/index.html (+9ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/clientes/index.html (+9ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/catalogos/index.html (+15ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/listas/index.html (+10ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/campanas/index.html (+10ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/estadisticas/index.html (+9ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/seguimiento/index.html (+9ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/permisos/index.html (+9ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/asistente-llamadas/index.html (+9ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/problemas/index.html (+9ms) 
+19:13:49   ├─ /help/crm-y-comercial/crm/index.html (+8ms) 
+19:13:49   ├─ /help/gestion-agua/index.html (+10ms) 
+19:13:49   ├─ /help/gestion-agua/configuracion/index.html (+8ms) 
+19:13:49   ├─ /help/gestion-agua/contadores-alta/index.html (+10ms) 
+19:13:49   ├─ /help/gestion-agua/lecturas-manual/index.html (+14ms) 
+19:13:49   ├─ /help/gestion-agua/lecturas-rapida/index.html (+10ms) 
+19:13:49   ├─ /help/gestion-agua/tarifas-agua/index.html (+9ms) 
+19:13:49   ├─ /help/gestion-agua/facturacion/index.html (+9ms) 
+19:13:49   ├─ /help/gestion-agua/informes/index.html (+8ms) 
+19:13:49   ├─ /help/gestion-agua/problemas-frecuentes/index.html (+8ms) 
+19:13:49   ├─ /help/proyectos/index.html (+8ms) 
+19:13:49   ├─ /help/proyectos/crear-proyecto/index.html (+8ms) 
+19:13:49   ├─ /help/proyectos/tareas-kanban/index.html (+9ms) 
+19:13:49   ├─ /help/proyectos/fases-y-estado/index.html (+8ms) 
+19:13:49   ├─ /help/proyectos/documentos/index.html (+11ms) 
+19:13:49   ├─ /help/proyectos/emitir-certificacion/index.html (+9ms) 
+19:13:49   ├─ /help/proyectos/certificaciones-y-garantia/index.html (+20ms) 
+19:13:49   ├─ /help/proyectos/error-nueva-certificacion/index.html (+9ms) 
+19:13:49   ├─ /help/proyectos/proyecto-privado/index.html (+11ms) 
+19:13:49   ├─ /help/proyectos/abiertos-privados-cerrados/index.html (+12ms) 
+19:13:49   ├─ /help/proyectos/estados-y-fases/index.html (+10ms) 
+19:13:49   ├─ /help/proyectos/numeracion/index.html (+9ms) 
+19:13:49   ├─ /help/proyectos/informe/index.html (+9ms) 
+19:13:49   ├─ /help/proyectos/stock/index.html (+10ms) 
+19:13:49   ├─ /help/proyectos/notas-y-archivos/index.html (+10ms) 
+19:13:49   ├─ /help/proyectos/desde-cliente-y-producto/index.html (+9ms) 
+19:13:49   ├─ /help/pagos-a-plazos/index.html (+9ms) 
+19:13:49   ├─ /help/pagos-a-plazos/configurar/index.html (+10ms) 
+19:13:49   ├─ /help/pagos-a-plazos/facturas/index.html (+17ms) 
+19:13:49   ├─ /help/pagos-a-plazos/calculo-y-cambios/index.html (+10ms) 
+19:13:49   ├─ /help/pagos-a-plazos/reparto-no-se-guarda/index.html (+9ms) 
+19:13:49   ├─ /help/pagos-a-plazos/actualizar-recibos/index.html (+8ms) 
+19:13:49   ├─ /help/citas/index.html (+8ms) 
+19:13:49   ├─ /help/citas/crear-cita/index.html (+8ms) 
+19:13:49   ├─ /help/citas/servicios/index.html (+11ms) 
+19:13:49   ├─ /help/citas/packs-y-secciones/index.html (+9ms) 
+19:13:49   ├─ /help/citas/profesionales/index.html (+9ms) 
+19:13:49   ├─ /help/citas/gestionar-citas/index.html (+10ms) 
+19:13:49   ├─ /help/citas/estados-y-cancelacion/index.html (+9ms) 
+19:13:49   ├─ /help/citas/reserva-publica/index.html (+9ms) 
+19:13:49   ├─ /help/citas/recordatorios-whatsapp/index.html (+22ms) 
+19:13:49   ├─ /help/citas/permisos-y-agente/index.html (+13ms) 
+19:13:49   ├─ /help/citas/sin-huecos/index.html (+10ms) 
+19:13:49   ├─ /help/amortizaciones/index.html (+10ms) 
+19:13:49   ├─ /help/amortizaciones/crear-inmovilizado/index.html (+8ms) 
+19:13:49   ├─ /help/amortizaciones/plantillas-y-catalogos/index.html (+8ms) 
+19:13:49   ├─ /help/amortizaciones/generar-plan/index.html (+10ms) 
+19:13:49   ├─ /help/amortizaciones/contabilizar-cuotas/index.html (+10ms) 
+19:13:50   ├─ /help/amortizaciones/vender-o-finalizar/index.html (+10ms) 
+19:13:50   ├─ /help/amortizaciones/estados-y-reglas/index.html (+10ms) 
+19:13:50   ├─ /help/amortizaciones/problemas-frecuentes/index.html (+9ms) 
+19:13:50   ├─ /help/precursores-explosivos/index.html (+9ms) 
+19:13:50   ├─ /help/precursores-explosivos/ajustes-y-modos/index.html (+18ms) 
+19:13:50   ├─ /help/precursores-explosivos/registrar-producto/index.html (+10ms) 
+19:13:50   ├─ /help/precursores-explosivos/perfil-de-tercero/index.html (+9ms) 
+19:13:50   ├─ /help/precursores-explosivos/declaracion-desde-factura/index.html (+9ms) 
+19:13:50   ├─ /help/precursores-explosivos/declaraciones-y-solicitudes/index.html (+8ms) 
+19:13:50   ├─ /help/precursores-explosivos/informes-y-seguimiento/index.html (+8ms) 
+19:13:50   ├─ /help/precursores-explosivos/problemas-frecuentes/index.html (+8ms) 
+19:13:50   ├─ /help/brico-depot/index.html (+10ms) 
+19:13:50   ├─ /help/brico-depot/configurar-cuenta/index.html (+9ms) 
+19:13:50   ├─ /help/brico-depot/pedidos-y-aceptacion/index.html (+9ms) 
+19:13:50   ├─ /help/brico-depot/precios-y-ofertas/index.html (+8ms) 
+19:13:50   ├─ /help/brico-depot/iva-y-facturacion/index.html (+8ms) 
+19:13:50   ├─ /help/brico-depot/glosario/index.html (+19ms) 
+19:13:50   ├─ /help/brico-depot/preguntas-frecuentes/index.html (+9ms) 
+19:13:50   ├─ /help/leroy-merlin/index.html (+10ms) 
+19:13:50   ├─ /help/leroy-merlin/configurar-cuenta/index.html (+9ms) 
+19:13:50   ├─ /help/leroy-merlin/pedidos-y-envios/index.html (+8ms) 
+19:13:50   ├─ /help/leroy-merlin/productos-stock-y-precios/index.html (+11ms) 
+19:13:50   ├─ /help/leroy-merlin/iva-y-facturacion/index.html (+9ms) 
+19:13:50   ├─ /help/leroy-merlin/glosario/index.html (+8ms) 
+19:13:50   ├─ /help/leroy-merlin/preguntas-frecuentes/index.html (+8ms) 
+19:13:50   ├─ /help/carrefour/index.html (+13ms) 
+19:13:50   ├─ /help/carrefour/primeros-pasos/index.html (+25ms) 
+19:13:50   ├─ /help/carrefour/como-funciona/index.html (+17ms) 
+19:13:50   ├─ /help/carrefour/productos/index.html (+16ms) 
+19:13:50   ├─ /help/carrefour/stock-y-precios/index.html (+18ms) 
+19:13:50   ├─ /help/carrefour/pedidos/index.html (+15ms) 
+19:13:50   ├─ /help/carrefour/envios-y-seguimiento/index.html (+16ms) 
+19:13:50   ├─ /help/carrefour/facturas/index.html (+14ms) 
+19:13:50   ├─ /help/carrefour/referencia-cuenta/index.html (+20ms) 
+19:13:50   ├─ /help/carrefour/referencia-pantallas/index.html (+17ms) 
+19:13:50   ├─ /help/carrefour/glosario/index.html (+15ms) 
+19:13:50   ├─ /help/carrefour/preguntas-frecuentes/index.html (+14ms) 
+19:13:50   ├─ /help/maisons/index.html (+17ms) 
+19:13:50   ├─ /help/maisons/primeros-pasos/index.html (+15ms) 
+19:13:50   ├─ /help/maisons/como-funciona/index.html (+12ms) 
+19:13:50   ├─ /help/maisons/productos/index.html (+11ms) 
+19:13:50   ├─ /help/maisons/stock-y-precios/index.html (+15ms) 
+19:13:50   ├─ /help/maisons/pedidos/index.html (+13ms) 
+19:13:50   ├─ /help/maisons/envios-y-seguimiento/index.html (+14ms) 
+19:13:50   ├─ /help/maisons/facturas/index.html (+11ms) 
+19:13:50   ├─ /help/maisons/referencia-cuenta/index.html (+18ms) 
+19:13:50   ├─ /help/maisons/referencia-pantallas/index.html (+13ms) 
+19:13:50   ├─ /help/maisons/glosario/index.html (+13ms) 
+19:13:50   ├─ /help/maisons/preguntas-frecuentes/index.html (+15ms) 
+19:13:50   ├─ /help/bolsas-de-horas/index.html (+13ms) 
+19:13:50   ├─ /help/bolsas-de-horas/crear-plan-de-horas/index.html (+9ms) 
+19:13:50   ├─ /help/bolsas-de-horas/vender-y-consultar-bolsas/index.html (+9ms) 
+19:13:50   ├─ /help/bolsas-de-horas/registrar-aprobar-anular-consumos/index.html (+12ms) 
+19:13:50   ├─ /help/bolsas-de-horas/estados-caducidad-y-descuento-fefo/index.html (+9ms) 
+19:13:50   ├─ /help/bolsas-de-horas/error-saldo-insuficiente/index.html (+15ms) 
+19:13:50   ├─ /help/servicios-sat/index.html (+9ms) 
+19:13:50   ├─ /help/servicios-sat/crear-servicio/index.html (+8ms) 
+19:13:50   ├─ /help/servicios-sat/trabajos-horas-y-facturacion/index.html (+9ms) 
+19:13:50   ├─ /help/servicios-sat/maquinas-y-verificaciones/index.html (+9ms) 
+19:13:50   ├─ /help/servicios-sat/estados-permisos-e-informe/index.html (+11ms) 
+19:13:50   ├─ /help/servicios-sat/problemas-frecuentes/index.html (+9ms) 
+19:13:50   ├─ /help/caracteristicas/index.html (+8ms) 
+19:13:50   ├─ /help/caracteristicas/crear-caracteristica/index.html (+15ms) 
+19:13:50   ├─ /help/caracteristicas/valores-de-seleccion/index.html (+10ms) 
+19:13:50   ├─ /help/caracteristicas/asignar-caracteristicas/index.html (+10ms) 
+19:13:50   ├─ /help/caracteristicas/tipos-y-reglas/index.html (+8ms) 
+19:13:50   ├─ /help/caracteristicas/problemas-frecuentes/index.html (+8ms) 
+19:13:50   ├─ /help/caracteristicas/caracteristica-duplicada/index.html (+8ms) 
+19:13:50   ├─ /help/documentacion-api/index.html (+8ms) 
+19:13:50   ├─ /help/documentacion-api/activar-api/index.html (+9ms) 
+19:13:50   ├─ /help/documentacion-api/consultar-documentacion/index.html (+11ms) 
+19:13:50   ├─ /help/pinkconnect/index.html (+9ms) 
+19:13:50   ├─ /help/pinkconnect/conectar-cuenta/index.html (+9ms) 
+19:13:50   ├─ /help/pinkconnect/descargar-pedidos/index.html (+9ms) 
+19:13:50   ├─ /help/pinkconnect/revisar-un-pedido/index.html (+14ms) 
+19:13:50   ├─ /help/pinkconnect/productos/index.html (+10ms) 
+19:13:50   ├─ /help/pinkconnect/transportistas/index.html (+11ms) 
+19:13:50   ├─ /help/pinkconnect/como-funciona/index.html (+10ms) 
+19:13:50   ├─ /help/pinkconnect/problemas-frecuentes/index.html (+11ms) 
+19:13:50   ├─ /help/cierre-contable-tesoreria/index.html (+16ms) 
+19:13:50   ├─ /help/cierre-contable-tesoreria/a3/index.html (+21ms) 
+19:13:50   ├─ /help/cierre-contable-tesoreria/amortizaciones/index.html (+20ms) 
+19:13:50   ├─ /help/cierre-contable-tesoreria/anticipos/index.html (+15ms) 
+19:13:50   ├─ /help/cierre-contable-tesoreria/aplicar-un-anticipo-con-varios-tipos-de-iva/index.html (+14ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/asientos-predefinidos/index.html (+18ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/checklist-de-puesta-en-marcha/index.html (+14ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cierre-contable/index.html (+15ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/comprobar-el-banco-en-un-asiento-desde-plantilla/index.html (+12ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/comprobar-el-enlace-del-diario-con-iva-en-contasol/index.html (+19ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/comprobar-el-plan-de-a3-por-empresa/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/comprobar-el-primer-periodo-de-amortizacion/index.html (+12ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/comprobar-importacion-contable/index.html (+12ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/comprobar-la-cuota-en-la-baja-del-activo/index.html (+16ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/comprobar-la-numeracion-y-las-cuentas-de-un-sec/index.html (+15ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/comprobar-lo-que-queda-por-conciliar/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/comprobar-parejas-fac-y-lfa-en-delsol/index.html (+11ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/comprobar-una-retencion-en-a3/index.html (+17ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/conciliar-un-abono-con-dos-asientos/index.html (+12ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/contabilidad-externa-y-puentes/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/contanet/index.html (+14ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/contasol/index.html (+19ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/copiloto-financiero/index.html (+15ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/corregir-un-cobro-o-pago-multiple/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-anticipo-y-documento-en-otra-divisa/index.html (+22ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-anticipos-al-agrupar-documentos/index.html (+21ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-cartera-banco-y-diario/index.html (+20ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-debe-y-haber-en-apu-de-contasol/index.html (+14ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-devolucion-de-remesa/index.html (+18ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-dos-versiones-de-una-entrega/index.html (+33ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-el-balance-de-un-periodo/index.html (+18ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-el-pdf-de-vencimientos-con-el-listado/index.html (+14ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-la-baja-sin-venta-de-un-activo/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-la-jerarquia-de-un-plan-reimportado/index.html (+16ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-la-regularizacion-en-a3/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-las-fechas-de-un-adeudo-sepa/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-subcuentas-con-saldo-solo-en-apertura/index.html (+16ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-un-asiento-completo-antes-de-exportar/index.html (+19ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-un-corte-mensual-con-partidas-en-transito/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-un-lote-delsol-con-solo-facturas-emitidas/index.html (+12ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-un-mandato-sepa-modificado/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/cotejar-una-exportacion-por-numero-de-asiento/index.html (+16ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/delsol/index.html (+19ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/deshacer-conciliacion/index.html (+17ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/entregar-a-a3-con-asientos-manuales/index.html (+14ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/evitar-un-doble-traspaso-en-delsol/index.html (+16ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/exportacion-contable-externa/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/glosario/index.html (+11ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/incidencias-frecuentes/index.html (+12ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/localizar-un-recibo-reservado-por-un-pagare-o-remesa/index.html (+18ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/pagares/index.html (+12ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/preguntas-frecuentes-para-bep/index.html (+18ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/preguntas-frecuentes-para-soporte/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/preparar-el-ejercicio-siguiente/index.html (+15ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/preparar-la-semana-con-el-copiloto/index.html (+11ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/primer-corte-guiado/index.html (+12ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/probar-una-plantilla-antes-de-generar-asientos/index.html (+11ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/recuperar-la-contabilizacion-de-varias-cuotas/index.html (+14ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/recuperar-la-revision-de-un-extracto/index.html (+14ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/referencia-de-controles/index.html (+12ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/registrar-y-corregir-recibos/index.html (+12ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/reglas-de-conciliacion/index.html (+16ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/remesas-sepa/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/resolver-dos-coincidencias-para-un-movimiento/index.html (+14ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/resolver-el-estado-bancario-de-una-remesa/index.html (+12ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/resolver-subcuentas-de-iva-ambiguas-en-contanet/index.html (+17ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/revisar-asientos-de-amortizacion/index.html (+13ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/revisar-exclusiones-del-extracto/index.html (+14ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/revisar-iva-de-varios-tipos-en-contasol/index.html (+34ms) 
+19:13:51   ├─ /help/cierre-contable-tesoreria/revisar-la-reapertura-del-ejercicio/index.html (+19ms) 
+19:13:52   ├─ /help/cierre-contable-tesoreria/revisar-un-informe-del-copiloto/index.html (+17ms) 
+19:13:52   ├─ /help/cierre-contable-tesoreria/revisar-un-pagare-con-un-recibo-bloqueado/index.html (+13ms) 
+19:13:52   ├─ /help/cierre-contable-tesoreria/revisar-una-cartera-de-mas-de-mil-recibos/index.html (+15ms) 
+19:13:52   ├─ /help/cierre-contable-tesoreria/sage/index.html (+17ms) 
+19:13:52   ├─ /help/cierre-contable-tesoreria/sustituir-partidas-con-una-plantilla/index.html (+13ms) 
+19:13:52   ├─ /help/cierre-contable-tesoreria/tesoreria/index.html (+14ms) 
+19:13:52   ├─ /help/cierre-contable-tesoreria/vencimientos-y-recibos/index.html (+14ms) 
+19:13:52   ├─ /help/cierre-contable-tesoreria/verificar-una-remesa-con-confirmacion-parcial/index.html (+17ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/index.html (+13ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/actualizar-precios-sin-cambiar-existencias/index.html (+12ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/checklist-puesta-en-marcha/index.html (+13ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/comprobar-el-qr-de-una-factura-verifactu/index.html (+18ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/comprobar-impuestos-de-una-facturae-recibida/index.html (+14ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/comprobar-la-copia-firmada/index.html (+12ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/comprobar-un-formato-pdf/index.html (+15ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/comprobar-un-lote-foral-de-bizkaia/index.html (+16ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/comprobar-un-pdf-protegido-antes-de-entregar/index.html (+13ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/comprobar-una-conciliacion-de-ticketbai/index.html (+12ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/comprobar-una-exportacion-antes-de-compartir/index.html (+12ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/conciliar-duplicados-del-escaner/index.html (+16ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/corregir-una-factura-ya-emitida/index.html (+14ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/cotejar-un-documento-recibido-por-ftp/index.html (+13ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/cotejar-una-compra-recibida-por-dos-vias/index.html (+13ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/digitalizacion-certificada/index.html (+18ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/elegir-el-circuito/index.html (+12ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/emitir-y-entregar-facturas/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/entradas-automaticas-escaneo/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/entregar-un-expediente/index.html (+14ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/exportacion-masiva/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/exportar-facturas-zip/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/face/index.html (+10ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/facturae/index.html (+14ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/faq-soporte/index.html (+12ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/firma-digital/index.html (+10ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/firma-electronica-pdf/index.html (+14ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/glosario/index.html (+14ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/graphql/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/importacion-masiva/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/importar-un-escaneo-sin-su-propuesta-de-asiento/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/incidencias-frecuentes/index.html (+16ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/integraciones-y-webhooks/index.html (+12ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/intercambio-erp-por-ftp/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/ocr-de-facturas/index.html (+13ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/ocr-importar-lote/index.html (+15ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/plantillas-pdf/index.html (+13ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/preparar-un-pdf-para-firma/index.html (+15ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/recuperar-una-operacion-de-api/index.html (+12ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/recuperar-una-presentacion-facturae/index.html (+16ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/reglas-del-escaner-por-proveedor/index.html (+12ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/retomar-una-importacion-parcial/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/sii/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/ticketbai/index.html (+14ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/verifactu/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/verificar-el-acceso-de-una-integracion/index.html (+11ms) 
+19:13:52   ├─ /help/efactura-ocr-apis/webhooks-y-apis/index.html (+11ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/index.html (+16ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/abrir-arquear-y-cerrar-la-caja/index.html (+11ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/aplicar-un-pack-solo-en-ventas/index.html (+13ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/calcular-y-liquidar-comisiones/index.html (+14ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/casos-practicos-avanzados/index.html (+20ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/casos-practicos/index.html (+14ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/cobrar-a-cuenta-y-liquidar-un-albaran/index.html (+14ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/cobrar-y-facturar-un-presupuesto-en-el-tpv/index.html (+13ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/comparar-existencias-y-valoracion-por-almacen/index.html (+16ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/comprobar-dos-descuentos-y-la-comision/index.html (+13ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/comprobar-inventario-con-facturacion-parcial/index.html (+15ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/comprobar-un-precio-pactado-que-caduca/index.html (+14ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/comprobar-un-tramo-con-precio-editado/index.html (+19ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/comprobar-una-tarifa-por-zona/index.html (+13ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/conciliar-un-cierre-por-forma-de-pago/index.html (+14ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/configurar-tarifas-avanzadas/index.html (+17ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/configurar-una-terminal-de-tienda/index.html (+20ms) 
+19:13:52   ├─ /help/tpv-tarifas-comisiones/continuar-una-caja-desde-otro-equipo/index.html (+15ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/copiar-y-comprobar-la-composicion-de-un-pack/index.html (+17ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/crear-y-canjear-un-vale-de-descuento/index.html (+16ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/crear-y-vender-packs-de-productos/index.html (+17ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/descuentos-por-volumen/index.html (+13ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/descuentos-y-precios-especiales/index.html (+18ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/devolver-una-factura-emitida-fuera-del-tpv/index.html (+18ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/devolver-una-venta-con-ajustes/index.html (+18ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/emitir-y-canjear-un-vale-de-devolucion/index.html (+13ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/explicar-una-valoracion-con-unidades-netas-a-cero/index.html (+12ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/generar-liquidaciones-por-periodo/index.html (+13ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/glosario/index.html (+16ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/imprimir-y-revisar-tickets/index.html (+13ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/incidencias-frecuentes/index.html (+14ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/inventario-valorado-y-regularizacion/index.html (+14ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/pesaje-y-etiquetas-de-peso/index.html (+17ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/preguntas-frecuentes-de-tienda-y-ventas/index.html (+15ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/preparar-y-comprobar-promociones/index.html (+12ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/probar-la-prioridad-de-las-comisiones/index.html (+11ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/puesta-en-marcha/index.html (+16ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/rastrear-la-devolucion-de-un-pack/index.html (+13ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/recuperar-un-carrito-aparcado/index.html (+13ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/reembolsar-una-compra-con-pago-mixto/index.html (+12ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/referencia-de-pantallas/index.html (+16ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/revisar-el-periodo-de-operaciones-del-cajon/index.html (+12ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/revisar-una-operacion-de-mostrador/index.html (+12ms) 
+19:13:53   ├─ /help/tpv-tarifas-comisiones/vender-cobrar-y-devolver-en-el-tpv/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/index.html (+15ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/caducidades/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/casos-de-uso/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/cerrar-un-conteo-ciclico/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/comprobar-una-carta-antes-de-cargar/index.html (+17ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/conciliar-un-numero-de-serie/index.html (+13ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/conciliar-una-fabricacion-externa/index.html (+13ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/corregir-el-almacen-de-una-salida/index.html (+14ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/corregir-una-regularizacion-contabilizada/index.html (+15ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/cotejar-el-seguimiento-de-un-bulto/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/cuadrar-un-conteo-con-lotes/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/cuadrar-una-ruta-con-retorno/index.html (+13ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/escandallos/index.html (+20ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/etiquetas-logisticas/index.html (+18ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/expediciones-y-cartas-de-porte/index.html (+14ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/faq-soporte/index.html (+14ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/gestion-de-almacen/index.html (+16ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/glosario/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/incidencias-frecuentes/index.html (+13ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/inventario-valorado/index.html (+15ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/ordenes-de-produccion/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/puesta-en-marcha/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/reanudar-una-preparacion-parcial/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/rectificar-una-entrega-por-lote/index.html (+14ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/referencia-de-campos/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/retirar-una-localizacion/index.html (+11ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/reubicar-una-variante/index.html (+11ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/revisar-dos-cortes-de-inventario/index.html (+14ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/rutas-de-reparto-y-preparacion-de-pedidos/index.html (+11ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/rutas-de-reparto/index.html (+11ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/seguir-un-lote-agotado/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/seguir-una-partida-entregada/index.html (+15ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/separar-una-partida-no-apta/index.html (+12ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/stock-avanzado/index.html (+13ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/traspasar-lotes-entre-almacenes/index.html (+13ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/trazabilidad-lotes-series/index.html (+25ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/verificar-etiquetas-de-una-reexpedicion/index.html (+16ms) 
+19:13:53   ├─ /help/logistica-almacen-produccion/verificar-la-primera-fabricacion/index.html (+12ms) 
+19:13:53   ├─ /help/verticales-sectoriales/index.html (+14ms) 
+19:13:53   ├─ /help/verticales-sectoriales/agenda-y-citas/index.html (+22ms) 
+19:13:53   ├─ /help/verticales-sectoriales/ajustar-la-vigencia-de-un-enlace-de-biblioteca/index.html (+14ms) 
+19:13:53   ├─ /help/verticales-sectoriales/asignar-un-llavero-en-taller/index.html (+14ms) 
+19:13:53   ├─ /help/verticales-sectoriales/biblioteca-y-documentos/index.html (+12ms) 
+19:13:53   ├─ /help/verticales-sectoriales/bolsas-de-horas-y-servicios-por-consumo/index.html (+15ms) 
+19:13:53   ├─ /help/verticales-sectoriales/cerrar-y-localizar-un-episodio-clinico/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/checklist-puesta-en-marcha/index.html (+14ms) 
+19:13:54   ├─ /help/verticales-sectoriales/comprobar-el-aplicador-en-la-exportacion-agricola/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/comprobar-el-plazo-antes-de-registrar-cosecha/index.html (+19ms) 
+19:13:54   ├─ /help/verticales-sectoriales/comprobar-el-stock-de-una-obra/index.html (+14ms) 
+19:13:54   ├─ /help/verticales-sectoriales/comprobar-huecos-en-una-reserva-online/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/comprobar-la-cancelacion-de-una-reserva/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/comprobar-una-bolsa-tras-revertir-un-cobro/index.html (+16ms) 
+19:13:54   ├─ /help/verticales-sectoriales/configurar-los-valores-iniciales-de-un-aviso-sat/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/coordinar-una-visita-clinica/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/copiar-los-turnos-de-un-profesional/index.html (+14ms) 
+19:13:54   ├─ /help/verticales-sectoriales/copiar-o-mover-documentos-en-biblioteca/index.html (+17ms) 
+19:13:54   ├─ /help/verticales-sectoriales/corregir-el-periodo-de-una-lectura-de-agua/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/corregir-un-consumo-de-bolsa-de-horas/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/corregir-una-actividad-rechazada-del-cuaderno/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/cuaderno-de-campo/index.html (+15ms) 
+19:13:54   ├─ /help/verticales-sectoriales/cuadrar-el-consumo-y-la-facturacion-mensual-de-agua/index.html (+11ms) 
+19:13:54   ├─ /help/verticales-sectoriales/cuadrar-entregas-y-facturas-de-una-obra/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/dar-acceso-temporal-a-un-expediente-clinico/index.html (+11ms) 
+19:13:54   ├─ /help/verticales-sectoriales/deshacer-el-ultimo-movimiento-en-biblioteca/index.html (+15ms) 
+19:13:54   ├─ /help/verticales-sectoriales/faq-chat-soporte/index.html (+16ms) 
+19:13:54   ├─ /help/verticales-sectoriales/gestion-de-agua/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/gestion-de-clinicas-y-pacientes/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/gestion-de-obras-y-proyectos/index.html (+17ms) 
+19:13:54   ├─ /help/verticales-sectoriales/glosario/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/incidencias-frecuentes/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/interpretar-el-informe-de-proyectos/index.html (+11ms) 
+19:13:54   ├─ /help/verticales-sectoriales/interpretar-el-informe-de-servicios-sat/index.html (+15ms) 
+19:13:54   ├─ /help/verticales-sectoriales/mantenimientos-y-cuotas/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/pastoreo-y-fertilizacion-organica/index.html (+11ms) 
+19:13:54   ├─ /help/verticales-sectoriales/permisos-y-comprobaciones/index.html (+11ms) 
+19:13:54   ├─ /help/verticales-sectoriales/produccion-agricola-y-campanas/index.html (+17ms) 
+19:13:54   ├─ /help/verticales-sectoriales/recordatorios-de-citas-por-whatsapp/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/referencia-agenda-y-citas/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/referencia-biblioteca/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/referencia-bolsas-de-horas/index.html (+16ms) 
+19:13:54   ├─ /help/verticales-sectoriales/referencia-cuaderno-de-campo/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/referencia-gestion-de-agua/index.html (+14ms) 
+19:13:54   ├─ /help/verticales-sectoriales/referencia-historial-clinico/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/referencia-proyectos-y-obras/index.html (+16ms) 
+19:13:54   ├─ /help/verticales-sectoriales/referencia-servicios-sat/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/referencia-taller/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/registrar-una-lectura-de-agua-atrasada/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/retirar-un-plan-de-horas-sin-perder-el-historial/index.html (+16ms) 
+19:13:54   ├─ /help/verticales-sectoriales/revisar-autorizaciones-y-resguardo-de-taller/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/revisar-importes-de-obra-en-distintas-divisas/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/revisar-las-fertilizaciones-de-una-campana/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/revisar-los-cambios-de-un-tratamiento-agricola/index.html (+16ms) 
+19:13:54   ├─ /help/verticales-sectoriales/revisar-un-albaran-de-agua/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/revisar-un-periodo-de-mantenimiento/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/separar-la-entrega-y-la-factura-de-un-aviso/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/servicios-de-asistencia-tecnica/index.html (+16ms) 
+19:13:54   ├─ /help/verticales-sectoriales/sustituir-un-contador-de-agua/index.html (+15ms) 
+19:13:54   ├─ /help/verticales-sectoriales/taller-y-ordenes-de-trabajo/index.html (+13ms) 
+19:13:54   ├─ /help/verticales-sectoriales/usar-una-plantilla-en-la-evolucion-clinica/index.html (+12ms) 
+19:13:54   ├─ /help/verticales-sectoriales/vincular-una-cuota-a-un-proyecto/index.html (+14ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/index.html (+11ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/casos-practicos/index.html (+11ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/checklist-puesta-en-marcha/index.html (+12ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/cierre-fiscal-paso-a-paso/index.html (+14ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/circuitos-de-facturacion/index.html (+11ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/comprobar-accesos-fiscales/index.html (+12ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/comprobar-duplicado-sii/index.html (+11ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/comprobar-entorno-verifactu/index.html (+14ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/comprobar-peso-unidades-intrastat/index.html (+11ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/comprobar-umbral-modelo-347/index.html (+12ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/conciliar-cuotas-modelo-390/index.html (+16ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/conciliar-operaciones-entre-informes/index.html (+16ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/conciliar-respuestas-fiscales-por-factura/index.html (+13ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/cotejar-abono-modelo-349/index.html (+13ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/cuadrar-fechas-modelo-111/index.html (+14ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/datos-fiscales/index.html (+16ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/facturae/index.html (+12ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/faq-soporte/index.html (+16ms) 
+19:13:54   ├─ /help/fiscalidad-modelos-verifactu/glosario/index.html (+17ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/incidencias-fiscales/index.html (+18ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/intrastat/index.html (+19ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/justificantes-y-correcciones/index.html (+15ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/modelo-111/index.html (+14ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/modelo-115/index.html (+18ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/modelo-130/index.html (+12ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/modelo-180/index.html (+13ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/modelo-190/index.html (+19ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/modelo-303/index.html (+14ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/modelo-347/index.html (+15ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/modelo-349/index.html (+16ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/modelo-390/index.html (+20ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/pasar-del-cierre-2026-al-primer-periodo-de-2027/index.html (+17ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/rastrear-hueco-ticketbai/index.html (+16ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/recargos-fiscales/index.html (+13ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/rectificativas/index.html (+16ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/recuperar-asiento-modelo-130/index.html (+12ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/resolver-partidas-modelo-303/index.html (+12ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/revisar-arrendador-modelo-115/index.html (+13ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/sii/index.html (+20ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/ticketbai/index.html (+13ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/verifactu/index.html (+16ms) 
+19:13:55   ├─ /help/fiscalidad-modelos-verifactu/modelo-369/index.html (+24ms) 
+19:13:55   ├─ /help/escaner-facturas/index.html (+21ms) 
+19:13:55   ├─ /help/escaner-facturas/primeros-pasos/index.html (+16ms) 
+19:13:55   ├─ /help/escaner-facturas/bandeja-y-lotes/index.html (+16ms) 
+19:13:55   ├─ /help/escaner-facturas/verificacion-y-duplicados/index.html (+14ms) 
+19:13:55   ├─ /help/escaner-facturas/integraciones-drive-y-correo/index.html (+18ms) 
+19:13:55   ├─ /help/escaner-facturas/reglas-memoria-y-aprendizaje/index.html (+15ms) 
+19:13:55   ├─ /help/escaner-facturas/referencia-configuracion-y-permisos/index.html (+16ms) 
+19:13:55   ├─ /help/escaner-facturas/preguntas-frecuentes/index.html (+14ms) 
+19:13:55   ├─ /help/escaner-facturas/glosario/index.html (+19ms) 
+19:13:55   ├─ /help/plantillas-pdf/index.html (+15ms) 
+19:13:55   ├─ /help/plantillas-pdf/primeros-pasos/index.html (+13ms) 
+19:13:55   ├─ /help/plantillas-pdf/formatos-y-estilos/index.html (+13ms) 
+19:13:55   ├─ /help/plantillas-pdf/exportacion-adjuntos-e-informes/index.html (+21ms) 
+19:13:55   ├─ /help/plantillas-pdf/asistente-ia-y-documentos-chat/index.html (+14ms) 
+19:13:55   ├─ /help/plantillas-pdf/glosario-y-preguntas-frecuentes/index.html (+13ms) 
+19:13:55   ├─ /help/almacen-sga/index.html (+13ms) 
+19:13:55   ├─ /help/almacen-sga/guia-picking-y-embalaje/index.html (+20ms) 
+19:13:55   ├─ /help/almacen-sga/referencia-permisos-y-glosario/index.html (+19ms) 
+19:13:55   ├─ /help/stock-avanzado/index.html (+18ms) 
+19:13:55   ├─ /help/stock-avanzado/reconstruir-y-regularizar-stock/index.html (+14ms) 
+19:13:55   ├─ /help/stock-avanzado/inventarios-y-transferencias/index.html (+16ms) 
+19:13:55   ├─ /help/stock-avanzado/informe-movimientos-permisos-y-cron/index.html (+13ms) 
+19:13:55   ├─ /help/stock-avanzado/herramientas-bep-ia/index.html (+16ms) 
+19:13:55   ├─ /help/modulos-catalogo/index.html (+12ms) 
+19:13:55   ├─ /help/modulos-catalogo/modelo-303/index.html (+19ms) 
+19:13:55   ├─ /help/modulos-catalogo/modelo-347/index.html (+15ms) 
+19:13:55   ├─ /help/modulos-catalogo/modelo-349/index.html (+14ms) 
+19:13:55   ├─ /help/modulos-catalogo/modelo-111/index.html (+14ms) 
+19:13:55   ├─ /help/modulos-catalogo/modelo-115/index.html (+17ms) 
+19:13:55   ├─ /help/modulos-catalogo/modelo-130/index.html (+17ms) 
+19:13:55   ├─ /help/modulos-catalogo/intrastat/index.html (+14ms) 
+19:13:55   ├─ /help/modulos-catalogo/tesoreria-avanzada/index.html (+15ms) 
+19:13:55   ├─ /help/modulos-catalogo/anticipos/index.html (+27ms) 
+19:13:55   ├─ /help/modulos-catalogo/remesas-sepa/index.html (+19ms) 
+19:13:55   ├─ /help/modulos-catalogo/vencimientos-y-recibos/index.html (+24ms) 
+19:13:55   ├─ /help/modulos-catalogo/contabilidad-externa/index.html (+13ms) 
+19:13:55   ├─ /help/modulos-catalogo/tpv-tienda/index.html (+21ms) 
+19:13:55   ├─ /help/modulos-catalogo/cajon-inteligente/index.html (+13ms) 
+19:13:55   ├─ /help/modulos-catalogo/comisiones/index.html (+19ms) 
+19:13:56   ├─ /help/modulos-catalogo/packs-de-productos/index.html (+21ms) 
+19:13:56   ├─ /help/modulos-catalogo/trazabilidad-lotes-series/index.html (+21ms) 
+19:13:56   ├─ /help/modulos-catalogo/inventario-valorado/index.html (+17ms) 
+19:13:56   ├─ /help/modulos-catalogo/ubicaciones-almacen/index.html (+14ms) 
+19:13:56   ├─ /help/modulos-catalogo/cartas-de-porte/index.html (+14ms) 
+19:13:56   ├─ /help/modulos-catalogo/firma-digital/index.html (+19ms) 
+19:13:56   ├─ /help/modulos-catalogo/biblioteca-documental/index.html (+14ms) 
+19:13:56   ├─ /help/modulos-catalogo/exportar-facturas-zip/index.html (+18ms) 
+19:13:56   ├─ /help/modulos-catalogo/verificador-impresion/index.html (+17ms) 
+19:13:56   ├─ /help/modulos-catalogo/multiples-cuentas-correo/index.html (+18ms) 
+19:13:56   ├─ /help/modulos-catalogo/api-graphql/index.html (+17ms) 
+19:13:56   ├─ /help/modulos-catalogo/agenda-y-calendario/index.html (+17ms) 
+19:13:56   ├─ /help/modulos-catalogo/gestion-clinica/index.html (+15ms) 
+19:13:56   ├─ /help/panel-beply/acceso/index.html (+14ms) 
+19:13:56   ├─ /help/panel-beply/recuperar-contrasena/index.html (+12ms) 
+19:13:56   ├─ /help/panel-beply/mi-cuenta/index.html (+9ms) 
+19:13:56   ├─ /help/panel-beply/seguridad/index.html (+8ms) 
+19:13:56   ├─ /help/panel-beply/verificacion-dos-pasos/index.html (+9ms) 
+19:13:56   ├─ /help/panel-beply/primer-servicio/index.html (+10ms) 
+19:13:56   ├─ /help/panel-beply/mi-servicio/index.html (+9ms) 
+19:13:56   ├─ /help/panel-beply/modulos/index.html (+12ms) 
+19:13:56   ├─ /help/panel-beply/equipo/index.html (+10ms) 
+19:13:56   ├─ /help/panel-beply/planes-pagos/index.html (+11ms) 
+19:13:56   ├─ /help/panel-beply/facturas-beply/index.html (+8ms) 
+19:13:56   ├─ /help/desarrolladores/introduccion/index.html (+10ms) 
+19:13:56   ├─ /help/desarrolladores/autenticacion/index.html (+16ms) 
+19:13:56   ├─ /help/desarrolladores/primera-peticion/index.html (+9ms) 
+19:13:56   ├─ /help/desarrolladores/recursos/index.html (+8ms) 
+19:13:56   ├─ /help/desarrolladores/listar-filtrar-ordenar/index.html (+8ms) 
+19:13:56   ├─ /help/desarrolladores/crud-basico/index.html (+9ms) 
+19:13:56   ├─ /help/desarrolladores/errores-reintentos/index.html (+9ms) 
+19:13:56   ├─ /help/desarrolladores/facturas/index.html (+10ms) 
+19:13:56   ├─ /help/desarrolladores/otros-documentos/index.html (+9ms) 
+19:13:56   ├─ /help/desarrolladores/cobros-rectificaciones/index.html (+10ms) 
+19:13:56   ├─ /help/desarrolladores/archivos/index.html (+14ms) 
+19:13:56   ├─ /help/desarrolladores/correo/index.html (+15ms) 
+19:13:56   ├─ /help/programa-partners/como-funciona/index.html (+9ms) 
+19:13:56   ├─ /help/programa-partners/solicitar-acceso/index.html (+23ms) 
+19:13:56   ├─ /help/programa-partners/panel-partner/index.html (+9ms) 
+19:13:56   ├─ /help/aplicacion-movil/app/index.html (+10ms) 
+19:13:56   ├─ /help/aplicacion-movil/sesion/index.html (+9ms) 
+19:13:56   ├─ /help/aplicacion-movil/instalacion/index.html (+8ms) 
+19:13:56   ├─ /help/aplicacion-movil/navegacion/index.html (+9ms) 
+19:13:56   ├─ /help/aplicacion-movil/listas-formularios/index.html (+10ms) 
+19:13:56   ├─ /help/aplicacion-movil/bep-movil/index.html (+11ms) 
+19:13:56   ├─ /help/aplicacion-movil/conexion-permisos/index.html (+9ms) 
+19:13:56   ├─ /help/bep/abrir-bep/index.html (+8ms) 
+19:13:56   ├─ /help/bep/conversaciones/index.html (+8ms) 
+19:13:56   ├─ /help/bep/mensajes-archivos/index.html (+11ms) 
+19:13:56   ├─ /help/bep/respuestas/index.html (+15ms) 
+19:13:56   ├─ /help/bep/confirmaciones/index.html (+8ms) 
+19:13:56   ├─ /help/bep/borradores-correo/index.html (+11ms) 
+19:13:56   ├─ /help/bep/permisos/index.html (+8ms) 
+19:13:56   ├─ /help/bep/soporte/index.html (+9ms) 
+19:13:56   ├─ /help/bep/whatsapp/index.html (+9ms) 
+19:13:56   └─ /help/bep/incidencias/index.html (+8ms) 
+19:13:56 λ src/pages/help-search-index.json.ts
+19:13:56   └─ /help-search-index.json (+156ms) 
+19:13:56 ▶ src/pages/ia-soporte.astro
+19:13:56   └─ /ia-soporte/index.html (+177ms) 
+19:13:57 ▶ src/pages/ia-ventas.astro
+19:13:57   └─ /ia-ventas/index.html (+137ms) 
+19:13:57 ▶ src/pages/instaladores.astro
+19:13:57   └─ /instaladores/index.html (+113ms) 
+19:13:57 ▶ src/pages/integraciones/aliexpress.astro
+19:13:57   └─ /integraciones/aliexpress/index.html (+5ms) 
+19:13:57 ▶ src/pages/integraciones/amazon.astro
+19:13:57   └─ /integraciones/amazon/index.html (+4ms) 
+19:13:57 ▶ src/pages/integraciones/carethy.astro
+19:13:57   └─ /integraciones/carethy/index.html (+4ms) 
+19:13:57 ▶ src/pages/integraciones/carrefour.astro
+19:13:57   └─ /integraciones/carrefour/index.html (+8ms) 
+19:13:57 ▶ src/pages/integraciones/delivery-restaurantes.astro
+19:13:57   └─ /integraciones/delivery-restaurantes/index.html (+4ms) 
+19:13:57 ▶ src/pages/integraciones/kaufland.astro
+19:13:57   └─ /integraciones/kaufland/index.html (+4ms) 
+19:13:57 ▶ src/pages/integraciones/leroy-merlin.astro
+19:13:57   └─ /integraciones/leroy-merlin/index.html (+6ms) 
+19:13:57 ▶ src/pages/integraciones/maisons-du-monde.astro
+19:13:57   └─ /integraciones/maisons-du-monde/index.html (+5ms) 
+19:13:57 ▶ src/pages/integraciones/miravia.astro
+19:13:57   └─ /integraciones/miravia/index.html (+4ms) 
+19:13:57 ▶ src/pages/integraciones/pinkconnect.astro
+19:13:57   └─ /integraciones/pinkconnect/index.html (+4ms) 
+19:13:57 ▶ src/pages/integraciones/prestashop.astro
+19:13:57   └─ /integraciones/prestashop/index.html (+4ms) 
+19:13:57 ▶ src/pages/integraciones/promofarma.astro
+19:13:57   └─ /integraciones/promofarma/index.html (+5ms) 
+19:13:57 ▶ src/pages/integraciones/shopify.astro
+19:13:57   └─ /integraciones/shopify/index.html (+5ms) 
+19:13:57 ▶ src/pages/integraciones/wayfair.astro
+19:13:57   └─ /integraciones/wayfair/index.html (+4ms) 
+19:13:57 ▶ src/pages/integraciones/worten.astro
+19:13:57   └─ /integraciones/worten/index.html (+6ms) 
+19:13:57 ▶ src/pages/integraciones/index.astro
+19:13:57   └─ /integraciones/index.html (+5ms) 
+19:13:57 ▶ src/pages/kit-digital.astro
+19:13:57   └─ /kit-digital/index.html (+118ms) 
+19:13:57 ▶ src/pages/legal.astro
+19:13:57   └─ /legal/index.html (+4ms) 
+19:13:57 ▶ src/pages/llamadas-con-ia/recepcion-hoteles.astro
+19:13:57   └─ /llamadas-con-ia/recepcion-hoteles/index.html (+64ms) 
+19:13:57 ▶ src/pages/llamadas-con-ia.astro
+19:13:57   └─ /llamadas-con-ia/index.html (+113ms) 
+19:13:57 λ src/pages/llms.txt.ts
+19:13:57   └─ /llms.txt (+1ms) 
+19:13:57 ▶ src/pages/novedades.astro
+19:13:57   └─ /novedades/index.html (+6ms) 
+19:13:57 ▶ src/pages/ocr.astro
+19:13:57   └─ /ocr/index.html (+112ms) 
+19:13:57 ▶ src/pages/oferta.astro
+19:13:57   └─ /oferta/index.html (+6ms) 
+19:13:57 ▶ src/pages/opiniones.astro
+19:13:57   └─ /opiniones/index.html (+6ms) 
+19:13:57 ▶ src/pages/partners.astro
+19:13:57   └─ /partners/index.html (+133ms) 
+19:13:58 ▶ src/pages/politica-de-cookies.md
+19:13:58   └─ /politica-de-cookies/index.html (+9ms) 
+19:13:58 ▶ src/pages/politica-de-privacidad.md
+19:13:58   └─ /politica-de-privacidad/index.html (+5ms) 
+19:13:58 ▶ src/pages/precios.astro
+19:13:58   └─ /precios/index.html (+130ms) 
+19:13:58 ▶ src/pages/precios2.astro
+19:13:58   └─ /precios2/index.html (+133ms) 
+19:13:58 ▶ src/pages/prueba/facturacion.astro
+19:13:58   └─ /prueba/facturacion/index.html (+3ms) 
+19:13:58 ▶ src/pages/remote.astro
+19:13:58   └─ /remote/index.html (+5ms) 
+19:13:58 ▶ src/pages/reservar.astro
+19:13:58   └─ /reservar/index.html (+15ms) 
+19:13:58 λ src/pages/robots.txt.ts
+19:13:58   └─ /robots.txt (+1ms) 
+19:13:58 λ src/pages/search-index.json.ts
+19:13:58   └─ /search-index.json (+88ms) 
+19:13:58 ▶ src/pages/sectores/academias.astro
+19:13:58   └─ /sectores/academias/index.html (+5ms) 
+19:13:58 ▶ src/pages/sectores/agencias.astro
+19:13:58   └─ /sectores/agencias/index.html (+6ms) 
+19:13:58 ▶ src/pages/sectores/agrario.astro
+19:13:58   └─ /sectores/agrario/index.html (+5ms) 
+19:13:58 ▶ src/pages/sectores/belleza.astro
+19:13:58   └─ /sectores/belleza/index.html (+6ms) 
+19:13:58 ▶ src/pages/sectores/comercio.astro
+19:13:58   └─ /sectores/comercio/index.html (+5ms) 
+19:13:58 ▶ src/pages/sectores/construccion.astro
+19:13:58   └─ /sectores/construccion/index.html (+6ms) 
+19:13:58 ▶ src/pages/sectores/distribucion.astro
+19:13:58   └─ /sectores/distribucion/index.html (+4ms) 
+19:13:58 ▶ src/pages/sectores/ecommerce.astro
+19:13:58   └─ /sectores/ecommerce/index.html (+5ms) 
+19:13:58 ▶ src/pages/sectores/gestion-agua.astro
+19:13:58   └─ /sectores/gestion-agua/index.html (+5ms) 
+19:13:58 ▶ src/pages/sectores/gimnasios.astro
+19:13:58   └─ /sectores/gimnasios/index.html (+6ms) 
+19:13:58 ▶ src/pages/sectores/hosteleria.astro
+19:13:58   └─ /sectores/hosteleria/index.html (+5ms) 
+19:13:58 ▶ src/pages/sectores/hoteles.astro
+19:13:58   └─ /sectores/hoteles/index.html (+7ms) 
+19:13:58 ▶ src/pages/sectores/industria.astro
+19:13:58   └─ /sectores/industria/index.html (+6ms) 
+19:13:58 ▶ src/pages/sectores/salud.astro
+19:13:58   └─ /sectores/salud/index.html (+6ms) 
+19:13:58 ▶ src/pages/sectores/startups.astro
+19:13:58   └─ /sectores/startups/index.html (+5ms) 
+19:13:58 ▶ src/pages/sectores/talleres.astro
+19:13:58   └─ /sectores/talleres/index.html (+6ms) 
+19:13:58 ▶ src/pages/sectores/textil.astro
+19:13:58   └─ /sectores/textil/index.html (+6ms) 
+19:13:58 ▶ src/pages/sectores/transporte.astro
+19:13:58   └─ /sectores/transporte/index.html (+5ms) 
+19:13:58 λ src/pages/sitemap.xml.ts
+19:13:58   └─ /sitemap.xml (+13ms) 
+19:13:58 ▶ src/pages/terminos-y-condiciones.md
+19:13:58   └─ /terminos-y-condiciones/index.html (+5ms) 
+19:13:58 ▶ src/pages/ticketbai.astro
+19:13:58   └─ /ticketbai/index.html (+136ms) 
+19:13:59 ▶ src/pages/tpv.astro
+19:13:59   └─ /tpv/index.html (+12ms) 
+19:13:59 ▶ src/pages/tpv-restaurantes.astro
+19:13:59   └─ /tpv-restaurantes/index.html (+36ms) 
+19:13:59 ▶ src/pages/verifactu.astro
+19:13:59   └─ /verifactu/index.html (+171ms) 
+19:13:59 ▶ src/pages/index.astro
+19:13:59   └─ /index.html (+11ms) 
+19:13:59 ✓ Completed in 17.41s.
+
+19:13:59 [build] 1217 page(s) built in 117.22s
+19:13:59 [build] Complete!
