@@ -81,3 +81,35 @@ Capacidad vigente: 5.797.511.168 bytes libres en devtono-e2e, mínimo8GB. Direct
 La tercera revisión detecta que Biblioteca2.0 no persiste la marca individual de impresión. No se toca código del plugin. La Tarea pdf-adjuntos se acota a revisar archivos asociados y páginas del PDF; todos los enlaces usan el título nuevo. La inclusión/exclusión solicitada queda sin cubrir por defecto, registrada en DEFECTOS.md D06 y ORQUESTADOR.md. No se producirá un vídeo que aparente un resultado imposible. La comprobación nativa está en cola del lock.
 
 La revisión también corrige variantes de serie, rectificativas y referencias de IVA, más la rama Heredado de contraseña. El transformador se comprueba estable al repetir. Cuarta revisión de texto en ejecución, sin pedir PASS audiovisual.
+
+## FASE A (regla 26) — textos + capturas + PASS + PR, sin vídeos
+
+- Textos: 13 guías contrastadas con v6.9 (r8 aceptado estáticamente; se añade en esta
+  fase la revisión independiente Claude de textos+capturas por SHA).
+- Capturas: 32 WebP finales inspeccionadas (recorte con recuadro rojo, BeplyTheme 8.6),
+  en staging plano para RustFS (regla 28: solo .webp). Sin usar: `formato-aplicar` y
+  `adjunto-pdf` (esta última bloqueada por D06).
+- Registro: `missingVideo: true` en las 8 guías prácticas (6 Tarea core + herencia
+  Concepto + primeros-pasos). Sin registro de vídeo para el texto nuevo.
+- Vídeos pendientes (FASE B, desde el 19-12, deuda BEP-3820): guion listo sin locutar en
+  el PR del plugin (`docs/documentation/guiones/` + `scenarios/prepared/`):
+  primeros-pasos, disenar-plantilla-pdf, formatos-impresion, pdf, plantillas-herencia,
+  pdf-adjuntos, pdf-proteger, exportar-informe-pdf. Narradora Natalia, eleven_v4_turbo.
+- Pendiente por D06: inclusión/exclusión de anexos en `pdf-adjuntos` (hoy solo consulta
+  de archivos y revisión de páginas). Completar tras corregir Biblioteca 2.0, antes de
+  grabar su vídeo en FASE B.
+- Pendiente por D02/D03/D04: sin cambios de documentación (se documenta el efecto real);
+  se completarán las comprobaciones si el propietario corrige el comportamiento.
+- Pendiente CMS: la prueba de edición/regeneración desde el panel sigue sin sesión CMS
+  autorizada (CMS-ROUNDTRIP.md); el aplicador conserva claves ajenas y rechaza conflictos,
+  pero la ida y vuelta editorial no está acreditada.
+- Cableado web: PR #472 sigue abierto y su rama trae cableado de otros módulos ya
+  superado en main; el orquestador debe rebasarlo/mergearlo antes del PR de datos
+  (el ship lo exige). Este módulo no lo mergea ni le pone `help-design`.
+- Dry-run en devtono-e2e (regla 30/31, slot): apply idempotente sobre origin/main fresco
+  (7e826d2) con la línea de loader de #472 solo en el worktree desechable; build 1428
+  páginas, guardrails 0, prepublish 0 incidencias, editorial OK, tests 179/179. Logs en
+  `evidence/dryrun-fasea/`. Contadores centrales ajustados dentro del aplicador
+  (delta +4 páginas y +1 Concepto/Problemas sobre el valor vigente en main, con marca BEP-3879), test del diseñador actualizado a los 7
+  pasos vigentes y batería de búsqueda con pdf-proteger para «contraseña olvidda» —
+  todo ello solo para las claves de este módulo y documentado en ORQUESTADOR.md.

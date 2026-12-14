@@ -1,6 +1,6 @@
 # Plan de documentación: Plantillas PDF 6.9
 
-Aplicación de templates/DOCUMENTACION.md de beply-doc. Candidata BEP-3879; antecedente BEP-3869. **NO READY**. No publicar.
+Aplicación de templates/DOCUMENTACION.md de beply-doc. Candidata BEP-3879; antecedente BEP-3869. **FASE A READY** (textos + 32 capturas + revisión independiente PASS + esta PR documental, reglas 26–34). Publica el orquestador tras mergear el cableado #472; los vídeos son FASE B (BEP-3820).
 
 ## 0. Auditoría previa
 
@@ -9,11 +9,11 @@ Auditoría: core-help-audit/AUDITORIA.md, apartado 3, contrato del worker y anex
 ## 0b. Resumen
 
 - Nombre público: Plantillas PDF. Raíz plantillas-pdf; media core-plantillas-pdf; ids complementarios -977000 a -977005.
-- 13 guías candidatas: {'tarea': 7, 'concepto': 1, 'recorrido': 4, 'problemas': 1}; 8 requieren vídeo. Cero capturas/vídeos nuevos finales.
+- 13 guías candidatas: {'tarea': 7, 'concepto': 1, 'recorrido': 4, 'problemas': 1}; 8 requieren vídeo (FASE B). 32 capturas WebP finales inspeccionadas (`media.json`); cero vídeos nuevos.
 - Natalia, usuario Natalia; narradora y Recordly aprobados por regla25.
 - Caso: Suministros Levante, SL; Clínica Alameda, SL; factura guardada F2026A4.
 - 11781 caracteres de narración preparados; 0 créditos consumidos. Saldo no consultable por permiso user_read; TTS no probado.
-- Bloqueos externos: disco remoto inferior a8GB; conexión documental requiere reautenticación; prueba CMS pendiente. Véase ORQUESTADOR.md.
+- Entorno: capturas producidas en devtono-e2e sobre el runtime propio (18502); prueba CMS de ida y vuelta aún pendiente por falta de sesión autorizada. Véase STATUS.md.
 
 ## 1. Identidad y entorno
 
