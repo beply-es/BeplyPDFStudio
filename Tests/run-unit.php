@@ -6,80 +6,130 @@
 namespace PHPUnit\Framework {
     abstract class TestCase
     {
-        protected function assertSame($expected, $actual, string $message = ''): void
+        protected function setUp(): void
+        {
+        }
+
+        protected function tearDown(): void
+        {
+        }
+
+        public static function assertSame($expected, $actual, string $message = ''): void
         {
             if ($expected !== $actual) {
-                $this->fail($message ?: 'Failed asserting that values are identical');
+                self::fail($message ?: 'Failed asserting that values are identical');
             }
         }
 
-        protected function assertTrue($actual, string $message = ''): void
+        public static function assertNotSame($expected, $actual, string $message = ''): void
+        {
+            if ($expected === $actual) {
+                self::fail($message ?: 'Failed asserting that values are not identical');
+            }
+        }
+
+        public static function assertTrue($actual, string $message = ''): void
         {
             if ($actual !== true) {
-                $this->fail($message ?: 'Failed asserting true');
+                self::fail($message ?: 'Failed asserting true');
             }
         }
 
-        protected function assertFalse($actual, string $message = ''): void
+        public static function assertFalse($actual, string $message = ''): void
         {
             if ($actual !== false) {
-                $this->fail($message ?: 'Failed asserting false');
+                self::fail($message ?: 'Failed asserting false');
             }
         }
 
-        protected function assertNull($actual, string $message = ''): void
+        public static function assertNull($actual, string $message = ''): void
         {
             if ($actual !== null) {
-                $this->fail($message ?: 'Failed asserting null');
+                self::fail($message ?: 'Failed asserting null');
             }
         }
 
-        protected function assertNotNull($actual, string $message = ''): void
+        public static function assertNotNull($actual, string $message = ''): void
         {
             if ($actual === null) {
-                $this->fail($message ?: 'Failed asserting not null');
+                self::fail($message ?: 'Failed asserting not null');
             }
         }
 
-        protected function assertCount(int $expected, $actual, string $message = ''): void
+        public static function assertCount(int $expected, $actual, string $message = ''): void
         {
             if (!is_countable($actual) || count($actual) !== $expected) {
-                $this->fail($message ?: 'Failed asserting count');
+                self::fail($message ?: 'Failed asserting count');
             }
         }
 
-        protected function assertContains($needle, iterable $haystack, string $message = ''): void
+        public static function assertContains($needle, iterable $haystack, string $message = ''): void
         {
             foreach ($haystack as $value) {
                 if ($value === $needle) {
                     return;
                 }
             }
-            $this->fail($message ?: 'Failed asserting iterable contains value');
+            self::fail($message ?: 'Failed asserting iterable contains value');
         }
 
-        protected function assertGreaterThan($expected, $actual, string $message = ''): void
+        public static function assertGreaterThan($expected, $actual, string $message = ''): void
         {
             if (!($actual > $expected)) {
-                $this->fail($message ?: 'Failed asserting greater than');
+                self::fail($message ?: 'Failed asserting greater than');
             }
         }
 
-        protected function assertLessThanOrEqual($expected, $actual, string $message = ''): void
+        public static function assertLessThanOrEqual($expected, $actual, string $message = ''): void
         {
             if (!($actual <= $expected)) {
-                $this->fail($message ?: 'Failed asserting less than or equal');
+                self::fail($message ?: 'Failed asserting less than or equal');
             }
         }
 
-        protected function assertEqualsWithDelta($expected, $actual, float $delta, string $message = ''): void
+        public static function assertEqualsWithDelta($expected, $actual, float $delta, string $message = ''): void
         {
             if (abs($expected - $actual) > $delta) {
-                $this->fail($message ?: 'Failed asserting equality within delta');
+                self::fail($message ?: 'Failed asserting equality within delta');
             }
         }
 
-        private function fail(string $message): void
+        public static function assertStringStartsWith(string $prefix, string $string, string $message = ''): void
+        {
+            if (!str_starts_with($string, $prefix)) {
+                self::fail($message ?: "Failed asserting that '{$string}' starts with '{$prefix}'");
+            }
+        }
+
+        public static function assertStringEndsWith(string $suffix, string $string, string $message = ''): void
+        {
+            if (!str_ends_with($string, $suffix)) {
+                self::fail($message ?: "Failed asserting that '{$string}' ends with '{$suffix}'");
+            }
+        }
+
+        public static function assertStringContainsString(string $needle, string $haystack, string $message = ''): void
+        {
+            if ($needle !== '' && !str_contains($haystack, $needle)) {
+                self::fail($message ?: "Failed asserting that string contains '{$needle}'");
+            }
+        }
+
+        public static function assertStringNotContainsString(string $needle, string $haystack, string $message = ''): void
+        {
+            if ($needle !== '' && str_contains($haystack, $needle)) {
+                self::fail($message ?: "Failed asserting that string does not contain '{$needle}'");
+            }
+        }
+
+        public static function assertFileExists(string $filename, string $message = ''): void
+        {
+            if (!file_exists($filename)) {
+                self::fail($message ?: "Failed asserting that file '{$filename}' exists");
+            }
+        }
+
+        public static function fail(string $message = ''): void
         {
             throw new \RuntimeException($message);
         }
@@ -166,6 +216,7 @@ namespace {
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfFs20268CompatGuardTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfHardeningP1Test::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfUserDocsContractTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\Bep5083ParallelRenderConcurrencyTest::class,
     ];
 
     foreach (glob(__DIR__ . '/*Test.php') ?: [] as $file) {
@@ -181,13 +232,30 @@ namespace {
                 continue;
             }
             $total++;
+            $test = null;
             try {
                 $test = $ref->newInstance();
+                if ($ref->hasMethod('setUp')) {
+                    $setUp = $ref->getMethod('setUp');
+                    $setUp->setAccessible(true);
+                    $setUp->invoke($test);
+                }
                 $method->invoke($test);
                 echo "PASS {$class}::{$method->name}\n";
             } catch (\Throwable $e) {
                 $failed++;
                 echo "FAIL {$class}::{$method->name}: {$e->getMessage()}\n";
+            } finally {
+                if ($test !== null && $ref->hasMethod('tearDown')) {
+                    try {
+                        $tearDown = $ref->getMethod('tearDown');
+                        $tearDown->setAccessible(true);
+                        $tearDown->invoke($test);
+                    } catch (\Throwable $te) {
+                        $failed++;
+                        echo "FAIL {$class}::{$method->name} (tearDown): {$te->getMessage()}\n";
+                    }
+                }
             }
         }
     }
