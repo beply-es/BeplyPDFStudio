@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v7.0 - 2026-12-15
 
 - Concurrencia en renders y cachés paralelos (`BEP-5083`, P1):
   - `Lib/BeplyPdfPreviewService.php`: escrituras atómicas (`atomicWriteFile()` con temporal único + `LOCK_EX` + `rename()`) en `realPdfUrl()` / `realPdfUrlForConfig()` (escribiendo primero el PDF y después el sidecar `.hash`), y temporales únicos por ejecución (`uniqueTempPath()`) + `rename()` atómico en `generateRealImage()`, `generate()` y `generatePdf()`.
