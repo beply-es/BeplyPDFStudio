@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Concurrencia en renders y cachés paralelos (`BEP-5083`, P1):
+  - `Lib/BeplyPdfPreviewService.php`: escrituras atómicas (`atomicWriteFile()` con temporal único + `LOCK_EX` + `rename()`) en `realPdfUrl()` / `realPdfUrlForConfig()` (escribiendo primero el PDF y después el sidecar `.hash`), y temporales únicos por ejecución (`uniqueTempPath()`) + `rename()` atómico en `generateRealImage()`, `generate()` y `generatePdf()`.
+  - `Lib/BeplyPdfDocumentCacheService.php`: tolera `mkdir()` concurrente (`&& false === is_dir($dir)`) y escribe la metadata `.json` de forma atómica con temporal + `rename()`.
+  - `Lib/BeplyPdfBrandingLogoService.php`: tolera `mkdir()` concurrente y cachea logos remotos mediante escritura atómica temporal + `rename()` (`Tests/Bep5083ParallelRenderConcurrencyTest.php`).
+
 ## v6.9 - 2026-12-08
 
 - Soporte completo de marca blanca en galería, previsualizaciones y generación de PDF (`BEP-3756`):

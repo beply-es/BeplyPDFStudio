@@ -265,8 +265,8 @@ class BeplyPdfBrandingLogoService
     private function cachedRemoteLogoPath(string $url): ?string
     {
         $base = FS_FOLDER . '/MyFiles/' . self::CACHE_SUBDIR;
-        if (false === is_dir($base)) {
-            @mkdir($base, 0775, true);
+        if (false === is_dir($base) && false === @mkdir($base, 0775, true) && false === is_dir($base)) {
+            return null;
         }
 
         $ext = $this->extensionFromUrl($url);
@@ -286,7 +286,9 @@ class BeplyPdfBrandingLogoService
             return null;
         }
 
-        if (false === @file_put_contents($abs, $data)) {
+        $tmp = $abs . '.tmp.' . bin2hex(random_bytes(6));
+        if (false === @file_put_contents($tmp, $data, LOCK_EX) || false === @rename($tmp, $abs)) {
+            @unlink($tmp);
             @touch($miss);
             return null;
         }

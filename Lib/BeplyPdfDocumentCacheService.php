@@ -104,7 +104,7 @@ class BeplyPdfDocumentCacheService
 
         $path = (string) ($key['path'] ?? '');
         $dir = dirname($path);
-        if ($path === '' || (false === is_dir($dir) && false === @mkdir($dir, 0775, true))) {
+        if ($path === '' || (false === is_dir($dir) && false === @mkdir($dir, 0775, true) && false === is_dir($dir))) {
             return false;
         }
 
@@ -127,7 +127,15 @@ class BeplyPdfDocumentCacheService
             'bytes' => strlen($pdf),
             'generated_at' => gmdate('c'),
         ];
-        @file_put_contents((string) ($key['metadata_path'] ?? ($path . '.json')), $this->stableJson($metadata), LOCK_EX);
+        $metaPath = (string) ($key['metadata_path'] ?? ($path . '.json'));
+        $metaTmp = $metaPath . '.tmp.' . bin2hex(random_bytes(4));
+        if (false !== @file_put_contents($metaTmp, $this->stableJson($metadata), LOCK_EX)) {
+            if (false === @rename($metaTmp, $metaPath)) {
+                @unlink($metaTmp);
+            }
+        } else {
+            @unlink($metaTmp);
+        }
         $this->pruneDocumentDir($dir, basename($path), basename((string) ($key['metadata_path'] ?? '')));
 
         return true;
