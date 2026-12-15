@@ -199,8 +199,8 @@ class BeplyPdfPreviewService
         $hash = substr(md5('real|' . self::VERSION . '|' . $config->toJson() . '|' . $company . '|' . $this->externalPreviewSignature($idempresa)), 0, 10);
 
         $base = FS_FOLDER . '/MyFiles/' . self::SUBDIR;
-        if (false === is_dir($base)) {
-            @mkdir($base, 0775, true);
+        if (false === is_dir($base) && false === @mkdir($base, 0775, true) && false === is_dir($base)) {
+            return '';
         }
 
         // Nombre de fichero ESTABLE (sin hash): así la URL de "abrir en otra ventana" no caduca al
@@ -218,9 +218,8 @@ class BeplyPdfPreviewService
             try {
                 $pdf = (new \FacturaScripts\Plugins\BeplyPDFStudio\Lib\Export\PDFExport())
                     ->renderSample($config, $idempresa);
-                if ($pdf !== '') {
-                    file_put_contents($abs, $pdf);
-                    file_put_contents($hashAbs, $hash);
+                if ($pdf !== '' && self::atomicWriteFile($abs, $pdf)) {
+                    self::atomicWriteFile($hashAbs, $hash);
                 }
             } catch (\Throwable $e) {
                 Tools::log()->warning('beplypdf-preview-real-error: ' . $e->getMessage());
@@ -264,8 +263,8 @@ class BeplyPdfPreviewService
         ), 0, 10);
 
         $base = FS_FOLDER . '/MyFiles/' . self::SUBDIR;
-        if (false === is_dir($base)) {
-            @mkdir($base, 0775, true);
+        if (false === is_dir($base) && false === @mkdir($base, 0775, true) && false === is_dir($base)) {
+            return '';
         }
 
         $rel = self::SUBDIR . '/preview_real_' . $cacheKey . '.pdf';
@@ -276,9 +275,8 @@ class BeplyPdfPreviewService
             try {
                 $pdf = (new \FacturaScripts\Plugins\BeplyPDFStudio\Lib\Export\PDFExport())
                     ->renderSample($config, $idempresa, $modelClassName, $format);
-                if ($pdf !== '') {
-                    file_put_contents($abs, $pdf);
-                    file_put_contents($hashAbs, $hash);
+                if ($pdf !== '' && self::atomicWriteFile($abs, $pdf)) {
+                    self::atomicWriteFile($hashAbs, $hash);
                 }
             } catch (\Throwable $e) {
                 Tools::log()->warning('beplypdf-preview-real-error: ' . $e->getMessage());
@@ -446,10 +444,46 @@ class BeplyPdfPreviewService
     }
 
     /** Render real -> primera página WebP. */
+    /**
+     * Escribe un fichero de forma atómica (temporal único en el mismo directorio + rename)
+     * para evitar lecturas truncadas o pisados parciales bajo renders paralelos.
+     */
+    public static function atomicWriteFile(string $targetPath, string $contents): bool
+    {
+        $dir = dirname($targetPath);
+        if (false === is_dir($dir) && false === @mkdir($dir, 0775, true) && false === is_dir($dir)) {
+            return false;
+        }
+
+        $tmp = $targetPath . '.tmp.' . bin2hex(random_bytes(6));
+        if (false === @file_put_contents($tmp, $contents, LOCK_EX)) {
+            @unlink($tmp);
+            return false;
+        }
+        if (false === @rename($tmp, $targetPath)) {
+            @unlink($tmp);
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Construye una ruta temporal única por ejecución para evitar colisiones entre procesos paralelos.
+     */
+    public static function uniqueTempPath(string $baseDir, string $prefix, string $extension): string
+    {
+        $safeExt = ltrim($extension, '.');
+        return rtrim($baseDir, '/') . '/' . $prefix . '_' . bin2hex(random_bytes(6))
+            . ($safeExt !== '' ? '.' . $safeExt : '');
+    }
+
     private function generateRealImage(BeplyPdfConfig $config, ?int $idempresa, string $abs, string $tag): void
     {
         $base = dirname($abs);
-        $pdfFile = $base . '/tmp_real_' . $tag . '.pdf';
+        $pdfFile = self::uniqueTempPath($base, 'tmp_real_' . $tag, 'pdf');
+        $outExt = pathinfo($abs, PATHINFO_EXTENSION) ?: 'webp';
+        $tmpOut = self::uniqueTempPath($base, 'tmp_out_' . $tag, $outExt);
 
         try {
             // Para una miniatura no conviene cifrar el PDF temporal ni tapar el diseño con
@@ -463,7 +497,9 @@ class BeplyPdfPreviewService
             if ($pdf === '') {
                 return;
             }
-            file_put_contents($pdfFile, $pdf);
+            if (false === @file_put_contents($pdfFile, $pdf, LOCK_EX)) {
+                return;
+            }
 
             @exec(
                 'convert -density ' . self::THUMBNAIL_DENSITY . ' '
@@ -471,13 +507,19 @@ class BeplyPdfPreviewService
                 . ' -background white -alpha remove -strip -colorspace sRGB'
                 . ' -resize ' . self::THUMBNAIL_WIDTH . 'x'
                 . ' -quality ' . self::THUMBNAIL_QUALITY . ' '
-                . escapeshellarg($abs)
+                . escapeshellarg($tmpOut)
                 . ' 2>/dev/null'
             );
+            if (is_file($tmpOut) && filesize($tmpOut) > 0) {
+                @rename($tmpOut, $abs);
+            }
         } catch (\Throwable $e) {
             Tools::log()->warning('beplypdf-preview-real-image-error: ' . $e->getMessage());
         } finally {
             @unlink($pdfFile);
+            if (is_file($tmpOut)) {
+                @unlink($tmpOut);
+            }
         }
     }
 
@@ -485,27 +527,54 @@ class BeplyPdfPreviewService
     private function generate(string $svg, string $abs, string $tag): void
     {
         $base = dirname($abs);
-        $svgFile = $base . '/tmp_' . $tag . '.svg';
-        $pngFile = $base . '/tmp_' . $tag . '.png';
-        file_put_contents($svgFile, $svg);
+        $svgFile = self::uniqueTempPath($base, 'tmp_' . $tag, 'svg');
+        $pngFile = self::uniqueTempPath($base, 'tmp_' . $tag, 'png');
+        $outExt = pathinfo($abs, PATHINFO_EXTENSION) ?: 'webp';
+        $tmpOut = self::uniqueTempPath($base, 'tmp_out_' . $tag, $outExt);
 
-        @exec('rsvg-convert -w ' . self::THUMBNAIL_WIDTH . ' ' . escapeshellarg($svgFile) . ' -o ' . escapeshellarg($pngFile) . ' 2>/dev/null');
-        if (is_file($pngFile)) {
-            @exec('cwebp -quiet -q ' . self::THUMBNAIL_QUALITY . ' ' . escapeshellarg($pngFile) . ' -o ' . escapeshellarg($abs) . ' 2>/dev/null');
+        try {
+            if (false === @file_put_contents($svgFile, $svg, LOCK_EX)) {
+                return;
+            }
+
+            @exec('rsvg-convert -w ' . self::THUMBNAIL_WIDTH . ' ' . escapeshellarg($svgFile) . ' -o ' . escapeshellarg($pngFile) . ' 2>/dev/null');
+            if (is_file($pngFile)) {
+                @exec('cwebp -quiet -q ' . self::THUMBNAIL_QUALITY . ' ' . escapeshellarg($pngFile) . ' -o ' . escapeshellarg($tmpOut) . ' 2>/dev/null');
+                if (is_file($tmpOut) && filesize($tmpOut) > 0) {
+                    @rename($tmpOut, $abs);
+                }
+            }
+        } finally {
+            @unlink($svgFile);
+            @unlink($pngFile);
+            if (is_file($tmpOut)) {
+                @unlink($tmpOut);
+            }
         }
-        @unlink($svgFile);
-        @unlink($pngFile);
     }
 
     /** SVG -> PDF vectorial (un documento A4 aproximado). */
     private function generatePdf(string $svg, string $abs, string $tag): void
     {
         $base = dirname($abs);
-        $svgFile = $base . '/tmp_pdf_' . $tag . '.svg';
-        file_put_contents($svgFile, $svg);
+        $svgFile = self::uniqueTempPath($base, 'tmp_pdf_' . $tag, 'svg');
+        $tmpOut = self::uniqueTempPath($base, 'tmp_pdf_out_' . $tag, 'pdf');
 
-        @exec('rsvg-convert -f pdf ' . escapeshellarg($svgFile) . ' -o ' . escapeshellarg($abs) . ' 2>/dev/null');
-        @unlink($svgFile);
+        try {
+            if (false === @file_put_contents($svgFile, $svg, LOCK_EX)) {
+                return;
+            }
+
+            @exec('rsvg-convert -f pdf ' . escapeshellarg($svgFile) . ' -o ' . escapeshellarg($tmpOut) . ' 2>/dev/null');
+            if (is_file($tmpOut) && filesize($tmpOut) > 0) {
+                @rename($tmpOut, $abs);
+            }
+        } finally {
+            @unlink($svgFile);
+            if (is_file($tmpOut)) {
+                @unlink($tmpOut);
+            }
+        }
     }
 
     private function companyName(BeplyPdfStyle $style): string
