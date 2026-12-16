@@ -1,5 +1,9 @@
 # Changelog
 
+## Sin publicar
+
+- Fusión de PDF (`BEP-2836`, `IMP-01`): comprueba que el resultado conserva todas las páginas de cada parte (Ghostscript descarta una parte ilegible y termina con código 0) y limita la fusión a 120 segundos. Si falla, no entrega ni guarda en caché un documento incompleto.
+
 ## v7.0 - 2026-12-15
 
 - Concurrencia en renders y cachés paralelos (`BEP-5083`, P1):

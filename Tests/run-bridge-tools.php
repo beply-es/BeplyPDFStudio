@@ -47,6 +47,8 @@ use FacturaScripts\Plugins\BeplyChatAI\Lib\ToolCatalog\ToolGateway;
 use FacturaScripts\Plugins\BeplyChatAI\Scripts\PluginToolContract\MemoryReceiptStore;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfFormatStyleService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyToolProvider;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfMergeException;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfMergeService;
 
 Kernel::init();
 Plugins::init();
@@ -287,6 +289,15 @@ $pdf->newDoc('PDF Studio synthetic attachment', 0, 'es_ES');
 $pdf->addTablePage(['marker' => 'BRIDGEATTACHUNIQUE'], [['marker' => 'BRIDGEATTACHUNIQUE']]);
 $bytes = (string) $pdf->getDoc();
 check(str_starts_with($bytes, '%PDF'), 'Create actual attachment PDF');
+$mergeService = new BeplyPdfMergeService();
+check(BeplyPdfMergeService::isValidPdfBytes($mergeService->merge([$bytes, $bytes])), 'Merge complete PDFs with real Ghostscript');
+$mergeError = '';
+try {
+    $mergeService->merge([$bytes, "%PDF-1.4\n%corrupt\n%%EOF\n"]);
+} catch (BeplyPdfMergeException $e) {
+    $mergeError = $e->getMessage();
+}
+check($mergeError === 'beplypdf-merge-unreadable-part:1', 'Reject a part that real Ghostscript drops with exit code 0');
 $relation = attachFile('bridge-attachment.pdf', $bytes, $document);
 $otherRelation = attachFile('bridge-other.pdf', $bytes, $otherKey);
 $nonPdf = attachFile('bridge-non-pdf.txt', 'Synthetic text file', $document);

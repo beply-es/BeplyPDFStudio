@@ -60,7 +60,8 @@ final class BeplyPdfMergeBeforeEncryptTest extends TestCase
                     file_put_contents($outFile, $combined);
                     return 0;
                 },
-                $tempDir
+                $tempDir,
+                static fn (array $files): array => [1, 1, 2]
             );
 
             $cfg = new BeplyPdfConfig();
@@ -140,7 +141,8 @@ final class BeplyPdfMergeBeforeEncryptTest extends TestCase
                     file_put_contents($outFile, $combined . "%%EOF");
                     return 0;
                 },
-                $tempDir
+                $tempDir,
+                static fn (array $files): array => [1, 1, 2]
             );
 
             $cfg = new BeplyPdfConfig();
