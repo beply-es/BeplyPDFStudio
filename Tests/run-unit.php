@@ -129,6 +129,27 @@ namespace PHPUnit\Framework {
             }
         }
 
+        public static function assertNotContains($needle, iterable $haystack, string $message = ''): void
+        {
+            foreach ($haystack as $value) {
+                if ($value === $needle) {
+                    self::fail($message ?: 'Failed asserting iterable does not contain value');
+                }
+            }
+        }
+
+        public static function assertInstanceOf(string $expected, $actual, string $message = ''): void
+        {
+            if (!$actual instanceof $expected) {
+                self::fail($message ?: "Failed asserting that value is an instance of {$expected}");
+            }
+        }
+
+        /** Los casos de Tests/ChatDocument/*-cases.php afirman con check()/same() y cuentan 1. */
+        public function addToAssertionCount(int $count): void
+        {
+        }
+
         public static function fail(string $message = ''): void
         {
             throw new \RuntimeException($message);
@@ -217,21 +238,75 @@ namespace {
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfHardeningP1Test::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfUserDocsContractTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\Bep5083ParallelRenderConcurrencyTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfAttachmentFailClosedTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfReportLayoutTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\ChatDocumentAppendConcurrencyTest::class,
+        \FacturaScripts\Test\Plugins\ChatDocumentTest::class,
+        \FacturaScripts\Test\Plugins\ChatPresentationTest::class,
+        \FacturaScripts\Test\Plugins\ChatSpreadsheetTest::class,
     ];
 
+    /*
+     * Clases *Test.php que este runner sin core NO ejecuta, cada una con su motivo. Toda clase
+     * descubierta en Tests/*Test.php tiene que estar en $classes o aquí: si no, el runner falla
+     * (BEP-2847 P1-09: tres suites del chat se cargaban con require_once y no se ejecutaban).
+     */
+    $excluded = [
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfMergeBeforeEncryptTest::class
+            => 'needs the real Core model FacturaScripts\\Core\\Model\\FormatoDocumento',
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfTaxSubtotalsConsistencyTest::class
+            => 'needs the real Core model Impuesto and the full Core Tools',
+    ];
+
+    $before = get_declared_classes();
     foreach (glob(__DIR__ . '/*Test.php') ?: [] as $file) {
         require_once $file;
+    }
+    $discovered = array_values(array_filter(
+        array_diff(get_declared_classes(), $before),
+        static fn(string $class): bool => is_subclass_of($class, \PHPUnit\Framework\TestCase::class)
+            && !(new \ReflectionClass($class))->isAbstract()
+    ));
+
+    $inventoryErrors = [];
+    foreach ($discovered as $class) {
+        $class = ltrim($class, '\\');
+        if (!in_array($class, $classes, true) && !array_key_exists($class, $excluded)) {
+            $inventoryErrors[] = "{$class} is in Tests/*Test.php but neither registered nor excluded with a reason";
+        }
+    }
+    foreach ($classes as $class) {
+        if (array_key_exists($class, $excluded)) {
+            $inventoryErrors[] = "{$class} is both registered and excluded";
+        }
+        if (!class_exists($class, false)) {
+            $inventoryErrors[] = "{$class} is registered but no Tests/*Test.php declares it";
+        }
+    }
+    foreach ($excluded as $class => $reason) {
+        if (!class_exists($class, false)) {
+            $inventoryErrors[] = "{$class} is excluded but no Tests/*Test.php declares it";
+        }
+        echo "EXCLUDED {$class}: {$reason}\n";
+    }
+    if ($inventoryErrors !== []) {
+        foreach ($inventoryErrors as $error) {
+            echo "FAIL inventory: {$error}\n";
+        }
+        exit(1);
     }
 
     $total = 0;
     $failed = 0;
     foreach ($classes as $class) {
         $ref = new \ReflectionClass($class);
+        $classTotal = 0;
         foreach ($ref->getMethods(\ReflectionMethod::IS_PUBLIC) as $method) {
             if (strpos($method->name, 'test') !== 0) {
                 continue;
             }
             $total++;
+            $classTotal++;
             $test = null;
             try {
                 $test = $ref->newInstance();
@@ -258,8 +333,12 @@ namespace {
                 }
             }
         }
+        if ($classTotal === 0) {
+            $failed++;
+            echo "FAIL {$class}: registered but has no public test* method\n";
+        }
     }
 
-    echo "UNIT total={$total} failed={$failed}\n";
+    echo "UNIT total={$total} failed={$failed} excluded=" . count($excluded) . "\n";
     exit($failed === 0 ? 0 : 1);
 }
