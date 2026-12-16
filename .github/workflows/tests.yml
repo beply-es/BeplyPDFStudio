@@ -235,6 +235,7 @@ jobs:
             facturascripts_c_seedfmt
             facturascripts_c_template
             facturascripts_c_tax
+            facturascripts_c_fiscal
             facturascripts_c_tools
             facturascripts_c_report
             facturascripts_c_bridge
@@ -305,6 +306,16 @@ jobs:
               failed=1
             fi
           done
+
+          # Alone, after the batch: it saves Empresa, and Core's FileCache is shared by every suite
+          # and written non-atomically, so a parallel reader can load truncated settings.
+          rc=0
+          echo "=== Contract suite invoice-fiscal ==="
+          FS_DB_NAME=facturascripts_c_fiscal php Plugins/BeplyPDFStudio/Tests/run-invoice-fiscal-contract.php || rc=$?
+          echo "=== Contract suite invoice-fiscal exit=${rc} ==="
+          if [ "$rc" -ne 0 ]; then
+            failed=1
+          fi
           exit "$failed"
 
       - name: Short documents print on one page
