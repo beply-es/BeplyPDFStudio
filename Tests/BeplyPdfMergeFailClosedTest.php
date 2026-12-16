@@ -138,7 +138,8 @@ final class BeplyPdfMergeFailClosedTest extends TestCase
                     file_put_contents($outFile, $expected);
                     return 0;
                 },
-                $tempDir
+                $tempDir,
+                static fn (array $files): array => [1, 2, 3]
             );
 
             $merged = $service->merge(["%PDF-1.4\n%base\n%%EOF\n", "%PDF-1.4\n%att\n%%EOF\n"]);
@@ -148,6 +149,64 @@ final class BeplyPdfMergeFailClosedTest extends TestCase
         } finally {
             $this->removeDir($tempDir);
         }
+    }
+
+    /**
+     * BEP-2836: ante una parte ilegible, Ghostscript la descarta y termina con código 0 dejando
+     * un PDF válido pero incompleto; también falla cerrado si no se pueden contar las páginas.
+     */
+    public function testMergeFailsClosedWhenPagesAreMissingOrCannotBeCounted(): void
+    {
+        $cases = [
+            'beplypdf-merge-missing-pages:1/3' => [1, 2, 1],
+            'beplypdf-merge-missing-pages:4/3' => [1, 2, 4],
+            'beplypdf-merge-unreadable-part:1' => [1, 0, 1],
+            'beplypdf-merge-page-count-failed' => [],
+        ];
+
+        foreach ($cases as $expectedMessage => $pages) {
+            $tempDir = $this->makeTempDir();
+            try {
+                $service = new BeplyPdfMergeService(
+                    static function (string $outFile, array $inputs): int {
+                        file_put_contents($outFile, "%PDF-1.4\n%partial\n%%EOF\n");
+                        return 0;
+                    },
+                    $tempDir,
+                    static fn (array $files): array => $pages
+                );
+
+                $message = '';
+                try {
+                    $service->merge(["%PDF-1.4\n%base\n%%EOF\n", "%PDF-1.4\n%att\n%%EOF\n"]);
+                } catch (BeplyPdfMergeException $e) {
+                    $message = $e->getMessage();
+                }
+
+                $this->assertSame($expectedMessage, $message);
+                $this->assertSame([], glob($tempDir . '/beplymerge_*') ?: [], 'temporary merge files must be cleaned up');
+            } finally {
+                $this->removeDir($tempDir);
+            }
+        }
+    }
+
+    public function testDefaultPageCounterReadsMarkedGhostscriptLinesAndFailsClosedOnError(): void
+    {
+        $merge = "for a in \"\$@\"; do case \"\$a\" in -sOutputFile=*) printf '%%PDF-1.4\\n%%%%EOF\\n' > \"\${a#-sOutputFile=}\"; exit 0;; esac; done\n";
+        $ok = $merge . "echo '   **** Error: file had errors'\necho beplypages:1\necho beplypages:2\necho beplypages:3\n";
+
+        $this->assertSame('', $this->mergeWithFakeGhostscript($ok, 30));
+        $this->assertSame('beplypdf-merge-page-count-failed', $this->mergeWithFakeGhostscript($ok . "exit 1\n", 30));
+    }
+
+    public function testMergeFailsClosedWhenGhostscriptExceedsTimeout(): void
+    {
+        $start = microtime(true);
+        $message = $this->mergeWithFakeGhostscript("exec sleep 30\n", 1);
+
+        $this->assertStringStartsWith('beplypdf-merge-gs-failed:', $message);
+        $this->assertLessThanOrEqual(15.0, microtime(true) - $start, 'a hung gs must be killed by the timeout');
     }
 
     public function testPdfExportContractRethrowsMergeExceptionBeforeCaching(): void
@@ -165,6 +224,33 @@ final class BeplyPdfMergeFailClosedTest extends TestCase
             strpos($source, 'return $merged !== \'\' ? $merged : $pdfs[0];') !== false,
             'PDFExport::mergePdfs must never fall back to $pdfs[0]'
         );
+    }
+
+    /** Ejecuta la fusión real con un «gs» simulado en el PATH; devuelve el error o '' si fue bien. */
+    private function mergeWithFakeGhostscript(string $script, int $timeout): string
+    {
+        $tempDir = $this->makeTempDir();
+        $binDir = $this->makeTempDir();
+        $path = (string) getenv('PATH');
+        file_put_contents($binDir . '/gs', "#!/bin/sh\n" . $script);
+        chmod($binDir . '/gs', 0755);
+        putenv('PATH=' . $binDir . ':' . $path);
+
+        try {
+            $service = new BeplyPdfMergeService(null, $tempDir, null, $timeout);
+            $message = '';
+            try {
+                $service->merge(["%PDF-1.4\n%base\n%%EOF\n", "%PDF-1.4\n%att\n%%EOF\n"]);
+            } catch (BeplyPdfMergeException $e) {
+                $message = $e->getMessage();
+            }
+            $this->assertSame([], glob($tempDir . '/beplymerge_*') ?: [], 'temporary merge files must be cleaned up');
+            return $message;
+        } finally {
+            putenv('PATH=' . $path);
+            $this->removeDir($binDir);
+            $this->removeDir($tempDir);
+        }
     }
 
     private function fakeDocumentWithAttachment(string $tempDir): object

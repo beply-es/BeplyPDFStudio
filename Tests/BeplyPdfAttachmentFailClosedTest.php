@@ -60,7 +60,8 @@ final class BeplyPdfAttachmentFailClosedTest extends TestCase
                     file_put_contents($outFile, $combined);
                     return 0;
                 },
-                $tempDir
+                $tempDir,
+                static fn (array $files): array => [1, 1, 2]
             );
 
             $basePdf = "%PDF-1.4\n%base-invoice\n%%EOF\n";
