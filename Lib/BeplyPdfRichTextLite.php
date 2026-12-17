@@ -190,7 +190,9 @@ class BeplyPdfRichTextLite
             return '';
         }
 
-        return str_replace(["\r\n", "\r"], "\n", html_entity_decode(trim($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        $decoded = html_entity_decode(trim($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $clean = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/', '', $decoded) ?? $decoded;
+        return str_replace(["\r\n", "\r"], "\n", $clean);
     }
 
     private static function openList(?string $currentType, string $newType): string

@@ -230,7 +230,7 @@
   /* ===================== OBSERVACIONES / TEXTOS FINALES ===================== */
   .obs { margin-top: {{ (font_size * 2)|round }}px; font-size: {{ font_size }}px; color: {{ muted_color }}; line-height: 1.5; }
   .obs .t { font-weight: 800; color: {{ text_color }}; }
-  .end-text { margin-top: {{ (font_size * 1.3)|round }}px; font-size: {{ font_size - 1 }}px; color: {{ muted_color }}; }
+  .end-text { margin-top: {{ (font_size * 1.3)|round }}px; font-size: {{ font_size - 1 }}px; color: {{ muted_color }}; text-align: {{ footer_align|default('justify') }}; }
 
   /* ===================== GRACIAS + TÉRMINOS ===================== */
   .thanks-block { margin-top: {{ (font_size * 2.5)|round }}px; }
@@ -253,9 +253,10 @@
           <div class="hdr-logo">
             {% if logo_white %}<img src="{{ logo_white }}" alt=""/>{% else %}<span class="hdr-logo-text">{{ company.name }}</span>{% endif %}
           </div>
-          <div class="hdr-company-name">{{ company.name }}</div>
+          {% if not hide_company_data %}<div class="hdr-company-name">{{ company.name }}</div>{% endif %}
     {% endset %}
     {% set contact_block %}
+          {% if not hide_company_data %}
           <table class="hdr-contact-table">
             <tr>
               {% if company.contact %}
@@ -278,6 +279,7 @@
               {% endif %}
             </tr>
           </table>
+          {% endif %}
     {% endset %}
 
     <table class="l-header-band">

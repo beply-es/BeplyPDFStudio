@@ -238,6 +238,7 @@ namespace {
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfHardeningP1Test::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfUserDocsContractTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\Bep5083ParallelRenderConcurrencyTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\Bep5246HideCompanyFooterControlCharsTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfAttachmentFailClosedTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfReportLayoutTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\ChatDocumentAppendConcurrencyTest::class,

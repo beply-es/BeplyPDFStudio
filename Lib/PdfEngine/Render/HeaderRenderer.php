@@ -46,11 +46,15 @@ class HeaderRenderer
     /** Margen interior de los recuadros (en puntos). */
     private const PAD = 6.0;
 
+    /** Si el estilo oculta los datos fiscales del emisor (membretes preimpresos). */
+    private bool $hideCompanyData = false;
+
     /**
      * Punto de entrada. Dibuja la cabecera completa y reposiciona $pdf->y.
      */
     public function render($pdf, BeplyPdfConfig $cfg, $model, array $ctx): void
     {
+        $this->hideCompanyData = (bool) $cfg->hideCompanyData;
         switch ($cfg->diseno) {
             case 'legacy_standard':
                 $this->renderLegacyStandard($pdf, $cfg, $model, $ctx);
@@ -1093,6 +1097,9 @@ class HeaderRenderer
     private function companyLines($model): array
     {
         $lines = [];
+        if ($this->hideCompanyData) {
+            return $lines;
+        }
         $company = $this->loadCompany($model);
         if ($company === null) {
             return $lines;

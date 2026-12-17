@@ -199,7 +199,7 @@
   .az-recibo-table tbody tr:nth-child(even) td { background: {{ color3 }}; }
   .az-recibo-table tbody tr:last-child td { border-bottom: 1px solid {{ color1 }}; }
 
-  .end-text { margin-top: {{ (font_size * 1.3)|round }}px; font-size: {{ font_size - 1 }}px; color: {{ muted_color }}; }
+  .end-text { margin-top: {{ (font_size * 1.3)|round }}px; font-size: {{ font_size - 1 }}px; color: {{ muted_color }}; text-align: {{ footer_align|default('justify') }}; }
   .thanks { margin-top: {{ (font_size * 1.5)|round }}px; text-align: center; }
   .thanks-title { font-size: {{ title_font_size }}px; font-weight: 800; color: {{ color1 }}; }
   .thanks-text { font-size: {{ font_size }}px; color: {{ muted_color }}; margin-top: 3px; }
@@ -226,12 +226,14 @@
         {% endif %}
     {% endset %}
     {% set company_block_az %}
+        {% if not hide_company_data %}
         <div class="company-name-az">{{ company.name }}</div>
         <div class="company-info-az">
           {% if company.cifnif %}{{ 'cifnif'|trans }}: {{ company.cifnif }}<br/>{% endif %}
           {% for l in company.lines %}{{ l }}{% if not loop.last %}<br/>{% endif %}{% endfor %}
         </div>
         {% if company.contact %}<div class="company-contact-az">{{ company.contact }}</div>{% endif %}
+        {% endif %}
     {% endset %}
 
     {% if logo_position == 'center' %}

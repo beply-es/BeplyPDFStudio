@@ -184,7 +184,7 @@
     border-top: 2px solid {{ color1 }};
     height: 1px;
   }
-  .end-text { margin-top: 12px; font-size: {{ font_size - 1 }}px; line-height: 1.35; }
+  .end-text { margin-top: 12px; font-size: {{ font_size - 1 }}px; line-height: 1.35; text-align: {{ footer_align|default('justify') }}; }
   .thanks { margin-top: 12px; text-align: center; }
   .thanks-title { font-size: {{ title_font_size }}px; font-weight: 900; }
   .thanks-text { font-size: {{ font_size }}px; }
@@ -203,11 +203,13 @@
   <div class="studio-header">
     <div class="studio-brand">{% if logo %}<span class="studio-logo"><img src="{{ logo }}" alt=""/></span>{% else %}{{ brand_text ?: company.name }}{% endif %}</div>
     <div class="studio-issuer">
+      {% if not hide_company_data %}
       <div class="studio-issuer-name">{{ company.name }}</div>
       <div class="muted">
         {% for l in company.lines %}{{ l }}{% if not loop.last %}<br/>{% endif %}{% endfor %}
         {% if company.cifnif %}<br/>{{ 'cifnif'|trans }}: {{ company.cifnif }}{% endif %}
       </div>
+      {% endif %}
       {% set slot = slots.PARTY_COMPANY_AFTER %}{% include '_slot.html.twig' %}
     </div>
   </div>

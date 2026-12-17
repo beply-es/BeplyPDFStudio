@@ -1,8 +1,14 @@
 # Changelog
 
-## Sin publicar
+## v7.1 - 2026-12-17
 
+- Opción «Ocultar datos del emisor» (`hide_company_data`, `BEP-5246`):
+  - Nueva columna booleana `hide_company_data` en `beply_pdf_styles`, `BeplyPdfConfig`, `BeplyPdfStyle`, pestaña *Datos visibles* (`XMLView/BpsDatos.xml`), traducciones y tools IA (`BeplyPdfTemplateToolService`, `BeplyToolProvider`).
+  - Oculta el bloque de nombre, CIF, dirección y contacto del emisor en las 9 plantillas HTML, `_base-copy-template.html.twig`, documentos del chat y fallback `HeaderRenderer`, pensado para membretes/banners de cabecera que ya incluyen los datos fiscales.
+- Alineación del texto final (`footer_align`, `BEP-5246`): `BeplyHtmlRenderService` y las 9 plantillas HTML respetan ahora `footer_align` en `.end-text`.
+- Limpieza de caracteres de control ASCII en textos PDF (`BEP-5246`): `BeplyHtmlRenderService` y `BeplyPdfRichTextLite` eliminan bytes de control no imprimibles (`0x00–0x08`, `0x0B`, `0x0C`, `0x0E–0x1F`, `0x7F`, p. ej. `0x03` pegado desde Illustrator/Corel) evitando cuadraditos `▯` en los PDFs.
 - Fusión de PDF (`BEP-2836`, `IMP-01`): comprueba que el resultado conserva todas las páginas de cada parte (Ghostscript descarta una parte ilegible y termina con código 0) y limita la fusión a 120 segundos. Si falla, no entrega ni guarda en caché un documento incompleto.
+- **Deuda registrada:** documentación de `hide_company_data` (v7.1) pospuesta por urgencia de cliente en `BEP-5247` (`D06` en `DEUDA.md`, decidió Tono).
 
 ## v7.0 - 2026-12-15
 
