@@ -484,7 +484,7 @@ class BeplyHtmlRenderService
             'html_lang' => str_replace('_', '-', Tools::lang()->getLang()),
             'logo' => $this->logoDataUri($cfg),
             'company' => $this->companyData((object) ['idempresa' => $idempresa]),
-            'show_company' => ($meta['show_company'] ?? true) !== false,
+            'show_company' => !$cfg->hideCompanyData && ($meta['show_company'] ?? true) !== false,
             'footer_text' => $this->plain((string) $cfg->footerText),
             'page_footer_content' => $this->pageFooterContent(trim((string) $cfg->pageFooterText) ?: '{PAGENO} / {nbpg}'),
             'page_footer_box' => $this->footerBox($cfg->pageFooterAlign === 'left' ? 'right' : $cfg->pageFooterAlign),
@@ -851,6 +851,7 @@ class BeplyHtmlRenderService
             'page_mr' => max(0, (int) $cfg->marginRight),
             'page_mb' => max(0, (int) $cfg->marginBottom),
             'page_ml' => max(0, (int) $cfg->marginLeft),
+            'hide_company_data' => (bool) $cfg->hideCompanyData,
             'hide_payment_methods' => (bool) $cfg->hidePaymentMethods,
             'hide_totals' => $isDoc && $format !== null && (bool) ($format->hidetotals ?? false),
             'show_without_vat' => (bool) $cfg->showWithoutVat,
@@ -883,6 +884,9 @@ class BeplyHtmlRenderService
             'receipts' => $receipts,
             'footer_text' => $this->richTextHtml($cfg->footerText),
             'footer_text_plain' => $this->richTextPlain($cfg->footerText),
+            'footer_align' => in_array($cfg->footerAlign, ['left', 'center', 'right', 'justify'], true)
+                ? $cfg->footerAlign
+                : 'justify',
             'thanks_title' => $this->plain($cfg->thanksTitle),
             'thanks_text' => $this->plain($cfg->thanksText),
             // Pie de página (numeración): respeta pageFooterText/Align/FontSize. Vacío => sin pie.
@@ -2170,12 +2174,13 @@ class BeplyHtmlRenderService
 
     private function plain($value): string
     {
-        return (string) (Tools::fixHtml((string) ($value ?? '')) ?? '');
+        $text = (string) (Tools::fixHtml((string) ($value ?? '')) ?? '');
+        return self::stripControlChars($text);
     }
 
     private function richTextHtml($value): string
     {
-        $text = trim((string) ($value ?? ''));
+        $text = self::stripControlChars(trim((string) ($value ?? '')));
         if ($text === '') {
             return '';
         }
@@ -2185,6 +2190,11 @@ class BeplyHtmlRenderService
         }
 
         return nl2br(htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), false);
+    }
+
+    private static function stripControlChars(string $value): string
+    {
+        return preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/', '', $value) ?? $value;
     }
 
     private function richTextPlain($value): string

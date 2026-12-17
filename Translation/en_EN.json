@@ -58,6 +58,7 @@
     "show-draft-warning": "Enable draft warning banner",
     "show-parent-docs": "Show parent documents",
     "show-total-units": "Show total units",
+    "hide-company-data": "Hide issuer details",
     "hide-shipping-address": "Hide shipping address",
     "hide-invoice-number": "Hide invoice number",
     "hide-series": "Hide series",

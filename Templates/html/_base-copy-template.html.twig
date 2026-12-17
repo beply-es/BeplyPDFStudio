@@ -116,12 +116,14 @@
       {% else %}
       <td style="width:65%;">
       {% endif %}
+        {% if not hide_company_data %}
         <div class="company-name">{{ company.name }}</div>
         <div class="muted">
           {% if company.cifnif %}{{ 'cifnif'|trans }}: {{ company.cifnif }}<br/>{% endif %}
           {% for line in company.lines %}{{ line }}{% if not loop.last %}<br/>{% endif %}{% endfor %}
           {% if company.contact %}<br/>{{ company.contact }}{% endif %}
         </div>
+        {% endif %}
         {% set slot = slots.PARTY_COMPANY_AFTER %}{% include '_slot.html.twig' %}
       </td>
       {% if logo_position != 'left' %}

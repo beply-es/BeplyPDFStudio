@@ -85,6 +85,7 @@ class BeplyPdfConfig
     public bool $showParentDocs = false;
     public bool $showTotalUnits = false;
     public bool $showCertificationSettlement = false;
+    public bool $hideCompanyData = false;
     public bool $hideShippingAddress = false;
     public bool $hideInvoiceNumber = false;
     public bool $hideSeries = false;
@@ -200,6 +201,7 @@ class BeplyPdfConfig
             'show_parent_docs' => $this->showParentDocs,
             'show_total_units' => $this->showTotalUnits,
             'show_certification_settlement' => $this->showCertificationSettlement,
+            'hide_company_data' => $this->hideCompanyData,
             'hide_shipping_address' => $this->hideShippingAddress,
             'hide_invoice_number' => $this->hideInvoiceNumber,
             'hide_series' => $this->hideSeries,

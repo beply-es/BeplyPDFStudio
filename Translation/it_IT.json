@@ -60,6 +60,7 @@
     "show-draft-warning": "Enable draft warning banner",
     "show-parent-docs": "Show parent documents",
     "show-total-units": "Mostra totale unità",
+    "hide-company-data": "Nascondi dati emittente",
     "hide-shipping-address": "Hide shipping address",
     "hide-invoice-number": "Hide invoice number",
     "hide-series": "Hide series",
