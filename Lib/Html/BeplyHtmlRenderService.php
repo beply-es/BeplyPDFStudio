@@ -1729,7 +1729,7 @@ class BeplyHtmlRenderService
             foreach ($cols as $c) {
                 $value = '';
                 if (!empty($c['external']) && isset($c['column']) && $c['column'] instanceof BeplyPdfLineColumn && $context !== null) {
-                    $value = $c['column']->render($line, $n, $context);
+                    $value = self::stripControlChars((string) $c['column']->render($line, $n, $context));
                 } else {
                     $value = $this->cell($c['key'], $types[$c['key']] ?? 'text', $line, $n, $coddivisa, $taxMethod, $fixedPerUnit);
                 }
@@ -1771,7 +1771,7 @@ class BeplyHtmlRenderService
             $cells = [];
             foreach ((array) $r as $cell) {
                 $align = in_array($cell['align'] ?? 'left', ['left', 'center', 'right'], true) ? $cell['align'] : 'left';
-                $cells[] = ['align' => $align, 'value' => (string) ($cell['value'] ?? '')];
+                $cells[] = ['align' => $align, 'value' => self::stripControlChars((string) ($cell['value'] ?? ''))];
             }
             $rows[] = $cells;
         }
@@ -1816,10 +1816,10 @@ class BeplyHtmlRenderService
         }
         if ($key === 'descripcion') {
             $d = (string) ($line->descripcion ?? '');
-            return (string) (Tools::fixHtml($d) ?? $d);
+            return self::stripControlChars((string) (Tools::fixHtml($d) ?? $d));
         }
         if ($key === 'referencia') {
-            return (string) ($line->referencia ?? '');
+            return self::stripControlChars((string) ($line->referencia ?? ''));
         }
         if ($key === 'pvpunitarioiva') {
             // Precio unitario con IVA (y recargo): sólo presentación; base y total siguen en la cabecera.
@@ -1837,7 +1837,7 @@ class BeplyHtmlRenderService
             case 'number':
                 return Tools::number($v);
             default:
-                return (string) ($line->{$key} ?? '');
+                return self::stripControlChars((string) ($line->{$key} ?? ''));
         }
     }
 

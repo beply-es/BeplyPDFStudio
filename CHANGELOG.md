@@ -1,5 +1,10 @@
 # Changelog
 
+## v7.2 - 2026-12-17
+
+- Propagación de `hide_company_data` y `footer_align` en estilos específicos de formato (`BeplyPdfRenderService::applyFormatStyleOverrides()`, `BEP-5246`), corrigiendo que un estilo de formato no sobreescribiera esos dos campos sobre el estilo base de empresa/global.
+- Limpieza de caracteres de control ASCII (`0x00–0x08`, `0x0B`, `0x0C`, `0x0E–0x1F`, `0x7F`, p. ej. `0x03`) también en descripciones y referencias de líneas sin formato enriquecido (`BeplyHtmlRenderService::cell()`, columnas externas y `genericTable()`), eliminando definitivamente los cuadraditos `▯` en presupuestos/facturas con texto pegado desde Illustrator/Corel.
+
 ## v7.1 - 2026-12-17
 
 - Opción «Ocultar datos del emisor» (`hide_company_data`, `BEP-5246`):

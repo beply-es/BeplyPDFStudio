@@ -213,6 +213,7 @@ class BeplyPdfRenderService
         $config->showParentDocs = $overlay->showParentDocs;
         $config->showTotalUnits = $overlay->showTotalUnits;
         $config->showCertificationSettlement = $overlay->showCertificationSettlement;
+        $config->hideCompanyData = $overlay->hideCompanyData;
         $config->hideShippingAddress = $overlay->hideShippingAddress;
         $config->hideInvoiceNumber = $overlay->hideInvoiceNumber;
         $config->hideSeries = $overlay->hideSeries;
@@ -222,6 +223,9 @@ class BeplyPdfRenderService
         $config->hideDueDates = $overlay->hideDueDates;
         $config->printAttachments = $overlay->printAttachments;
         $config->showWithoutVat = $overlay->showWithoutVat;
+        if (trim((string) $overlay->footerAlign) !== '') {
+            $config->footerAlign = $overlay->footerAlign;
+        }
         $config->thanksTitle = $overlay->thanksTitle;
         $config->thanksText = $overlay->thanksText;
         if (!empty($overlay->idFooterImage) || trim((string) $overlay->footerImageAsset) !== '') {

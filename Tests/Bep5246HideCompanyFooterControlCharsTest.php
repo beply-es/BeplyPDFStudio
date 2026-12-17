@@ -92,4 +92,32 @@ final class Bep5246HideCompanyFooterControlCharsTest extends TestCase
             $this->assertTrue(is_array($json) && !empty($json['hide-company-data']), 'Missing hide-company-data in ' . $lang);
         }
     }
+
+    public function testFormatStyleOverridesPropagateHideCompanyDataAndFooterAlign(): void
+    {
+        $src = file_get_contents(dirname(__DIR__) . '/Lib/BeplyPdfRenderService.php');
+        $this->assertTrue(is_string($src));
+        $this->assertTrue(
+            strpos($src, '$config->hideCompanyData = $overlay->hideCompanyData;') !== false,
+            'applyFormatStyleOverrides must propagate hideCompanyData from format style'
+        );
+        $this->assertTrue(
+            strpos($src, '$config->footerAlign = $overlay->footerAlign;') !== false,
+            'applyFormatStyleOverrides must propagate footerAlign from format style'
+        );
+    }
+
+    public function testHtmlRenderServiceStripsControlCharsInPlainLineCells(): void
+    {
+        $src = file_get_contents(dirname(__DIR__) . '/Lib/Html/BeplyHtmlRenderService.php');
+        $this->assertTrue(is_string($src));
+        $this->assertTrue(
+            strpos($src, 'self::stripControlChars((string) (Tools::fixHtml($d) ?? $d))') !== false,
+            'cell() must strip control chars on plain line descriptions'
+        );
+        $this->assertTrue(
+            strpos($src, 'self::stripControlChars((string) ($line->referencia ?? \'\'))') !== false,
+            'cell() must strip control chars on line references'
+        );
+    }
 }
