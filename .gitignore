@@ -32,3 +32,6 @@ Thumbs.db
 .venv/
 __pycache__/
 *.pyc
+
+# Originales documentales: RustFS, nunca Git
+/docs/documentation/media/

@@ -1,0 +1,47 @@
+{
+  "base": "166198f854c4903878c6b5bff6f3d2fc608f43c6",
+  "testOnlyWiring": "PR472 commit85e28d5 src/content.config.ts",
+  "sourceHashes": {
+    "web/core-pages.json": "1a143ede8ec1fc7c055f494518512a47a73367f7c3a660ed86bb5b78f3d573c0",
+    "web/plugin-help-plantillas-pdf.json": "8b4b39184a5787616050d58145c0d7eaf16bc57ce129c2c26db4b6f079a05d5d",
+    "review-text-r8.txt": "4ae0a787bd8bac12ba33e5e6f1545193f20e156c7c3e465ca42aa03ccc305446"
+  },
+  "build": {
+    "exitCode": 0,
+    "pages": 1217,
+    "log": "web-build-r8.txt"
+  },
+  "guardrails": {
+    "exitCode": 0,
+    "log": "guardrails-r8.txt"
+  },
+  "scopeDataOnly": {
+    "exitCode": 0,
+    "log": "scope-r8.txt"
+  },
+  "prepublish": {
+    "exitCode": 0,
+    "pages": 866,
+    "incidents": 0,
+    "log": "prepublish-r8.txt"
+  },
+  "editorial": {
+    "exitCode": 0,
+    "pages": 866,
+    "log": "editorial-r8.txt"
+  },
+  "tests": {
+    "exitCode": 1,
+    "total": 179,
+    "passed": 174,
+    "failed": 5,
+    "log": "web-tests-r8.txt"
+  },
+  "pluginGateUnitTests": {
+    "passed": 14
+  },
+  "releaseGate": "BLOCKED DOCUMENTATION_DRIFT",
+  "qualityGate": "BLOCKED quality review incomplete",
+  "mediaGates": "NOT_RUN: no final media",
+  "finalDelivery": "NOT_READY"
+}

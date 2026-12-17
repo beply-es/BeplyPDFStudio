@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-12T18:11:17.832499+00:00",
+  "module": "core-plantillas-pdf",
+  "productTag": "v6.9",
+  "themeVersion": "8.6",
+  "state": "BLOCKED-NOT-READY",
+  "guidesDraft": 13,
+  "scriptsDraftNotRehearsed": 8,
+  "newFinalScreenshots": 0,
+  "newFinalVideos": 0,
+  "elevenLabsCreditsUsed": 0,
+  "independentReview": "unavailable-usage-limit-original-response-preserved",
+  "webWiringPR": "https://github.com/beply-es/beply-web/pull/472",
+  "mediaBlocker": "devtono-e2e: 14879678464 bytes libres, por debajo de 15 GB; no hay material propio que liberar",
+  "cmsReadback": "not-verified",
+  "production": "not-published-by-worker"
+}

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "plugin": "BeplyPDFStudio",
+  "root": "plantillas-pdf",
+  "recommendations": [],
+  "reason": "Funcionalidad base: se enlazan guías canónicas desde core, sin promoción como módulo contratable."
+}

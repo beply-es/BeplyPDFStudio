@@ -1,0 +1,3 @@
+Guardarraíles de la ayuda: 0 errores de plantilla, 0 de texto, 1 en allowlist temporal, 0 excepciones sin uso
+  Aviso: 151 guías vigentes sin `template` (máximo permitido 226; fase B de migración pendiente).
+  Baja templateRollout.maxGuidesWithoutTemplate a 151 en src/data/help-guardrails.json.
