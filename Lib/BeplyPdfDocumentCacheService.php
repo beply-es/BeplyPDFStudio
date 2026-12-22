@@ -549,7 +549,7 @@ class BeplyPdfDocumentCacheService
             'plugin_version' => $this->pluginVersion($plugin . '/facturascripts.ini'),
             'files' => array_merge(
                 $this->directorySignature($plugin . '/Templates/html', ['twig']),
-                $this->directorySignature($plugin . '/Lib/Html', ['php']),
+                $this->directorySignature($plugin . '/Lib/Html', ['php', 'py']),
                 $this->directorySignature($plugin . '/Lib/Document', ['php']),
                 $this->fileListSignature([
                     $plugin . '/Lib/Export/PDFExport.php',
@@ -579,6 +579,7 @@ class BeplyPdfDocumentCacheService
             'translations' => $this->translationSignature(),
             'settings' => $this->settingsSignature(),
             'precise_bottom_anchor' => (string) getenv('BEPLY_PDF_PRECISE_BOTTOM_ANCHOR'),
+            'worker' => (string) getenv('BEPLY_PDF_WORKER'),
             'tenant_config' => $this->fileSignature($this->tenantConfigPath()),
         ];
     }

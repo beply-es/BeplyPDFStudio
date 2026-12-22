@@ -84,6 +84,21 @@ final class BeplyPdfDocumentCacheServiceTest extends TestCase
         $this->assertTrue($before !== $service->debugHash($config, $doc));
     }
 
+    /** Apagar el proceso compartido tiene que rehacer los PDF que haya dejado en la caché. */
+    public function testHashChangesWhenTheSharedWorkerIsSwitchedOff(): void
+    {
+        $service = new BeplyPdfDocumentCacheService();
+        $config = new BeplyPdfConfig();
+        $doc = $this->document();
+        $before = $service->debugHash($config, $doc);
+        putenv('BEPLY_PDF_WORKER=0');
+        try {
+            $this->assertTrue($before !== $service->debugHash($config, $doc));
+        } finally {
+            putenv('BEPLY_PDF_WORKER');
+        }
+    }
+
     public function testHashChangesWhenPrintableAttachmentContentChanges(): void
     {
         $path = tempnam(sys_get_temp_dir(), 'bps-doc-cache-');

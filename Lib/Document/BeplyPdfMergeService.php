@@ -50,7 +50,7 @@ class BeplyPdfMergeService
         int $mergeTimeout = self::MERGE_TIMEOUT
     ) {
         $this->runner = $runner ?? [$this, 'runGhostscript'];
-        $this->workDir = $workDir ?? (FS_FOLDER . '/MyFiles/Cache');
+        $this->workDir = $workDir ?? (FS_FOLDER . '/MyFiles/Tmp');
         $this->pageCounter = $pageCounter ?? [$this, 'countPages'];
         $this->mergeTimeout = max(1, $mergeTimeout);
     }

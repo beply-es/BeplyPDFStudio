@@ -78,7 +78,7 @@ class BeplyHtmlRenderService
      */
     private $encryptRunner;
 
-    /** Directorio temporal para cifrado (por defecto FS_FOLDER . '/MyFiles/Cache'). */
+    /** Directorio temporal para cifrado (por defecto FS_FOLDER . '/MyFiles/Tmp'). */
     private ?string $encryptTempDir;
 
     public function __construct(?callable $encryptRunner = null, ?string $encryptTempDir = null)
@@ -129,10 +129,18 @@ class BeplyHtmlRenderService
     /** Hueco (px) medido para el modo exacto legacy de totales al fondo. */
     private ?int $measuredSpacer = null;
 
+    /** Los documentos usan WeasyPrintWorker; listados, informes y chat se maquetan una vez y siguen con la orden. */
+    private bool $useWorker = false;
+
+    /** Páginas de los PDF hechos por WeasyPrintWorker, por huella: evita contarlas con Ghostscript. */
+    private array $pageCounts = [];
+
     /** Genera los bytes del PDF para el documento con la configuración dada (o '' si falla). */
     public function render(BeplyPdfConfig $cfg, $model, ?FormatoDocumento $format = null, bool $applyPassword = true): string
     {
         try {
+            $this->useWorker = true;
+            WeasyPrintWorker::shared($this->pluginDir())->nextDocument();
             $preciseBottomAnchor = $this->preciseBottomAnchorEnabled($cfg);
             $this->forcedPages = null;
             $this->measuredSpacer = $preciseBottomAnchor ? 0 : null;
@@ -163,6 +171,7 @@ class BeplyHtmlRenderService
             Tools::log()->warning('beplypdf-html-render-error: ' . $e->getMessage());
             return '';
         } finally {
+            $this->useWorker = false;
             $this->forcedPages = null;
             $this->measuredSpacer = null;
         }
@@ -206,14 +215,31 @@ class BeplyHtmlRenderService
         }
     }
 
+    /**
+     * Ruta temporal en MyFiles/Tmp. No vale MyFiles/Cache: Plugins::deploy() la borra entera y, si coincide
+     * con un PDF a medias (al activar o sincronizar un plugin), ese documento salía por el motor de dibujo.
+     */
+    private function tempBase(string $prefix): string
+    {
+        $dir = FS_FOLDER . '/MyFiles/Tmp';
+        if (false === is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+        return $dir . '/' . $prefix . bin2hex(random_bytes(6));
+    }
+
     /** Cuenta las páginas de un PDF. WeasyPrint comprime los objetos, así que el regex no sirve:
      *  se usa Ghostscript (rápido, sin renderizar) sobre un temporal. */
     private function countPdfPages(string $pdf): int
     {
+        $known = $this->pageCounts[md5($pdf)] ?? null;
+        if ($known !== null) {
+            return $known;
+        }
         if (preg_match('#/Type\s*/Pages\b[^>]*?/Count\s+(\d+)#s', $pdf, $m)) {
             return max(1, (int) $m[1]);
         }
-        $f = FS_FOLDER . '/MyFiles/Cache/cnt_' . bin2hex(random_bytes(6)) . '.pdf';
+        $f = $this->tempBase('cnt_') . '.pdf';
         @file_put_contents($f, $pdf);
         $out = trim((string) @exec('timeout 15 gs -q -dNODISPLAY -dSAFER --permit-file-read='
             . escapeshellarg($f) . ' -c '
@@ -223,34 +249,39 @@ class BeplyHtmlRenderService
     }
 
     /**
-     * Mide (ImageMagick) el hueco en blanco al fondo de la ÚLTIMA página, por debajo del último
+     * Mide (WeasyPrintWorker, o ImageMagick si no está) el hueco en blanco al fondo de la ÚLTIMA página, por debajo del último
      * contenido y por encima del margen inferior (pie). Devuelve ese hueco en px CSS (96dpi): es lo
      * que hay que rellenar para que el bloque de totales toque el suelo. 0 si la medición falla.
      */
     private function measureBottomGap(string $pdf, int $page, BeplyPdfConfig $cfg): int
     {
-        $cache = FS_FOLDER . '/MyFiles/Cache';
-        if (false === is_dir($cache)) {
-            @mkdir($cache, 0775, true);
-        }
-        $base = $cache . '/bgm_' . bin2hex(random_bytes(6));
+        $base = $this->tempBase('bgm_');
         file_put_contents($base . '.pdf', $pdf);
         $D = 72; // densidad de medición
-        @exec('convert -density ' . $D . ' ' . escapeshellarg($base . '.pdf[' . ($page - 1) . ']')
-            . ' -background white -alpha remove ' . escapeshellarg($base . '.png') . ' 2>/dev/null');
+        // excluir el margen inferior (pie) antes de medir dónde acaba el contenido
+        $mbPx = (int) round(max(0, (int) $cfg->marginBottom) / 25.4 * $D);
+        $fixedFooterPx = 0;
+        if ($cfg->diseno === 'corporate') {
+            $fs = max(7, (int) round($cfg->fontSize * $this->paperScale($cfg)));
+            $fixedFooterPx = (int) round(max(36, (int) round($fs * 4.2)) * $D / 96);
+        }
+        $worker = WeasyPrintWorker::shared($this->pluginDir());
+        $measured = $worker->measure($base . '.pdf', $page, $mbPx + $fixedFooterPx);
+        if ($measured !== null) {
+            @unlink($base . '.pdf');
+            return max(0, (int) round(($measured['height'] - $measured['bottom']) * 96 / $D) - 8);
+        }
+        $this->logWorkerFallback($worker);
+
+        $command = 'convert -density ' . $D . ' ' . escapeshellarg($base . '.pdf[' . ($page - 1) . ']')
+            . ' -background white -alpha remove ' . escapeshellarg($base . '.png') . ' 2>/dev/null';
+        $worker->alone(static fn() => @exec($command));
         $gapCss = 0;
         if (is_file($base . '.png')) {
             $parts = explode(' ', trim((string) @exec('identify -format "%w %h" ' . escapeshellarg($base . '.png'))));
             $W = (int) ($parts[0] ?? 0);
             $H = (int) ($parts[1] ?? 0);
             if ($W > 0 && $H > 0) {
-                // excluir el margen inferior (pie) antes de medir dónde acaba el contenido
-                $mbPx = (int) round(max(0, (int) $cfg->marginBottom) / 25.4 * $D);
-                $fixedFooterPx = 0;
-                if ($cfg->diseno === 'corporate') {
-                    $fs = max(7, (int) round($cfg->fontSize * $this->paperScale($cfg)));
-                    $fixedFooterPx = (int) round(max(36, (int) round($fs * 4.2)) * $D / 96);
-                }
                 $contentH = max(1, $H - $mbPx - $fixedFooterPx);
                 $bbox = trim((string) @exec('convert ' . escapeshellarg($base . '.png')
                     . ' -crop ' . $W . 'x' . $contentH . '+0+0 +repage -fuzz 6% -format "%@" info: 2>/dev/null'));
@@ -706,30 +737,46 @@ class BeplyHtmlRenderService
         return $this->twig()->render(self::GENERIC_TABLE_TEMPLATE, $this->genericTableContext($cfg, $payload));
     }
 
-    /** Convierte HTML a PDF con WeasyPrint (.venv del plugin). */
+    /** Convierte HTML a PDF con WeasyPrint: en el proceso compartido o, si no está, con su orden (.venv del plugin). */
     protected function htmlToPdf(string $html): string
     {
-        $cache = FS_FOLDER . '/MyFiles/Cache';
-        if (false === is_dir($cache)) {
-            @mkdir($cache, 0775, true);
-        }
-        $base = $cache . '/beplyhtml_' . bin2hex(random_bytes(6));
+        $base = $this->tempBase('beplyhtml_');
         $htmlFile = $base . '.html';
         $pdfFile = $base . '.pdf';
         file_put_contents($htmlFile, $html);
 
-        $python = $this->pluginDir() . '/.venv/bin/python';
-        $bin = is_file($python) ? $python . ' -m weasyprint' : 'weasyprint';
-        // -e utf-8 y base-url al propio fichero para resolver rutas relativas si las hubiera
-        @exec(
-            $bin . ' ' . escapeshellarg($htmlFile) . ' ' . escapeshellarg($pdfFile) . ' 2>/dev/null',
-            $out,
-            $rc
-        );
+        $worker = $this->useWorker ? WeasyPrintWorker::shared($this->pluginDir()) : null;
+        $pages = $worker === null ? null : $worker->render($htmlFile, $pdfFile);
+        if ($pages === null) {
+            $python = $this->pluginDir() . '/.venv/bin/python';
+            $bin = is_file($python) ? $python . ' -m weasyprint' : 'weasyprint';
+            // -e utf-8 y base-url al propio fichero para resolver rutas relativas si las hubiera
+            $command = $bin . ' ' . escapeshellarg($htmlFile) . ' ' . escapeshellarg($pdfFile) . ' 2>/dev/null';
+            if ($worker === null) {
+                @exec($command);
+            } else {
+                $this->logWorkerFallback($worker);
+                $worker->alone(static fn() => @exec($command));
+            }
+        }
         $pdf = is_file($pdfFile) ? (string) file_get_contents($pdfFile) : '';
+        if ($pages !== null && $pdf !== '') {
+            $this->pageCounts[md5($pdf)] = max(1, $pages);
+        }
         @unlink($htmlFile);
         @unlink($pdfFile);
         return $pdf;
+    }
+
+    /**
+     * El PDF sale igual, pero mucho más despacio: que se vea en el registro del ERP. Va en un canal
+     * propio porque del canal por defecto solo se guardan los errores, y ese sale como aviso en pantalla.
+     */
+    private function logWorkerFallback(WeasyPrintWorker $worker): void
+    {
+        if ($worker->error() !== '') {
+            Tools::log('beplypdf')->warning('beplypdf-worker-fallback: ' . $worker->error());
+        }
     }
 
     // -----------------------------------------------------------------
@@ -2573,7 +2620,7 @@ class BeplyHtmlRenderService
             throw new BeplyPdfEncryptionException('beplypdf-encryption-failed');
         }
 
-        $dir = $this->encryptTempDir ?? (FS_FOLDER . '/MyFiles/Cache');
+        $dir = $this->encryptTempDir ?? (FS_FOLDER . '/MyFiles/Tmp');
         if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
             throw new BeplyPdfEncryptionException('beplypdf-encryption-failed');
         }

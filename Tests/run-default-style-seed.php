@@ -11,7 +11,8 @@
  *  2. la primera carga con las tablas del core crea un único estilo global activo;
  *  3. repetir update()/init() es idempotente;
  *  4. una plantilla elegida por el cliente nunca se pisa;
- *  5. un servicio existente sin plantilla la recibe al actualizar el plugin.
+ *  5. un servicio existente sin plantilla la recibe al actualizar el plugin;
+ *  7. al actualizar desde una versión anterior a la 7.1, el texto final se sigue imprimiendo a la izquierda.
  *
  * Uso (runtime aislado, crea y borra su propia base):
  *   BEPDF_SYNTHETIC_SEED_TEST=1 php Plugins/BeplyPDFStudio/Tests/run-default-style-seed.php
@@ -202,6 +203,31 @@ $assert(
     $resolved !== null && $resolved->diseno === 'corporate',
     'diseno=' . ($resolved->diseno ?? 'null')
 );
+
+// 7. Alineación del texto final (BEP-5246). Hasta la 7.0 «justificado» se imprimía a la izquierda.
+$align = static fn(): array => array_column($db->select('SELECT nombre, footer_align FROM beply_pdf_styles ORDER BY id'), 'footer_align', 'nombre');
+$assert('un servicio nuevo conserva «justificado»', $align()['Corporativo'] === 'justify', json_encode($align()));
+// Olvida la marca: así llega un servicio que nunca ha tenido esta versión.
+$fromOldVersion = static function (string $company = 'false') use ($db): void {
+    $db->exec("DELETE FROM settings WHERE name = 'beplypdf'");
+    Cache::clear();
+    Tools::settingsClear();
+    $db->exec('DELETE FROM beply_pdf_styles');
+    foreach (['por defecto' => "'justify'", 'sin valor' => 'NULL', 'centrado' => "'center'"] as $name => $value) {
+        $db->exec("INSERT INTO beply_pdf_styles (nombre, diseno, activo, footer_align, hide_company_data) VALUES ('{$name}', 'azure', true, {$value}, {$company})");
+    }
+};
+$fromOldVersion();
+$init->update();
+$assert('al actualizar se conserva lo que imprimía', $align() === ['por defecto' => 'left', 'sin valor' => 'left', 'centrado' => 'center'], json_encode($align()));
+$ids = array_map('intval', array_column($db->select("SELECT id FROM beply_pdf_styles WHERE nombre <> 'centrado' ORDER BY id"), 'id'));
+$assert('y queda qué estilos cambiaron', Tools::settings('beplypdf', 'footer_align_kept') === implode(',', $ids), json_encode(Tools::settings('beplypdf', 'footer_align_kept')));
+$db->exec("UPDATE beply_pdf_styles SET footer_align = 'justify' WHERE nombre = 'por defecto'");
+$init->update();
+$assert('elegir «justificado» después se respeta en la siguiente actualización', $align()['por defecto'] === 'justify', json_encode($align()));
+$fromOldVersion('true');
+$init->update();
+$assert('no toca un servicio que ya usa la 7.1', $align()['por defecto'] === 'justify', json_encode($align()));
 
 echo "DEFAULT_STYLE_SEED total={$total} failed={$failed}\n";
 exit($failed === 0 ? 0 : 1);

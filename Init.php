@@ -131,6 +131,8 @@ class Init extends InitClass
 
         new BeplyPdfInternalFormat();
         $this->withSeedLock(function (): void {
+            // Antes de sembrar: los estilos nuevos se quedan como están.
+            $this->keepPrintedFooterAlignment();
             $this->seedGlobalStyle();
             $this->seedDefaultPrintFormats();
         });
@@ -350,6 +352,45 @@ class Init extends InitClass
             } elseif ($locked && $dbType === 'mysql') {
                 $db->select("SELECT RELEASE_LOCK('" . $mysqlLockName . "')");
             }
+        }
+    }
+
+    /**
+     * Hasta la 7.0 el texto final salía siempre a la izquierda aunque el estilo dijera «justificado», su valor por
+     * defecto. Desde la 7.1 la opción se aplica: para que nadie vea cambiar sus facturas al actualizar, los estilos
+     * que ya existían pasan una sola vez a «izquierda», que es lo que imprimían (BEP-5246).
+     *
+     * Si algún estilo oculta los datos del emisor, opción que llegó con la 7.1, el servicio ya ha elegido con la
+     * alineación en marcha y no se toca nada.
+     */
+    private function keepPrintedFooterAlignment(): void
+    {
+        if (Tools::settings('beplypdf', 'footer_align_kept') !== null) {
+            return;
+        }
+
+        $db = new DataBase();
+        $usesNewVersion = $db->select('SELECT id FROM beply_pdf_styles WHERE hide_company_data = ' . $db->var2str(true)) !== [];
+        $ids = $usesNewVersion ? [] : array_map('intval', array_column(
+            $db->select("SELECT id FROM beply_pdf_styles WHERE footer_align = 'justify' OR footer_align IS NULL ORDER BY id"),
+            'id'
+        ));
+
+        $db->beginTransaction();
+        if ($ids !== [] && !$db->exec("UPDATE beply_pdf_styles SET footer_align = 'left' WHERE id IN (" . implode(',', $ids) . ')')) {
+            $db->rollback();
+            return;
+        }
+        // La marca guarda qué estilos cambiaron, por si hay que deshacerlo.
+        Tools::settingsSet('beplypdf', 'footer_align_kept', implode(',', $ids));
+        if (!Tools::settingsSave()) {
+            $db->rollback();
+            return;
+        }
+        $db->commit();
+
+        if ($ids !== []) {
+            Tools::log('beplypdf')->notice('beplypdf-footer-align-kept-left: ' . implode(',', $ids));
         }
     }
 

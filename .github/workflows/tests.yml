@@ -284,9 +284,6 @@ jobs:
           launch tax-subtotals env FS_DB_NAME=facturascripts_c_tax BEPDF_SYNTHETIC_TAX_TEST=1 \
             php Plugins/BeplyPDFStudio/Tests/run-tax-subtotals-contract.php
 
-          launch http-export env FS_DB_NAME=facturascripts BEPDF_SYNTHETIC_HTTP_EXPORT_TEST=1 BEPDF_HTTP_EXPECTED_DB=facturascripts \
-            php Plugins/BeplyPDFStudio/Tests/run-http-export-contract.php
-
           launch template-tools env FS_DB_NAME=facturascripts_c_tools BEPDF_SYNTHETIC_TOOLS_TEST=1 \
             php Plugins/BeplyPDFStudio/Tests/run-template-tools.php
 
@@ -316,6 +313,20 @@ jobs:
           if [ "$rc" -ne 0 ]; then
             failed=1
           fi
+          # Alone too: one of its pages answered 500 once while other suites were writing that same cache.
+          FS_DB_NAME=facturascripts BEPDF_SYNTHETIC_HTTP_EXPORT_TEST=1 BEPDF_HTTP_EXPECTED_DB=facturascripts \
+            php Plugins/BeplyPDFStudio/Tests/run-http-export-contract.php || failed=1
+
+          # A solas también: borra MyFiles/Cache a mitad de cada PDF, como al activar un plugin.
+          # ImageMagick de Ubuntu no lee PDF por política: sin esto el camino de siempre no mide el pie y
+          # la comparación no diría nada.
+          magick_dir="${log_dir}/magick"
+          mkdir -p "$magick_dir"
+          echo '<policymap><policy domain="coder" rights="read|write" pattern="PDF" /></policymap>' > "${magick_dir}/policy.xml"
+          MAGICK_CONFIGURE_PATH="$magick_dir" FS_DB_NAME=facturascripts_c_hidden \
+            php Plugins/BeplyPDFStudio/Tests/run-pdf-batch.php || failed=1
+          MAGICK_CONFIGURE_PATH="$magick_dir" "$plugin/.venv/bin/python" \
+            Plugins/BeplyPDFStudio/Tests/weasyprint_worker_threshold.py || failed=1
           exit "$failed"
 
       - name: Short documents print on one page
