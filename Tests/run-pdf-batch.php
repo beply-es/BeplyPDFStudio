@@ -1,0 +1,148 @@
+<?php
+/**
+ * BEP-5364: un lote de PDF abre un solo WeasyPrint y cada PDF es idéntico, byte a byte, al que sale
+ * por el camino de siempre (la orden weasyprint, Ghostscript e ImageMagick por documento).
+ *
+ * Uso: php Plugins/BeplyPDFStudio/Tests/run-pdf-batch.php
+ * BEPDF_BATCH_SIZE cambia el tamaño del lote (74 por defecto).
+ */
+
+define('FS_FOLDER', dirname(__DIR__, 3));
+require FS_FOLDER . '/vendor/autoload.php';
+require FS_FOLDER . '/config.php';
+\FacturaScripts\Core\Kernel::init();
+
+use FacturaScripts\Core\Base\MiniLog;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Html\BeplyHtmlRenderService;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Html\WeasyPrintWorker;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\PdfEngine\BeplyPdfSampleDoc;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Templates\AbstractBeplyPdfLayout;
+
+final class BeplyPdfBatchDoc extends BeplyPdfSampleDoc
+{
+    /** @var object[] */
+    private array $customLines = [];
+
+    public function __construct(int $lines, int $number = 1)
+    {
+        parent::__construct(null);
+        $this->codigo = 'LOTE-' . $number;
+        $this->observaciones = $number % 2 ? '' : 'Entrega en horario de mañana.';
+        for ($i = 1; $i <= $lines; $i++) {
+            $this->customLines[] = (object) [
+                'referencia' => sprintf('LOTE-%03d', $i), 'descripcion' => 'Artículo de prueba ' . ($number + $i),
+                'cantidad' => 1.0, 'pvpunitario' => 10.0, 'dtopor' => 0.0, 'pvptotal' => 10.0,
+                'iva' => 21.0, 'recargo' => 0.0, 'irpf' => 0.0,
+            ];
+        }
+        $this->neto = $this->netosindto = 10.0 * $lines;
+        $this->totaliva = round($this->neto * 0.21, 2);
+        $this->totalrecargo = $this->totalirpf = 0.0;
+        $this->total = $this->neto + $this->totaliva;
+    }
+
+    public function getLines(): array
+    {
+        return $this->customLines;
+    }
+
+    public function getReceipts(): array
+    {
+        return [(object) ['numero' => '1', 'importe' => $this->total, 'vencimiento' => '31-12-2026', 'pagado' => false, 'codpago' => $this->codpago]];
+    }
+}
+
+$total = $failed = 0;
+$check = static function (string $name, bool $ok, string $detail = '') use (&$total, &$failed): void {
+    $total++;
+    $failed += $ok ? 0 : 1;
+    echo ($ok ? 'PASS' : 'FAIL') . " {$name}" . ($detail === '' ? '' : " ({$detail})") . "\n";
+};
+
+// Cuenta cada Python que carga WeasyPrint y cada orden de Ghostscript o ImageMagick.
+$dir = sys_get_temp_dir() . '/bepdf_batch_' . bin2hex(random_bytes(5));
+mkdir($dir . '/bin', 0775, true);
+$log = $dir . '/procesos.log';
+file_put_contents($dir . '/sitecustomize.py', "import sys\nif any('weasyprint' in a for a in sys.orig_argv):\n    open("
+    . json_encode($log, JSON_UNESCAPED_SLASHES) . ", 'a').write('weasyprint\\n')\n");
+foreach (['gs', 'convert', 'identify'] as $tool) {
+    $real = trim((string) shell_exec('command -v ' . $tool));
+    $check("existe {$tool}", $real !== '');
+    file_put_contents("{$dir}/bin/{$tool}", "#!/bin/sh\necho {$tool} >> " . escapeshellarg($log) . "\nexec {$real} \"\$@\"\n");
+    chmod("{$dir}/bin/{$tool}", 0755);
+}
+putenv('PYTHONPATH=' . $dir);
+putenv('PATH=' . $dir . '/bin:' . getenv('PATH'));
+$reset = static fn() => file_put_contents($log, '');
+$reset();
+@mkdir(FS_FOLDER . '/MyFiles/Cache', 0775, true);
+
+// 1) El lote: primero, para que el proceso compartido se abra aquí.
+$size = max(2, (int) (getenv('BEPDF_BATCH_SIZE') ?: 74));
+$registry = AbstractBeplyPdfLayout::registry();
+$default = array_key_first(array_filter($registry, static fn($key) => BeplyHtmlRenderService::handles($key), ARRAY_FILTER_USE_KEY));
+$start = microtime(true);
+$valid = 0;
+for ($i = 1; $i <= $size; $i++) {
+    // Un servicio nuevo por documento, como hace ExportManager con cada factura.
+    $pdf = (new BeplyHtmlRenderService())->render($registry[$default]->defaultConfig(), new BeplyPdfBatchDoc(1 + $i % 3, $i));
+    $valid += str_starts_with($pdf, '%PDF') ? 1 : 0;
+    // Activar o sincronizar un plugin (Plugins::deploy) borra MyFiles/Cache entera en mitad del lote.
+    if ($i === 2) {
+        \FacturaScripts\Core\Tools::folderDelete(FS_FOLDER . '/MyFiles/Cache');
+    }
+}
+$check('no usa MyFiles/Cache para los temporales', !is_dir(FS_FOLDER . '/MyFiles/Cache'));
+@mkdir(FS_FOLDER . '/MyFiles/Cache', 0775, true);
+$lines = array_count_values(array_filter(explode("\n", (string) file_get_contents($log))));
+printf("LOTE n=%d %.1f s procesos=%s\n", $size, microtime(true) - $start, json_encode($lines));
+$check("los {$size} documentos salen", $valid === $size, "validos={$valid}");
+$check('un solo WeasyPrint para el lote', ($lines['weasyprint'] ?? 0) === 1, 'weasyprint=' . ($lines['weasyprint'] ?? 0));
+$check('sin ImageMagick por documento', ($lines['convert'] ?? 0) + ($lines['identify'] ?? 0) === 0);
+
+// El camino de siempre solo sirve de referencia si de verdad mide: ImageMagick tiene que poder leer un PDF.
+file_put_contents($dir . '/pie.pdf', $pdf);
+exec('convert -density 72 ' . escapeshellarg($dir . '/pie.pdf[0]') . ' ' . escapeshellarg($dir . '/pie.png') . ' 2>&1', $output);
+$check('ImageMagick lee PDF', is_file($dir . '/pie.png'), implode(' ', array_slice($output, 0, 2)));
+
+// 2) Mismo PDF que por el camino de siempre, en todos los diseños y tamaños que cambian la paginación.
+$variants = [
+    '1 línea' => [1, []],
+    '19 líneas' => [19, []],
+    '45 líneas' => [45, []],
+    'A5' => [4, ['paperSize' => 'A5']],
+    'apaisado' => [6, ['orientation' => 'landscape']],
+];
+foreach ($registry as $key => $layout) {
+    if (!BeplyHtmlRenderService::handles($key)) {
+        continue;
+    }
+    foreach ($variants as $label => [$lineCount, $options]) {
+        $cfg = $layout->defaultConfig();
+        foreach ($options as $name => $value) {
+            $cfg->{$name} = $value;
+        }
+        putenv('BEPLY_PDF_WORKER=0');
+        $reset();
+        $before = (new BeplyHtmlRenderService())->render(clone $cfg, new BeplyPdfBatchDoc($lineCount));
+        $lines = array_count_values(array_filter(explode("\n", (string) file_get_contents($log))));
+        putenv('BEPLY_PDF_WORKER');
+        $after = (new BeplyHtmlRenderService())->render(clone $cfg, new BeplyPdfBatchDoc($lineCount));
+        $check("{$key} · {$label}: PDF idéntico", str_starts_with($before, '%PDF') && $before === $after,
+            'antes=' . md5($before) . ' ahora=' . md5($after) . ' procesos antes=' . json_encode($lines));
+    }
+}
+
+// 3) Si el proceso compartido no arranca, el PDF sale igual por el camino de siempre y queda registrado.
+$expected = (new BeplyHtmlRenderService())->render($registry[$default]->defaultConfig(), new BeplyPdfBatchDoc(1));
+$shared = new ReflectionProperty(WeasyPrintWorker::class, 'shared');
+$shared->setAccessible(true);
+$shared->getValue()->stop();
+$shared->setValue(null, new WeasyPrintWorker(['false']));
+$pdf = (new BeplyHtmlRenderService())->render($registry[$default]->defaultConfig(), new BeplyPdfBatchDoc(1));
+$check('sin proceso compartido sale el mismo PDF', str_starts_with($pdf, '%PDF') && $pdf === $expected);
+$check('y queda en el registro', MiniLog::read('beplypdf', ['warning']) !== []);
+
+exec('rm -rf ' . escapeshellarg($dir));
+echo "PDF_BATCH total={$total} failed={$failed}\n";
+exit($failed === 0 ? 0 : 1);

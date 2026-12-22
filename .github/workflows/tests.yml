@@ -293,6 +293,14 @@ jobs:
           launch report-visual env FS_DB_NAME=facturascripts_c_report BEPDF_ONLY=legacy_framed BEPDF_CI_FONT_DIR="$fonts_dir" \
             php -d auto_prepend_file="$plugin/.github/ci/bind-report-fonts.php" "$plugin/Tests/run-report-visual.php"
 
+          # ImageMagick de Ubuntu no lee PDF por política: sin esto el camino de siempre no mide el
+          # pie y la comparación no diría nada.
+          magick_dir="${log_dir}/magick"
+          mkdir -p "$magick_dir"
+          echo '<policymap><policy domain="coder" rights="read|write" pattern="PDF" /></policymap>' > "${magick_dir}/policy.xml"
+          launch pdf-batch env MAGICK_CONFIGURE_PATH="$magick_dir" \
+            php Plugins/BeplyPDFStudio/Tests/run-pdf-batch.php
+
           launch bridge-tools env FS_DB_NAME=facturascripts_c_bridge BEPDF_SYNTHETIC_BRIDGE_TEST=1 BEPDF_BRIDGE_EXPECTED_DB=facturascripts_c_bridge \
             php Plugins/BeplyPDFStudio/Tests/run-bridge-tools.php
 

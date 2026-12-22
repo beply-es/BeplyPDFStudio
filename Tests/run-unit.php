@@ -179,6 +179,15 @@ namespace FacturaScripts\Core {
             self::$settings[$group][$property] = $value;
         }
 
+        public static function log(string $channel = ''): object
+        {
+            return new class {
+                public function __call(string $level, array $arguments): void
+                {
+                }
+            };
+        }
+
         public static function decimals(): int
         {
             return (int) self::settings('default', 'decimals', 2);
@@ -242,6 +251,7 @@ namespace {
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfAttachmentFailClosedTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfReportLayoutTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\ChatDocumentAppendConcurrencyTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\WeasyPrintWorkerTest::class,
         \FacturaScripts\Test\Plugins\ChatDocumentTest::class,
         \FacturaScripts\Test\Plugins\ChatPresentationTest::class,
         \FacturaScripts\Test\Plugins\ChatSpreadsheetTest::class,
