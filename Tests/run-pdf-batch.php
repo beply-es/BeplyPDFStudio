@@ -68,7 +68,7 @@ file_put_contents($dir . '/sitecustomize.py', "import sys\nif any('weasyprint' i
 foreach (['gs', 'convert', 'identify'] as $tool) {
     $real = trim((string) shell_exec('command -v ' . $tool));
     $check("existe {$tool}", $real !== '');
-    file_put_contents("{$dir}/bin/{$tool}", "#!/bin/sh\necho {$tool} >> " . escapeshellarg($log) . "\nexec {$real} \"\$@\"\n");
+    file_put_contents("{$dir}/bin/{$tool}", "#!/bin/sh\necho {$tool} >> " . escapeshellarg($log) . "\necho \"\$@\" >> " . escapeshellarg($dir . '/rutas') . "\nexec {$real} \"\$@\"\n");
     chmod("{$dir}/bin/{$tool}", 0755);
 }
 putenv('PYTHONPATH=' . $dir);
@@ -87,18 +87,12 @@ for ($i = 1; $i <= $size; $i++) {
     // Un servicio nuevo por documento, como hace ExportManager con cada factura.
     $pdf = (new BeplyHtmlRenderService())->render($registry[$default]->defaultConfig(), new BeplyPdfBatchDoc(1 + $i % 3, $i));
     $valid += str_starts_with($pdf, '%PDF') ? 1 : 0;
-    // Activar o sincronizar un plugin (Plugins::deploy) borra MyFiles/Cache entera en mitad del lote.
-    if ($i === 2) {
-        \FacturaScripts\Core\Tools::folderDelete(FS_FOLDER . '/MyFiles/Cache');
-    }
 }
-$check('no usa MyFiles/Cache para los temporales', !is_dir(FS_FOLDER . '/MyFiles/Cache'));
-@mkdir(FS_FOLDER . '/MyFiles/Cache', 0775, true);
 $lines = array_count_values(array_filter(explode("\n", (string) file_get_contents($log))));
 printf("LOTE n=%d %.1f s procesos=%s\n", $size, microtime(true) - $start, json_encode($lines));
 $check("los {$size} documentos salen", $valid === $size, "validos={$valid}");
 $check('un solo WeasyPrint para el lote', ($lines['weasyprint'] ?? 0) === 1, 'weasyprint=' . ($lines['weasyprint'] ?? 0));
-$check('sin ImageMagick por documento', ($lines['convert'] ?? 0) + ($lines['identify'] ?? 0) === 0);
+$check('sin ImageMagick por documento: solo se le pregunta la versión', ($lines['convert'] ?? 0) + ($lines['identify'] ?? 0) === 1);
 
 // El camino de siempre solo sirve de referencia si de verdad mide: ImageMagick tiene que poder leer un PDF.
 file_put_contents($dir . '/pie.pdf', $pdf);
@@ -128,10 +122,17 @@ foreach ($registry as $key => $layout) {
         $lines = array_count_values(array_filter(explode("\n", (string) file_get_contents($log))));
         putenv('BEPLY_PDF_WORKER');
         $after = (new BeplyHtmlRenderService())->render(clone $cfg, new BeplyPdfBatchDoc($lineCount));
+        if ($before !== $after) {
+            printf("DISTINTO %s · %s antes=%s ahora=%s\n", $key, $label, base64_encode(gzdeflate($before)), base64_encode(gzdeflate($after)));
+        }
         $check("{$key} · {$label}: PDF idéntico", str_starts_with($before, '%PDF') && $before === $after,
             'antes=' . md5($before) . ' ahora=' . md5($after) . ' procesos antes=' . json_encode($lines));
     }
 }
+
+// Plugins::deploy() borra MyFiles/Cache entera: un temporal ahí se pierde al activar o sincronizar un plugin.
+$paths = (string) file_get_contents($dir . '/rutas');
+$check('los temporales no van en MyFiles/Cache', str_contains($paths, 'MyFiles/Tmp/') && !str_contains($paths, 'MyFiles/Cache/'));
 
 // 3) Si el proceso compartido no arranca, el PDF sale igual por el camino de siempre y queda registrado.
 $expected = (new BeplyHtmlRenderService())->render($registry[$default]->defaultConfig(), new BeplyPdfBatchDoc(1));

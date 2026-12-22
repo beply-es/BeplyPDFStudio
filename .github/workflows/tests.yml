@@ -300,6 +300,8 @@ jobs:
           echo '<policymap><policy domain="coder" rights="read|write" pattern="PDF" /></policymap>' > "${magick_dir}/policy.xml"
           launch pdf-batch env MAGICK_CONFIGURE_PATH="$magick_dir" \
             php Plugins/BeplyPDFStudio/Tests/run-pdf-batch.php
+          launch pdf-threshold env MAGICK_CONFIGURE_PATH="$magick_dir" \
+            "$plugin/.venv/bin/python" Plugins/BeplyPDFStudio/Tests/weasyprint_worker_threshold.py
 
           launch bridge-tools env FS_DB_NAME=facturascripts_c_bridge BEPDF_SYNTHETIC_BRIDGE_TEST=1 BEPDF_BRIDGE_EXPECTED_DB=facturascripts_c_bridge \
             php Plugins/BeplyPDFStudio/Tests/run-bridge-tools.php

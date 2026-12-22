@@ -23,12 +23,17 @@ RASTER = [
     '-dMaxBitmap=500000000', '-dAlignToPixels=0', '-dGridFitTT=2', '-sDEVICE=png16malpha',
     '-dTextAlphaBits=4', '-dGraphicsAlphaBits=4', '-r72x72', '-dPrinted=false',
 ]
-FUZZ = 3 * (255 * 0.06) ** 2  # -fuzz 6% de ImageMagick, sobre la suma de los tres canales
+FUZZ = 3 * (255 * 0.06) ** 2  # -fuzz 6% de ImageMagick 6, sobre la suma de los tres canales
 
-# PHP hereda descriptores (conexión con el navegador, base de datos): este proceso no los retiene.
-os.closerange(3, 1024)
-replies = os.fdopen(os.dup(1), 'w', encoding='utf-8')
-os.dup2(2, 1)
+# Un cuadro negro arriba y otro abajo de un gris que ImageMagick 6 distingue del blanco y el 7 no.
+PROBE_HTML = """<style>@page{size:20pt;margin:0}p{position:absolute;margin:0;left:4pt;width:4pt;height:4pt}</style>
+<p style="top:2pt;background:#000"></p><p style="top:12pt;background:#ededed"></p>"""
+
+if __name__ == '__main__':
+    # PHP hereda descriptores (conexión con el navegador, base de datos): este proceso no los retiene.
+    os.closerange(3, 1024)
+    replies = os.fdopen(os.dup(1), 'w', encoding='utf-8')
+    os.dup2(2, 1)
 
 from PIL import Image  # noqa: E402
 from weasyprint import HTML  # noqa: E402
@@ -58,15 +63,19 @@ def render(job):
     return {'pages': len(document.pages)}
 
 
-def on_white(pixel):
-    return [255 - pixel[3] * (255 - pixel[k]) / 255 for k in range(3)]
+def on_white(pixel, magick):
+    """El píxel sobre blanco, a 8 bits: ImageMagick 6 trunca y el 7 redondea."""
+    if magick == 6:
+        return [255 - (pixel[3] * (255 - pixel[k]) + 254) // 255 for k in range(3)]
+    return [(2 * (255 * 255 - pixel[3] * (255 - pixel[k])) + 255) // 510 for k in range(3)]
 
 
-def content_bottom(data, width, height):
+def content_bottom(data, width, height, magick):
     """Fila siguiente a la última con contenido, como `convert -fuzz 6% -format %@`. None si no hay."""
+    fuzz = FUZZ if magick == 6 else 2 * FUZZ
     stride = width * 4
     corner = (height - 1) * stride
-    background = on_white(data[corner:corner + 4])
+    background = on_white(data[corner:corner + 4], magick)
     previous = None
     for y in range(height - 1, -1, -1):
         row = data[y * stride:(y + 1) * stride]
@@ -74,9 +83,41 @@ def content_bottom(data, width, height):
             continue
         previous = row
         for pixel in {row[i:i + 4] for i in range(0, stride, 4)}:
-            if sum((a - b) ** 2 for a, b in zip(on_white(pixel), background)) > FUZZ:
+            if sum((a - b) ** 2 for a, b in zip(on_white(pixel, magick), background)) > fuzz:
                 return y + 1
     return None
+
+
+class Magick:
+    """Qué ImageMagick mediría el hueco: 6, 7 o None si no está o su política no le deja leer PDF."""
+
+    def __init__(self):
+        self.version = None
+        self.usable = True
+        self.dir = tempfile.mkdtemp(prefix='beplypdf-')
+        pdf = self.dir + '/probe.pdf'
+        HTML(string=PROBE_HTML).write_pdf(pdf)
+        try:
+            self.process = subprocess.Popen(
+                ['convert', '-density', '72', pdf + '[0]', '-background', 'white', '-alpha', 'remove',
+                 '-fuzz', '6%', '-format', '%@', 'info:'],
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        except OSError:
+            self.process = None
+            self.answer()
+
+    def answer(self):
+        if self.process:
+            try:
+                output = self.process.communicate(timeout=MEASURE_TIMEOUT)[0]
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                output = self.process.communicate()[0]
+            self.version = {b'4x14+4+2': 6, b'4x4+4+2': 7}.get(output.strip())
+            self.process = None
+        self.usable = self.version is not None
+        shutil.rmtree(self.dir, ignore_errors=True)
+        return self.version
 
 
 class Raster:
@@ -128,6 +169,7 @@ class Raster:
 
 
 raster = None
+magick = None
 
 
 def close_raster():
@@ -138,7 +180,10 @@ def close_raster():
 
 
 def measure(job):
-    global raster
+    global raster, magick
+    magick = magick or Magick()
+    if not magick.usable:
+        return {'height': 0, 'bottom': None}
     raster = raster or Raster()
     try:
         raster.ask(job['pdf'], int(job['page']))
@@ -148,7 +193,9 @@ def measure(job):
         close_raster()
         raise
     height = max(1, height - int(job['exclude']))
-    return {'height': height, 'bottom': content_bottom(data, width, height)}
+    version = magick.answer()
+    # Sin ImageMagick no se ajusta el pie: que lo decida el camino de siempre.
+    return {'height': height, 'bottom': version and content_bottom(data, width, height, version)}
 
 
 def too_big():
@@ -180,8 +227,9 @@ def main():
             return
 
 
-try:
-    main()
-finally:
-    collect()  # borra las fuentes temporales del último documento
-    close_raster()
+if __name__ == '__main__':
+    try:
+        main()
+    finally:
+        collect()  # borra las fuentes temporales del último documento
+        close_raster()
