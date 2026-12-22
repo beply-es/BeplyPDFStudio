@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "plugin": "BeplyPDFStudio",
+  "version": "6.9",
+  "sourceCommit": "5510c4a5bbcd6d514af041a44e8745b7fce69356",
+  "pages": [
+    {
+      "pageId": "documentos-correo-archivos.pdf",
+      "path": "programa/documentos-correo-archivos/pdf",
+      "screens": [
+        "Controller/AdminBeplyPdf.php",
+        "Controller/EditBeplyPdfStyle.php",
+        "Controller/EditBeplyPdfFormat.php"
+      ],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "required-pending",
+        "captions": "pending"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "documentos-correo-archivos.disenar-plantilla-pdf",
+      "path": "programa/documentos-correo-archivos/disenar-plantilla-pdf",
+      "screens": [
+        "Controller/AdminBeplyPdf.php",
+        "Controller/EditBeplyPdfStyle.php",
+        "Controller/EditBeplyPdfFormat.php"
+      ],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "required-pending",
+        "captions": "pending"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "documentos-correo-archivos.formatos-impresion",
+      "path": "programa/documentos-correo-archivos/formatos-impresion",
+      "screens": [],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "required-pending",
+        "captions": "pending"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "documentos-correo-archivos.pdf-adjuntos",
+      "path": "programa/documentos-correo-archivos/pdf-adjuntos",
+      "screens": [
+        "Controller/AdminBeplyPdf.php",
+        "Controller/EditBeplyPdfStyle.php",
+        "Controller/EditBeplyPdfFormat.php"
+      ],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "required-pending",
+        "captions": "pending"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "documentos-correo-archivos.pdf-proteger",
+      "path": "programa/documentos-correo-archivos/pdf-proteger",
+      "screens": [
+        "Controller/AdminBeplyPdf.php",
+        "Controller/EditBeplyPdfStyle.php",
+        "Controller/EditBeplyPdfFormat.php"
+      ],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "required-pending",
+        "captions": "pending"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "informes-tableros.exportar-informe-pdf",
+      "path": "programa/informes-tableros/exportar-informe-pdf",
+      "screens": [
+        "Controller/AdminBeplyPdf.php",
+        "Controller/EditBeplyPdfStyle.php",
+        "Controller/EditBeplyPdfFormat.php"
+      ],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "required-pending",
+        "captions": "pending"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "documentos-correo-archivos.plantillas-herencia",
+      "path": "programa/documentos-correo-archivos/plantillas-herencia",
+      "screens": [],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "required-pending",
+        "captions": "pending"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "-977000",
+      "path": "plantillas-pdf",
+      "screens": [
+        "Controller/AdminBeplyPdf.php",
+        "Controller/EditBeplyPdfStyle.php",
+        "Controller/EditBeplyPdfFormat.php"
+      ],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "not-applicable",
+        "captions": "not-applicable"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "-977001",
+      "path": "plantillas-pdf/primeros-pasos",
+      "screens": [
+        "Controller/AdminBeplyPdf.php",
+        "Controller/EditBeplyPdfStyle.php",
+        "Controller/EditBeplyPdfFormat.php"
+      ],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "required-pending",
+        "captions": "pending"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "-977002",
+      "path": "plantillas-pdf/formatos-y-estilos",
+      "screens": [
+        "Controller/AdminBeplyPdf.php",
+        "Controller/EditBeplyPdfStyle.php",
+        "Controller/EditBeplyPdfFormat.php"
+      ],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "not-applicable",
+        "captions": "not-applicable"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "-977003",
+      "path": "plantillas-pdf/exportacion-adjuntos-e-informes",
+      "screens": [
+        "Controller/AdminBeplyPdf.php",
+        "Controller/EditBeplyPdfStyle.php",
+        "Controller/EditBeplyPdfFormat.php"
+      ],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "not-applicable",
+        "captions": "not-applicable"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "-977004",
+      "path": "plantillas-pdf/asistente-ia-y-documentos-chat",
+      "screens": [
+        "Controller/AdminBeplyPdf.php",
+        "Controller/EditBeplyPdfStyle.php",
+        "Controller/EditBeplyPdfFormat.php"
+      ],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "not-applicable",
+        "captions": "not-applicable"
+      },
+      "executionEvidence": []
+    },
+    {
+      "pageId": "-977005",
+      "path": "plantillas-pdf/glosario-y-preguntas-frecuentes",
+      "screens": [
+        "Controller/AdminBeplyPdf.php",
+        "Controller/EditBeplyPdfStyle.php",
+        "Controller/EditBeplyPdfFormat.php"
+      ],
+      "dimensions": {
+        "text": "draft",
+        "screenshots": "pending",
+        "video": "not-applicable",
+        "captions": "not-applicable"
+      },
+      "executionEvidence": []
+    }
+  ],
+  "excludedByOrchestratorRule14": [
+    "crear-documento-desde-bep",
+    "crear-hoja-desde-bep",
+    "crear-presentacion-desde-bep",
+    "propiedad-y-versiones"
+  ]
+}

@@ -1,0 +1,37 @@
+Warning: this sign-in ends between 2026-12-18 and 2026-12-21 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+**VEREDICTO: FAIL.** Los motivos 1–6, 8 y 9 de la ronda 1 están corregidos, pero el 7 sigue en pie y las recapturas han traído dos defectos nuevos. No he editado nada ni he hecho git/gh.
+
+## Lo que está bien
+- **Overlay contra `staging/`:** 32/32 ficheros coinciden en sha256, bytes, dimensiones y hash del nombre. No hay referencias huérfanas ni ficheros sin usar. Cambian exactamente 9 capturas; el resto conserva el hash, así que no he repetido su revisión.
+- **Aplicador `apply-to-web.mjs`:** los contadores suman sobre el valor actual (+4 páginas core, +4 en el nombre de la prueba, +1 en Concepto/Problemas), con la marca BEP-3879 para que no se apliquen dos veces (`:231-249`). Siguen activos los bloqueos de READY, de `PASS` literal y del cableado del PR #472 (`:16-21`).
+- **Tests y build:** `dryrun-tests-r4.log` da 179/179 sin fallos. `dryrun-build-r3.log` da 1428 páginas.
+
+## Motivos de la ronda 1
+1. **`formato-visibilidad`:** corregido. Muestra la pestaña Datos visibles con la casilla «Mostrar número 2» recuadrada y la vista previa renderizada.
+2. **`movil-editor`:** corregido. Se ven logotipo, posición y tamaño, y el alt y el caption ya no hablan de pestañas.
+3. **`formatos-lista`:** corregido. El botón «+ Nuevo» queda entero dentro del recuadro.
+4. **`formato-datos` y `formato-textos`:** corregido. La vista previa renderiza el documento sin aviso de contraseña y el título del agradecimiento está escrito. Pero `formato-textos` tiene dos problemas nuevos, explicados abajo.
+5. **`texto-enriquecido-editor`:** corregido en contenido. Se ven el título «Observaciones», el modo Markdown y las condiciones escritas. Tiene un problema nuevo, explicado abajo.
+6. **`estilo-textos`:** corregido. Se ven «Gracias por su confianza», el texto final y el pie.
+7. **`proteger-control`:** corregido, ya no salen fechas. Quedan asomando trozos de «Fe…» a la derecha y de «Última modificación» abajo; es menor.
+   **`factura-ficha`: no corregido.** No se ha recapturado (el hash sigue siendo `fe8f9efd53bf`), y la explicación del productor es falsa. La fecha real de F2026A4 es 2026-12-06 (por ejemplo, `evidence/invoice-actions.json` y `evidence/invoices-initial.json`). Por tanto, el «12/06/2026» de la ficha es formato de EE. UU. (6 de diciembre). La propia captura lo desmiente: dice «Vence el 6 ene 2027», que no encaja con un 12 de junio. Un lector español lee «12 de junio», mientras el listado y el PDF dicen 06-12-2026. **Sigue siendo motivo de FAIL.**
+8. **`proteger-peticion`:** basta con una nota menor. Ya no se ve el nombre de fichero de prueba, el alt es honesto, y el idioma del visor depende del navegador de cada usuario.
+9. **Mención a Bep:** corregido. No queda ninguna «Bep» en `web/*.json`.
+
+## Problemas nuevos
+- **Subrayado rojo del corrector ortográfico** en `texto-enriquecido-editor-ee644c5225b7.webp`: casi todas las palabras («Condiciones», «entrega», «recepción», «Aviso», «transporte»…). También en `formato-textos-51f7162375b7.webp`, bajo «Gracias por su confianza», dentro del recuadro rojo. En una ayuda pública parece que el texto tiene faltas. `capture-ui.mjs` ya lanza el navegador en `es-ES`, pero el Chromium headless no trae diccionario español. Hay que capturar con el campo sin foco o con `spellcheck=false`.
+- **Caption de `formato-textos`** (`web/captures-overlay.json`, guía formatos-impresion, paso 4, additional[0]): dice «Prepara el agradecimiento y el texto adicional en Textos». Pero «Texto adicional» está en la pestaña Formato de impresión, como se ve en `formato-datos` y en `core-pages.json`. La pestaña Textos solo tiene agradecimiento e imagen del pie.
+- **Evidencia anterior al último cambio:** `web/plugin-help-plantillas-pdf.json` se modificó a las 21:02 (cuando se quitó Bep), después de que terminara `dryrun-build-r3.log` (21:01). Hay que repetir el build sobre el JSON final.
+
+## Menores aceptables como nota
+- El alt de `estilo-logo` ya habla solo del tamaño.
+- El caption de `formato-avanzado` ya no promete que se elige un formato.
+- El botón flotante del asistente en `factura-ficha` y `estilo-textos` es parte real del producto.
+- La etiqueta «Logo (ruta en MyFiles)» es la interfaz real y está registrada como D01 en `DEFECTOS.md:13`.
+- `formato-textos` y `estilo-textos` muestran «Cambios sin guardar»; encaja con un paso de «prepara».
+
+VEREDICTO: FAIL
+- `staging/factura-ficha-fe8f9efd53bf.webp` (guía `documentos-correo-archivos.pdf`, paso 2): sin recapturar; «Fecha 12/06/2026» está en formato de EE. UU. para una fecha real de 2026-12-06 y contradice el «06-12-2026» del listado y del PDF y el «Vence el 6 ene 2027» de la propia captura.
+- `staging/texto-enriquecido-editor-ee644c5225b7.webp` (`captures-overlay.json`, embeds[0]): subrayado rojo del corrector en todo el texto en español.
+- `staging/formato-textos-51f7162375b7.webp`: subrayado rojo del corrector en «Gracias por su confianza», dentro del recuadro; además, su caption atribuye «texto adicional» a la pestaña Textos, cuando está en Formato de impresión.
+- Repetir `dryrun-build` después de la edición de `web/plugin-help-plantillas-pdf.json` de las 21:02 y regenerar overlay y hashes tras las recapturas.

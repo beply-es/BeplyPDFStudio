@@ -1,0 +1,547 @@
+[
+ {
+  "name": "menu-plantillas",
+  "route": "Dashboard",
+  "fixed": true,
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#menuIconSettings:visible"
+   }
+  ],
+  "cropFn": "() => { const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='Plantillas PDF'&&a.getBoundingClientRect().width>0); if(!a) return null; const d=a.closest('.dropdown-menu'); if(!d) return null; const r=d.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }",
+  "redFn": "() => { const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='Plantillas PDF'&&a.getBoundingClientRect().width>0); if(!a) return null; const r=a.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }"
+ },
+ {
+  "name": "galeria-empresa",
+  "route": "AdminBeplyPdf?activetab=ListBeplyPdfStyle&empresa=1",
+  "cropFn": "() => { const rs=[\"#bpsEmpresa\",\".bps-card.is-active\"].map(s=>document.querySelector(s)).filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.max(...rs.map(r=>r.bottom)); return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": "#bpsEmpresa"
+ },
+ {
+  "name": "empresa-propia",
+  "route": "AdminBeplyPdf?activetab=ListBeplyPdfStyle&empresa=1",
+  "cropSel": ".bps-card.is-active",
+  "redFn": "() => { const c=document.querySelector('.bps-card.is-active'); if(!c) return null; const el=[...c.querySelectorAll('a,button')].find(e=>e.textContent.trim().startsWith(\"Configurar\")); if(!el) return null; const r=el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }"
+ },
+ {
+  "name": "empresa-heredada",
+  "route": "AdminBeplyPdf?activetab=ListBeplyPdfStyle&empresa=2",
+  "cropSel": ".bps-card.is-active",
+  "redFn": "() => { const c=document.querySelector('.bps-card.is-active'); if(!c) return null; const el=[...c.querySelectorAll('a,button')].find(e=>e.textContent.trim().startsWith(\"Personalizar para esta empresa\")); if(!el) return null; const r=el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }"
+ },
+ {
+  "name": "estilo-logo",
+  "route": "EditBeplyPdfStyle?code=2",
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpsLogo-tab:visible"
+   }
+  ],
+  "cropFn": "() => { const t=document.querySelector('#BpsLogo-tab'); const nav=t?(t.closest('ul')||t.parentElement):null; const p=document.querySelector('#BpsLogo'); const rs=[nav,p].filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.max(...rs.map(r=>r.bottom)); return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": "[name=logo_size]"
+ },
+ {
+  "name": "estilo-colores",
+  "route": "EditBeplyPdfStyle?code=2",
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpsColores-tab:visible"
+   }
+  ],
+  "cropFn": "() => { const t=document.querySelector('#BpsColores-tab'); const nav=t?(t.closest('ul')||t.parentElement):null; const p=document.querySelector('#BpsColores'); const rs=[nav,p].filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.max(...rs.map(r=>r.bottom)); return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": "[name=color_primary]"
+ },
+ {
+  "name": "estilo-papel",
+  "route": "EditBeplyPdfStyle?code=2",
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpsPagina-tab:visible"
+   }
+  ],
+  "cropFn": "() => { const t=document.querySelector('#BpsPagina-tab'); const nav=t?(t.closest('ul')||t.parentElement):null; const p=document.querySelector('#BpsPagina'); const rs=[nav,p].filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.max(...rs.map(r=>r.bottom)); return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": null,
+  "redFn": "() => { const s=document.querySelector('[name=paper_size]'); if(!s) return null; let el=s; for(let i=0;i<6&&el.parentElement;i++){ el=el.parentElement; const r=el.getBoundingClientRect(); if(r.width>80) return {x:r.x,y:r.y,width:r.width,height:r.height}; } const r=s.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }",
+  "waitMs": 2800
+ },
+ {
+  "name": "estilo-datos-visibles",
+  "route": "EditBeplyPdfStyle?code=2",
+  "full": true,
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpsDatos-tab:visible"
+   }
+  ],
+  "cropFn": "() => { const t=document.querySelector('#BpsDatos-tab'); const nav=t?(t.closest('ul')||t.parentElement):null; const p=document.querySelector('#BpsDatos'); const rs=[nav,p].filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.max(...rs.map(r=>r.bottom)); return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": "[name=show_number2]"
+ },
+ {
+  "name": "estilo-lineas",
+  "route": "EditBeplyPdfStyle?code=2",
+  "full": false,
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpsLineas-tab:visible"
+   }
+  ],
+  "cropFn": "() => { const el=document.querySelector('#BpsLineas'); if(!el) return null; const r=el.getBoundingClientRect(); const y=Math.max(0,r.y); return {x:Math.max(0,r.x-12),y,width:r.width+24,height:Math.min(r.height+24,884-y)}; }",
+  "redSel": null,
+  "redFn": "() => { const els=[...document.querySelectorAll('[name=width]')].filter(e=>e.getBoundingClientRect().width>4); if(!els.length) return null; const r=els[0].getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }",
+  "scrollFn": "() => { document.querySelector('#BpsLineas')?.scrollIntoView({block:'start'}); }"
+ },
+ {
+  "name": "estilo-textos",
+  "route": "EditBeplyPdfStyle?code=2",
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpsTextos-tab:visible"
+   },
+   {
+    "do": "fill",
+    "sel": "input[name=thanks_title]:visible",
+    "value": "Gracias por su confianza"
+   },
+   {
+    "do": "fill",
+    "sel": "textarea[name=footer_text]:visible",
+    "value": "Condiciones de entrega en recepción."
+   }
+  ],
+  "cropFn": "() => { const t=document.querySelector('#BpsTextos-tab'); const nav=t?(t.closest('ul')||t.parentElement):null; const p=document.querySelector('#BpsTextos'); const rs=[nav,p].filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.max(...rs.map(r=>r.bottom)); return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": "[name=footer_text]"
+ },
+ {
+  "name": "pdf-primary",
+  "route": "EditFacturaCliente?code=8",
+  "actions": [
+   {
+    "do": "pdf",
+    "sel": "a[href*=\"action=export\"][href*=\"option=PDF\"]:visible"
+   }
+  ]
+ },
+ {
+  "name": "formatos-lista",
+  "route": "AdminBeplyPdf?activetab=ListBeplyPdfFormatoDocumento",
+  "cropSel": null,
+  "redFn": "() => { const el=[...document.querySelectorAll('a,button,td,th,span')].find(e=>e.getBoundingClientRect().width>0&&(e.textContent.trim()===\"Nuevo\")); if(!el) return null; const r=el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }",
+  "cropFn": "() => { const t=[...document.querySelectorAll('table')].find(e=>e.getBoundingClientRect().width>500); if(!t) return null; const r=t.getBoundingClientRect(); const btn=[...document.querySelectorAll('a,button')].find(e=>e.textContent.trim()==='Nuevo'&&e.getBoundingClientRect().width>0); const y=btn?Math.min(r.y-64, btn.getBoundingClientRect().y-14):r.y-64; return {x:Math.max(0,r.x-14),y:Math.max(0,y),width:r.width+28,height:(r.bottom+14)-Math.max(0,y)}; }"
+ },
+ {
+  "name": "formato-datos",
+  "route": "EditBeplyPdfFormat?code=12",
+  "cropFn": "() => { const t=document.querySelector('#EditBeplyPdfFormat-tab'); const nav=t?(t.closest('ul')||t.parentElement):null; const p=document.querySelector('#EditBeplyPdfFormat'); const rs=[nav,p].filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.max(...rs.map(r=>r.bottom)); return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": "[name=titulo]"
+ },
+ {
+  "name": "formato-visibilidad",
+  "route": "EditBeplyPdfFormat?code=12",
+  "full": false,
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpfVisibilidad-tab:visible, a[href*=\"BpfVisibilidad\"]:visible"
+   }
+  ],
+  "cropFn": "() => { const t=document.querySelector('#BpfVisibilidad-tab'); const nav=t?(t.closest('ul')||t.parentElement):null; const p=document.querySelector('#BpfVisibilidad'); const rs=[nav,p].filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.max(...rs.map(r=>r.bottom)); return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": "[name=show_number2]",
+  "waitMs": 1800
+ },
+ {
+  "name": "formato-textos",
+  "route": "EditBeplyPdfFormat?code=12",
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpfTextos-tab:visible"
+   },
+   {
+    "do": "fill",
+    "sel": "input[name=thanks_title]:visible",
+    "value": "Gracias por su confianza"
+   }
+  ],
+  "cropFn": "() => { const t=document.querySelector('#BpfTextos-tab'); const nav=t?(t.closest('ul')||t.parentElement):null; const p=document.querySelector('#BpfTextos'); const rs=[nav,p].filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.max(...rs.map(r=>r.bottom)); return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": "[name=thanks_title]"
+ },
+ {
+  "name": "formato-lineas",
+  "route": "EditBeplyPdfFormat?code=12",
+  "full": false,
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpsLineas-tab:visible"
+   }
+  ],
+  "cropFn": "() => { const el=document.querySelector('#BpsLineas'); if(!el) return null; const r=el.getBoundingClientRect(); const y=Math.max(0,r.y); return {x:Math.max(0,r.x-12),y,width:r.width+24,height:Math.min(r.height+24,884-y)}; }",
+  "redSel": null,
+  "redFn": "() => { const els=[...document.querySelectorAll('[name=width]')].filter(e=>e.getBoundingClientRect().width>4); if(!els.length) return null; const r=els[0].getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }",
+  "scrollFn": "() => { document.querySelector('#BpsLineas')?.scrollIntoView({block:'start'}); }"
+ },
+ {
+  "name": "pdf-formato",
+  "route": "EditFacturaCliente?code=8",
+  "actions": [
+   {
+    "do": "click",
+    "sel": "button:visible:has-text(\"Más\")"
+   },
+   {
+    "do": "click",
+    "sel": "a:visible:has-text(\"Avanzado\")"
+   },
+   {
+    "do": "select",
+    "sel": "select[name=idformat]:visible",
+    "value": "12"
+   },
+   {
+    "do": "pdf",
+    "sel": "#advancedExportModal button:visible:has-text(\"Aceptar\")"
+   }
+  ]
+ },
+ {
+  "name": "facturas-lista",
+  "route": "ListFacturaCliente",
+  "actions": [
+   {
+    "do": "fill",
+    "sel": "input[name=query]:visible",
+    "value": "F2026A4"
+   },
+   {
+    "do": "press",
+    "key": "Enter"
+   }
+  ],
+  "cropFn": "() => { const tr=[...document.querySelectorAll('tr')].find(t=>t.textContent.includes('F2026A4')); if(!tr) return null; const tb=tr.closest('table'); const r=(tb||tr).getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:Math.min(r.height,420)}; }",
+  "redFn": "() => { const tr=[...document.querySelectorAll('tr')].find(t=>t.textContent.includes('F2026A4')); if(!tr) return null; const r=tr.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }"
+ },
+ {
+  "name": "factura-ficha",
+  "route": "EditFacturaCliente?code=8",
+  "full": false,
+  "cropFn": "() => { const leaf=[...document.querySelectorAll('*')].find(e=>e.children.length===0&&e.textContent.includes('Caja papel')&&e.getBoundingClientRect().width>0); if(!leaf) return null; let el=leaf; for(let i=0;i<10&&el.parentElement;i++){ el=el.parentElement; if(el.getBoundingClientRect().width>900) break; } const blk=el.getBoundingClientRect(); const tot=[...document.querySelectorAll('*')].filter(e=>e.children.length===0&&e.textContent.includes('371,03')&&e.getBoundingClientRect().width>0).pop(); const y2=tot?tot.getBoundingClientRect().bottom+26:blk.bottom+300; const y=Math.max(0,blk.y-44); return {x:Math.max(0,blk.x-14),y,width:blk.width+28,height:Math.max(200,y2-y+8)}; }",
+  "redFn": "() => { const tot=[...document.querySelectorAll('*')].filter(e=>e.children.length===0&&e.textContent.includes('371,03')&&e.getBoundingClientRect().width>0); if(!tot.length) return null; const r=tot[tot.length-1].getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }",
+  "waitMs": 3000
+ },
+ {
+  "name": "adjunto-archivos",
+  "route": "EditFacturaCliente?code=8",
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#docfiles-tab:visible"
+   }
+  ],
+  "cropFn": "() => { const rs=[\"#docfiles\"].map(s=>document.querySelector(s)).filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.max(...rs.map(r=>r.bottom)); return {x,y,width:x2-x,height:y2-y}; }",
+  "redFn": "() => { const el=[...document.querySelectorAll('#docfiles a,#docfiles td,#docfiles span')].find(e=>e.textContent.includes('condiciones-suministro.pdf')&&e.getBoundingClientRect().width>0); if(!el) return null; const r=el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }"
+ },
+ {
+  "name": "proteger-control",
+  "route": "EditBeplyPdfStyle?code=2",
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpsAvanzado-tab:visible"
+   },
+   {
+    "do": "fill",
+    "sel": "input[name=pdf_password]:visible",
+    "value": ""
+   },
+   {
+    "do": "click",
+    "sel": "button[type=submit]:visible"
+   },
+   {
+    "do": "goto",
+    "route": "EditBeplyPdfStyle?code=2"
+   },
+   {
+    "do": "click",
+    "sel": "#BpsAvanzado-tab:visible"
+   }
+  ],
+  "cropFn": "() => { const inp=document.querySelector('[name=pdf_password]'); if(!inp) return null; const wrap=inp.closest('div'); const lab=wrap?wrap.querySelector('label'):null; const ir=inp.getBoundingClientRect(); const lr=lab?lab.getBoundingClientRect():ir; const x=Math.min(ir.x,lr.x)-12, y=Math.min(ir.y,lr.y)-10; const x2=Math.max(ir.x+ir.width,lr.x+lr.width)+12, y2=ir.bottom+12; return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": "[name=pdf_password]"
+ },
+ {
+  "name": "proteger-prepare",
+  "route": "EditBeplyPdfStyle?code=2",
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpsAvanzado-tab:visible"
+   },
+   {
+    "do": "fillPrivate",
+    "sel": "input[name=pdf_password]:visible",
+    "file": "pdf-password.private"
+   },
+   {
+    "do": "click",
+    "sel": "button[type=submit]:visible"
+   },
+   {
+    "do": "goto",
+    "route": "EditFacturaCliente?code=8"
+   },
+   {
+    "do": "pdf",
+    "sel": "a[href*=\"action=export\"][href*=\"option=PDF\"]:visible"
+   }
+  ]
+ },
+ {
+  "name": "proteger-peticion",
+  "pdfviewer": "proteger-prepare.pdf"
+ },
+ {
+  "name": "informe-filtro",
+  "route": "ListFacturaCliente",
+  "fixed": true,
+  "actions": [
+   {
+    "do": "fill",
+    "sel": "input[name=query]:visible",
+    "value": "F2026A4"
+   },
+   {
+    "do": "press",
+    "key": "Enter"
+   }
+  ],
+  "cropFn": "() => { const inp=document.querySelector('input[name=query]'); const tr=[...document.querySelectorAll('tr')].find(t=>t.textContent.includes('F2026A4')); const rs=[inp,tr].filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.min(Math.max(...rs.map(r=>r.bottom)),y+560); return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": "input[name=query]"
+ },
+ {
+  "name": "pdf-listado",
+  "route": "ListFacturaCliente",
+  "actions": [
+   {
+    "do": "fill",
+    "sel": "input[name=query]:visible",
+    "value": "F2026A4"
+   },
+   {
+    "do": "press",
+    "key": "Enter"
+   },
+   {
+    "do": "click",
+    "sel": "button:visible[title=\"Exportar o imprimir\"]"
+   },
+   {
+    "do": "pdf",
+    "sel": "a.dropdown-item:visible:has-text(\"Imprimir\")",
+    "form": "#formListFacturaCliente",
+    "nativeAppend": {
+     "option": "PDF"
+    }
+   }
+  ]
+ },
+ {
+  "name": "movil-menu",
+  "route": "Dashboard",
+  "mobile": true,
+  "fixed": false,
+  "actions": [
+   {
+    "do": "click",
+    "sel": "a[href*=\"BeplyMobileMenu\"]:visible"
+   }
+  ],
+  "cropFn": "() => { const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='Plantillas PDF'&&a.getBoundingClientRect().width>0); if(!a) return null; a.scrollIntoView({block:'center'}); let el=a; for(let i=0;i<5&&el.parentElement;i++){ el=el.parentElement; if(el.getBoundingClientRect().width>300) break; } const r=el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }",
+  "redFn": "() => { const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='Plantillas PDF'&&a.getBoundingClientRect().width>0); if(!a) return null; a.scrollIntoView({block:'center'}); const r=a.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }",
+  "scrollFn": "() => { const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='Plantillas PDF'); if(a) a.scrollIntoView({block:'center'}); }",
+  "full": true
+ },
+ {
+  "name": "movil-editor",
+  "route": "EditBeplyPdfStyle?code=2",
+  "mobile": true,
+  "actions": [
+   {
+    "do": "click",
+    "sel": "#BpsLogo-tab:visible"
+   }
+  ],
+  "cropSel": "#BpsLogo",
+  "redSel": "[name=logo_size]",
+  "cropFn": "() => { const p=document.querySelector('#BpsLogo'); if(!p) return null; const pr=p.getBoundingClientRect(); const tab=[...document.querySelectorAll('a,button')].find(e=>e.textContent.trim()==='Colores'&&e.getBoundingClientRect().width>0); let y=pr.y-10; if(tab){ let el=tab; for(let i=0;i<4&&el.parentElement;i++){ el=el.parentElement; if(el.getBoundingClientRect().width>300) break; } y=Math.min(y, el.getBoundingClientRect().y-6); } const inp=document.querySelector('[name=logo_size]'); const ir=inp?inp.getBoundingClientRect():pr; const y0=Math.max(0,y); return {x:0,y:y0,width:390,height:(ir.bottom+16)-y0}; }"
+ },
+ {
+  "name": "texto-enriquecido-editor",
+  "route": "EditPresupuestoCliente?code=4",
+  "actions": [
+   {
+    "do": "click",
+    "sel": "button[data-beply-rich-open=observaciones]:visible"
+   },
+   {
+    "do": "select",
+    "sel": "#beply-rich-desc-modal select[data-beply-rich-mode]:visible",
+    "value": "markdown"
+   },
+   {
+    "do": "fill",
+    "sel": "#beply-rich-desc-modal textarea.beply-rich-md:visible",
+    "value": "**Condiciones de entrega**\n\n- Entrega en recepción.\n- Aviso antes del transporte."
+   }
+  ],
+  "cropSel": null,
+  "redSel": "#beply-rich-desc-modal textarea.beply-rich-md",
+  "cropFn": "() => { const s=document.querySelector('textarea.beply-rich-md'); if(!s) return null; let el=s; for(let i=0;i<10&&el.parentElement;i++){ el=el.parentElement; const r=el.getBoundingClientRect(); if(r.width>900&&el.textContent.includes('Observaciones')) return {x:r.x,y:r.y,width:r.width,height:r.height}; } const r=s.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }"
+ },
+ {
+  "name": "pdf-rich-prepare",
+  "route": "EditPresupuestoCliente?code=4",
+  "actions": [
+   {
+    "do": "click",
+    "sel": "button[data-beply-rich-open=descripcion_3]:visible"
+   },
+   {
+    "do": "select",
+    "sel": "#beply-rich-desc-modal select[data-beply-rich-mode]:visible",
+    "value": "markdown"
+   },
+   {
+    "do": "fill",
+    "sel": "#beply-rich-desc-modal textarea.beply-rich-md:visible",
+    "value": "**Caja papel A4 80g (5 paquetes)**"
+   },
+   {
+    "do": "click",
+    "sel": "#beply-rich-desc-modal button[data-beply-rich-save]:visible"
+   },
+   {
+    "do": "click",
+    "sel": "button[data-beply-rich-open=observaciones]:visible"
+   },
+   {
+    "do": "select",
+    "sel": "#beply-rich-desc-modal select[data-beply-rich-mode]:visible",
+    "value": "markdown"
+   },
+   {
+    "do": "fill",
+    "sel": "#beply-rich-desc-modal textarea.beply-rich-md:visible",
+    "value": "**Condiciones de entrega**\n\n- Entrega en recepción.\n- Aviso antes del transporte."
+   },
+   {
+    "do": "click",
+    "sel": "#beply-rich-desc-modal button[data-beply-rich-save]:visible"
+   },
+   {
+    "do": "click",
+    "sel": "button:visible:has-text(\"Guardar\")"
+   },
+   {
+    "do": "goto",
+    "route": "EditPresupuestoCliente?code=4"
+   },
+   {
+    "do": "pdf",
+    "sel": "a[href*=\"action=export\"][href*=\"option=PDF\"]:visible"
+   },
+   {
+    "do": "click",
+    "sel": "button[data-beply-rich-open=descripcion_3]:visible"
+   },
+   {
+    "do": "select",
+    "sel": "#beply-rich-desc-modal select[data-beply-rich-mode]:visible",
+    "value": "markdown"
+   },
+   {
+    "do": "fill",
+    "sel": "#beply-rich-desc-modal textarea.beply-rich-md:visible",
+    "value": "Caja papel A4 80g (5 paquetes)"
+   },
+   {
+    "do": "click",
+    "sel": "#beply-rich-desc-modal button[data-beply-rich-save]:visible"
+   },
+   {
+    "do": "click",
+    "sel": "button[data-beply-rich-open=observaciones]:visible"
+   },
+   {
+    "do": "select",
+    "sel": "#beply-rich-desc-modal select[data-beply-rich-mode]:visible",
+    "value": "markdown"
+   },
+   {
+    "do": "fill",
+    "sel": "#beply-rich-desc-modal textarea.beply-rich-md:visible",
+    "value": ""
+   },
+   {
+    "do": "click",
+    "sel": "#beply-rich-desc-modal button[data-beply-rich-save]:visible"
+   },
+   {
+    "do": "click",
+    "sel": "button:visible:has-text(\"Guardar\")"
+   }
+  ]
+ },
+ {
+  "name": "factura-imprimir",
+  "route": "EditFacturaCliente?code=8",
+  "fixed": true,
+  "cropFn": "() => { const a=[...document.querySelectorAll('a,button')].find(e=>e.textContent.includes('Imprimir')&&e.getBoundingClientRect().width>0); if(!a) return null; let el=a; for(let i=0;i<6&&el.parentElement;i++){ el=el.parentElement; if(el.getBoundingClientRect().width>900) break; } const r=el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }",
+  "redFn": "() => { const a=[...document.querySelectorAll('a,button')].find(e=>e.textContent.includes('Imprimir')&&e.getBoundingClientRect().width>0); if(!a) return null; const r=a.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }"
+ },
+ {
+  "name": "formato-aplicar",
+  "route": "EditBeplyPdfFormat?code=12",
+  "cropFn": "() => { const t=document.querySelector('#EditBeplyPdfFormat-tab'); const nav=t?(t.closest('ul')||t.parentElement):null; const p=document.querySelector('#EditBeplyPdfFormat'); const rs=[nav,p].filter(Boolean).map(e=>e.getBoundingClientRect()); if(!rs.length) return null; const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.right)),y2=Math.max(...rs.map(r=>r.bottom)); return {x,y,width:x2-x,height:y2-y}; }",
+  "redSel": null,
+  "redFn": "() => { const el=document.querySelector('[name=titulo]'); if(!el) return null; const r=el.getBoundingClientRect(); return r.width>4?{x:r.x,y:r.y,width:r.width,height:r.height}:null; }"
+ },
+ {
+  "name": "formato-avanzado",
+  "route": "EditFacturaCliente?code=8",
+  "fixed": true,
+  "actions": [
+   {
+    "do": "click",
+    "sel": "button:visible:has-text(\"Más\")"
+   },
+   {
+    "do": "click",
+    "sel": "a:visible:has-text(\"Avanzado\")"
+   }
+  ],
+  "cropSel": "#advancedExportModal",
+  "redSel": "select[name=idformat]",
+  "cropFn": "() => { const s=document.querySelector('select[name=idformat]'); if(!s) return null; let el=s; for(let i=0;i<8&&el.parentElement;i++){ el=el.parentElement; const r=el.getBoundingClientRect(); if(r.width>480&&r.height>170&&r.y>10) return {x:r.x,y:r.y,width:r.width,height:r.height}; } const r=s.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }"
+ },
+ {
+  "name": "informe-menu",
+  "route": "ListFacturaCliente",
+  "fixed": true,
+  "actions": [
+   {
+    "do": "click",
+    "sel": "button:visible[title=\"Exportar o imprimir\"]"
+   }
+  ],
+  "cropFn": "() => { const a=[...document.querySelectorAll('a')].find(e=>e.textContent.trim()==='Imprimir'&&e.getBoundingClientRect().width>0); if(!a) return null; const d=a.closest('.dropdown-menu'); const el=d||a; const r=el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }",
+  "redFn": "() => { const a=[...document.querySelectorAll('a')].find(e=>e.textContent.trim()==='Imprimir'&&e.getBoundingClientRect().width>0); if(!a) return null; const r=a.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }"
+ }
+]

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "page": "disenar-plantilla-pdf",
+  "path": "programa/documentos-correo-archivos/disenar-plantilla-pdf",
+  "template": "tarea",
+  "chapter": "02",
+  "title": "Diseñar la plantilla PDF de tus documentos",
+  "company": "Suministros Levante, SL",
+  "coreVersion": "2025.71",
+  "login": "Natalia",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "executionStatus": "not-run",
+  "runnable": false,
+  "reason": "Runtime propio preparado; faltan validar todos los selectores y resultados del recorrido antes del ensayo.",
+  "allowedWrites": [],
+  "cover": [
+    [
+      "Hola, ¿qué tal? ¿Necesitas cambiar el logo, los colores o las columnas del PDF? Vamos a ajustar el diseño de Suministros Levante y a comprobar una factura.",
+      "Hola, ¿qué tal? ¿Necesitas cambiar el logo, los colores o las columnas del pe de efe? Vamos a ajustar el diseño de Suministros Levante y a comprobar una factura."
+    ]
+  ],
+  "segments": [
+    {
+      "id": "step-1",
+      "lines": [
+        [
+          "Abre Ajustes → Plantillas PDF. En Plantillas revisa la galería. Si aparece Empresa, selecciona la que vas a configurar.",
+          "Abre Ajustes → Plantillas pe de efe. En Plantillas revisa la galería. Si aparece Empresa, selecciona la que vas a configurar."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-2",
+      "lines": [
+        [
+          "En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Tanto Personalizar para esta empresa como Usar esta plantilla parten de los valores iniciales del diseño elegido: anota antes los ajustes que quieras volver a introducir.",
+          "En el diseño activo, pulsa Configurar. Si aparece Heredado, pulsa Personalizar para esta empresa para crear primero su configuración propia. Para elegir otro diseño, pulsa Usar esta plantilla. Tanto Personalizar para esta empresa como Usar esta plantilla parten de los valores iniciales del diseño elegido: anota antes los ajustes que quieras volver a introducir."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-3",
+      "lines": [
+        [
+          "En Logo, elige el logotipo, la posición y el tamaño. En Colores, ajusta los colores del documento. Guarda cada pestaña modificada y revisa la vista previa.",
+          "En Logo, elige el logotipo, la posición y el tamaño. En Colores, ajusta los colores del documento. Guarda cada pestaña modificada y revisa la vista previa."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-4",
+      "lines": [
+        [
+          "Abre las pestañas horizontales Página y tipografía y Datos visibles. Configura papel, orientación, márgenes y fuente; marca solo los datos que quieres imprimir. Guarda los cambios.",
+          "Abre las pestañas horizontales Página y tipografía y Datos visibles. Configura papel, orientación, márgenes y fuente; marca solo los datos que quieres imprimir. Guarda los cambios."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-5",
+      "lines": [
+        [
+          "En Líneas, revisa las columnas que necesitas: campo, orden, alineación, tipo y ancho relativo. Ajusta los anchos para que la descripción y los importes sean legibles. Pulsa Guardar en cada fila modificada. Añadir abre el formulario de una columna nueva; guárdala, vuelve a abrir la ficha y comprueba el orden en Líneas.",
+          "En Líneas, revisa las columnas que necesitas: campo, orden, alineación, tipo y ancho relativo. Ajusta los anchos para que la descripción y los importes sean legibles. Pulsa Guardar en cada fila modificada. Añadir abre el formulario de una columna nueva; guárdala, vuelve a abrir la ficha y comprueba el orden en Líneas."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-6",
+      "lines": [
+        [
+          "En Textos, prepara el texto final, el pie, la imagen de pie y el agradecimiento que necesites. Guarda y comprueba la vista previa. La contraseña se configura aparte en proteger un PDF.",
+          "En Textos, prepara el texto final, el pie, la imagen de pie y el agradecimiento que necesites. Guarda y comprueba la vista previa. La contraseña se configura aparte en proteger un pe de efe."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    },
+    {
+      "id": "step-7",
+      "lines": [
+        [
+          "Comprueba el resultado: abre una factura guardada y pulsa Imprimir. Revisa en el PDF el diseño, el logotipo, los textos y las columnas con los datos reales del documento. Si hay un formato específico, comprueba también sus ajustes porque pueden prevalecer.",
+          "Comprueba el resultado: abre una factura guardada y pulsa Imprimir. Revisa en el pe de efe el diseño, el logotipo, los textos y las columnas con los datos reales del documento. Si hay un formato específico, comprueba también sus ajustes porque pueden prevalecer."
+        ]
+      ],
+      "actions": [],
+      "status": "pending-real-ui-selectors"
+    }
+  ],
+  "outro": [
+    [
+      "Gracias por completar este tutorial sobre diseñar la plantilla PDF de tus documentos; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!",
+      "Gracias por completar este tutorial sobre diseñar la plantilla pe de efe de tus documentos; ya estás listo para usar la plataforma de forma eficiente. Si tienes alguna pregunta, contacta con Bep y nuestro equipo de soporte. ¡Hasta el próximo vídeo!"
+    ]
+  ]
+}

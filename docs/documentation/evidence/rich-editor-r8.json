@@ -1,0 +1,834 @@
+{
+  "route": "EditProducto?code=11",
+  "url": "http://empresa.beply.es:18502/EditProducto?code=11",
+  "status": 200,
+  "pdfs": [
+    {
+      "file": "probe-176182c9faba.pdf",
+      "sha256": "176182c9faba965c03f9a71e8c78433918df90595405d7c8872f54d129b94099",
+      "bytes": 765051,
+      "status": 200
+    }
+  ],
+  "title": "Producto PAPEL-A4",
+  "text": "Saltar al contenido\nSuministros Levante\nInicio\nAlmacén\nAlmacenes\nAtributos\nFabricantes\nFamilias\nProductos\nTransportistas\nCompras\nContabilidad\nInformes\nTesorería\nVentas\nAlmacén\nProductos\nPAPEL-A4\nBuscar o ir a…\nCtrl K\nCrear\nAyuda\nN\nTodos\nOpciones\nCopiar\nImprimir\nMás\nNuevo\nProducto\n\nPAPEL-A4\n\nProducto\nVariantes\n1\nImágenes\nArchivos\nStock\n1\nReservado\n1\nProveedores\nReferencia\nFabricante\n------\n------\nFamilia\n------\nContabilidad\n------\nImpuesto\n------\nIGIC 0%\nIGIC 13.5%\nIGIC 15%\nIGIC 20%\nIGIC 3%\nIGIC 6.5%\nIGIC 7%\nIGIC 9.5%\nIPSI 0%\nIPSI 0.5%\nIPSI 1%\nIPSI 10%\nIPSI 2%\nIPSI 4%\nIVA 0%\nIVA 10%\nIVA 21%\nIVA 4%\nIVA 21%\nExcepción de IVA\n------\nEspaña: excepción por el artículo 20 LIVA – Exenciones interiores (sanidad, enseñanza, seguros, financieros…)\nEspaña: excepción por el artículo 21 LIVA – Exportaciones a países terceros\nEspaña: excepción por el artículo 22 LIVA - Operaciones asimiladas a exportaciones\nEspaña: excepción por el artículo 23-24 LIVA – Zonas francas y depósitos aduaneros\nEspaña: excepción por el artículo 25 LIVA Entregas intracomunitarias de bienes\nEspaña: otras exenciones (oro de inversión, regímenes especiales, etc.)\nEspaña: N6 Inversión del sujeto pasivo (art. 84 LIVA)\nEspaña: N3 No sujeta art. 7 LIVA – Operaciones no sujetas (aportaciones, transmisión de UEA, muestras…)\nEspaña: N4 No sujeta art. 14 LIVA – Operaciones vinculadas a exportaciones\nEspaña: N2 No sujeta – Reglas de localización de servicios (arts. 69–70 LIVA, servicios B2B UE o fuera UE)\nOperaciones interiores exentas según el artículo 10.1 de la Ley 20/1991 del IGIC\nOperaciones exentas por aplicación del artículo 25 de la Ley del IGIC\n------\nDescripción\nObservaciones\nNo controlar stock\nSe compra\nSe vende\nPermitir venta sin stock\nBloqueado\nPúblico\nStock\nTipo\n------\nNormal\nSegunda mano\nServicio\nAlquiler locales\nViaje\n------\nFecha de creación\nÚltima modificación\nContabilidad\nCuenta para compras\nSeleccionar\nopcional\nCuenta de ventas\nSeleccionar\nopcional\nEliminar\nGuardar\nDescripción\nVisual\nMarkdown\n\nCaja papel A4 80g (5 paquetes)\n\nCancelar\nAceptar",
+  "controls": [
+    {
+      "tag": "A",
+      "text": "Saltar al contenido",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#main-content"
+    },
+    {
+      "tag": "A",
+      "text": "Suministros Levante",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Plegar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Inicio",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Almacén",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-warehouse",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Almacenes",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListAlmacen"
+    },
+    {
+      "tag": "A",
+      "text": "Atributos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListAtributo"
+    },
+    {
+      "tag": "A",
+      "text": "Fabricantes",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFabricante"
+    },
+    {
+      "tag": "A",
+      "text": "Familias",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFamilia"
+    },
+    {
+      "tag": "A",
+      "text": "Productos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListProducto"
+    },
+    {
+      "tag": "A",
+      "text": "Transportistas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListAgenciaTransporte"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Compras",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-purchases",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Contabilidad",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-accounting",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Informes",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-reports",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Tesorería",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-tesoreria",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Ventas",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-sales",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Beply · beply.es",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "https://beply.es"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Personalizar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Productos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListProducto"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Añadir a favoritos",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Buscar o ir a…\nCtrl K",
+      "name": "",
+      "type": "button",
+      "id": "menuIconSearch",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Crear",
+      "name": "",
+      "type": "button",
+      "id": "beplyCreateBtn",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Bep, asistente",
+      "name": "",
+      "type": "",
+      "id": "menuIconChat",
+      "href": "/ChatFullscreen"
+    },
+    {
+      "tag": "A",
+      "text": "Ayuda",
+      "name": "",
+      "type": "",
+      "id": "menuIconHelp",
+      "href": "https://beply.es/help/"
+    },
+    {
+      "tag": "A",
+      "text": "Ajustes",
+      "name": "",
+      "type": "",
+      "id": "menuIconSettings",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "N",
+      "name": "",
+      "type": "",
+      "id": "menuIconUser",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "Todos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListProducto"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Opciones",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Copiar",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/CopyModel?model=Producto&code=11"
+    },
+    {
+      "tag": "A",
+      "text": "Imprimir",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditProducto?code=11&action=export&option=PDF"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Más",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Nuevo",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditProducto"
+    },
+    {
+      "tag": "A",
+      "text": "Producto",
+      "name": "",
+      "type": "",
+      "id": "EditProducto-tab",
+      "href": "#EditProducto"
+    },
+    {
+      "tag": "A",
+      "text": "Variantes\n1",
+      "name": "",
+      "type": "",
+      "id": "EditVariante-tab",
+      "href": "#EditVariante"
+    },
+    {
+      "tag": "A",
+      "text": "Imágenes",
+      "name": "",
+      "type": "",
+      "id": "EditProductoImagen-tab",
+      "href": "#EditProductoImagen"
+    },
+    {
+      "tag": "A",
+      "text": "Archivos",
+      "name": "",
+      "type": "",
+      "id": "docfiles-tab",
+      "href": "#docfiles"
+    },
+    {
+      "tag": "A",
+      "text": "Stock\n1",
+      "name": "",
+      "type": "",
+      "id": "EditStock-tab",
+      "href": "#EditStock"
+    },
+    {
+      "tag": "A",
+      "text": "Reservado\n1",
+      "name": "",
+      "type": "",
+      "id": "ListLineaPedidoCliente-tab",
+      "href": "#ListLineaPedidoCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Proveedores",
+      "name": "",
+      "type": "",
+      "id": "EditProductoProveedor-tab",
+      "href": "#EditProductoProveedor"
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "referencia",
+      "type": "text",
+      "id": "beply-f-formEditProducto-referencia",
+      "value": "PAPEL-A4",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Fabricante",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFabricante"
+    },
+    {
+      "tag": "SELECT",
+      "text": "------",
+      "name": "codfabricante",
+      "type": "select-one",
+      "id": "beply-f-formEditProducto-codfabricante",
+      "value": "",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "tag": "A",
+      "text": "Familia",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFamilia"
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nContabilidad",
+      "name": "codfamilia",
+      "type": "select-one",
+      "id": "beply-f-formEditProducto-codfamilia",
+      "value": "",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Contabilidad",
+          "value": "CONTA"
+        }
+      ]
+    },
+    {
+      "tag": "A",
+      "text": "Impuesto",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/EditImpuesto?code=IVA21"
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nIGIC 0%\nIGIC 13.5%\nIGIC 15%\nIGIC 20%\nIGIC 3%\nIGIC 6.5%\nIGIC 7%\nIGIC 9.5%\nIPSI 0%\nIPSI 0.5%\nIPSI 1%\nIPSI 10%\nIPSI ",
+      "name": "codimpuesto",
+      "type": "select-one",
+      "id": "beply-f-formEditProducto-codimpuesto",
+      "value": "IVA21",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "IGIC 0%",
+          "value": "IGIC0"
+        },
+        {
+          "text": "IGIC 13.5%",
+          "value": "IGIC13.5"
+        },
+        {
+          "text": "IGIC 15%",
+          "value": "IGIC15"
+        },
+        {
+          "text": "IGIC 20%",
+          "value": "IGIC20"
+        },
+        {
+          "text": "IGIC 3%",
+          "value": "IGIC3"
+        },
+        {
+          "text": "IGIC 6.5%",
+          "value": "IGIC6.5"
+        },
+        {
+          "text": "IGIC 7%",
+          "value": "IGIC7"
+        },
+        {
+          "text": "IGIC 9.5%",
+          "value": "IGIC9.5"
+        },
+        {
+          "text": "IPSI 0%",
+          "value": "IPSI0"
+        },
+        {
+          "text": "IPSI 0.5%",
+          "value": "IPSI0.5"
+        },
+        {
+          "text": "IPSI 1%",
+          "value": "IPSI1"
+        },
+        {
+          "text": "IPSI 10%",
+          "value": "IPSI10"
+        },
+        {
+          "text": "IPSI 2%",
+          "value": "IPSI2"
+        },
+        {
+          "text": "IPSI 4%",
+          "value": "IPSI4"
+        },
+        {
+          "text": "IVA 0%",
+          "value": "IVA0"
+        },
+        {
+          "text": "IVA 10%",
+          "value": "IVA10"
+        },
+        {
+          "text": "IVA 21%",
+          "value": "IVA21"
+        },
+        {
+          "text": "IVA 4%",
+          "value": "IVA4"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nEspaña: excepción por el artículo 20 LIVA – Exenciones interiores (sanidad, enseñanza, seguros, financieros…)\nEsp",
+      "name": "excepcioniva",
+      "type": "select-one",
+      "id": "beply-f-formEditProducto-excepcioniva",
+      "value": "",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "España: excepción por el artículo 20 LIVA – Exenciones interiores (sanidad, enseñanza, seguros, financieros…)",
+          "value": "ES_20"
+        },
+        {
+          "text": "España: excepción por el artículo 21 LIVA – Exportaciones a países terceros",
+          "value": "ES_21"
+        },
+        {
+          "text": "España: excepción por el artículo 22 LIVA - Operaciones asimiladas a exportaciones",
+          "value": "ES_22"
+        },
+        {
+          "text": "España: excepción por el artículo 23-24 LIVA – Zonas francas y depósitos aduaneros",
+          "value": "ES_23_24"
+        },
+        {
+          "text": "España: excepción por el artículo 25 LIVA Entregas intracomunitarias de bienes",
+          "value": "ES_25"
+        },
+        {
+          "text": "España: otras exenciones (oro de inversión, regímenes especiales, etc.)",
+          "value": "ES_OTHER"
+        },
+        {
+          "text": "España: N6 Inversión del sujeto pasivo (art. 84 LIVA)",
+          "value": "ES_PASSIVE_SUBJECT"
+        },
+        {
+          "text": "España: N3 No sujeta art. 7 LIVA – Operaciones no sujetas (aportaciones, transmisión de UEA, muestras…)",
+          "value": "ES_ART_7"
+        },
+        {
+          "text": "España: N4 No sujeta art. 14 LIVA – Operaciones vinculadas a exportaciones",
+          "value": "ES_ART_14"
+        },
+        {
+          "text": "España: N2 No sujeta – Reglas de localización de servicios (arts. 69–70 LIVA, servicios B2B UE o fuera UE)",
+          "value": "ES_LOCATION_RULES"
+        },
+        {
+          "text": "Operaciones interiores exentas según el artículo 10.1 de la Ley 20/1991 del IGIC",
+          "value": "ES_N1"
+        },
+        {
+          "text": "Operaciones exentas por aplicación del artículo 25 de la Ley del IGIC",
+          "value": "ES_N5"
+        }
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "text": "",
+      "name": "descripcion",
+      "type": "textarea",
+      "id": "beply-f-formEditProducto-descripcion",
+      "value": "Caja papel A4 80g (5 paquetes)",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "text": "",
+      "name": "observaciones",
+      "type": "textarea",
+      "id": "beply-f-formEditProducto-observaciones",
+      "value": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "nostock",
+      "type": "checkbox",
+      "id": "checkbox0",
+      "checked": false,
+      "value": "TRUE",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "secompra",
+      "type": "checkbox",
+      "id": "checkbox1",
+      "checked": true,
+      "value": "TRUE",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "sevende",
+      "type": "checkbox",
+      "id": "checkbox2",
+      "checked": true,
+      "value": "TRUE",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "ventasinstock",
+      "type": "checkbox",
+      "id": "checkbox3",
+      "checked": false,
+      "value": "TRUE",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "bloqueado",
+      "type": "checkbox",
+      "id": "checkbox4",
+      "checked": false,
+      "value": "TRUE",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "publico",
+      "type": "checkbox",
+      "id": "checkbox5",
+      "checked": false,
+      "value": "TRUE",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "stockfis",
+      "type": "number",
+      "id": "beply-f-formEditProducto-stockfis",
+      "value": "31",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nNormal\nSegunda mano\nServicio\nAlquiler locales\nViaje",
+      "name": "tipo",
+      "type": "select-one",
+      "id": "beply-f-formEditProducto-tipo",
+      "value": "",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Normal",
+          "value": "Normal"
+        },
+        {
+          "text": "Segunda mano",
+          "value": "Segunda mano"
+        },
+        {
+          "text": "Servicio",
+          "value": "Servicio"
+        },
+        {
+          "text": "Alquiler locales",
+          "value": "Arrendamiento local negocio"
+        },
+        {
+          "text": "Viaje",
+          "value": "Viaje"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "fechaalta",
+      "type": "date",
+      "id": "beply-f-formEditProducto-fechaalta",
+      "value": "2026-12-06",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "actualizado",
+      "type": "datetime-local",
+      "id": "beply-f-formEditProducto-actualizado",
+      "value": "2026-12-06T09:27:44",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Cuenta para compras",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListCuenta"
+    },
+    {
+      "tag": "A",
+      "text": "Seleccionar",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "Cuenta de ventas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListCuenta"
+    },
+    {
+      "tag": "A",
+      "text": "Seleccionar",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Eliminar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Guardar",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cerrar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "Visual\nMarkdown",
+      "name": "",
+      "type": "select-one",
+      "id": "beply-a11y-field-0",
+      "value": "visual",
+      "href": null,
+      "options": [
+        {
+          "text": "Visual",
+          "value": "visual"
+        },
+        {
+          "text": "Markdown",
+          "value": "markdown"
+        }
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cancelar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Aceptar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    }
+  ],
+  "brokenImages": []
+}

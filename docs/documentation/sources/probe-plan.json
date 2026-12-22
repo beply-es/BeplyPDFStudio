@@ -1,0 +1,105 @@
+[
+  {
+    "name": "personalizar",
+    "route": "AdminBeplyPdf",
+    "actions": [
+      {
+        "do": "select",
+        "sel": "#bpsEmpresa",
+        "value": "1"
+      },
+      {
+        "do": "click",
+        "sel": ".bps-card.is-active button[type=submit]",
+        "optional": true
+      },
+      {
+        "do": "click",
+        "sel": ".bps-card.is-active a",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "name": "logo-library",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "button:visible:has-text(\"Seleccionar archivo\")"
+      }
+    ]
+  },
+  {
+    "name": "logo-return",
+    "actions": [
+      {
+        "do": "press",
+        "key": "Escape"
+      }
+    ]
+  },
+  {
+    "name": "save-color",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "a[href=\"#BpsColores\"]:visible"
+      },
+      {
+        "do": "fill",
+        "sel": "input[name=color_primary]:visible",
+        "value": "#225588"
+      },
+      {
+        "do": "click",
+        "sel": "button[type=submit]:visible"
+      }
+    ]
+  },
+  {
+    "name": "save-paper",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "a[href=\"#BpsPagina\"]:visible"
+      },
+      {
+        "do": "select",
+        "sel": "select[name=font_family]:visible",
+        "value": "Manrope"
+      },
+      {
+        "do": "click",
+        "sel": "button[type=submit]:visible"
+      }
+    ]
+  },
+  {
+    "name": "save-text",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "a[href=\"#BpsTextos\"]:visible"
+      },
+      {
+        "do": "fill",
+        "sel": "textarea[name=footer_text]:visible",
+        "value": "Gracias por contar con Suministros Levante."
+      },
+      {
+        "do": "click",
+        "sel": "button[type=submit]:visible"
+      }
+    ]
+  },
+  {
+    "name": "invoice-export",
+    "route": "EditFacturaCliente?code=8",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "a[href*=\"action=export\"][href*=\"option=PDF\"]:visible"
+      }
+    ]
+  }
+]

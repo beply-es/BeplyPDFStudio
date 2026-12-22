@@ -1,0 +1,78 @@
+[
+  {
+    "name": "menu",
+    "route": "AdminBeplyPdf",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "#menuIconSettings"
+      }
+    ]
+  },
+  {
+    "name": "multi-gallery",
+    "route": "AdminBeplyPdf"
+  },
+  {
+    "name": "logo",
+    "route": "EditBeplyPdfStyle?code=1"
+  },
+  {
+    "name": "colores",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "a[href=\"#BpsColores\"]:visible"
+      }
+    ]
+  },
+  {
+    "name": "pagina",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "a[href=\"#BpsPagina\"]:visible"
+      }
+    ]
+  },
+  {
+    "name": "datos",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "a[href=\"#BpsDatos\"]:visible"
+      }
+    ]
+  },
+  {
+    "name": "lineas",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "a[href=\"#BpsLineas\"]:visible"
+      }
+    ]
+  },
+  {
+    "name": "textos",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "a[href=\"#BpsTextos\"]:visible"
+      }
+    ]
+  },
+  {
+    "name": "avanzado",
+    "actions": [
+      {
+        "do": "click",
+        "sel": "a[href=\"#BpsAvanzado\"]:visible"
+      }
+    ]
+  },
+  {
+    "name": "new-format",
+    "route": "EditBeplyPdfFormat?code="
+  }
+]

@@ -1,0 +1,501 @@
+{
+  "route": "ListFacturaCliente",
+  "url": "http://empresa.beply.es:18502/ListFacturaCliente?activetab=ListFacturaCliente&query=F2026A&order=5#",
+  "status": 200,
+  "pdfs": [
+    {
+      "file": "probe-176182c9faba.pdf",
+      "sha256": "176182c9faba965c03f9a71e8c78433918df90595405d7c8872f54d129b94099",
+      "bytes": 765051,
+      "status": 200
+    }
+  ],
+  "title": "Facturas",
+  "text": "Saltar al contenido\nSuministros Levante\nInicio\nAlmacén\nCompras\nContabilidad\nInformes\nTesorería\nVentas\nAlbaranes\nClientes\nFacturas\nPedidos\nPresupuestos\nTarifas\nVentas\nFacturas\nBuscar o ir a…\nCtrl K\nCrear\nAyuda\nN\nOpciones\nFacturas\nNuevo\nFacturas\n4\nLíneas\n8\nRecibos\n4\nDevoluciones\nFiltros\nPeriodo\nCliente\nSeries\nTodos\n4\nPagado\n2\nImpagado\n2\nRecibo vencido\n0\nFecha\n\t\nCÓDIGO\t\nNÚMERO 2\tCLIENTE\tOBSERVACIONES\tEMAIL ENVIADO\tPAGADO\tESTADO\t\nTOTAL\t\nFECHA\n\n\t\nF2026A4\tOC-2026-7458\t\nClínica Alameda, SL\n\t-\tNo\tNo\tImpagado\t371,03 €\t06-12-2026\n\n\t\nF2026A3\tOC-2026-7441\t\nPapelería Alzina, SL\n\t-\tNo\tNo\tImpagado\t357,15 €\t04-12-2026\n\n\t\nF2026A2\tOC-2026-7218\t\nClínica Alameda, SL\n\t-\tNo\tSí\tPagado\t680,22 €\t22-11-2026\n\n\t\nF2026A1\tOC-2026-7102\t\nPapelería Alzina, SL\n\t-\tNo\tSí\tPagado\t494,70 €\t12-11-2026\nTotal 1 903,10 €\n\n\n↑ ↓ para moverte por las filas, Intro para abrir, Espacio o X para seleccionar.",
+  "controls": [
+    {
+      "tag": "A",
+      "text": "Saltar al contenido",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#main-content"
+    },
+    {
+      "tag": "A",
+      "text": "Suministros Levante",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Plegar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Inicio",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Almacén",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-warehouse",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Compras",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-purchases",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Contabilidad",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-accounting",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Informes",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-reports",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Tesorería",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-tesoreria",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Ventas",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-sales",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Albaranes",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListAlbaranCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Clientes",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Facturas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFacturaCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Pedidos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListPedidoCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Presupuestos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListPresupuestoCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Tarifas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListTarifa"
+    },
+    {
+      "tag": "A",
+      "text": "Beply · beply.es",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "https://beply.es"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Personalizar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Añadir a favoritos",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Buscar o ir a…\nCtrl K",
+      "name": "",
+      "type": "button",
+      "id": "menuIconSearch",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Crear",
+      "name": "",
+      "type": "button",
+      "id": "beplyCreateBtn",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Bep, asistente",
+      "name": "",
+      "type": "",
+      "id": "menuIconChat",
+      "href": "/ChatFullscreen"
+    },
+    {
+      "tag": "A",
+      "text": "Ayuda",
+      "name": "",
+      "type": "",
+      "id": "menuIconHelp",
+      "href": "https://beply.es/help/"
+    },
+    {
+      "tag": "A",
+      "text": "Ajustes",
+      "name": "",
+      "type": "",
+      "id": "menuIconSettings",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "N",
+      "name": "",
+      "type": "",
+      "id": "menuIconUser",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "Recargar",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFacturaCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Marcar como página de inicio",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFacturaCliente?defaultPage=TRUE"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Opciones",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Nuevo",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/EditFacturaCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Facturas\n4",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#ListFacturaCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Líneas\n8",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#ListLineaFacturaCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Recibos\n4",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#ListReciboCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Devoluciones",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#ListFacturaCliente-rect"
+    },
+    {
+      "tag": "INPUT",
+      "text": "Buscar",
+      "name": "query",
+      "type": "text",
+      "id": "",
+      "value": "F2026A",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Buscar",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Filtros",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Periodo",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cliente",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Series",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Todos\n4",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Pagado\n2",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Impagado\n2",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Recibo vencido\n0",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Fecha",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Leyenda de colores",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Exportar o imprimir",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Abrir en una nueva pestaña",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Atajos de teclado",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Más acciones",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "Seleccionar todo",
+      "name": "",
+      "type": "checkbox",
+      "id": "",
+      "checked": false,
+      "value": "on",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "CÓDIGO",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "NÚMERO 2",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "TOTAL",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "FECHA",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#"
+    },
+    {
+      "tag": "INPUT",
+      "text": "Seleccionar F2026A4",
+      "name": "codes[]",
+      "type": "checkbox",
+      "id": "",
+      "checked": false,
+      "value": "8",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "Seleccionar F2026A3",
+      "name": "codes[]",
+      "type": "checkbox",
+      "id": "",
+      "checked": false,
+      "value": "7",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "Seleccionar F2026A2",
+      "name": "codes[]",
+      "type": "checkbox",
+      "id": "",
+      "checked": false,
+      "value": "6",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "Seleccionar F2026A1",
+      "name": "codes[]",
+      "type": "checkbox",
+      "id": "",
+      "checked": false,
+      "value": "5",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Abrir chat",
+      "name": "",
+      "type": "button",
+      "id": "beply-chat-launcher",
+      "href": null
+    }
+  ],
+  "brokenImages": []
+}

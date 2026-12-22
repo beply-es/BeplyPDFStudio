@@ -1,0 +1,26 @@
+{
+  "build": {
+    "exitCode": 0,
+    "pages": 1217
+  },
+  "webTests": {
+    "exitCode": 1,
+    "total": 179,
+    "passed": 174,
+    "failed": 5
+  },
+  "prepublish": {
+    "exitCode": 0
+  },
+  "editorial": {
+    "exitCode": 0,
+    "pages": 866
+  },
+  "guardrails": {
+    "exitCode": 0
+  },
+  "scope": {
+    "exitCode": 0
+  },
+  "finalDelivery": "NOT_READY"
+}
