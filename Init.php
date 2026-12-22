@@ -356,10 +356,6 @@ class Init extends InitClass
     }
 
     /**
-     * Crea un estilo global por defecto (diseño Summary) si todavía no existe ninguno.
-     * Nunca toca un servicio que ya tenga estilos: cualquier fila es una elección del cliente.
-     */
-    /**
      * Hasta la 7.0 el texto final salía siempre a la izquierda aunque el estilo dijera «justificado», su valor por
      * defecto. Desde la 7.1 la opción se aplica: para que nadie vea cambiar sus facturas al actualizar, los estilos
      * que ya existían pasan una sola vez a «izquierda», que es lo que imprimían (BEP-5246).
@@ -398,6 +394,10 @@ class Init extends InitClass
         }
     }
 
+    /**
+     * Crea un estilo global por defecto (diseño Summary) si todavía no existe ninguno.
+     * Nunca toca un servicio que ya tenga estilos: cualquier fila es una elección del cliente.
+     */
     private function seedGlobalStyle(): void
     {
         $existing = new BeplyPdfStyle();

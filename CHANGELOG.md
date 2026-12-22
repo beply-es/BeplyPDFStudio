@@ -6,7 +6,7 @@
 - Como mucho hay tres de esos procesos a la vez en un servicio, para no quedarse sin memoria, y uno se reserva para descargas sueltas: mientras se hace un ZIP, una factura suelta sale en unos 2 segundos. Quien no encuentra sitio tras una espera usa el camino anterior, de uno en uno.
 - Si el proceso falla o tarda más de 30 segundos en un documento, el PDF sale por el camino anterior, documento a documento, y queda un aviso `beplypdf-worker-fallback` en el registro del ERP (canal `beplypdf`). `BEPLY_PDF_WORKER=0` lo desactiva y rehace los PDF guardados.
 - Activar, actualizar o sincronizar un plugin borra `MyFiles/Cache`. Si coincidía con un PDF a medias, ese documento salía con los totales descolocados o con el diseño antiguo. Los temporales, también los de cifrar y unir PDF, pasan a `MyFiles/Tmp` (`BEP-5364`).
-- Al actualizar desde una versión anterior a la 7.1, el texto final de las facturas se sigue imprimiendo a la izquierda, como hasta ahora: los estilos ya existentes con «Justificado», que antes no se aplicaba, pasan una sola vez a «Izquierda». Los estilos nuevos y lo que se elija después no cambian (`BEP-5246`).
+- Al actualizar, el texto final de tus facturas se sigue imprimiendo a la izquierda, como hasta ahora. Si en tu plantilla elegiste «Centrado» o «Derecha», ahora sí se aplica y verás el texto en ese sitio. Para justificarlo, elige «Justificado» en la plantilla (`BEP-5246`).
 
 ## v7.2 - 2026-12-17
 
