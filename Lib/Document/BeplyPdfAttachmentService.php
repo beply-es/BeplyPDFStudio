@@ -22,7 +22,7 @@ class BeplyPdfAttachmentService
     public function __construct(?callable $htmlToPdfRunner = null, ?string $tempDir = null)
     {
         $this->htmlToPdfRunner = $htmlToPdfRunner ?? [self::class, 'defaultHtmlToPdfRunner'];
-        $this->tempDir = $tempDir ?? ((defined('FS_FOLDER') ? FS_FOLDER . '/MyFiles/Cache' : sys_get_temp_dir()));
+        $this->tempDir = $tempDir ?? ((defined('FS_FOLDER') ? FS_FOLDER . '/MyFiles/Tmp' : sys_get_temp_dir()));
     }
 
     /**

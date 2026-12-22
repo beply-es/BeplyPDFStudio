@@ -579,6 +579,7 @@ class BeplyPdfDocumentCacheService
             'translations' => $this->translationSignature(),
             'settings' => $this->settingsSignature(),
             'precise_bottom_anchor' => (string) getenv('BEPLY_PDF_PRECISE_BOTTOM_ANCHOR'),
+            'worker' => (string) getenv('BEPLY_PDF_WORKER'),
             'tenant_config' => $this->fileSignature($this->tenantConfigPath()),
         ];
     }

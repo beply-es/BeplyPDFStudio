@@ -3,6 +3,7 @@
  * BEP-5364: un lote de PDF abre un solo WeasyPrint y cada PDF es idéntico, byte a byte, al que sale
  * por el camino de siempre (la orden weasyprint, Ghostscript e ImageMagick por documento).
  *
+ * Borra MyFiles/Cache: no se lanza a la vez que otra suite sobre la misma instalación.
  * Uso: php Plugins/BeplyPDFStudio/Tests/run-pdf-batch.php
  * BEPDF_BATCH_SIZE cambia el tamaño del lote (74 por defecto).
  */
@@ -13,6 +14,7 @@ require FS_FOLDER . '/config.php';
 \FacturaScripts\Core\Kernel::init();
 
 use FacturaScripts\Core\Base\MiniLog;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfMergeService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Html\BeplyHtmlRenderService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Html\WeasyPrintWorker;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\PdfEngine\BeplyPdfSampleDoc;
@@ -59,7 +61,8 @@ $check = static function (string $name, bool $ok, string $detail = '') use (&$to
     echo ($ok ? 'PASS' : 'FAIL') . " {$name}" . ($detail === '' ? '' : " ({$detail})") . "\n";
 };
 
-// Cuenta cada Python que carga WeasyPrint y cada orden de Ghostscript o ImageMagick.
+// Cuenta cada Python que carga WeasyPrint y cada orden de Ghostscript o ImageMagick. Cada orden borra además
+// MyFiles/Cache, como hace Plugins::deploy() al activar o sincronizar un plugin: nada puede depender de ella.
 $dir = sys_get_temp_dir() . '/bepdf_batch_' . bin2hex(random_bytes(5));
 mkdir($dir . '/bin', 0775, true);
 $log = $dir . '/procesos.log';
@@ -68,7 +71,8 @@ file_put_contents($dir . '/sitecustomize.py', "import sys\nif any('weasyprint' i
 foreach (['gs', 'convert', 'identify'] as $tool) {
     $real = trim((string) shell_exec('command -v ' . $tool));
     $check("existe {$tool}", $real !== '');
-    file_put_contents("{$dir}/bin/{$tool}", "#!/bin/sh\necho {$tool} >> " . escapeshellarg($log) . "\necho \"\$@\" >> " . escapeshellarg($dir . '/rutas') . "\nexec {$real} \"\$@\"\n");
+    file_put_contents("{$dir}/bin/{$tool}", "#!/bin/sh\necho {$tool} >> " . escapeshellarg($log) . "\necho \"\$@\" >> " . escapeshellarg($dir . '/rutas')
+        . "\nrm -rf " . escapeshellarg(FS_FOLDER . '/MyFiles/Cache') . "\nexec {$real} \"\$@\"\n");
     chmod("{$dir}/bin/{$tool}", 0755);
 }
 putenv('PYTHONPATH=' . $dir);
@@ -92,7 +96,7 @@ $lines = array_count_values(array_filter(explode("\n", (string) file_get_content
 printf("LOTE n=%d %.1f s procesos=%s\n", $size, microtime(true) - $start, json_encode($lines));
 $check("los {$size} documentos salen", $valid === $size, "validos={$valid}");
 $check('un solo WeasyPrint para el lote', ($lines['weasyprint'] ?? 0) === 1, 'weasyprint=' . ($lines['weasyprint'] ?? 0));
-$check('sin ImageMagick por documento: solo se le pregunta la versión', ($lines['convert'] ?? 0) + ($lines['identify'] ?? 0) === 1);
+$check('ImageMagick solo se consulta una vez, no por documento', ($lines['convert'] ?? 0) + ($lines['identify'] ?? 0) === 3);
 
 // El camino de siempre solo sirve de referencia si de verdad mide: ImageMagick tiene que poder leer un PDF.
 file_put_contents($dir . '/pie.pdf', $pdf);
@@ -130,7 +134,11 @@ foreach ($registry as $key => $layout) {
     }
 }
 
-// Plugins::deploy() borra MyFiles/Cache entera: un temporal ahí se pierde al activar o sincronizar un plugin.
+// Cifrar y unir PDF tampoco pierden nada si MyFiles/Cache desaparece a mitad.
+$cfg = $registry[$default]->defaultConfig();
+$cfg->pdfPassword = 'clave-de-prueba';
+$check('PDF con contraseña', BeplyHtmlRenderService::isEncryptedPdf((new BeplyHtmlRenderService())->render($cfg, new BeplyPdfBatchDoc(1))));
+$check('PDF con adjuntos unidos', str_starts_with((new BeplyPdfMergeService())->merge([$pdf, $pdf]), '%PDF'));
 $paths = (string) file_get_contents($dir . '/rutas');
 $check('los temporales no van en MyFiles/Cache', str_contains($paths, 'MyFiles/Tmp/') && !str_contains($paths, 'MyFiles/Cache/'));
 
@@ -144,6 +152,19 @@ $pdf = (new BeplyHtmlRenderService())->render($registry[$default]->defaultConfig
 $check('sin proceso compartido sale el mismo PDF', str_starts_with($pdf, '%PDF') && $pdf === $expected);
 $check('y queda en el registro', MiniLog::read('beplypdf', ['warning']) !== []);
 
+// 4) El servicio no abre más de tres procesos a la vez: con ocho peticiones se quedaba sin memoria.
+$python = FS_FOLDER . '/Plugins/BeplyPDFStudio/.venv/bin/python';
+$command = [is_file($python) ? $python : 'python3', FS_FOLDER . '/Plugins/BeplyPDFStudio/Lib/Html/weasyprint_worker.py'];
+file_put_contents($dir . '/a.html', '<p>Hola</p>');
+$workers = array_map(static fn() => new WeasyPrintWorker($command, $dir), range(1, 4));
+$opened = array_map(static fn($worker) => $worker->render($dir . '/a.html', $dir . '/a.pdf'), array_slice($workers, 0, 3));
+$check('hay sitio para tres', $opened === [1, 1, 1]);
+$check('el cuarto no abre otro', $workers[3]->render($dir . '/a.html', $dir . '/a.pdf') === null && $workers[3]->error() === 'busy', $workers[3]->error());
+$workers[0]->stop();
+$check('y entra cuando uno termina', $workers[3]->render($dir . '/a.html', $dir . '/a.pdf') === 1, $workers[3]->error());
+array_map(static fn($worker) => $worker->stop(), $workers);
+
 exec('rm -rf ' . escapeshellarg($dir));
+@mkdir(FS_FOLDER . '/MyFiles/Cache', 0775, true);
 echo "PDF_BATCH total={$total} failed={$failed}\n";
 exit($failed === 0 ? 0 : 1);

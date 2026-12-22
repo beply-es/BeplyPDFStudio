@@ -78,7 +78,7 @@ class BeplyHtmlRenderService
      */
     private $encryptRunner;
 
-    /** Directorio temporal para cifrado (por defecto FS_FOLDER . '/MyFiles/Cache'). */
+    /** Directorio temporal para cifrado (por defecto FS_FOLDER . '/MyFiles/Tmp'). */
     private ?string $encryptTempDir;
 
     public function __construct(?callable $encryptRunner = null, ?string $encryptTempDir = null)
@@ -129,6 +129,9 @@ class BeplyHtmlRenderService
     /** Hueco (px) medido para el modo exacto legacy de totales al fondo. */
     private ?int $measuredSpacer = null;
 
+    /** Los documentos usan WeasyPrintWorker; listados, informes y chat se maquetan una vez y siguen con la orden. */
+    private bool $useWorker = false;
+
     /** Páginas de los PDF hechos por WeasyPrintWorker, por huella: evita contarlas con Ghostscript. */
     private array $pageCounts = [];
 
@@ -136,6 +139,7 @@ class BeplyHtmlRenderService
     public function render(BeplyPdfConfig $cfg, $model, ?FormatoDocumento $format = null, bool $applyPassword = true): string
     {
         try {
+            $this->useWorker = true;
             $preciseBottomAnchor = $this->preciseBottomAnchorEnabled($cfg);
             $this->forcedPages = null;
             $this->measuredSpacer = $preciseBottomAnchor ? 0 : null;
@@ -166,6 +170,7 @@ class BeplyHtmlRenderService
             Tools::log()->warning('beplypdf-html-render-error: ' . $e->getMessage());
             return '';
         } finally {
+            $this->useWorker = false;
             $this->forcedPages = null;
             $this->measuredSpacer = null;
         }
@@ -267,8 +272,9 @@ class BeplyHtmlRenderService
         }
         $this->logWorkerFallback($worker);
 
-        @exec('convert -density ' . $D . ' ' . escapeshellarg($base . '.pdf[' . ($page - 1) . ']')
-            . ' -background white -alpha remove ' . escapeshellarg($base . '.png') . ' 2>/dev/null');
+        $command = 'convert -density ' . $D . ' ' . escapeshellarg($base . '.pdf[' . ($page - 1) . ']')
+            . ' -background white -alpha remove ' . escapeshellarg($base . '.png') . ' 2>/dev/null';
+        $worker->alone(static fn() => @exec($command));
         $gapCss = 0;
         if (is_file($base . '.png')) {
             $parts = explode(' ', trim((string) @exec('identify -format "%w %h" ' . escapeshellarg($base . '.png'))));
@@ -738,18 +744,19 @@ class BeplyHtmlRenderService
         $pdfFile = $base . '.pdf';
         file_put_contents($htmlFile, $html);
 
-        $worker = WeasyPrintWorker::shared($this->pluginDir());
-        $pages = $worker->render($htmlFile, $pdfFile);
+        $worker = $this->useWorker ? WeasyPrintWorker::shared($this->pluginDir()) : null;
+        $pages = $worker === null ? null : $worker->render($htmlFile, $pdfFile);
         if ($pages === null) {
-            $this->logWorkerFallback($worker);
             $python = $this->pluginDir() . '/.venv/bin/python';
             $bin = is_file($python) ? $python . ' -m weasyprint' : 'weasyprint';
             // -e utf-8 y base-url al propio fichero para resolver rutas relativas si las hubiera
-            @exec(
-                $bin . ' ' . escapeshellarg($htmlFile) . ' ' . escapeshellarg($pdfFile) . ' 2>/dev/null',
-                $out,
-                $rc
-            );
+            $command = $bin . ' ' . escapeshellarg($htmlFile) . ' ' . escapeshellarg($pdfFile) . ' 2>/dev/null';
+            if ($worker === null) {
+                @exec($command);
+            } else {
+                $this->logWorkerFallback($worker);
+                $worker->alone(static fn() => @exec($command));
+            }
         }
         $pdf = is_file($pdfFile) ? (string) file_get_contents($pdfFile) : '';
         if ($pages !== null && $pdf !== '') {
@@ -2612,7 +2619,7 @@ class BeplyHtmlRenderService
             throw new BeplyPdfEncryptionException('beplypdf-encryption-failed');
         }
 
-        $dir = $this->encryptTempDir ?? (FS_FOLDER . '/MyFiles/Cache');
+        $dir = $this->encryptTempDir ?? (FS_FOLDER . '/MyFiles/Tmp');
         if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
             throw new BeplyPdfEncryptionException('beplypdf-encryption-failed');
         }

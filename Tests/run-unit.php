@@ -252,6 +252,7 @@ namespace {
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfReportLayoutTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\ChatDocumentAppendConcurrencyTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\WeasyPrintWorkerTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\ApprovedExecutablesTest::class,
         \FacturaScripts\Test\Plugins\ChatDocumentTest::class,
         \FacturaScripts\Test\Plugins\ChatPresentationTest::class,
         \FacturaScripts\Test\Plugins\ChatSpreadsheetTest::class,

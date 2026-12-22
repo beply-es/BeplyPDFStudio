@@ -18,11 +18,13 @@ final class WeasyPrintWorkerTest extends TestCase
 [, $mode, $log] = $argv;
 file_put_contents($log, "start\n", FILE_APPEND);
 if ($mode === 'broken') { exit(1); }
+if ($mode === 'busy') { echo json_encode(['busy' => true]), "\n"; exit; }
 echo json_encode(['ready' => true]), "\n";
 for ($n = 1; false !== ($line = fgets(STDIN)); $n++) {
     $job = json_decode($line, true);
     if ($mode === 'dies-on-second' && $n === 2) { exit(1); }
     if ($mode === 'dies-always') { exit(1); }
+    if ($mode === 'hangs' && $n === 2) { sleep(20); }
     if ($job['op'] === 'measure') {
         echo json_encode(['ok' => true, 'height' => 800 - $job['exclude'], 'bottom' => $job['page'] === 9 ? null : 700]), "\n";
         continue;
@@ -53,7 +55,7 @@ PHP;
 
     private function worker(string $mode): WeasyPrintWorker
     {
-        return new WeasyPrintWorker([PHP_BINARY, '-d', 'opcache.enable_cli=0', $this->dir . '/fake.php', $mode, $this->dir . '/log']);
+        return new WeasyPrintWorker([PHP_BINARY, '-d', 'opcache.enable_cli=0', $this->dir . '/fake.php', $mode, $this->dir . '/log'], $this->dir, 1);
     }
 
     private function log(): string
@@ -121,6 +123,38 @@ PHP;
         self::assertSame(2, $worker->render('b.html', 'b.pdf'));
         self::assertSame(2, $worker->started());
         $worker->stop();
+    }
+
+    /** Un cuelgue cuesta un solo plazo: ni se repite el documento ni se vuelve a usar en esta petición. */
+    public function testProcessThatHangsIsNotRetried(): void
+    {
+        $worker = $this->worker('hangs');
+        self::assertSame(2, $worker->render('a.html', 'a.pdf'));
+        $start = microtime(true);
+        self::assertNull($worker->render('b.html', 'b.pdf'));
+        self::assertSame('render timeout', $worker->error());
+        self::assertNull($worker->render('c.html', 'c.pdf'));
+        self::assertSame('timeout', $worker->error());
+        self::assertSame(1, $worker->started());
+        self::assertLessThanOrEqual(5.0, microtime(true) - $start);
+    }
+
+    /** Sin sitio en el servicio se sigue por el camino de siempre, y se vuelve a probar en el siguiente documento. */
+    public function testServiceWithoutFreeSlotsFallsBackOneAtATime(): void
+    {
+        $worker = $this->worker('busy');
+        self::assertNull($worker->render('a.html', 'a.pdf'));
+        self::assertSame('busy', $worker->error());
+        $ran = false;
+        $worker->alone(function () use (&$ran): void {
+            $other = fopen($this->dir . '/beplypdf-overflow.lock', 'c');
+            $ran = !flock($other, LOCK_EX | LOCK_NB);
+            fclose($other);
+        });
+        self::assertTrue($ran, 'Mientras corre uno, los demás esperan');
+        self::assertNull($worker->render('b.html', 'b.pdf'));
+        self::assertSame(2, $worker->started());
+        self::assertStringContainsString("start\nstart\n", $this->log());
     }
 
     public function testCanBeSwitchedOff(): void
