@@ -549,7 +549,7 @@ class BeplyPdfDocumentCacheService
             'plugin_version' => $this->pluginVersion($plugin . '/facturascripts.ini'),
             'files' => array_merge(
                 $this->directorySignature($plugin . '/Templates/html', ['twig']),
-                $this->directorySignature($plugin . '/Lib/Html', ['php']),
+                $this->directorySignature($plugin . '/Lib/Html', ['php', 'py']),
                 $this->directorySignature($plugin . '/Lib/Document', ['php']),
                 $this->fileListSignature([
                     $plugin . '/Lib/Export/PDFExport.php',

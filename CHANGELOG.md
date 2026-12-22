@@ -1,5 +1,11 @@
 # Changelog
 
+## v7.3 - 2026-12-22
+
+- Los PDF de documentos salen unas cinco veces más rápido, sin cambiar ni un byte (`BEP-5364`). Con 74 facturas de 1 a 3 líneas en un servicio de DEV, sin caché: de 331 a 63 segundos. Cada petición abre un solo WeasyPrint y un solo Ghostscript (`Lib/Html/weasyprint_worker.py`, gestionado por `WeasyPrintWorker`) en lugar de unos quince procesos por factura. El ajuste de los totales al pie es el mismo.
+- Si ese proceso falla, el PDF sale por el camino anterior, documento a documento, y queda un aviso `beplypdf-worker-fallback` en el registro del ERP (canal `beplypdf`). `BEPLY_PDF_WORKER=0` lo desactiva.
+- Activar, actualizar o sincronizar un plugin borra `MyFiles/Cache`. Si coincidía con un PDF a medias, ese documento salía con los totales descolocados o con el diseño antiguo. Los temporales pasan a `MyFiles/Tmp` (`BEP-5364`).
+
 ## v7.2 - 2026-12-17
 
 - Propagación de `hide_company_data` y `footer_align` en estilos específicos de formato (`BeplyPdfRenderService::applyFormatStyleOverrides()`, `BEP-5246`), corrigiendo que un estilo de formato no sobreescribiera esos dos campos sobre el estilo base de empresa/global.
