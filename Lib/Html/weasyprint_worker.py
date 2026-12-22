@@ -1,7 +1,8 @@
 """WeasyPrint en un solo proceso para todos los PDF de una petición de BeplyPDFStudio.
 
-Uso: weasyprint_worker.py CARPETA_DE_CERROJOS SEGUNDOS_DE_ESPERA
-Como mucho hay MAX_WORKERS a la vez en el servicio; si no queda sitio responde {"busy": true} y termina.
+Uso: python -I weasyprint_worker.py CARPETA_DE_CERROJOS SEGUNDOS_DE_ESPERA single|batch
+En todo el servicio hay sitio para tres a la vez, y uno se reserva para descargas sueltas. Si no queda sitio
+responde {"busy": true} y termina.
 Lo arranca Lib/Html/WeasyPrintWorker.php. Lee una petición JSON por línea en stdin y responde
 una línea JSON en stdout. El PDF es el mismo que da `python -m weasyprint entrada.html salida.pdf`.
 Termina al cerrarse stdin, tras IDLE_SECONDS sin trabajo o si la memoria pasa de MAX_RSS_MB.
@@ -10,7 +11,6 @@ import fcntl
 import gc
 import json
 import os
-import re
 import select
 import shutil
 import subprocess
@@ -19,33 +19,34 @@ import tempfile
 import time
 
 # Un servicio tiene 512 MiB y PHP atiende 8 peticiones a la vez: con 8 procesos se quedaba sin memoria.
-MAX_WORKERS = 3
+# Un lote (un ZIP) solo usa los sitios 0 y 1; una descarga suelta empieza por el que tiene reservado.
+SLOTS = {'single': (2, 1, 0), 'batch': (0, 1)}
 IDLE_SECONDS = 10
 MAX_RSS_MB = 160
-MEASURE_TIMEOUT = 60
+MEASURE_TIMEOUT = 20
 # Los argumentos con los que ImageMagick llama a Ghostscript (-density 72): la imagen es la misma.
 RASTER = [
     'gs', '-dQUIET', '-dSAFER', '-dNOPAUSE', '-dNOPROMPT',
     '-dMaxBitmap=500000000', '-dAlignToPixels=0', '-dGridFitTT=2', '-sDEVICE=png16malpha',
     '-dTextAlphaBits=4', '-dGraphicsAlphaBits=4', '-r72x72', '-dPrinted=false',
 ]
-FUZZ = 3 * (255 * 0.06) ** 2  # -fuzz 6% de ImageMagick, sobre la suma de los tres canales
+# -fuzz 6% de ImageMagick 6, sobre la suma de los tres canales multiplicados por 255; el 7 admite el doble.
+FUZZ = 3 * (255 * 255 * 0.06) ** 2
+# Un cuadro negro y, más abajo, otro de un gris que el 6 distingue del blanco y el 7 no.
+PROBE_HTML = """<style>@page{size:20pt;margin:0}p{position:absolute;margin:0;left:4pt;width:4pt;height:4pt}</style>
+<p style="top:2pt;background:#000"></p><p style="top:12pt;background:#ededed"></p>"""
+PROBE_ANSWERS = {b'4x14+4+2': FUZZ, b'4x4+4+2': 2 * FUZZ}
 
-# Cada ImageMagick pone el umbral y redondea a su manera, y un píxel mueve los totales de la factura. Se mide
-# con estos píxeles, uno por fila: el último que ve dice qué regla usa (veces FUZZ, si trunca al pasar a 8 bits).
-WITNESSES = [(0, 0, 0, 255), (242, 30, 61, 32), (237, 237, 237, 255), (196, 196, 196, 66)]
-RULES = {2: (2, False), 4: (2, True), 6: (1, False), 8: (1, True)}
 
-
-def take_slot(folder, seconds):
-    """Fichero con el cerrojo de un sitio libre; el sistema lo suelta cuando este proceso termina."""
+def take_slot(folder, seconds, kind):
+    """(número, fichero con su cerrojo) de un sitio libre; el sistema lo suelta cuando este proceso termina."""
     deadline = time.monotonic() + seconds
     while True:
-        for number in range(MAX_WORKERS):
+        for number in SLOTS[kind]:
             slot = open(f'{folder}/beplypdf-worker-{number}.lock', 'w')
             try:
                 fcntl.flock(slot, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                return slot
+                return number, slot
             except BlockingIOError:
                 slot.close()
         if time.monotonic() >= deadline:
@@ -59,7 +60,7 @@ if __name__ == '__main__':
     replies = os.fdopen(os.dup(1), 'w', encoding='utf-8')
     os.dup2(2, 1)
     # Antes de cargar WeasyPrint: quien espera no ocupa memoria.
-    slot = take_slot(sys.argv[1], float(sys.argv[2]))
+    slot = take_slot(sys.argv[1], float(sys.argv[2]), sys.argv[3])
     if not slot:
         replies.write('{"busy": true}\n')
         replies.flush()
@@ -93,19 +94,14 @@ def render(job):
     return {'pages': len(document.pages)}
 
 
-def on_white(pixel, truncates):
-    """El píxel sobre blanco, a 8 bits."""
-    if truncates:
-        return [255 - (pixel[3] * (255 - pixel[k]) + 254) // 255 for k in range(3)]
-    return [(2 * (255 * 255 - pixel[3] * (255 - pixel[k])) + 255) // 510 for k in range(3)]
-
-
-def content_bottom(data, width, height, rule):
+def content_bottom(data, width, height, fuzz):
     """Fila siguiente a la última con contenido, como `convert -fuzz 6% -format %@`. None si no hay."""
-    times, truncates = rule
+    def distance_to_white(pixel):
+        return [pixel[3] * (255 - pixel[k]) for k in range(3)]
+
     stride = width * 4
     corner = (height - 1) * stride
-    background = on_white(data[corner:corner + 4], truncates)
+    background = distance_to_white(data[corner:corner + 4])
     previous = None
     for y in range(height - 1, -1, -1):
         row = data[y * stride:(y + 1) * stride]
@@ -113,29 +109,32 @@ def content_bottom(data, width, height, rule):
             continue
         previous = row
         for pixel in {row[i:i + 4] for i in range(0, stride, 4)}:
-            if sum((a - b) ** 2 for a, b in zip(on_white(pixel, truncates), background)) > times * FUZZ:
+            if sum((a - b) ** 2 for a, b in zip(distance_to_white(pixel), background)) > fuzz:
                 return y + 1
     return None
 
 
 class Magick:
-    """Con qué regla mediría el hueco el ImageMagick instalado; None si no está o no puede leer PDF."""
+    """El umbral del ImageMagick instalado; None si no está o si su política no le deja leer PDF."""
 
     def __init__(self):
-        self.rule = None
+        self.fuzz = None
         self.usable = True
         self.dir = tempfile.mkdtemp(prefix='beplypdf-')
-        HTML(string='<style>@page{size:20pt;margin:0}</style>.').write_pdf(self.dir + '/page.pdf')
-        image = Image.new('RGBA', (5, 2 * len(WITNESSES) + 2), (255, 255, 255, 0))
-        for index, color in enumerate(WITNESSES):
-            image.putpixel((2, 2 * index + 1), color)
-        image.save(self.dir + '/a.png')
-        flat = '-background white -alpha remove'
-        # Primero, si puede leer un PDF: la política de Debian y Ubuntu lo prohíbe.
-        self.process = subprocess.Popen(
-            ['sh', '-c', f'convert "page.pdf[0]" {flat} p.png && convert a.png {flat} b.png'
-             ' && convert b.png -fuzz 6% -format %@ info:'],
-            cwd=self.dir, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        HTML(string=PROBE_HTML).write_pdf(self.dir + '/probe.pdf')
+        try:
+            self.process = subprocess.Popen(
+                ['convert', '-density', '72', self.dir + '/probe.pdf[0]', '-background', 'white', '-alpha', 'remove',
+                 '-fuzz', '6%', '-format', '%@', 'info:'],
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        except OSError:
+            self.process = None
+            self.finish(b'')
+
+    def finish(self, output):
+        self.fuzz = PROBE_ANSWERS.get(output.strip())
+        self.usable = self.fuzz is not None
+        shutil.rmtree(self.dir, ignore_errors=True)
 
     def answer(self):
         if self.process:
@@ -145,11 +144,8 @@ class Magick:
                 self.process.kill()
                 output = self.process.communicate()[0]
             self.process = None
-            box = re.fullmatch(rb'\d+x(\d+)\+\d+\+(\d+)', output.strip())
-            self.rule = box and RULES.get(int(box[1]) + int(box[2]))
-            self.usable = self.rule is not None
-            shutil.rmtree(self.dir, ignore_errors=True)
-        return self.rule
+            self.finish(output)
+        return self.fuzz
 
 
 class Raster:
@@ -225,9 +221,9 @@ def measure(job):
         close_raster()
         raise
     height = max(1, height - int(job['exclude']))
-    rule = magick.answer()
+    fuzz = magick.answer()
     # Sin ImageMagick no se ajusta el pie: que lo decida el camino de siempre.
-    return {'height': height, 'bottom': rule and content_bottom(data, width, height, rule)}
+    return {'height': height, 'bottom': fuzz and content_bottom(data, width, height, fuzz)}
 
 
 def too_big():
@@ -240,6 +236,18 @@ def reply(message):
     replies.flush()
 
 
+def leave_reserved_slot():
+    """Lo que parecía una descarga suelta es un lote: deja libre el sitio reservado. False si no hay otro."""
+    global slot
+    if slot[0] not in SLOTS['batch']:
+        other = take_slot(sys.argv[1], 0, 'batch')
+        if not other:
+            return False
+        slot[1].close()
+        slot = other
+    return True
+
+
 def main():
     reply({'ready': True})
     while select.select([sys.stdin], [], [], IDLE_SECONDS)[0]:
@@ -247,6 +255,9 @@ def main():
         if not line:
             return
         job = json.loads(line)
+        if job.get('batch') and not leave_reserved_slot():
+            reply({'busy': True})
+            return
         try:
             answer = {'ok': True, **(render(job) if job['op'] == 'render' else measure(job))}
         except Exception as error:

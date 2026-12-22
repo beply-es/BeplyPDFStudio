@@ -3,7 +3,7 @@
 ## v7.3 - 2026-12-22
 
 - Los PDF de documentos salen unas cinco veces más rápido, sin cambiar ni un byte (`BEP-5364`). Con 74 facturas de 1 a 3 líneas en un servicio de DEV, sin caché: de 331 a 63 segundos. Cada petición abre un solo WeasyPrint y un solo Ghostscript (`Lib/Html/weasyprint_worker.py`, gestionado por `WeasyPrintWorker`) en lugar de unos quince procesos por factura. El ajuste de los totales al pie es el mismo.
-- Como mucho hay tres de esos procesos a la vez en un servicio, para no quedarse sin memoria: con ocho descargas simultáneas el pico baja de 383 a unos 330 MB sobre 512. Quien no encuentra sitio en 6 segundos usa el camino anterior, de uno en uno.
+- Como mucho hay tres de esos procesos a la vez en un servicio, para no quedarse sin memoria, y uno se reserva para descargas sueltas: mientras se hace un ZIP, una factura suelta sale en unos 2 segundos. Quien no encuentra sitio tras una espera usa el camino anterior, de uno en uno.
 - Si el proceso falla o tarda más de 30 segundos en un documento, el PDF sale por el camino anterior, documento a documento, y queda un aviso `beplypdf-worker-fallback` en el registro del ERP (canal `beplypdf`). `BEPLY_PDF_WORKER=0` lo desactiva y rehace los PDF guardados.
 - Activar, actualizar o sincronizar un plugin borra `MyFiles/Cache`. Si coincidía con un PDF a medias, ese documento salía con los totales descolocados o con el diseño antiguo. Los temporales, también los de cifrar y unir PDF, pasan a `MyFiles/Tmp` (`BEP-5364`).
 

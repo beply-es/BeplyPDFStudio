@@ -76,6 +76,8 @@ foreach (['gs', 'convert', 'identify'] as $tool) {
     chmod("{$dir}/bin/{$tool}", 0755);
 }
 putenv('PYTHONPATH=' . $dir);
+// Sin HarfBuzz, fontTools graba la hora en la fuente incrustada.
+putenv('SOURCE_DATE_EPOCH=1700000000');
 putenv('PATH=' . $dir . '/bin:' . getenv('PATH'));
 $reset = static fn() => file_put_contents($log, '');
 $reset();
@@ -93,10 +95,14 @@ for ($i = 1; $i <= $size; $i++) {
     $valid += str_starts_with($pdf, '%PDF') ? 1 : 0;
 }
 $lines = array_count_values(array_filter(explode("\n", (string) file_get_contents($log))));
+$shared = new ReflectionProperty(WeasyPrintWorker::class, 'shared');
+$shared->setAccessible(true);
+$opened = ($lines['weasyprint'] ?? 0) + $shared->getValue()->started();
 printf("LOTE n=%d %.1f s procesos=%s\n", $size, microtime(true) - $start, json_encode($lines));
 $check("los {$size} documentos salen", $valid === $size, "validos={$valid}");
-$check('un solo WeasyPrint para el lote', ($lines['weasyprint'] ?? 0) === 1, 'weasyprint=' . ($lines['weasyprint'] ?? 0));
-$check('ImageMagick solo se consulta una vez, no por documento', ($lines['convert'] ?? 0) + ($lines['identify'] ?? 0) === 3);
+$check('un solo WeasyPrint para el lote', $opened === 1, 'weasyprint=' . $opened);
+$check('y no carga módulos del entorno', !isset($lines['weasyprint']));
+$check('ImageMagick solo se consulta una vez, no por documento', ($lines['convert'] ?? 0) + ($lines['identify'] ?? 0) === 1);
 
 // El camino de siempre solo sirve de referencia si de verdad mide: ImageMagick tiene que poder leer un PDF.
 file_put_contents($dir . '/pie.pdf', $pdf);
@@ -144,25 +150,47 @@ $check('los temporales no van en MyFiles/Cache', str_contains($paths, 'MyFiles/T
 
 // 3) Si el proceso compartido no arranca, el PDF sale igual por el camino de siempre y queda registrado.
 $expected = (new BeplyHtmlRenderService())->render($registry[$default]->defaultConfig(), new BeplyPdfBatchDoc(1));
-$shared = new ReflectionProperty(WeasyPrintWorker::class, 'shared');
-$shared->setAccessible(true);
 $shared->getValue()->stop();
 $shared->setValue(null, new WeasyPrintWorker(['false']));
 $pdf = (new BeplyHtmlRenderService())->render($registry[$default]->defaultConfig(), new BeplyPdfBatchDoc(1));
 $check('sin proceso compartido sale el mismo PDF', str_starts_with($pdf, '%PDF') && $pdf === $expected);
 $check('y queda en el registro', MiniLog::read('beplypdf', ['warning']) !== []);
 
-// 4) El servicio no abre más de tres procesos a la vez: con ocho peticiones se quedaba sin memoria.
+// 4) El servicio no abre más de tres procesos a la vez: con ocho peticiones se quedaba sin memoria. Un lote no
+// ocupa el sitio reservado para descargas sueltas.
 $python = FS_FOLDER . '/Plugins/BeplyPDFStudio/.venv/bin/python';
-$command = [is_file($python) ? $python : 'python3', FS_FOLDER . '/Plugins/BeplyPDFStudio/Lib/Html/weasyprint_worker.py'];
+$python = is_file($python) ? $python : 'python3';
+$file = FS_FOLDER . '/Plugins/BeplyPDFStudio/Lib/Html/weasyprint_worker.py';
 file_put_contents($dir . '/a.html', '<p>Hola</p>');
-$workers = array_map(static fn() => new WeasyPrintWorker($command, $dir), range(1, 4));
-$opened = array_map(static fn($worker) => $worker->render($dir . '/a.html', $dir . '/a.pdf'), array_slice($workers, 0, 3));
-$check('hay sitio para tres', $opened === [1, 1, 1]);
-$check('el cuarto no abre otro', $workers[3]->render($dir . '/a.html', $dir . '/a.pdf') === null && $workers[3]->error() === 'busy', $workers[3]->error());
-$workers[0]->stop();
-$check('y entra cuando uno termina', $workers[3]->render($dir . '/a.html', $dir . '/a.pdf') === 1, $workers[3]->error());
-array_map(static fn($worker) => $worker->stop(), $workers);
+$new = static function (int $documents) use ($python, $file, $dir): WeasyPrintWorker {
+    $worker = new WeasyPrintWorker([$python, '-I', $file], $dir);
+    array_map(static fn() => $worker->nextDocument(), range(1, $documents));
+    return $worker;
+};
+$render = static fn(WeasyPrintWorker $worker): string => $worker->render($dir . '/a.html', $dir . '/a.pdf') === 1 ? 'sale' : $worker->error();
+$zips = [$new(9), $new(9), $new(9)];
+$single = $new(1);
+$check('dos lotes a la vez', [$render($zips[0]), $render($zips[1])] === ['sale', 'sale']);
+$check('el tercero no ocupa el sitio reservado', ($result = $render($zips[2])) === 'busy', $result);
+$render($zips[0]) . $render($zips[1]);
+$check('una descarga suelta entra', ($result = $render($single)) === 'sale', $result);
+$render($zips[0]) . $render($zips[1]);
+array_map(static fn() => $single->nextDocument(), range(1, 5));
+$check('y si acaba siendo un lote, lo deja libre', ($result = $render($single)) === 'busy', $result);
+$zips[0]->stop();
+$check('entra cuando un lote termina', ($result = $render($single)) === 'sale', $result);
+array_map(static fn($worker) => $worker->stop(), [...$zips, $single]);
+
+// 5) Un módulo plantado junto al fichero o en el entorno no se ejecuta.
+mkdir($dir . '/plantado');
+copy($file, $dir . '/plantado/worker.py');
+foreach (['PIL', 'weasyprint', 'fcntl'] as $module) {
+    file_put_contents("{$dir}/plantado/{$module}.py", 'open(' . json_encode($dir . '/ejecutado', JSON_UNESCAPED_SLASHES) . ", 'w').close()\n");
+}
+putenv('PYTHONPATH=' . $dir . '/plantado');
+$worker = new WeasyPrintWorker([$python, '-I', $dir . '/plantado/worker.py'], $dir);
+$check('el proceso ignora módulos plantados', ($result = $render($worker)) === 'sale' && !is_file($dir . '/ejecutado'), $result);
+$worker->stop();
 
 exec('rm -rf ' . escapeshellarg($dir));
 @mkdir(FS_FOLDER . '/MyFiles/Cache', 0775, true);

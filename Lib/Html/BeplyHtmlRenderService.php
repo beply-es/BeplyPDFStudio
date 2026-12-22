@@ -140,6 +140,7 @@ class BeplyHtmlRenderService
     {
         try {
             $this->useWorker = true;
+            WeasyPrintWorker::shared($this->pluginDir())->nextDocument();
             $preciseBottomAnchor = $this->preciseBottomAnchorEnabled($cfg);
             $this->forcedPages = null;
             $this->measuredSpacer = $preciseBottomAnchor ? 0 : null;

@@ -15,7 +15,7 @@ use PHPUnit\Framework\TestCase;
 final class ApprovedExecutablesTest extends TestCase
 {
     private const APPROVED = [
-        'Lib/Html/weasyprint_worker.py' => '971005c2d4bb56c0b1f69dbd0a504318065101c9c0ac8d0c8fa911477219008f',
+        'Lib/Html/weasyprint_worker.py' => '281051e167ff3bb22bebdeec04c7674734ed95a33dd1bc6311d069ae2dbbfaae',
     ];
 
     public function testOnlyReviewedExecutablesShipInThePlugin(): void
@@ -28,7 +28,7 @@ final class ApprovedExecutablesTest extends TestCase
             static fn(\SplFileInfo $file): bool => !in_array($file->getFilename(), ['.git', '.github', '.venv', 'Tests', 'scripts', 'docs', 'test-results'], true)
         ));
         foreach ($files as $file) {
-            if (preg_match('/\.(py|sh|bash|pl|rb|phar|phtml|exe|so|jar|bat|cmd)$/i', $file->getFilename())) {
+            if (preg_match('/\.(py|pyc|pyo|pyd|pth|sh|bash|pl|rb|phar|phtml|exe|so|jar|bat|cmd)$/i', $file->getFilename())) {
                 $found[substr($file->getPathname(), strlen($root) + 1)] = hash_file('sha256', $file->getPathname());
             }
         }

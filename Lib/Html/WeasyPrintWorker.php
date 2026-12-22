@@ -18,15 +18,19 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib\Html;
  * anclar los totales al fondo. Si el proceso no arranca o falla, cada método devuelve null y quien llama
  * sigue por la orden de siempre: aquí nunca se pierde un documento.
  *
- * En todo el servicio hay como mucho tres. Si no queda sitio tras una espera corta, el documento sale por la
- * orden de siempre, pero de uno en uno (alone): lo que no puede crecer es la memoria.
+ * En todo el servicio hay como mucho tres, y uno queda para descargas sueltas: a partir de BATCH_FROM documentos la
+ * petición es un lote y no puede ocuparlo. Si no queda sitio tras una espera corta, el documento sale por la orden
+ * de siempre, pero de uno en uno (alone): lo que no puede crecer es la memoria.
  *
  * BEPLY_PDF_WORKER=0 lo desactiva.
  */
 class WeasyPrintWorker
 {
     private const START_TIMEOUT = 15;
-    private const SLOT_WAIT = 6;
+    // Una descarga suelta espera su sitio reservado; un lote pasa antes a la cola del camino de siempre.
+    private const SLOT_WAIT = 20;
+    private const BATCH_SLOT_WAIT = 6;
+    private const BATCH_FROM = 4;
     private const JOB_TIMEOUT = 30;
     private const STOP_TIMEOUT = 2;
 
@@ -44,6 +48,7 @@ class WeasyPrintWorker
     private bool $busy = false;
     private bool $timedOut = false;
     private int $started = 0;
+    private int $documents = 0;
     private string $error = '';
 
     /** @param string[] $command */
@@ -67,11 +72,18 @@ class WeasyPrintWorker
             if (!is_dir($slotDir)) {
                 @mkdir($slotDir, 0775, true);
             }
-            self::$shared = new self([is_file($python) ? $python : 'python3', __DIR__ . '/weasyprint_worker.py'], $slotDir);
+            // -I: Python solo carga sus propios módulos, nunca los que haya junto al fichero o en el entorno.
+            self::$shared = new self([is_file($python) ? $python : 'python3', '-I', __DIR__ . '/weasyprint_worker.py'], $slotDir);
             // También cuando la petición acaba por un error fatal o por tiempo.
             register_shutdown_function([self::$shared, 'stop']);
         }
         return self::$shared;
+    }
+
+    /** Empieza un documento, que se maqueta y se mide varias veces. */
+    public function nextDocument(): void
+    {
+        ++$this->documents;
     }
 
     /** Escribe el PDF del HTML y devuelve sus páginas, o null si hay que usar la orden de siempre. */
@@ -153,6 +165,7 @@ class WeasyPrintWorker
             return null;
         }
 
+        $job['batch'] = $this->documents >= self::BATCH_FROM;
         // Un proceso ya abierto puede haberse retirado por inactividad: se repite una vez con otro nuevo. Si lo
         // que pasa es que no contesta, no se repite ni se vuelve a usar en esta petición.
         $reused = $this->process !== null;
@@ -175,13 +188,13 @@ class WeasyPrintWorker
         if ($this->unavailable) {
             return 'start';
         }
-        return $answer === null && $this->process === null && $this->busy ? 'busy' : $op . ' ' . ($answer['error'] ?? 'process');
+        return $this->busy ? 'busy' : $op . ' ' . ($answer['error'] ?? 'process');
     }
 
     private function send(array $job): ?array
     {
         $this->timedOut = false;
-        if ($this->process === null && !$this->start()) {
+        if ($this->process === null && !$this->start($job['batch'])) {
             return null;
         }
 
@@ -190,19 +203,20 @@ class WeasyPrintWorker
         if ($this->timedOut) {
             $this->unavailable = true;
         }
-        if ($answer === null || !empty($answer['last'])) {
+        $this->busy = !empty($answer['busy']);
+        if ($answer === null || $this->busy || !empty($answer['last'])) {
             $this->stop();
         }
         return $answer;
     }
 
-    private function start(): bool
+    private function start(bool $batch): bool
     {
         // La espera por un sitio solo se paga una vez por petición.
-        $wait = $this->busy ? 0 : self::SLOT_WAIT;
+        $wait = $this->busy ? 0 : ($batch ? self::BATCH_SLOT_WAIT : self::SLOT_WAIT);
         $this->busy = false;
         if (function_exists('proc_open')) {
-            $process = @proc_open([...$this->command, $this->slotDir, (string) $wait], [['pipe', 'r'], ['pipe', 'w'], ['file', '/dev/null', 'w']], $this->pipes);
+            $process = @proc_open([...$this->command, $this->slotDir, (string) $wait, $batch ? 'batch' : 'single'], [['pipe', 'r'], ['pipe', 'w'], ['file', '/dev/null', 'w']], $this->pipes);
             if (is_resource($process)) {
                 $this->process = $process;
                 ++$this->started;
