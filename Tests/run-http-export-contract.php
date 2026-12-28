@@ -89,7 +89,8 @@ function readBoundedFileWindow(string $path,int $windowBytes,bool $fromEnd):arra
    @fseek($fh,0,SEEK_SET);
   }
   $limit=max(0,$windowBytes);
-  if($fromEnd&&$bytes>$limit){
+  $truncated=$bytes>$limit;
+  if($fromEnd&&$truncated){
    if(@fseek($fh,$bytes-$limit,SEEK_SET)!==0)return ['',$bytes,true];
   }
   $buf='';
@@ -98,7 +99,16 @@ function readBoundedFileWindow(string $path,int $windowBytes,bool $fromEnd):arra
    if(!is_string($chunk)||$chunk==='')break;
    $buf.=$chunk;
   }
-  return [$buf,$bytes,$bytes>$limit];
+  if($truncated&&$buf!==''){
+   if($fromEnd){
+    $nl=strpos($buf,"\n");
+    $buf=$nl===false?'':substr($buf,$nl+1);
+   }else{
+    $nl=strrpos($buf,"\n");
+    $buf=$nl===false?'':substr($buf,0,$nl);
+   }
+  }
+  return [$buf,$bytes,$truncated];
  }finally{
   fclose($fh);
  }

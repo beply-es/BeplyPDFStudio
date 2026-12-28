@@ -124,10 +124,16 @@ try {
         && !str_contains($encodedFullProof, 'pii@example.test')
         && !str_contains($encodedFullProof, 'pii%40example.test'),
         'full emitted proof JSON redacts JSON/HTML/query/split secrets and email PII');
-    // Direct adversarial check for secrets split across exact head and tail cutoffs.
-    $splitBody = str_repeat('B', 248) . '<input value="NEVER_PUBLISH_EXACT_HEAD_SPLIT" name="multireqtoken">' . str_repeat('C', 500);
+    // Direct adversarial check for secrets split across exact head and tail output cutoffs.
+    $splitBody = str_repeat('B', 225) . '<input value="SECRET_HEAD_PART_SECRET_TAIL_PART" name="multireqtoken">' . str_repeat('C', 500);
+    verifyTransport(str_contains(substr($splitBody, 0, 256), 'SECRET_HEAD_PART')
+        && !str_contains(substr($splitBody, 0, 256), 'name="multireqtoken"'),
+        'head-split fixture places SECRET_HEAD_PART inside 256-byte cutoff and key attribute after it');
     file_put_contents($dir . '/split-body.txt', $splitBody);
-    $splitStderr = str_repeat('D', 1000) . 'password=' . 'NEVER_PUBLISH_EXACT_TAIL_SPLIT' . str_repeat('E', 495);
+    $splitStderr = str_repeat('D', 1000) . "password=SECRET_HEAD_PART_SECRET_TAIL_PART\n" . str_repeat('E', 494);
+    verifyTransport(str_contains(substr($splitStderr, -512), 'SECRET_TAIL_PART')
+        && !str_contains(substr($splitStderr, -512), 'password='),
+        'tail-split fixture places SECRET_TAIL_PART inside 512-byte cutoff and key before it');
     file_put_contents($dir . '/server.stderr', $splitStderr);
     $splitDiag = collectServerErrorDiagnostics(
         ['requests' => [['http' => 500, 'method' => 'GET', 'path' => '/boom?token=NEVER_PUBLISH_PATH', 'bodyFile' => 'split-body.txt', 'bodySha256' => hash('sha256', $splitBody), 'contentType' => 'text/html']]],
@@ -136,8 +142,53 @@ try {
         512
     );
     $encodedSplitDiag = json_encode($splitDiag, JSON_THROW_ON_ERROR);
-    verifyTransport(!str_contains($encodedSplitDiag, 'NEVER_PUBLISH'),
-        'secrets straddling exact head and tail truncation boundaries do not leak');
+    verifyTransport(!str_contains($encodedSplitDiag, 'NEVER_PUBLISH')
+        && !str_contains($encodedSplitDiag, 'SECRET_HEAD_PART')
+        && !str_contains($encodedSplitDiag, 'SECRET_TAIL_PART')
+        && str_contains((string) ($splitDiag['responses'][0]['bodyExcerpt'] ?? ''), '[REDACTED]')
+        && str_contains((string) ($splitDiag['serverStderr'] ?? ''), str_repeat('E', 100)),
+        'secrets straddling exact head and tail output truncation boundaries do not leak any fragment');
+    // Direct adversarial check for secrets straddling the exact 65536-byte readBoundedFileWindow boundary.
+    $winHeadBody = "<h1>WinHead 500</h1>\npassword=" . str_repeat('Y', 65475) . "\n"
+        . '<input value="SECRET_HEAD_PART_SECRET_TAIL_PART" name="multireqtoken">' . "\n" . str_repeat('C', 200);
+    verifyTransport(str_contains(substr($winHeadBody, 0, 65536), 'SECRET_HEAD_PART')
+        && !str_contains(substr($winHeadBody, 0, 65536), 'name="multireqtoken"'),
+        '65536-byte head-window fixture places SECRET_HEAD_PART inside window and key attribute after it');
+    file_put_contents($dir . '/win-head-body.txt', $winHeadBody);
+    $winTailStderr = str_repeat('P', 10000) . "\npassword=SECRET_HEAD_PART_SECRET_TAIL_PART\n"
+        . 'password=' . str_repeat('X', 65488) . "\nBEP5495_WIN_TAIL_END\n";
+    verifyTransport(str_contains(substr($winTailStderr, -65536), 'SECRET_TAIL_PART')
+        && !str_contains(substr($winTailStderr, -65536), 'SECRET_HEAD_PART'),
+        '65536-byte tail-window fixture places SECRET_TAIL_PART inside window and key before it');
+    file_put_contents($dir . '/server.stderr', $winTailStderr);
+    file_put_contents($dir . '/server.stdout', $winTailStderr);
+    [$rawHeadWin] = readBoundedFileWindow($dir . '/win-head-body.txt', 65536, false);
+    [$rawTailWin] = readBoundedFileWindow($dir . '/server.stderr', 65536, true);
+    verifyTransport(!str_contains($rawHeadWin, 'SECRET_HEAD_PART')
+        && !str_contains($rawHeadWin, 'SECRET_TAIL_PART')
+        && !str_contains($rawTailWin, 'SECRET_HEAD_PART')
+        && !str_contains($rawTailWin, 'SECRET_TAIL_PART'),
+        'readBoundedFileWindow drops partial boundary lines at exact 65536-byte head and tail limits');
+    $winDiag = collectServerErrorDiagnostics(
+        ['requests' => [['http' => 500, 'method' => 'GET', 'path' => '/boom?token=SECRET_HEAD_PART', 'bodyFile' => 'win-head-body.txt', 'bodySha256' => hash('sha256', $winHeadBody), 'contentType' => 'text/html']]],
+        $dir,
+        256,
+        512
+    );
+    $encodedWinDiag = json_encode($winDiag, JSON_THROW_ON_ERROR);
+    verifyTransport(!str_contains($encodedWinDiag, 'SECRET_HEAD_PART')
+        && !str_contains($encodedWinDiag, 'SECRET_TAIL_PART')
+        && str_contains((string) ($winDiag['responses'][0]['bodyExcerpt'] ?? ''), 'WinHead 500')
+        && str_contains((string) ($winDiag['serverStderr'] ?? ''), 'BEP5495_WIN_TAIL_END')
+        && str_contains((string) ($winDiag['serverStdout'] ?? ''), 'BEP5495_WIN_TAIL_END'),
+        'secrets straddling exact 65536-byte readBoundedFileWindow head and tail boundaries do not leak');
+    // Single-line >65536-byte files without newlines fail closed at the window boundary.
+    $singleLineOversized = str_repeat('M', 65520) . 'SECRET_HEAD_PART_SECRET_TAIL_PART' . str_repeat('N', 65520);
+    file_put_contents($dir . '/single-line-oversized.txt', $singleLineOversized);
+    [$singleHeadWin] = readBoundedFileWindow($dir . '/single-line-oversized.txt', 65536, false);
+    [$singleTailWin] = readBoundedFileWindow($dir . '/single-line-oversized.txt', 65536, true);
+    verifyTransport($singleHeadWin === '' && $singleTailWin === '',
+        'single-line >65536-byte files without newlines fail closed instead of exposing partial secrets');
     // C3: Large (>1 MiB) stderr, stdout and 5xx body files must be read boundedly without leaking secrets.
     $oneMiBChunk = str_repeat("L", 1024 * 1024);
     $largeStderr = $oneMiBChunk . "\n{\"password\":\"NEVER_PUBLISH_LARGE_STDERR\"} large.pii@example.test\n" . str_repeat('S', 460) . "\nBEP5495_LARGE_STDERR_TAIL\n";
