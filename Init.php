@@ -29,6 +29,7 @@ use FacturaScripts\Core\Lib\AjaxForms\SalesFooterHTML;
 use FacturaScripts\Core\Lib\AjaxForms\SalesLineHTML;
 use FacturaScripts\Core\Lib\ExportManager;
 use FacturaScripts\Core\Template\InitClass;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\PdfStudioDatabaseIndexes;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Model\BeplyPdfInternalFormat;
@@ -130,6 +131,7 @@ class Init extends InitClass
         }
 
         new BeplyPdfInternalFormat();
+        PdfStudioDatabaseIndexes::ensure();
         $this->withSeedLock(function (): void {
             // Antes de sembrar: los estilos nuevos se quedan como están.
             $this->keepPrintedFooterAlignment();

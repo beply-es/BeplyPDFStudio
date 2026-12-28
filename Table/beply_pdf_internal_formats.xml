@@ -20,4 +20,12 @@
     <constraint><name>beply_pdf_internal_formats_owner_key</name><type>UNIQUE (owner_plugin, internal_key)</type></constraint>
     <constraint><name>beply_pdf_internal_formats_format_unique</name><type>UNIQUE (idformato)</type></constraint>
     <constraint><name>ca_beply_pdf_internal_formats_formato</name><type>FOREIGN KEY (idformato) REFERENCES formatos_documentos (id) ON DELETE CASCADE ON UPDATE CASCADE</type></constraint>
+    <index>
+        <name>idx_pdf_ifmt_formato</name>
+        <columns>idformato</columns>
+    </index>
+    <index>
+        <name>idx_pdf_ifmt_plug_key</name>
+        <columns>owner_plugin,internal_key</columns>
+    </index>
 </table>

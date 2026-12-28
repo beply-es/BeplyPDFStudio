@@ -1,5 +1,9 @@
 # Changelog
 
+## v7.5 - 2026-12-28
+
+- Optimización interna de base de datos: 10 índices compuestos idempotentes en las 6 tablas de PDFStudio (`Table/*.xml` + `Lib/PdfStudioDatabaseIndexes.php` en `Init::update()`), compatible con PostgreSQL y MySQL/MariaDB.
+
 ## v7.4 - 2026-12-28
 
 - Sesiones de soporte (`BEP-5638`, `#84`): reutiliza el `User` ya autenticado (`$actor->user()` en `BeplyToolProvider` y `$this->user`/`$user` en sesión) verificando `enabled` y coincidencia exacta de `nick` (fail-closed) antes de recurrir a `User::load()` / `User::find()`, manteniendo ocultos los usuarios de soporte en `User::load()`.

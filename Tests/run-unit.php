@@ -238,6 +238,7 @@ namespace {
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfRichTextLiteTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfStyleResolverTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfStyleSelectionContractTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\PdfStudioDatabaseIndexesTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfTemplateLayoutGuardTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfXmlTranslationTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\TablePortableDdlContractTest::class,
