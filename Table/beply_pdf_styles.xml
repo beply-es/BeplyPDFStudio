@@ -80,4 +80,12 @@
     <constraint><name>beply_pdf_styles_pkey</name><type>PRIMARY KEY (id)</type></constraint>
     <constraint><name>ca_beply_pdf_styles_formato</name><type>FOREIGN KEY (idformato) REFERENCES formatos_documentos (id) ON DELETE CASCADE ON UPDATE CASCADE</type></constraint>
 <column><name>show_certification_settlement</name><type>boolean</type><default>false</default></column>
+    <index>
+        <name>idx_pdf_sty_emp_act_fmt</name>
+        <columns>idempresa,activo,idformato</columns>
+    </index>
+    <index>
+        <name>idx_pdf_sty_formato</name>
+        <columns>idformato</columns>
+    </index>
 </table>

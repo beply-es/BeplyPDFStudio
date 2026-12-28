@@ -20,4 +20,16 @@
     <column><name>last_update</name><type>timestamp</type></column>
     <constraint><name>beply_pdf_chat_documents_pkey</name><type>PRIMARY KEY (id)</type></constraint>
     <constraint><name>ca_beply_pdf_chat_documents_nick</name><type>FOREIGN KEY (nick) REFERENCES users (nick) ON DELETE CASCADE ON UPDATE CASCADE</type></constraint>
+    <index>
+        <name>idx_pdf_cdoc_emp_nick_st</name>
+        <columns>idempresa,nick,status</columns>
+    </index>
+    <index>
+        <name>idx_pdf_cdoc_conv</name>
+        <columns>conversation_id</columns>
+    </index>
+    <index>
+        <name>idx_pdf_cdoc_kind_type</name>
+        <columns>kind,doc_type</columns>
+    </index>
 </table>

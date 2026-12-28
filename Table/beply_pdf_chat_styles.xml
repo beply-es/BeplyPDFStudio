@@ -16,4 +16,8 @@
     <column><name>last_update</name><type>timestamp</type></column>
     <constraint><name>beply_pdf_chat_styles_pkey</name><type>PRIMARY KEY (id)</type></constraint>
     <constraint><name>ca_beply_pdf_chat_styles_nick</name><type>FOREIGN KEY (nick) REFERENCES users (nick) ON DELETE CASCADE ON UPDATE CASCADE</type></constraint>
+    <index>
+        <name>idx_pdf_csty_emp_nick_dt</name>
+        <columns>idempresa,nick,doc_type</columns>
+    </index>
 </table>

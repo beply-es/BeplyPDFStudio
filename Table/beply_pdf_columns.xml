@@ -17,4 +17,8 @@
         <name>ca_beply_pdf_columns_style</name>
         <type>FOREIGN KEY (idstyle) REFERENCES beply_pdf_styles (id) ON DELETE CASCADE ON UPDATE CASCADE</type>
     </constraint>
+    <index>
+        <name>idx_pdf_col_style_ord</name>
+        <columns>idstyle,orden</columns>
+    </index>
 </table>

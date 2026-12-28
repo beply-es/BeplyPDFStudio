@@ -14,4 +14,8 @@
     <constraint><name>beply_pdf_chat_document_versions_pkey</name><type>PRIMARY KEY (id)</type></constraint>
     <constraint><name>uniq_beply_pdf_chat_document_versions</name><type>UNIQUE (document_id, version)</type></constraint>
     <constraint><name>ca_beply_pdf_chat_document_versions_doc</name><type>FOREIGN KEY (document_id) REFERENCES beply_pdf_chat_documents (id) ON DELETE CASCADE ON UPDATE CASCADE</type></constraint>
+    <index>
+        <name>idx_pdf_cdver_doc_ver</name>
+        <columns>document_id,version</columns>
+    </index>
 </table>
