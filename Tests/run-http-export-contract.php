@@ -59,33 +59,72 @@ function requestHttp(string $path,string $actor,?array $data=null):array{
  $headers=substr($raw,0,$info['header_size']);$body=substr($raw,$info['header_size']);curl_close($ch);
  need(str_contains(strtolower($headers),strtolower('X-Beply-Contract-Run: '.$nonce)),'HTTP instance binding');
  $file='response-'.count($proof['requests']).'.body';need(file_put_contents($dir.'/'.$file,$body)===strlen($body),'own HTTP evidence');chmod($dir.'/'.$file,0600);
- $row=['path'=>$path,'actor'=>$actor,'method'=>$data===null?'GET':'POST','http'=>$info['http_code'],'contentType'=>$info['content_type'],'cacheControl'=>preg_match('/^cache-control:\s*(.+)$/im',$headers,$m)?trim($m[1]):'','pdf'=>str_starts_with($body,'%PDF'),'bodyFile'=>$file,'bodySha256'=>hash('sha256',$body),'exactInstance'=>true];$proof['requests'][]=$row;return [$row,$body];
+ $row=['path'=>sanitizeDiagnosticText($path),'actor'=>$actor,'method'=>$data===null?'GET':'POST','http'=>$info['http_code'],'contentType'=>$info['content_type'],'cacheControl'=>preg_match('/^cache-control:\s*(.+)$/im',$headers,$m)?trim($m[1]):'','pdf'=>str_starts_with($body,'%PDF'),'bodyFile'=>$file,'bodySha256'=>hash('sha256',$body),'exactInstance'=>true];$proof['requests'][]=$row;return [$row,$body];
 }
 function sanitizeDiagnosticText(string $text):string{
  $clean=function_exists('mb_scrub')?mb_scrub($text,'UTF-8'):(function_exists('iconv')?(string)@iconv('UTF-8','UTF-8//IGNORE',$text):$text);
  $clean=(string)(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/','',$clean)??$clean);
- $clean=(string)(preg_replace('/(Set-Cookie|Cookie|Authorization)\s*:\s*[^\r\n]+/i','$1: [REDACTED]',$clean)??$clean);
- $clean=(string)(preg_replace('/((?:fs)?password|pass|multireqtoken|token|secret|cookie|auth|api[_-]?key)\s*=\s*[^&\s;"\'<>]+/i','$1=[REDACTED]',$clean)??$clean);
+ $clean=(string)(preg_replace('/(Set-Cookie|Cookie|Authorization|Proxy-Authorization|X-Api-Key|X-Auth-Token)\s*:\s*[^\r\n]+/i','$1: [REDACTED]',$clean)??$clean);
+ $clean=(string)(preg_replace('/\b(Bearer|Basic)\s+[A-Za-z0-9._~+\/-]+=*/i','$1 [REDACTED]',$clean)??$clean);
+ $clean=(string)(preg_replace_callback('/<input\b[^>]*>?/is',static function(array $m):string{
+  $tag=$m[0];
+  if(!preg_match('/\b(?:name|id|type)\s*=\s*(?:"[^"]*(?:pass(?:word|wd)?|multireqtoken|csrf|token|secret|cookie|auth|api[_-]?key|session|email)[^"]*"|\'[^\']*(?:pass(?:word|wd)?|multireqtoken|csrf|token|secret|cookie|auth|api[_-]?key|session|email)[^\']*\'|[^\s"\'>]*(?:pass(?:word|wd)?|multireqtoken|csrf|token|secret|cookie|auth|api[_-]?key|session|email)[^\s"\'>]*)/i',$tag))return $tag;
+  return (string)(preg_replace('/(\bvalue\s*=\s*)(?:"[^"]*(?:"|$)|\'[^\']*(?:\'|$)|[^\s"\'>]+)/i','$1"[REDACTED]"',$tag)??$tag);
+ },$clean)??$clean);
+ $clean=(string)(preg_replace('/("[^"]*(?:pass(?:word|wd)?|multireqtoken|csrf|token|secret|cookie|auth(?:orization)?|api[_-]?key|session(?:[_-]?id)?|email|private[_-]?[a-z0-9_-]*)[^"]*"\s*:\s*)"(?:[^"\\\\]|\\\\.)*(?:"|$)/i','$1"[REDACTED]"',$clean)??$clean);
+ $clean=(string)(preg_replace("/('[^']*(?:pass(?:word|wd)?|multireqtoken|csrf|token|secret|cookie|auth(?:orization)?|api[_-]?key|session(?:[_-]?id)?|email|private[_-]?[a-z0-9_-]*)[^']*'\s*:\s*)'(?:[^'\\\\]|\\\\.)*(?:'|$)/i","$1'[REDACTED]'",$clean)??$clean);
+ $clean=(string)(preg_replace('/([a-z0-9_.-]*(?:pass(?:word|wd)?|multireqtoken|csrf|token|secret|cookie|auth(?:orization)?|api[_-]?key|session(?:[_-]?id)?|email|private[_-]?[a-z0-9_-]*)\s*=\s*)[^&\s;"\'<>]+/i','$1[REDACTED]',$clean)??$clean);
+ $clean=(string)(preg_replace('/[a-z0-9._%+\-]+(?:@|%40)[a-z0-9.\-]+\.[a-z]{2,}/i','[REDACTED_EMAIL]',$clean)??$clean);
  return $clean;
+}
+function readBoundedFileWindow(string $path,int $windowBytes,bool $fromEnd):array{
+ if(!is_file($path))return ['',0,false];
+ $fh=@fopen($path,'rb');
+ if(!is_resource($fh))return ['',0,false];
+ try{
+  $stat=@fstat($fh);
+  $bytes=is_array($stat)&&isset($stat['size'])?(int)$stat['size']:0;
+  if($bytes===0){
+   if(@fseek($fh,0,SEEK_END)===0){$pos=@ftell($fh);if(is_int($pos)&&$pos>0)$bytes=$pos;}
+   @fseek($fh,0,SEEK_SET);
+  }
+  $limit=max(0,$windowBytes);
+  if($fromEnd&&$bytes>$limit){
+   if(@fseek($fh,$bytes-$limit,SEEK_SET)!==0)return ['',$bytes,true];
+  }
+  $buf='';
+  while(strlen($buf)<$limit&&!feof($fh)){
+   $chunk=@fread($fh,$limit-strlen($buf));
+   if(!is_string($chunk)||$chunk==='')break;
+   $buf.=$chunk;
+  }
+  return [$buf,$bytes,$bytes>$limit];
+ }finally{
+  fclose($fh);
+ }
 }
 function collectServerErrorDiagnostics(array $proof,string $dir,int $maxBodyBytes=4096,int $maxLogBytes=8192):?array{
  $responses=[];
+ $headWindow=max($maxBodyBytes+8192,65536);
  foreach($proof['requests']??[] as $idx=>$row){
   if((int)($row['http']??0)<500)continue;
   $bodyFile=basename((string)($row['bodyFile']??''));
-  $raw=$bodyFile!==''&&is_file($dir.'/'.$bodyFile)?(string)file_get_contents($dir.'/'.$bodyFile):'';
-  $bodyBytes=strlen($raw);
-  $excerpt=sanitizeDiagnosticText(substr($raw,0,$maxBodyBytes));
+  [$rawWindow,$bodyBytes]=$bodyFile!==''?readBoundedFileWindow($dir.'/'.$bodyFile,$headWindow,false):['',0,false];
+  $excerpt=sanitizeDiagnosticText($rawWindow);
   if(strlen($excerpt)>$maxBodyBytes)$excerpt=function_exists('mb_strcut')?mb_strcut($excerpt,0,$maxBodyBytes,'UTF-8'):substr($excerpt,0,$maxBodyBytes);
   $responses[]=['requestIndex'=>$idx,'method'=>(string)($row['method']??''),'path'=>sanitizeDiagnosticText((string)($row['path']??'')),'http'=>(int)$row['http'],'contentType'=>(string)($row['contentType']??''),'bodyFile'=>$bodyFile,'bodySha256'=>(string)($row['bodySha256']??''),'bodyBytes'=>$bodyBytes,'bodyTruncated'=>$bodyBytes>$maxBodyBytes,'bodyExcerpt'=>$excerpt];
  }
  if($responses===[]&&!isset($proof['transportFailure'])&&!isset($proof['error']))return null;
- $readTail=static function(string $path)use($maxLogBytes):array{
-  if(!is_file($path))return ['',0,false];
-  $raw=(string)file_get_contents($path);$bytes=strlen($raw);
-  $slice=$bytes>$maxLogBytes?substr($raw,-$maxLogBytes):$raw;
-  $clean=sanitizeDiagnosticText($slice);
-  if(strlen($clean)>$maxLogBytes)$clean=function_exists('mb_strcut')?mb_strcut($clean,strlen($clean)-$maxLogBytes,$maxLogBytes,'UTF-8'):substr($clean,-$maxLogBytes);
+ $tailWindow=max($maxLogBytes+8192,65536);
+ $readTail=static function(string $path)use($maxLogBytes,$tailWindow):array{
+  [$rawWindow,$bytes]=readBoundedFileWindow($path,$tailWindow,true);
+  if($rawWindow==='')return ['',$bytes,$bytes>$maxLogBytes];
+  $clean=sanitizeDiagnosticText($rawWindow);
+  if($maxLogBytes<=0)return ['',$bytes,$bytes>0];
+  if(strlen($clean)>$maxLogBytes){
+   $clean=substr($clean,-$maxLogBytes);
+   $clean=(string)(preg_replace('/^[\x80-\xBF]+/','',$clean)??$clean);
+  }
   return [$clean,$bytes,$bytes>$maxLogBytes];
  };
  [$stderr,$stderrBytes,$stderrTrunc]=$readTail($dir.'/server.stderr');
@@ -139,7 +178,7 @@ try {
 finally {
  if(is_resource($server)){proc_terminate($server);proc_close($server);$proof['serverStopped']=true;}
  foreach(array_reverse($owned)as$model){if(!$model->delete())$failures[]='own cleanup '.get_class($model);}
- $serverDiag=collectServerErrorDiagnostics($proof,$dir);if($serverDiag!==null)$proof['serverErrorDiagnostics']=$serverDiag;
+ try{$serverDiag=collectServerErrorDiagnostics($proof,$dir);if($serverDiag!==null)$proof['serverErrorDiagnostics']=$serverDiag;}catch(Throwable $diagError){$proof['serverErrorDiagnosticsError']=['type'=>get_class($diagError),'message'=>sanitizeDiagnosticText($diagError->getMessage())];}
  $proof['failures']=$failures;$proof['passed']=count(array_filter($proof['checks']));$proof['failed']=count($failures);$json=json_encode($proof,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_INVALID_UTF8_SUBSTITUTE);file_put_contents($dir.'/proof.json',$json);chmod($dir.'/proof.json',0600);echo $json."\n";
 }
 exit($failures===[]?0:1);
