@@ -965,6 +965,12 @@ class BeplyToolProvider
         if ($nick === '') {
             return null;
         }
+        if (method_exists($actor, 'user')) {
+            $actorUser = $actor->user();
+            if ($actorUser instanceof \FacturaScripts\Dinamic\Model\User) {
+                return ($actorUser->enabled && trim((string) ($actorUser->nick ?? '')) === $nick) ? $actorUser : null;
+            }
+        }
         $user = new \FacturaScripts\Dinamic\Model\User();
         return $user->load($nick) && $user->enabled ? $user : null;
     }
