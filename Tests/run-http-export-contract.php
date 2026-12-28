@@ -61,6 +61,37 @@ function requestHttp(string $path,string $actor,?array $data=null):array{
  $file='response-'.count($proof['requests']).'.body';need(file_put_contents($dir.'/'.$file,$body)===strlen($body),'own HTTP evidence');chmod($dir.'/'.$file,0600);
  $row=['path'=>$path,'actor'=>$actor,'method'=>$data===null?'GET':'POST','http'=>$info['http_code'],'contentType'=>$info['content_type'],'cacheControl'=>preg_match('/^cache-control:\s*(.+)$/im',$headers,$m)?trim($m[1]):'','pdf'=>str_starts_with($body,'%PDF'),'bodyFile'=>$file,'bodySha256'=>hash('sha256',$body),'exactInstance'=>true];$proof['requests'][]=$row;return [$row,$body];
 }
+function sanitizeDiagnosticText(string $text):string{
+ $clean=function_exists('mb_scrub')?mb_scrub($text,'UTF-8'):(function_exists('iconv')?(string)@iconv('UTF-8','UTF-8//IGNORE',$text):$text);
+ $clean=(string)(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/','',$clean)??$clean);
+ $clean=(string)(preg_replace('/(Set-Cookie|Cookie|Authorization)\s*:\s*[^\r\n]+/i','$1: [REDACTED]',$clean)??$clean);
+ $clean=(string)(preg_replace('/((?:fs)?password|pass|multireqtoken|token|secret|cookie|auth|api[_-]?key)\s*=\s*[^&\s;"\'<>]+/i','$1=[REDACTED]',$clean)??$clean);
+ return $clean;
+}
+function collectServerErrorDiagnostics(array $proof,string $dir,int $maxBodyBytes=4096,int $maxLogBytes=8192):?array{
+ $responses=[];
+ foreach($proof['requests']??[] as $idx=>$row){
+  if((int)($row['http']??0)<500)continue;
+  $bodyFile=basename((string)($row['bodyFile']??''));
+  $raw=$bodyFile!==''&&is_file($dir.'/'.$bodyFile)?(string)file_get_contents($dir.'/'.$bodyFile):'';
+  $bodyBytes=strlen($raw);
+  $excerpt=sanitizeDiagnosticText(substr($raw,0,$maxBodyBytes));
+  if(strlen($excerpt)>$maxBodyBytes)$excerpt=function_exists('mb_strcut')?mb_strcut($excerpt,0,$maxBodyBytes,'UTF-8'):substr($excerpt,0,$maxBodyBytes);
+  $responses[]=['requestIndex'=>$idx,'method'=>(string)($row['method']??''),'path'=>sanitizeDiagnosticText((string)($row['path']??'')),'http'=>(int)$row['http'],'contentType'=>(string)($row['contentType']??''),'bodyFile'=>$bodyFile,'bodySha256'=>(string)($row['bodySha256']??''),'bodyBytes'=>$bodyBytes,'bodyTruncated'=>$bodyBytes>$maxBodyBytes,'bodyExcerpt'=>$excerpt];
+ }
+ if($responses===[]&&!isset($proof['transportFailure'])&&!isset($proof['error']))return null;
+ $readTail=static function(string $path)use($maxLogBytes):array{
+  if(!is_file($path))return ['',0,false];
+  $raw=(string)file_get_contents($path);$bytes=strlen($raw);
+  $slice=$bytes>$maxLogBytes?substr($raw,-$maxLogBytes):$raw;
+  $clean=sanitizeDiagnosticText($slice);
+  if(strlen($clean)>$maxLogBytes)$clean=function_exists('mb_strcut')?mb_strcut($clean,strlen($clean)-$maxLogBytes,$maxLogBytes,'UTF-8'):substr($clean,-$maxLogBytes);
+  return [$clean,$bytes,$bytes>$maxLogBytes];
+ };
+ [$stderr,$stderrBytes,$stderrTrunc]=$readTail($dir.'/server.stderr');
+ [$stdout,$stdoutBytes,$stdoutTrunc]=$readTail($dir.'/server.stdout');
+ return ['responses'=>$responses,'serverStderr'=>$stderr,'serverStderrBytes'=>$stderrBytes,'serverStderrTruncated'=>$stderrTrunc,'serverStdout'=>$stdout,'serverStdoutBytes'=>$stdoutBytes,'serverStdoutTruncated'=>$stdoutTrunc];
+}
 function printLinks(string $html): DOMNodeList { $dom=new DOMDocument();@$dom->loadHTML($html);return (new DOMXPath($dom))->query('//a[contains(@href, "action=export")]'); }
 function formToken(string $html):string{$dom=new DOMDocument();@$dom->loadHTML($html);$xp=new DOMXPath($dom);$values=$xp->query('//input[@name="multireqtoken"]/@value');need($values->length>0,'native login token');return $values->item(0)->nodeValue;}
 function pdfText(string $file):string{$p=proc_open(['gs','-q','-dNOPAUSE','-dBATCH','-sDEVICE=txtwrite','-sOutputFile=-',$file],[0=>['file','/dev/null','r'],1=>['pipe','w'],2=>['pipe','w']],$pipes);need(is_resource($p),'native PDF text reader');$text=stream_get_contents($pipes[1]);$error=stream_get_contents($pipes[2]);fclose($pipes[1]);fclose($pipes[2]);need(proc_close($p)===0&&is_string($text),'PDF text read failed');return $text;}
@@ -82,7 +113,7 @@ try {
  foreach(['Cliente','Proveedor']as$suffix){$family='FacturaScripts\\Core\\Lib\\AjaxForms\\'.($suffix==='Cliente'?'SalesController':'PurchasesController');foreach(['Presupuesto','Pedido','Albaran','Factura']as$type){$class='FacturaScripts\\Dinamic\\Controller\\Edit'.$type.$suffix;check(is_subclass_of($class,$family),'native family '.$type.$suffix);}}
  $legacy=new ExportManager();$legacy->newDoc('PDF','Synthetic legacy model',0,'es_ES');try{$result=$legacy->addModelPage($documents['Cliente'],[]);check(is_bool($result),'legacy relative exporter class resolves');}catch(Throwable $error){$proof['legacyError']=['type'=>get_class($error),'message'=>$error->getMessage()];check(false,'legacy relative exporter class resolves');}
  $socket=stream_socket_server('tcp://127.0.0.1:0',$errno,$errstr);need(is_resource($socket),'local port admission');$endpoint=stream_socket_get_name($socket,false);$port=(int)substr(strrchr($endpoint,':'),1);fclose($socket);$base='http://127.0.0.1:'.$port;$nonce=bin2hex(random_bytes(16));$router=$dir.'/router.php';file_put_contents($router,'<?php header('.var_export('X-Beply-Contract-Run: '.$nonce,true).'); require '.var_export(FS_FOLDER.'/index.php',true).';');chmod($router,0600);
- $server=proc_open(['php','-S','127.0.0.1:'.$port,'-t',FS_FOLDER,$router],[0=>['file','/dev/null','r'],1=>['file',$dir.'/server.stdout','a'],2=>['file',$dir.'/server.stderr','a']],$pipes,FS_FOLDER,null,['bypass_shell'=>true]);need(is_resource($server),'own native HTTP server');$proof['serverPid']=proc_get_status($server)['pid'];$ready=false;for($i=0;$i<30;$i++){need(proc_get_status($server)['running'],'own HTTP server exited');$socket=@fsockopen('127.0.0.1',$port,$errno,$errstr,0.1);if($socket){fclose($socket);$ready=true;break;}usleep(100000);}need($ready,'native HTTP readiness');
+ $server=proc_open(['php','-d','log_errors=1','-d','error_log=','-S','127.0.0.1:'.$port,'-t',FS_FOLDER,$router],[0=>['file','/dev/null','r'],1=>['file',$dir.'/server.stdout','a'],2=>['file',$dir.'/server.stderr','a']],$pipes,FS_FOLDER,null,['bypass_shell'=>true]);need(is_resource($server),'own native HTTP server');$proof['serverPid']=proc_get_status($server)['pid'];$ready=false;for($i=0;$i<30;$i++){need(proc_get_status($server)['running'],'own HTTP server exited');$socket=@fsockopen('127.0.0.1',$port,$errno,$errstr,0.1);if($socket){fclose($socket);$ready=true;break;}usleep(100000);}need($ready,'native HTTP readiness');
  $paths=[];foreach($documents as$kind=>$doc)$paths[$kind]='/'.$pages[$kind].'?code='.rawurlencode((string)$doc->id()).'&action=export&option=PDF';
  [$anonymous]=requestHttp($paths['Cliente'],'anonymous');check(!$anonymous['pdf'],'anonymous cannot export');
  [, $login]=requestHttp('/Login','invalid_csrf');requestHttp('/Login','invalid_csrf',['action'=>'login','fsNick'=>'e2e_admin','fsPassword'=>'e2e_admin','multireqtoken'=>'invalid-contract-token']);[$csrf]=requestHttp($paths['Cliente'],'invalid_csrf');check(!$csrf['pdf'],'invalid login CSRF grants no PDF capability');
@@ -108,6 +139,7 @@ try {
 finally {
  if(is_resource($server)){proc_terminate($server);proc_close($server);$proof['serverStopped']=true;}
  foreach(array_reverse($owned)as$model){if(!$model->delete())$failures[]='own cleanup '.get_class($model);}
- $proof['failures']=$failures;$proof['passed']=count(array_filter($proof['checks']));$proof['failed']=count($failures);file_put_contents($dir.'/proof.json',json_encode($proof,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));chmod($dir.'/proof.json',0600);echo json_encode($proof,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n";
+ $serverDiag=collectServerErrorDiagnostics($proof,$dir);if($serverDiag!==null)$proof['serverErrorDiagnostics']=$serverDiag;
+ $proof['failures']=$failures;$proof['passed']=count(array_filter($proof['checks']));$proof['failed']=count($failures);$json=json_encode($proof,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_INVALID_UTF8_SUBSTITUTE);file_put_contents($dir.'/proof.json',$json);chmod($dir.'/proof.json',0600);echo $json."\n";
 }
 exit($failures===[]?0:1);
