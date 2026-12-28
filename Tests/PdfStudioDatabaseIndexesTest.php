@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace FacturaScripts\Plugins\BeplyPDFStudio\Tests;
+namespace FacturaScripts\Test\Plugins\BeplyPDFStudio;
 
 require_once __DIR__ . '/../Lib/PdfStudioDatabaseIndexes.php';
 
@@ -23,10 +23,10 @@ final class PdfStudioDatabaseIndexesTest extends TestCase
     public function testXmlIndexesMatchDefinitionsOneToOneAndRespectPostgresLimits(): void
     {
         $definitions = PdfStudioDatabaseIndexes::definitions();
-        self::assertCount(6, $definitions);
+        self::assertSame(6, count($definitions));
 
         $xmlFiles = glob(self::PLUGIN_DIR . '/Table/*.xml') ?: [];
-        self::assertCount(6, $xmlFiles);
+        self::assertSame(6, count($xmlFiles));
 
         $xmlMap = [];
         $seenPhysical = [];
@@ -34,7 +34,7 @@ final class PdfStudioDatabaseIndexesTest extends TestCase
         foreach ($xmlFiles as $file) {
             $table = basename($file, '.xml');
             $xml = simplexml_load_file($file);
-            self::assertInstanceOf(SimpleXMLElement::class, $xml, 'Invalid XML: ' . $file);
+            self::assertTrue($xml instanceof SimpleXMLElement, 'Invalid XML: ' . $file);
 
             $columns = [];
             foreach ($xml->column as $col) {
@@ -47,14 +47,14 @@ final class PdfStudioDatabaseIndexesTest extends TestCase
                 $xmlMap[$table][$name] = $cols;
 
                 $physical = PdfStudioDatabaseIndexes::physicalIndexName($name);
-                self::assertLessThanOrEqual(PdfStudioDatabaseIndexes::MAX_IDENTIFIER_BYTES, strlen($physical));
-                self::assertArrayNotHasKey($physical, $seenPhysical, "Duplicate physical index {$physical}");
+                self::assertTrue(strlen($physical) <= PdfStudioDatabaseIndexes::MAX_IDENTIFIER_BYTES);
+                self::assertFalse(isset($seenPhysical[$physical]), "Duplicate physical index {$physical}");
                 $seenPhysical[$physical] = true;
 
                 foreach ($cols as $colName) {
-                    self::assertArrayHasKey($colName, $columns, "Missing column {$colName} in {$table}.xml");
-                    self::assertStringNotContainsString('text', $columns[$colName]);
-                    self::assertStringNotContainsString('blob', $columns[$colName]);
+                    self::assertTrue(isset($columns[$colName]), "Missing column {$colName} in {$table}.xml");
+                    self::assertFalse(str_contains($columns[$colName], 'text'));
+                    self::assertFalse(str_contains($columns[$colName], 'blob'));
                 }
             }
         }
@@ -117,7 +117,7 @@ final class PdfStudioDatabaseIndexesTest extends TestCase
 
             $first = PdfStudioDatabaseIndexes::ensure($db, $driver);
             self::assertSame(10, $first);
-            self::assertCount(10, $executed);
+            self::assertSame(10, count($executed));
 
             $second = PdfStudioDatabaseIndexes::ensure($db, $driver);
             self::assertSame(0, $second);
