@@ -1,5 +1,9 @@
 # Changelog
 
+## v7.4 - 2026-12-28
+
+- Sesiones de soporte (`BEP-5638`, `#84`): reutiliza el `User` ya autenticado (`$actor->user()` en `BeplyToolProvider` y `$this->user`/`$user` en sesión) verificando `enabled` y coincidencia exacta de `nick` (fail-closed) antes de recurrir a `User::load()` / `User::find()`, manteniendo ocultos los usuarios de soporte en `User::load()`.
+
 ## v7.3 - 2026-12-22
 
 - Los PDF de documentos salen unas cinco veces más rápido, sin cambiar ni un byte (`BEP-5364`). Con 74 facturas de 1 a 3 líneas en un servicio de DEV, sin caché: de 331 a 63 segundos. Cada petición abre un solo WeasyPrint y un solo Ghostscript (`Lib/Html/weasyprint_worker.py`, gestionado por `WeasyPrintWorker`) en lugar de unos quince procesos por factura. El ajuste de los totales al pie es el mismo.
