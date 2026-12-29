@@ -414,19 +414,40 @@ jobs:
           for ((i = 0; i < total_designs; i++)); do
             printf '%s\n' "${designs[$i]}" > "${queue_dir}/$(printf '%03d' "$i").task"
           done
+          pids=()
           shard_dbs=()
+          worker_roots=()
           cleanup() {
+            for pid in "${pids[@]:-}"; do
+              [ -n "$pid" ] && kill "$pid" 2>/dev/null || true
+            done
+            for pid in "${pids[@]:-}"; do
+              [ -n "$pid" ] && wait "$pid" 2>/dev/null || true
+            done
             for db in "${shard_dbs[@]:-}"; do
               [ -n "$db" ] && dropdb --if-exists -h "${PGHOST:-127.0.0.1}" -p "${PGPORT:-5432}" -U "${PGUSER:-postgres}" "$db" >/dev/null 2>&1 || true
             done
             rm -rf -- "$log_dir"
           }
           trap cleanup EXIT
-          pids=()
+          # Prepare all isolated worker databases and roots before launching any worker.
           for ((i = 0; i < workers; i++)); do
             db_name="facturascripts_pag_$((i + 1))"
             createdb -h "${PGHOST:-127.0.0.1}" -p "${PGPORT:-5432}" -U "${PGUSER:-postgres}" -T facturascripts "$db_name"
             shard_dbs+=("$db_name")
+            wroot="${log_dir}/worker_${i}"
+            mkdir -p "${wroot}/Plugins"
+            ln -s "${PWD}/Core" "${wroot}/Core"
+            ln -s "${PWD}/vendor" "${wroot}/vendor"
+            cp "${PWD}/config.php" "${wroot}/config.php"
+            cp -a "${PWD}/MyFiles" "${wroot}/MyFiles"
+            cp -a "${PWD}/Dinamic" "${wroot}/Dinamic"
+            cp -a "${PWD}/Plugins/BeplyPDFStudio" "${wroot}/Plugins/BeplyPDFStudio"
+            worker_roots+=("${wroot}")
+          done
+          for ((i = 0; i < workers; i++)); do
+            db_name="${shard_dbs[$i]}"
+            wroot="${worker_roots[$i]}"
             echo "Launching dynamic pagination worker $((i + 1))/${workers} (${db_name})"
             (
               t0="$(date +%s)"
@@ -440,8 +461,8 @@ jobs:
                 worker_designs+=("${design}")
                 out_file="${log_dir}/design_${design}.log"
                 rc=0
-                FS_DB_NAME="$db_name" BEPDF_PAGINATION_DESIGNS="${design}" \
-                  php Plugins/BeplyPDFStudio/Tests/run-short-document-pagination.php > "${out_file}" 2>&1 || rc=$?
+                (cd "${wroot}" && FS_DB_NAME="$db_name" BEPDF_PAGINATION_DESIGNS="${design}" \
+                  php Plugins/BeplyPDFStudio/Tests/run-short-document-pagination.php) > "${out_file}" 2>&1 || rc=$?
                 cat "${out_file}"
                 d_cases="$(grep -oE 'SHORT_DOCUMENT_PAGINATION total=[0-9]+' "${out_file}" | tail -1 | cut -d= -f2 || echo 0)"
                 if [ "${d_cases:-0}" -le 0 ]; then
