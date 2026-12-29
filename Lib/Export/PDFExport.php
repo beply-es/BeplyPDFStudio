@@ -30,6 +30,7 @@ use FacturaScripts\Dinamic\Model\AttachedFileRelation;
 use FacturaScripts\Dinamic\Model\FormatoDocumento;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfBrandingLogoService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfConfig;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfProductImageService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfDocumentCacheService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfGenericReportBuffer;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfRenderService;
@@ -366,7 +367,8 @@ class PDFExport extends CorePDFExport
 
         try {
             $this->ensureCacheDir();
-            if ($this->renderFastListInto($config, $model, $where, $order, $offset, $columns, $title, $idempresa)) {
+            $imageColumn = $this->detectListImageColumn($columns, $model);
+            if ($imageColumn === null && $this->renderFastListInto($config, $model, $where, $order, $offset, $columns, $title, $idempresa)) {
                 return true;
             }
 
@@ -378,14 +380,42 @@ class PDFExport extends CorePDFExport
             $rows = [];
             $cursor = $model->all($where, $order, $offset, self::LIST_LIMIT);
             while (!empty($cursor)) {
-                foreach ($this->getTableData($cursor, $tableCols, $tableOptions) as $r) {
-                    $rows[] = $this->genericCells($tableColsTitle, $tableOptions, $r);
+                $thumbMap = $imageColumn !== null
+                    ? BeplyPdfProductImageService::preloadListCursor($cursor, $imageColumn['entity'], 36, 36)
+                    : [];
+                $tableData = $this->getTableData($cursor, $tableCols, $tableOptions);
+                foreach ($tableData as $rowIndex => $r) {
+                    $cells = $this->genericCells($tableColsTitle, $tableOptions, $r);
+                    if ($imageColumn !== null && isset($tableColsTitle[$imageColumn['key']])) {
+                        $colIndex = array_search($imageColumn['key'], array_keys($tableColsTitle), true);
+                        if ($colIndex !== false && isset($cells[$colIndex])) {
+                            $imgHtml = BeplyPdfProductImageService::renderImgHtml(
+                                (string) ($thumbMap[$rowIndex] ?? ''),
+                                36,
+                                36,
+                                'beply-pdf-list-thumb'
+                            );
+                            $cells[$colIndex] = [
+                                'align' => 'center',
+                                'html' => $imgHtml !== '',
+                                'value' => $imgHtml,
+                            ];
+                        }
+                    }
+                    $rows[] = $cells;
                 }
                 $offset += self::LIST_LIMIT;
                 $cursor = $model->all($where, $order, $offset, self::LIST_LIMIT);
             }
 
             $cols = $this->genericCols($tableColsTitle, $tableOptions);
+            if ($imageColumn !== null && isset($tableColsTitle[$imageColumn['key']])) {
+                $colIndex = array_search($imageColumn['key'], array_keys($tableColsTitle), true);
+                if ($colIndex !== false && isset($cols[$colIndex])) {
+                    $cols[$colIndex]['align'] = 'center';
+                    $cols[$colIndex]['width'] = 10;
+                }
+            }
             $heading = $title !== '' ? $title : $model->modelClassName();
             if ($this->renderGenericInto($config, $heading, $cols, $rows, $idempresa, 'list')) {
                 return true;
@@ -1763,6 +1793,48 @@ class PDFExport extends CorePDFExport
             'address' => $address,
             'contact' => implode(' · ', $contact),
         ];
+    }
+
+    /**
+     * Detecta si el listado tiene una columna visible de miniatura (WidgetBeplythumb
+     * de BeplyTheme o columna `image` sobre Producto/Familia).
+     *
+     * @return array{key: string, entity: string}|null
+     */
+    private function detectListImageColumn(array $columns, $model): ?array
+    {
+        $modelName = (is_object($model) && method_exists($model, 'modelClassName'))
+            ? (string) $model->modelClassName()
+            : '';
+
+        foreach ($columns as $group) {
+            $groupCols = is_object($group) && isset($group->columns) && is_array($group->columns)
+                ? $group->columns
+                : (is_array($group) ? $group : []);
+            foreach ($groupCols as $col) {
+                if (!is_object($col) || (method_exists($col, 'hidden') && $col->hidden())) {
+                    continue;
+                }
+                $widget = $col->widget ?? null;
+                if (!is_object($widget)) {
+                    continue;
+                }
+                $widgetType = method_exists($widget, 'getType') ? strtolower((string) $widget->getType()) : '';
+                $fieldname = (string) ($widget->fieldname ?? '');
+                if ($widgetType === 'beplythumb') {
+                    $entity = strtolower(trim((string) ($widget->entity ?? 'auto')));
+                    if ($entity === 'auto' || $entity === '') {
+                        $entity = $modelName === 'Familia' ? 'family' : 'product';
+                    }
+                    return ['key' => $fieldname, 'entity' => $entity];
+                }
+                if (($col->name ?? '') === 'image' && in_array($modelName, ['Producto', 'Familia'], true)) {
+                    return ['key' => $fieldname, 'entity' => $modelName === 'Familia' ? 'family' : 'product'];
+                }
+            }
+        }
+
+        return null;
     }
 
     /** Construye las columnas del payload genérico (etiqueta + alineación) desde los widgets del core. */

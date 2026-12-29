@@ -1,5 +1,14 @@
 # Changelog
 
+## v7.6 - 2026-12-29
+
+- **Miniaturas de producto en documentos y listados PDF (`BEP-6147`).**
+  - Nueva columna opcional `imagen` (`line-field-image`) en las líneas de documentos (`BeplyPdfConfig::COLUMNAS`, `XMLView/BpsLineas.xml`, `BeplyHtmlRenderService`), usando los campos `product_image_width` y `product_image_height` ya presentes en `beply_pdf_styles` (expuestos en `XMLView/BpsAvanzado.xml` con límites `16–150 px`).
+  - Precarga en lote sin N+1 en `Lib/BeplyPdfProductImageService.php` (resuelve `Variante`, `ProductoImagen` y `AttachedFile` en consultas agrupadas con `Where::in`, redimensionando en memoria para no engordar el PDF y mostrando una miniatura de muestra en `BeplyPdfSampleDoc`).
+  - Exportación PDF de listados `ListProducto` y `ListFamilia` (`Lib/Export/PDFExport.php` + `Templates/html/generic-table.html.twig`): cuando la columna de miniatura está activa (p. ej. `WidgetBeplythumb` de `BeplyTheme`), imprime las miniaturas de cada producto/familia con carga en lote sin penalizar el rendimiento del resto de listados.
+  - Traducción `line-field-image` en los 25 idiomas del plugin y tests unitarios (`Tests/BeplyPdfProductImageTest.php`).
+  - **Documentación pospuesta:** tarjeta `BEP-6148` (`BeplyPDFStudio: documentación v7.6`), decidida por Tono al publicar `v7.6`.
+
 ## v7.5 - 2026-12-28
 
 - Optimización interna de base de datos: 10 índices compuestos idempotentes en las 6 tablas de PDFStudio (`Table/*.xml` + `Lib/PdfStudioDatabaseIndexes.php` en `Init::update()`), compatible con PostgreSQL y MySQL/MariaDB.
