@@ -37,7 +37,7 @@ class BeplyPdfConfig
     public const ALINEACIONES = ['left', 'center', 'right', 'justify'];
     public const FUENTES = ['helvetica', 'times', 'courier', 'dejavusans'];
     public const COLUMNAS = [
-        'numlinea', 'referencia', 'descripcion', 'cantidad',
+        'numlinea', 'imagen', 'referencia', 'descripcion', 'cantidad',
         'pvpunitario', 'pvpunitarioiva', 'dtopor', 'pvptotal', 'iva', 'recargo', 'irpf', 'totaliva',
     ];
     public const COLUMN_TYPES = ['text', 'number', 'money', 'percentage'];
@@ -129,6 +129,7 @@ class BeplyPdfConfig
     {
         return [
             'numlinea' => 5,
+            'imagen' => 10,
             'referencia' => 12,
             'descripcion' => 48,
             'cantidad' => 8,

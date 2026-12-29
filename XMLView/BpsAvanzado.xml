@@ -7,6 +7,8 @@
     <columns>
         <group name="advanced" title="group-advanced" icon="fa-solid fa-gear" numcolumns="12">
             <column name="pdf-password" numcolumns="6" order="100"><widget type="text" fieldname="pdf_password"/></column>
+            <column name="product-image-width" numcolumns="3" order="110"><widget type="number" fieldname="product_image_width" min="16" max="150" step="1" decimal="0"/></column>
+            <column name="product-image-height" numcolumns="3" order="120"><widget type="number" fieldname="product_image_height" min="16" max="150" step="1" decimal="0"/></column>
             <column name="creation-date" numcolumns="6" order="130"><widget type="datetime" fieldname="creado" readonly="true"/></column>
             <column name="last-update" numcolumns="6" order="140"><widget type="datetime" fieldname="modificado" readonly="true"/></column>
         </group>

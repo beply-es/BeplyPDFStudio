@@ -16,7 +16,9 @@ use FacturaScripts\Core\Model\FormatoDocumento;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfBrandingLogoService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfConfig;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfPaymentDateResolver;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfProductImageService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfRichTextLite;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\PdfEngine\BeplyPdfSampleDoc;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\ChatDocument\DocumentHtmlRenderer;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentContext;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfReceiptPaymentInfo;
@@ -545,6 +547,14 @@ class BeplyHtmlRenderService
             // Va la última: la densidad de la tabla de líneas manda sobre el padding de papel compacto.
             $html = $this->injectCss($html, $this->lineTableCss($this->lineTableLayout));
         }
+        if ($generic === null && $this->columnsIncludeKey($context['columns'] ?? [], 'imagen')) {
+            $imgW = BeplyPdfProductImageService::clampDim((int) $cfg->productImageWidth);
+            $imgH = BeplyPdfProductImageService::clampDim((int) $cfg->productImageHeight);
+            $html = $this->injectCss(
+                $html,
+                "\n  .beply-pdf-prod-thumb { width: {$imgW}px; height: {$imgH}px; object-fit: cover; display: block; margin: 0 auto; }\n"
+            );
+        }
         return $this->appendMissingSlots($html, $context['extension_blocks'] ?? []);
     }
 
@@ -1054,18 +1064,23 @@ class BeplyHtmlRenderService
         $height = $fontSize + 18;
         foreach ($lines as $row) {
             $description = '';
+            $imageHeight = 0;
             foreach ($row as $cell) {
                 if (($cell['key'] ?? '') === 'descripcion') {
                     $description = (string) ($cell['value'] ?? '');
                     if (!empty($cell['html'])) {
                         $description = strip_tags(str_replace(['</li>', '</p>', '</h4>', '</h5>', '</h6>'], "\n", $description));
                     }
-                    break;
+                } elseif (($cell['key'] ?? '') === 'imagen' && trim((string) ($cell['value'] ?? '')) !== '') {
+                    if (preg_match('/height="(\d+)"/', (string) $cell['value'], $m)) {
+                        $imageHeight = max($imageHeight, (int) $m[1] + 12);
+                    }
                 }
             }
 
             $visualLines = $this->estimateDescriptionVisualLines($description);
-            $height += $baseRowHeight + max(0, $visualLines - 1) * $lineHeight;
+            $textRowH = $baseRowHeight + max(0, $visualLines - 1) * $lineHeight;
+            $height += max($textRowH, $imageHeight);
         }
 
         return $height;
@@ -1474,7 +1489,8 @@ class BeplyHtmlRenderService
     private function columnsMeta(BeplyPdfConfig $cfg, ?BeplyPdfDocumentContext $context = null, array $lines = [], string $coddivisa = ''): array
     {
         $labels = [
-            'numlinea' => '#', 'referencia' => Tools::lang()->trans('reference'),
+            'numlinea' => '#', 'imagen' => Tools::lang()->trans('image'),
+            'referencia' => Tools::lang()->trans('reference'),
             'descripcion' => Tools::lang()->trans('description'), 'cantidad' => Tools::lang()->trans('beplypdf-quantity-short'),
             'pvpunitario' => Tools::lang()->trans('price'), 'pvpunitarioiva' => Tools::lang()->trans('beplypdf-price-with-vat'),
             'dtopor' => '% ' . Tools::lang()->trans('dto'),
@@ -1512,14 +1528,17 @@ class BeplyHtmlRenderService
             $out[] = [
                 'key' => $key,
                 'label' => $label,
-                'align' => $cfg->lineColumnsAlign[$sourceIndex === false ? $i : $sourceIndex] ?? (in_array($key, ['descripcion', 'referencia'], true) ? 'left' : 'right'),
+                'align' => $cfg->lineColumnsAlign[$sourceIndex === false ? $i : $sourceIndex]
+                    ?? ($key === 'imagen' ? 'center' : (in_array($key, ['descripcion', 'referencia'], true) ? 'left' : 'right')),
                 'width' => 0.0,
                 'external' => false,
             ];
             $layoutColumns[] = [
                 'key' => $key,
                 'weight' => $weight,
-                'content_em' => $this->lineColumnContentEm($key, $type, $lines, $coddivisa),
+                'content_em' => $key === 'imagen'
+                    ? max(3.5, (BeplyPdfProductImageService::clampDim((int) $cfg->productImageWidth) + 8) / max(7, (int) $cfg->fontSize))
+                    : $this->lineColumnContentEm($key, $type, $lines, $coddivisa),
                 // Las plantillas imprimen la cabecera en mayúsculas y negrita: se mide así. En densidad normal
                 // la cabecera nativa va en una línea (nowrap): también se mide entera.
                 'label_em' => BeplyPdfLineTableLayout::longestWordEm(mb_strtoupper($label)) * 1.08,
@@ -1768,15 +1787,25 @@ class BeplyHtmlRenderService
             $taxMethod = BeplyPdfTaxSubtotals::resolveTaxCalculationMethod($model, $lines, $taxMethod, $fixedPerUnit);
         }
         $types = $this->lineColumnTypes($cfg);
+        $hasImageColumn = $this->columnsIncludeKey($cols, 'imagen');
+        $imgW = BeplyPdfProductImageService::clampDim((int) $cfg->productImageWidth);
+        $imgH = BeplyPdfProductImageService::clampDim((int) $cfg->productImageHeight);
+        $lineImages = $hasImageColumn
+            ? BeplyPdfProductImageService::preloadLines($lines, $imgW, $imgH, $model instanceof BeplyPdfSampleDoc)
+            : [];
         $out = [];
         $n = 0;
-        foreach ($lines as $line) {
+        foreach ($lines as $idx => $line) {
             $n++;
             $cells = [];
             foreach ($cols as $c) {
                 $value = '';
+                $isHtmlCell = false;
                 if (!empty($c['external']) && isset($c['column']) && $c['column'] instanceof BeplyPdfLineColumn && $context !== null) {
                     $value = self::stripControlChars((string) $c['column']->render($line, $n, $context));
+                } elseif (($c['key'] ?? '') === 'imagen') {
+                    $value = BeplyPdfProductImageService::renderImgHtml((string) ($lineImages[$idx] ?? ''), $imgW, $imgH);
+                    $isHtmlCell = $value !== '';
                 } else {
                     $value = $this->cell($c['key'], $types[$c['key']] ?? 'text', $line, $n, $coddivisa, $taxMethod, $fixedPerUnit);
                 }
@@ -1785,10 +1814,11 @@ class BeplyHtmlRenderService
                     && BeplyPdfRichTextLite::hasMarkup((string) ($line->descripcion ?? ''));
                 if ($isRichDescription) {
                     $value = BeplyPdfRichTextLite::toHtml((string) ($line->descripcion ?? ''));
+                    $isHtmlCell = true;
                 }
                 $cells[] = [
                     'align' => $c['align'],
-                    'html' => $isRichDescription,
+                    'html' => $isHtmlCell,
                     'key' => $c['key'],
                     'value' => $value,
                     'width' => $c['width'],
@@ -1797,6 +1827,16 @@ class BeplyHtmlRenderService
             $out[] = $cells;
         }
         return $out;
+    }
+
+    private function columnsIncludeKey(array $columns, string $key): bool
+    {
+        foreach ($columns as $column) {
+            if (is_array($column) && empty($column['external']) && ($column['key'] ?? '') === $key) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -1818,7 +1858,12 @@ class BeplyHtmlRenderService
             $cells = [];
             foreach ((array) $r as $cell) {
                 $align = in_array($cell['align'] ?? 'left', ['left', 'center', 'right'], true) ? $cell['align'] : 'left';
-                $cells[] = ['align' => $align, 'value' => self::stripControlChars((string) ($cell['value'] ?? ''))];
+                $isHtml = !empty($cell['html']);
+                $cells[] = [
+                    'align' => $align,
+                    'html' => $isHtml,
+                    'value' => $isHtml ? (string) ($cell['value'] ?? '') : self::stripControlChars((string) ($cell['value'] ?? '')),
+                ];
             }
             $rows[] = $cells;
         }

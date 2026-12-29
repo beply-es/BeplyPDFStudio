@@ -82,7 +82,7 @@ class BeplyToolProvider
     public const POSITIONS = ['left', 'center', 'right'];
     public const TEXT_ALIGNS = ['left', 'center', 'right', 'justify'];
     public const LINE_COLUMNS = [
-        'numlinea', 'referencia', 'descripcion', 'cantidad',
+        'numlinea', 'imagen', 'referencia', 'descripcion', 'cantidad',
         'pvpunitario', 'pvpunitarioiva', 'dtopor', 'pvptotal', 'iva', 'recargo', 'irpf', 'totaliva',
     ];
     public const COLUMN_TYPES = ['text', 'number', 'money', 'percentage'];
