@@ -419,10 +419,18 @@ jobs:
           worker_roots=()
           cleanup() {
             for pid in "${pids[@]:-}"; do
-              [ -n "$pid" ] && kill "$pid" 2>/dev/null || true
+              [ -n "$pid" ] && kill -TERM -- "-$pid" 2>/dev/null || true
+              [ -n "$pid" ] && kill -TERM "$pid" 2>/dev/null || true
             done
             for pid in "${pids[@]:-}"; do
-              [ -n "$pid" ] && wait "$pid" 2>/dev/null || true
+              if [ -n "$pid" ]; then
+                for _ in $(seq 1 20); do
+                  kill -0 -- "-$pid" 2>/dev/null || break
+                  sleep 0.1
+                done
+                kill -KILL -- "-$pid" 2>/dev/null || true
+                wait "$pid" 2>/dev/null || true
+              fi
             done
             for db in "${shard_dbs[@]:-}"; do
               [ -n "$db" ] && dropdb --if-exists -h "${PGHOST:-127.0.0.1}" -p "${PGPORT:-5432}" -U "${PGUSER:-postgres}" "$db" >/dev/null 2>&1 || true
@@ -449,13 +457,18 @@ jobs:
             db_name="${shard_dbs[$i]}"
             wroot="${worker_roots[$i]}"
             echo "Launching dynamic pagination worker $((i + 1))/${workers} (${db_name})"
-            (
+            setsid bash -euo pipefail -c '
+              idx="$1"
+              db_name="$2"
+              wroot="$3"
+              queue_dir="$4"
+              log_dir="$5"
               t0="$(date +%s)"
               worker_rc=0
               worker_cases=0
               worker_designs=()
               for task_file in "${queue_dir}"/*.task; do
-                claim_file="${task_file}.w${i}"
+                claim_file="${task_file}.w${idx}"
                 mv "${task_file}" "${claim_file}" 2>/dev/null || continue
                 design="$(cat "${claim_file}")"
                 worker_designs+=("${design}")
@@ -464,7 +477,7 @@ jobs:
                 (cd "${wroot}" && FS_DB_NAME="$db_name" BEPDF_PAGINATION_DESIGNS="${design}" \
                   php Plugins/BeplyPDFStudio/Tests/run-short-document-pagination.php) > "${out_file}" 2>&1 || rc=$?
                 cat "${out_file}"
-                d_cases="$(grep -oE 'SHORT_DOCUMENT_PAGINATION total=[0-9]+' "${out_file}" | tail -1 | cut -d= -f2 || echo 0)"
+                d_cases="$(grep -oE "SHORT_DOCUMENT_PAGINATION total=[0-9]+" "${out_file}" | tail -1 | cut -d= -f2 || echo 0)"
                 if [ "${d_cases:-0}" -le 0 ]; then
                   echo "::error::Pagination design ${design} executed 0 cases"
                   worker_rc=1
@@ -479,7 +492,7 @@ jobs:
               echo "WORKER_CASES=${worker_cases}"
               echo "SHARD_WALL_SECONDS=$((t1 - t0))"
               exit "$worker_rc"
-            ) > "${log_dir}/shard_${i}.log" 2>&1 &
+            ' _ "$i" "$db_name" "$wroot" "$queue_dir" "$log_dir" > "${log_dir}/shard_${i}.log" 2>&1 &
             pids+=("$!")
           done
           failed=0
