@@ -158,10 +158,21 @@ class Init extends InitClass
 
         new BeplyPdfInternalFormat();
         new BeplyPdfExtraFieldMaster();
-        new BeplyPdfExtraFieldPresupuesto();
-        new BeplyPdfExtraFieldPedido();
-        new BeplyPdfExtraFieldAlbaran();
-        new BeplyPdfExtraFieldFactura();
+        $db = new DataBase();
+        if ($db->connect()) {
+            if ($db->tableExists('presupuestoscli')) {
+                new BeplyPdfExtraFieldPresupuesto();
+            }
+            if ($db->tableExists('pedidoscli')) {
+                new BeplyPdfExtraFieldPedido();
+            }
+            if ($db->tableExists('albaranescli')) {
+                new BeplyPdfExtraFieldAlbaran();
+            }
+            if ($db->tableExists('facturascli')) {
+                new BeplyPdfExtraFieldFactura();
+            }
+        }
         PdfStudioDatabaseIndexes::ensure();
         $this->withSeedLock(function (): void {
             // Antes de sembrar: los estilos nuevos se quedan como están.
