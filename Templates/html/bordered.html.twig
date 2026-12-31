@@ -82,17 +82,19 @@
   .header-notice { font-size: {{ font_size }}px; line-height: 1.32; color: {{ text_color }}; text-align: center; padding: 0 4px; }
 
   /* Tabla de líneas con marco redondeado y separadores verticales */
-  .l-items { border: 1px solid {{ color1 }}; border-radius: 5px; overflow: hidden; margin-bottom: 8px; background: #ffffff; }
+  .l-items { border: 1px solid {{ color1 }}; border-radius: {% if lines_border_fill > 0 %}5px 5px 0 0{% else %}5px{% endif %}; {% if lines_border_fill > 0 %}border-bottom: none;{% else %}overflow: hidden;{% endif %} margin-bottom: 8px; background: #ffffff; position: relative; }
+  {% if lines_border_fill > 0 %}
+  .l-items::after { content: ""; position: absolute; top: 100%; left: -1px; right: -1px; height: {{ lines_border_fill }}px; border-left: 1px solid {{ color1 }}; border-right: 1px solid {{ color1 }}; border-bottom: 1px solid {{ color1 }}; border-radius: 0 0 5px 5px; }
+  {% endif %}
   .desc-table { table-layout: fixed; border-collapse: separate; border-spacing: 0; width: 100%; }
   .desc-table thead th { background: {{ color3 }}; color: {{ text_color }}; font-weight: 700; font-size: {{ font_size - 1 }}px; text-transform: uppercase; padding: 6px 7px; border-right: 0.6pt solid {{ color1 }}; border-bottom: 1px solid {{ color1 }}; }
-  .desc-table thead th:last-child { border-right: none; }
+  .desc-table thead th:first-child { border-top-left-radius: 4px; }
+  .desc-table thead th:last-child { border-right: none; border-top-right-radius: 4px; }
   .desc-table tbody td { font-size: {{ font_size - 1 }}px; padding: 5px 7px; border-right: 0.6pt solid {{ color1 }}; color: {{ text_color }}; vertical-align: top; }
   .desc-table tbody td:last-child { border-right: none; }
-  .desc-table tbody tr.br-filler-row td { padding-top: 0; padding-bottom: 0; border-right: 0.6pt solid {{ color1 }}; }
-  .desc-table tbody tr.br-filler-row td:last-child { border-right: none; }
 
   /* Bloque inferior: campos adicionales + recuadro firma, forma de pago, totales, recibos, aviso legal */
-  .bottom { {% if not (bottom_anchor_gap > 0 and is_document) %}margin-top: 4px;{% endif %} }
+  .bottom { {% if bottom_anchor_transform %}transform: translateY({{ bottom_anchor_gap }}px); transform-origin: top left;{% else %}padding-top: {{ bottom_anchor_gap }}px;{% endif %} }
   .br-bottom-card { margin-bottom: 6px; }
   .extra-grid-wrap { border: 1px solid {{ color1 }}; border-radius: 5px; overflow: hidden; background: #ffffff; margin-bottom: 6px; break-inside: avoid; }
   .extra-grid-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
@@ -117,7 +119,7 @@
   .tax-table th { border-bottom: 1px solid {{ color1 }}; text-align: center; font-weight: 700; padding: 2px 6px 3px 6px; }
   .tax-table td { text-align: center; padding: 3px 6px 2px 6px; white-space: nowrap; }
   .grand-total-line { text-align: right; font-size: {{ title_font_size }}px; font-weight: 700; color: {{ color1 }}; white-space: nowrap; }
-  .units-line { text-align: right; font-size: {{ font_size - 1 }}px; color: {{ muted_color }}; margin-top: 2px; }
+  .units-line { text-align: right; font-size: {{ font_size - 1 }}px; color: {{ muted_color }}; margin-bottom: 2px; }
 
   .receipt-table { width: 100%; border-collapse: separate; border-spacing: 0; }
   .receipt-table th { background: {{ color3 }}; color: {{ text_color }}; font-weight: 700; font-size: {{ font_size - 2 }}px; padding: 4px 7px; border-bottom: 1px solid {{ color1 }}; text-align: left; }
@@ -274,13 +276,6 @@
             {% endfor %}
           </tr>
           {% endfor %}
-          {% if is_document and bottom_anchor_gap > 16 and columns is not empty %}
-          <tr class="br-filler-row">
-            {% for c in columns %}
-            <td style="height:{{ bottom_anchor_gap }}px;">{% if loop.first %}&nbsp;{% endif %}</td>
-            {% endfor %}
-          </tr>
-          {% endif %}
         </tbody>
       </table>
       {% include '_generic-report-sections.html.twig' %}
@@ -359,7 +354,7 @@
     {% set slot = slots.OBSERVATIONS_AFTER %}{% include '_slot.html.twig' %}
 
     {# ---------- FORMA DE PAGO ---------- #}
-    {% if not hide_payment_methods and payment_method_text %}
+    {% if not hide_payment_methods and payment_method_text and not receipts %}
     <div class="br-rounded br-pad-sm br-bottom-card">
       <table class="payment-bar-table">
         <tr>
@@ -406,10 +401,10 @@
             {% endif %}
           </td>
           <td style="width:42%; text-align:right;">
-            <div class="grand-total-line" data-beply-summary-total="true" data-beply-total-euros="true">{{ 'total'|trans }}:&nbsp;&nbsp;{{ totals.total }}</div>
             {% if totals.units %}
             <div class="units-line" data-beply-total-units="true">{{ totals.units.label }}: {{ totals.units.value }}</div>
             {% endif %}
+            <div class="grand-total-line" data-beply-summary-total="true" data-beply-total-euros="true">{{ 'total'|trans }}:&nbsp;&nbsp;{{ totals.total }}</div>
           </td>
         </tr>
       </table>

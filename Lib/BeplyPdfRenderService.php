@@ -228,19 +228,13 @@ class BeplyPdfRenderService
         }
         $config->thanksTitle = $overlay->thanksTitle;
         $config->thanksText = $overlay->thanksText;
-        if (trim((string) $overlay->companyExtraText) !== '') {
-            $config->companyExtraText = $overlay->companyExtraText;
-        }
-        if (trim((string) $overlay->headerText) !== '') {
-            $config->headerText = $overlay->headerText;
-        }
+        $config->companyExtraText = $overlay->companyExtraText;
+        $config->headerText = $overlay->headerText;
         if ($overlay->extraFieldsWidth >= 10 && $overlay->extraFieldsWidth <= 100) {
             $config->extraFieldsWidth = $overlay->extraFieldsWidth;
         }
         $config->showSignatureBox = $overlay->showSignatureBox;
-        if (trim((string) $overlay->signatureBoxText) !== '') {
-            $config->signatureBoxText = $overlay->signatureBoxText;
-        }
+        $config->signatureBoxText = $overlay->signatureBoxText;
         if ($overlay->signatureBoxHeight >= 5 && $overlay->signatureBoxHeight <= 150) {
             $config->signatureBoxHeight = $overlay->signatureBoxHeight;
         }

@@ -883,29 +883,8 @@ class BeplyHtmlRenderService
                 (string) $cfg->thanksText
             )
             : 0;
-        if ($isDoc && $cfg->diseno === 'bordered' && $bottomAnchorGap > 0) {
-            $extraReserve = 0;
-            if (!empty($extraFieldsGrid['has_data'])) {
-                $extraReserve += max(36, count($extraFieldsGrid['rows']) * (max(8, (int) $cfg->fontSize) + 12) + 14);
-            }
-            if ((bool) $cfg->showSignatureBox) {
-                $sigPx = (int) round(max(10, (int) $cfg->signatureBoxHeight) * 3.78) + 14;
-                $extraReserve = max($extraReserve, $sigPx);
-            }
-            if ($paymentMethodText !== '') {
-                $extraReserve += max(28, (int) $cfg->fontSize + 18);
-            }
-            if (trim((string) $cfg->headerText) !== '') {
-                $headerLines = max(1, substr_count(trim((string) $cfg->headerText), "\n") + 1);
-                $extraReserve += max(0, ($headerLines - 2) * ((int) $cfg->fontSize + 5));
-            }
-            if (mb_strlen(trim((string) $cfg->pageFooterText)) > 255) {
-                $extraReserve += 28;
-            }
-            $bottomAnchorGap = max(0, $bottomAnchorGap - $extraReserve - 36);
-        }
-        $linesBorderFill = $cfg->diseno === 'legacy_boxes'
-            ? max(0, $bottomAnchorGap - max(8, (int) round(max(7, (int) $cfg->fontSize) * 1.5)))
+        $linesBorderFill = in_array($cfg->diseno, ['legacy_boxes', 'bordered'], true)
+            ? max(0, $bottomAnchorGap - ($cfg->diseno === 'bordered' ? 8 : max(8, (int) round(max(7, (int) $cfg->fontSize) * 1.5))))
             : 0;
 
         return [

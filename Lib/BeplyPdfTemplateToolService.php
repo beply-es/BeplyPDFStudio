@@ -255,12 +255,14 @@ class BeplyPdfTemplateToolService
         $config->lineColumnsAlign = [];
         $config->lineColumnsType = [];
         $config->lineColumnsWidth = [];
+        $config->lineColumnsLabel = [];
         foreach ((array) ($args['columns'] ?? []) as $column) {
             $field = (string) ($column['field'] ?? '');
             $config->lineColumns[] = $field;
             $config->lineColumnsAlign[] = (string) ($column['align'] ?? (in_array($field, ['descripcion', 'referencia'], true) ? 'left' : 'right'));
             $config->lineColumnsType[] = (string) ($column['type'] ?? 'text');
             $config->lineColumnsWidth[] = isset($column['width']) ? (int) $column['width'] : BeplyPdfConfig::defaultLineColumnWidth($field);
+            $config->lineColumnsLabel[] = trim((string) ($column['label'] ?? ''));
         }
         $errors = (new BeplyPdfConfigValidator())->validateColumns($config);
         if ($errors !== []) {
