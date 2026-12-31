@@ -253,5 +253,22 @@
     "beplypdf-layout-prisma": "Bi koloreko goiburu geometrikoa eta guztizkoa kutxan.",
     "beplypdf-layout-studio_quote": "Aurrekontu minimalista, marka tipografikoarekin eta sinadurarekin.",
     "beplypdf-format-style-scope": "«%name%» formatuaren diseinu bisuala editatzen ari zara. Inprimatze-formatua ez da aldatzen.",
-    "beplypdf-encryption-failed": "Ezin izan da PDFa konfiguratutako pasahitzarekin zifratu; esportazioa bertan behera utzi da dokumentua babesik gabe ez erakusteko."
+    "beplypdf-encryption-failed": "Ezin izan da PDFa konfiguratutako pasahitzarekin zifratu; esportazioa bertan behera utzi da dokumentua babesik gabe ez erakusteko.",
+    "beplypdf-layout-bordered": "Kutxa biribildu monokromoak eremu gehigarriekin eta aukerako sinadurarekin",
+    "beplypdf-extra-fields": "Eremu gehigarriak",
+    "beplypdf-extra-field-title": "Izenburua",
+    "beplypdf-extra-field-value": "Balioa",
+    "beplypdf-extra-field-default-value": "Balio lehenetsia",
+    "beplypdf-extra-field-row": "Errenkada",
+    "beplypdf-extra-field-col": "Zutabea",
+    "beplypdf-extra-field-position": "Kokapena",
+    "beplypdf-extra-field-title-required": "Eremu gehigarriaren izenburua derrigorrezkoa da",
+    "beplypdf-line-custom-label": "Etiketa pertsonalizatua",
+    "beplypdf-show-signature-box": "Erakutsi sinadura-laukia",
+    "beplypdf-group-header-signature": "Goiburua eta sinadura-laukia",
+    "beplypdf-company-extra-text": "Enpresaren testu gehigarria",
+    "beplypdf-header-text": "Goiburuko ohar-testua",
+    "beplypdf-signature-box-text": "Sinadura-laukiaren testua",
+    "beplypdf-extra-fields-width": "Eremu gehigarrien zabalera (%)",
+    "beplypdf-signature-box-height": "Sinadura-laukiaren altuera (mm)"
 }

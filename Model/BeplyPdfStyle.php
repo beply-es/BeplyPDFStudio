@@ -195,6 +195,18 @@ class BeplyPdfStyle extends ModelClass
     public $product_image_width;
     /** @var int */
     public $product_image_height;
+    /** @var string */
+    public $company_extra_text;
+    /** @var string */
+    public $header_text;
+    /** @var int */
+    public $extra_fields_width;
+    /** @var bool */
+    public $show_signature_box;
+    /** @var string */
+    public $signature_box_text;
+    /** @var int */
+    public $signature_box_height;
 
     public function clear(): void
     {
@@ -251,6 +263,7 @@ class BeplyPdfStyle extends ModelClass
             'align' => $this->csvToArray($this->line_columns_align),
             'type' => $this->csvToArray($this->line_columns_type),
             'width' => [],
+            'label' => [],
         ], $storedColumnsAreCanonical);
 
         return BeplyPdfConfig::fromArray([
@@ -302,6 +315,13 @@ class BeplyPdfStyle extends ModelClass
             'line_columns_align' => $cols['align'],
             'line_columns_type' => $cols['type'],
             'line_columns_width' => $cols['width'],
+            'line_columns_label' => $cols['label'],
+            'company_extra_text' => $this->company_extra_text,
+            'header_text' => $this->header_text,
+            'extra_fields_width' => $this->extra_fields_width,
+            'show_signature_box' => $this->show_signature_box,
+            'signature_box_text' => $this->signature_box_text,
+            'signature_box_height' => $this->signature_box_height,
             'footer_text' => $this->footer_text,
             'footer_font_size' => $this->footer_font_size,
             'footer_align' => $this->footer_align,
@@ -336,23 +356,24 @@ class BeplyPdfStyle extends ModelClass
      * Lee las columnas de líneas desde las filas hijas (BeplyPdfColumn), ordenadas.
      * Devuelve arrays vacíos si el estilo aún no tiene filas (se usará el CSV legacy).
      *
-     * @return array{columns: string[], align: string[], type: string[], width: int[]}
+     * @return array{columns: string[], align: string[], type: string[], width: int[], label: string[]}
      */
     public function columnsConfig(): array
     {
-        $out = ['columns' => [], 'align' => [], 'type' => [], 'width' => []];
+        $out = ['columns' => [], 'align' => [], 'type' => [], 'width' => [], 'label' => []];
         if (empty($this->id)) {
             return $out;
         }
         $where = [Where::eq('idstyle', $this->id)];
         foreach (BeplyPdfColumn::all($where, ['orden' => 'ASC', 'id' => 'ASC'], 0, 0) as $col) {
-            if (!in_array($col->fieldname, BeplyPdfConfig::COLUMNAS, true)) {
+            if (!BeplyPdfConfig::isSupportedLineColumn((string) $col->fieldname)) {
                 continue;
             }
-            $out['columns'][] = $col->fieldname;
+            $out['columns'][] = (string) $col->fieldname;
             $out['align'][] = $col->align;
             $out['type'][] = in_array($col->coltype, BeplyPdfConfig::COLUMN_TYPES, true) ? $col->coltype : 'text';
             $out['width'][] = (int) $col->width;
+            $out['label'][] = trim((string) ($col->label ?? ''));
         }
         return $out;
     }
@@ -408,6 +429,7 @@ class BeplyPdfStyle extends ModelClass
                 $col = new BeplyPdfColumn();
                 $col->idstyle = (int) $this->id;
                 $col->fieldname = $field;
+                $col->label = trim((string) ($c->lineColumnsLabel[$i] ?? ''));
                 $col->align = $c->lineColumnsAlign[$i] ?? 'left';
                 $col->coltype = $c->lineColumnsType[$i] ?? 'text';
                 $col->width = (int) ($c->lineColumnsWidth[$i] ?? 0);
@@ -432,15 +454,16 @@ class BeplyPdfStyle extends ModelClass
         }
     }
 
-    /** @return array{columns: string[], align: string[], type: string[], width: int[]} */
+    /** @return array{columns: string[], align: string[], type: string[], width: int[], label: string[]} */
     private function columnsSnapshotFromConfig(BeplyPdfConfig $c): array
     {
-        $snapshot = ['columns' => [], 'align' => [], 'type' => [], 'width' => []];
+        $snapshot = ['columns' => [], 'align' => [], 'type' => [], 'width' => [], 'label' => []];
         foreach ($c->lineColumns as $i => $field) {
             $snapshot['columns'][] = $field;
             $snapshot['align'][] = $c->lineColumnsAlign[$i] ?? 'left';
             $snapshot['type'][] = $c->lineColumnsType[$i] ?? 'text';
             $snapshot['width'][] = (int) ($c->lineColumnsWidth[$i] ?? 0);
+            $snapshot['label'][] = trim((string) ($c->lineColumnsLabel[$i] ?? ''));
         }
         return $snapshot;
     }

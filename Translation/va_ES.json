@@ -253,5 +253,22 @@
     "beplypdf-layout-prisma": "Capçalera bicolor geomètrica i total en caixa.",
     "beplypdf-layout-studio_quote": "Pressupost minimalista amb marca tipogràfica i signatura.",
     "beplypdf-format-style-scope": "Estàs editant el disseny visual del format «%name%». El format d'impressió no canvia.",
-    "beplypdf-encryption-failed": "No s'ha pogut xifrar el PDF amb la contrasenya configurada; l'exportació s'ha cancel·lat per no exposar el document sense protecció."
+    "beplypdf-encryption-failed": "No s'ha pogut xifrar el PDF amb la contrasenya configurada; l'exportació s'ha cancel·lat per no exposar el document sense protecció.",
+    "beplypdf-layout-bordered": "Caixes arredonides monocromes amb camps addicionals i firma opcional",
+    "beplypdf-extra-fields": "Camps addicionals",
+    "beplypdf-extra-field-title": "Títol",
+    "beplypdf-extra-field-value": "Valor",
+    "beplypdf-extra-field-default-value": "Valor per defecte",
+    "beplypdf-extra-field-row": "Fila",
+    "beplypdf-extra-field-col": "Columna",
+    "beplypdf-extra-field-position": "Posició",
+    "beplypdf-extra-field-title-required": "El títol del camp addicional és obligatori",
+    "beplypdf-line-custom-label": "Etiqueta personalitzada",
+    "beplypdf-show-signature-box": "Mostrar requadre de firma",
+    "beplypdf-group-header-signature": "Capçalera i requadre de firma",
+    "beplypdf-company-extra-text": "Text addicional d'empresa",
+    "beplypdf-header-text": "Text d'avís en capçalera",
+    "beplypdf-signature-box-text": "Text del requadre de firma",
+    "beplypdf-extra-fields-width": "Amplària camps addicionals (%)",
+    "beplypdf-signature-box-height": "Altura requadre firma (mm)"
 }

@@ -89,6 +89,7 @@ class AdminBeplyPdf extends ListController
     {
         $this->createViewsTemplates();
         $this->createViewsFormats();
+        $this->createViewsExtraFields();
     }
 
     protected function createViewsTemplates(string $viewName = 'ListBeplyPdfStyle'): void
@@ -110,6 +111,15 @@ class AdminBeplyPdf extends ListController
         $this->addView($viewName, 'BeplyPdfFormatoDocumento', 'beplypdf-formats', 'fa-solid fa-print');
         $this->addSearchFields($viewName, ['nombre', 'titulo', 'texto']);
         $this->addOrderBy($viewName, ['nombre'], 'name');
+        $this->setSettings($viewName, 'btnPrint', false);
+    }
+
+    protected function createViewsExtraFields(string $viewName = 'ListBeplyPdfExtraFieldMaster'): void
+    {
+        $this->addView($viewName, 'BeplyPdfExtraFieldMaster', 'beplypdf-extra-fields', 'fa-solid fa-table-cells');
+        $this->addSearchFields($viewName, ['titulo', 'valor_defecto']);
+        $this->addOrderBy($viewName, ['pos_fila_defecto', 'pos_col_defecto'], 'beplypdf-extra-field-position', 1);
+        $this->addOrderBy($viewName, ['titulo'], 'beplypdf-extra-field-title');
         $this->setSettings($viewName, 'btnPrint', false);
     }
 

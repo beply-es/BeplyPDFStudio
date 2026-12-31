@@ -29,7 +29,7 @@ class BeplyPdfConfig
 {
     public const DISENOS = [
         'legacy_standard', 'legacy_summary', 'legacy_boxes', 'legacy_framed', 'legacy_banner',
-        'corporate', 'azure', 'prisma', 'studio_quote',
+        'corporate', 'azure', 'prisma', 'studio_quote', 'bordered',
     ];
     public const PAPELES = ['A4', 'A5', 'Letter', 'Legal'];
     public const ORIENTACIONES = ['portrait', 'landscape'];
@@ -105,6 +105,18 @@ class BeplyPdfConfig
     public array $lineColumnsType = ['text', 'number', 'money', 'percentage', 'money', 'percentage'];
     /** @var int[] ancho relativo por columna (0 = automático por contenido) */
     public array $lineColumnsWidth = [48, 8, 13, 7, 14, 7];
+    /** @var string[] etiqueta personalizada opcional por columna ('' = etiqueta traducida por defecto) */
+    public array $lineColumnsLabel = [];
+
+    // Texto de empresa / cabecera
+    public string $companyExtraText = '';
+    public string $headerText = '';
+
+    // Campos adicionales y recuadro de firma
+    public int $extraFieldsWidth = 40;
+    public bool $showSignatureBox = false;
+    public string $signatureBoxText = '';
+    public int $signatureBoxHeight = 22;
 
     // Texto final
     public string $footerText = '';
@@ -124,6 +136,16 @@ class BeplyPdfConfig
     public string $pdfPassword = '';
     public int $productImageWidth = 50;
     public int $productImageHeight = 50;
+
+    public static function isExternalLineColumnKey(string $key): bool
+    {
+        return preg_match('/^caracteristica_[1-9]\d*$/', $key) === 1;
+    }
+
+    public static function isSupportedLineColumn(string $key): bool
+    {
+        return in_array($key, self::COLUMNAS, true) || self::isExternalLineColumnKey($key);
+    }
 
     public static function defaultLineColumnWidth(string $key): int
     {
@@ -216,6 +238,13 @@ class BeplyPdfConfig
             'line_columns_align' => $this->lineColumnsAlign,
             'line_columns_type' => $this->lineColumnsType,
             'line_columns_width' => $this->lineColumnsWidth,
+            'line_columns_label' => $this->lineColumnsLabel,
+            'company_extra_text' => $this->companyExtraText,
+            'header_text' => $this->headerText,
+            'extra_fields_width' => $this->extraFieldsWidth,
+            'show_signature_box' => $this->showSignatureBox,
+            'signature_box_text' => $this->signatureBoxText,
+            'signature_box_height' => $this->signatureBoxHeight,
             'footer_text' => $this->footerText,
             'footer_font_size' => $this->footerFontSize,
             'footer_align' => $this->footerAlign,

@@ -84,6 +84,7 @@ abstract class AbstractBeplyPdfLayout implements BeplyPdfLayoutInterface
             new BeplyAzureLayout(),
             new BeplyPrismaLayout(),
             new BeplyStudioQuoteLayout(),
+            new BeplyBorderedLayout(),
         ] as $layout) {
             $out[$layout->key()] = $layout;
         }

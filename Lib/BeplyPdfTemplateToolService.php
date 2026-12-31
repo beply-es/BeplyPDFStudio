@@ -54,7 +54,7 @@ class BeplyPdfTemplateToolService
     public const VISIBLE_FIELDS = [
         'show_customer_code', 'show_customer_phones', 'show_customer_email', 'apply_customer_language',
         'show_number2', 'show_supplier_number', 'show_payment_date', 'show_agent', 'show_draft_warning',
-        'show_parent_docs', 'show_certification_settlement', 'show_total_units', 'hide_company_data', 'hide_shipping_address', 'hide_invoice_number',
+        'show_parent_docs', 'show_certification_settlement', 'show_total_units', 'show_signature_box', 'hide_company_data', 'hide_shipping_address', 'hide_invoice_number',
         'hide_series', 'hide_notes', 'hide_payment_methods', 'hide_receipts', 'hide_due_dates',
         'print_attachments', 'show_without_vat',
     ];
@@ -63,13 +63,18 @@ class BeplyPdfTemplateToolService
     public const TEMPLATE_FIELDS = [
         'paper_size', 'orientation', 'margin_top', 'margin_bottom', 'margin_left', 'margin_right',
         'logo_size', 'logo_position', 'color_primary', 'color_secondary', 'color_tertiary', 'color_text',
-        'font_family', 'font_size', 'title_font_size', 'footer_text', 'footer_align', 'footer_font_size',
+        'font_family', 'font_size', 'title_font_size', 'company_extra_text', 'header_text',
+        'extra_fields_width', 'signature_box_text', 'signature_box_height',
+        'footer_text', 'footer_align', 'footer_font_size',
         'footer_image_align', 'footer_image_width', 'thanks_title', 'thanks_text', 'page_footer_text',
         'page_footer_align', 'page_footer_font_size',
     ];
 
     /** Campos de texto del diseño de un formato (pestaña Textos de EditBeplyPdfFormat). */
-    public const FORMAT_DESIGN_FIELDS = ['thanks_title', 'thanks_text', 'footer_image_align', 'footer_image_width'];
+    public const FORMAT_DESIGN_FIELDS = [
+        'company_extra_text', 'header_text', 'extra_fields_width', 'signature_box_text', 'signature_box_height',
+        'thanks_title', 'thanks_text', 'footer_image_align', 'footer_image_width',
+    ];
 
     public const MAX_LIMIT = 50;
 
@@ -250,12 +255,14 @@ class BeplyPdfTemplateToolService
         $config->lineColumnsAlign = [];
         $config->lineColumnsType = [];
         $config->lineColumnsWidth = [];
+        $config->lineColumnsLabel = [];
         foreach ((array) ($args['columns'] ?? []) as $column) {
             $field = (string) ($column['field'] ?? '');
             $config->lineColumns[] = $field;
             $config->lineColumnsAlign[] = (string) ($column['align'] ?? (in_array($field, ['descripcion', 'referencia'], true) ? 'left' : 'right'));
             $config->lineColumnsType[] = (string) ($column['type'] ?? 'text');
             $config->lineColumnsWidth[] = isset($column['width']) ? (int) $column['width'] : BeplyPdfConfig::defaultLineColumnWidth($field);
+            $config->lineColumnsLabel[] = trim((string) ($column['label'] ?? ''));
         }
         $errors = (new BeplyPdfConfigValidator())->validateColumns($config);
         if ($errors !== []) {

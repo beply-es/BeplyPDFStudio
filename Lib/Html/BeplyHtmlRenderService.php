@@ -24,6 +24,7 @@ use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentContext;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfReceiptPaymentInfo;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentExtensionRegistry;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentSlot;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfExtraFieldsService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfBuyerFiscalIdentity;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfEncryptionException;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfFiscalQrRegistry;
@@ -50,7 +51,7 @@ use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentLabels;
 class BeplyHtmlRenderService
 {
     /** Diseños servidos por el motor HTML/WeasyPrint (el resto siguen en el motor de coordenadas). */
-    public const HTML_DESIGNS = ['legacy_summary', 'legacy_standard', 'legacy_boxes', 'legacy_framed', 'legacy_banner', 'corporate', 'azure', 'prisma', 'studio_quote'];
+    public const HTML_DESIGNS = ['legacy_summary', 'legacy_standard', 'legacy_boxes', 'legacy_framed', 'legacy_banner', 'corporate', 'azure', 'prisma', 'studio_quote', 'bordered'];
 
     /** Plantilla Twig por diseño. */
     private const TEMPLATES = [
@@ -63,6 +64,7 @@ class BeplyHtmlRenderService
         'azure' => 'azure.html.twig',
         'prisma' => 'prisma.html.twig',
         'studio_quote' => 'studio-quote.html.twig',
+        'bordered' => 'bordered.html.twig',
     ];
 
     private const GENERIC_TABLE_TEMPLATE = 'generic-table.html.twig';
@@ -823,6 +825,11 @@ class BeplyHtmlRenderService
             $receipts = $this->receiptsData($cfg, $model, $coddivisa, $docContext);
             $shipping = $cfg->hideShippingAddress ? [] : $this->shippingData($model);
             $doc = $this->docData($cfg, $model, $coddivisa, $format);
+            $rawExtraFields = ($model instanceof BeplyPdfSampleDoc && !property_exists($model, 'beplyPdfExtraFields'))
+                ? BeplyPdfExtraFieldsService::sampleFieldsForPreview()
+                : BeplyPdfExtraFieldsService::fieldsForDocument($model);
+            $extraFieldsGrid = BeplyPdfExtraFieldsService::buildGrid($rawExtraFields);
+            $paymentMethodText = $cfg->hidePaymentMethods ? '' : $this->paymentMethodSummaryText($model);
         } else {
             // --- GENÉRICO del core (ficha / listado / informe): solo cabecera + tabla ---
             $company = $this->companyData((object) ['idempresa' => $generic['idempresa'] ?? null]);
@@ -841,6 +848,8 @@ class BeplyHtmlRenderService
             $observationsTitle = Tools::lang()->trans('observations');
             $receipts = [];
             $shipping = [];
+            $extraFieldsGrid = ['has_data' => false, 'num_cols' => 0, 'rows' => []];
+            $paymentMethodText = '';
             $doc = [
                 'title' => mb_strtoupper($this->plain($generic['title'] ?? '')),
                 'code' => '', 'numero' => '', 'numero2' => '', 'serie' => '',
@@ -874,8 +883,8 @@ class BeplyHtmlRenderService
                 (string) $cfg->thanksText
             )
             : 0;
-        $linesBorderFill = $cfg->diseno === 'legacy_boxes'
-            ? max(0, $bottomAnchorGap - max(8, (int) round(max(7, (int) $cfg->fontSize) * 1.5)))
+        $linesBorderFill = in_array($cfg->diseno, ['legacy_boxes', 'bordered'], true)
+            ? max(0, $bottomAnchorGap - ($cfg->diseno === 'bordered' ? 8 : max(8, (int) round(max(7, (int) $cfg->fontSize) * 1.5))))
             : 0;
 
         return [
@@ -941,9 +950,18 @@ class BeplyHtmlRenderService
             'receipts' => $receipts,
             'footer_text' => $this->richTextHtml($cfg->footerText),
             'footer_text_plain' => $this->richTextPlain($cfg->footerText),
+            'footer_font_size' => max(7, (int) $cfg->footerFontSize),
             'footer_align' => in_array($cfg->footerAlign, ['left', 'center', 'right', 'justify'], true)
                 ? $cfg->footerAlign
                 : 'justify',
+            'company_extra_text' => $this->plain($cfg->companyExtraText),
+            'header_text' => $this->plain($cfg->headerText),
+            'extra_fields_grid' => $extraFieldsGrid,
+            'extra_fields_width' => max(10, min(100, (int) $cfg->extraFieldsWidth)),
+            'show_signature_box' => (bool) $cfg->showSignatureBox,
+            'signature_box_text' => $this->plain($cfg->signatureBoxText),
+            'signature_box_height' => max(5, min(150, (int) $cfg->signatureBoxHeight)),
+            'payment_method_text' => $this->plain($paymentMethodText),
             'thanks_title' => $this->plain($cfg->thanksTitle),
             'thanks_text' => $this->plain($cfg->thanksText),
             // Pie de página (numeración): respeta pageFooterText/Align/FontSize. Vacío => sin pie.
@@ -1512,6 +1530,16 @@ class BeplyHtmlRenderService
                     || (int) ($cfg->lineColumnsWidth[$sourceIndex === false ? $i : $sourceIndex] ?? 0) > 0;
             }
         }
+        $externalByKey = [];
+        $externalOrdered = [];
+        if ($context !== null) {
+            foreach (BeplyPdfDocumentExtensionRegistry::lineColumnsFor($context) as $column) {
+                $externalByKey[$column->key] = $column;
+                $externalOrdered[] = $column;
+            }
+        }
+        $consumedExternal = [];
+
         $out = [];
         $layoutColumns = [];
         foreach ($configured as $i => $key) {
@@ -1519,16 +1547,53 @@ class BeplyHtmlRenderService
                 continue;
             }
             $sourceIndex = array_search($key, $cfg->lineColumns, true);
-            $label = $labels[$key] ?? ucfirst($key);
+            $metaIdx = $sourceIndex === false ? $i : $sourceIndex;
+            $customLabel = trim((string) ($cfg->lineColumnsLabel[$metaIdx] ?? ''));
+            $configuredWidth = max(0, (int) ($cfg->lineColumnsWidth[$metaIdx] ?? 0));
+
+            if (BeplyPdfConfig::isExternalLineColumnKey($key)) {
+                if (!isset($externalByKey[$key])) {
+                    continue;
+                }
+                $column = $externalByKey[$key];
+                $consumedExternal[$key] = true;
+                $colLabel = $customLabel !== '' ? $customLabel : $column->label;
+                $configuredAlign = (string) ($cfg->lineColumnsAlign[$metaIdx] ?? '');
+                $colAlign = in_array($configuredAlign, ['left', 'center', 'right'], true)
+                    ? $configuredAlign
+                    : (in_array($column->align, ['left', 'center', 'right'], true) ? $column->align : 'left');
+                $values = $this->externalColumnValues($column, $lines, $context);
+                $weight = $configuredWidth > 0
+                    ? (float) $configuredWidth
+                    : ((int) $column->width > 0 ? (float) $column->width : $this->automaticTextWeight($colLabel, $values, 8.0));
+                $out[] = [
+                    'key' => $column->key,
+                    'label' => $colLabel,
+                    'align' => $colAlign,
+                    'width' => 0.0,
+                    'external' => true,
+                    'column' => $column,
+                ];
+                $layoutColumns[] = [
+                    'key' => $column->key,
+                    'weight' => $weight,
+                    'content_em' => $this->maxEmWidth($values),
+                    'label_em' => BeplyPdfLineTableLayout::longestWordEm(mb_strtoupper($colLabel)) * 1.08,
+                    'flexible' => false,
+                    'external' => true,
+                ];
+                continue;
+            }
+
+            $label = $customLabel !== '' ? $customLabel : ($labels[$key] ?? ucfirst($key));
             $type = $types[$key] ?? 'text';
-            $configuredWidth = max(0, (int) ($cfg->lineColumnsWidth[$sourceIndex === false ? $i : $sourceIndex] ?? 0));
             $weight = $hasConfiguredWidths
                 ? (float) $configuredWidth
                 : $this->automaticLineColumnWeight($key, $type, $label, $lines, $coddivisa);
             $out[] = [
                 'key' => $key,
                 'label' => $label,
-                'align' => $cfg->lineColumnsAlign[$sourceIndex === false ? $i : $sourceIndex]
+                'align' => $cfg->lineColumnsAlign[$metaIdx]
                     ?? ($key === 'imagen' ? 'center' : (in_array($key, ['descripcion', 'referencia'], true) ? 'left' : 'right')),
                 'width' => 0.0,
                 'external' => false,
@@ -1548,7 +1613,10 @@ class BeplyHtmlRenderService
             ];
         }
         if ($context !== null) {
-            foreach (BeplyPdfDocumentExtensionRegistry::lineColumnsFor($context) as $column) {
+            foreach ($externalOrdered as $column) {
+                if (isset($consumedExternal[$column->key])) {
+                    continue;
+                }
                 $out[] = [
                     'key' => $column->key,
                     'label' => $column->label,
@@ -1837,6 +1905,60 @@ class BeplyHtmlRenderService
             }
         }
         return false;
+    }
+
+    /**
+     * Resumen en una línea de la forma de pago del documento (con cuenta bancaria si imprimir=true).
+     */
+    private function paymentMethodSummaryText($model): string
+    {
+        if (!is_object($model) || empty($model->codpago)) {
+            return '';
+        }
+
+        $payClass = '\\FacturaScripts\\Dinamic\\Model\\FormaPago';
+        if (!class_exists($payClass)) {
+            $payClass = '\\FacturaScripts\\Core\\Model\\FormaPago';
+        }
+        if (!class_exists($payClass)) {
+            return (string) $model->codpago;
+        }
+
+        try {
+            $payMethod = new $payClass();
+            if (false === $payMethod->load((string) $model->codpago)) {
+                return (string) $model->codpago;
+            }
+            $desc = trim((string) ($payMethod->descripcion ?? ''));
+            if (false === (bool) ($payMethod->imprimir ?? true) || empty($payMethod->codcuentabanco)) {
+                return $desc;
+            }
+
+            $bankClass = '\\FacturaScripts\\Dinamic\\Model\\CuentaBanco';
+            if (!class_exists($bankClass)) {
+                $bankClass = '\\FacturaScripts\\Core\\Model\\CuentaBanco';
+            }
+            if (!class_exists($bankClass)) {
+                return $desc;
+            }
+            $bank = new $bankClass();
+            if (false === $bank->load((string) $payMethod->codcuentabanco)) {
+                return $desc;
+            }
+            $parts = [];
+            if (!empty($bank->descripcion)) {
+                $parts[] = trim((string) $bank->descripcion);
+            }
+            if (!empty($bank->iban)) {
+                $parts[] = trim((string) $bank->iban);
+            }
+            if ($parts === []) {
+                return $desc;
+            }
+            return 'Nº CTA. ' . implode(' ', $parts);
+        } catch (\Throwable $e) {
+            return '';
+        }
     }
 
     /**

@@ -23,10 +23,10 @@ final class PdfStudioDatabaseIndexesTest extends TestCase
     public function testXmlIndexesMatchDefinitionsOneToOneAndRespectPostgresLimits(): void
     {
         $definitions = PdfStudioDatabaseIndexes::definitions();
-        self::assertSame(6, count($definitions));
+        self::assertSame(11, count($definitions));
 
         $xmlFiles = glob(self::PLUGIN_DIR . '/Table/*.xml') ?: [];
-        self::assertSame(6, count($xmlFiles));
+        self::assertSame(11, count($xmlFiles));
 
         $xmlMap = [];
         $seenPhysical = [];
@@ -116,8 +116,8 @@ final class PdfStudioDatabaseIndexesTest extends TestCase
             };
 
             $first = PdfStudioDatabaseIndexes::ensure($db, $driver);
-            self::assertSame(10, $first);
-            self::assertSame(10, count($executed));
+            self::assertSame(15, $first);
+            self::assertSame(15, count($executed));
 
             $second = PdfStudioDatabaseIndexes::ensure($db, $driver);
             self::assertSame(0, $second);

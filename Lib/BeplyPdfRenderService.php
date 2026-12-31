@@ -228,6 +228,16 @@ class BeplyPdfRenderService
         }
         $config->thanksTitle = $overlay->thanksTitle;
         $config->thanksText = $overlay->thanksText;
+        $config->companyExtraText = $overlay->companyExtraText;
+        $config->headerText = $overlay->headerText;
+        if ($overlay->extraFieldsWidth >= 10 && $overlay->extraFieldsWidth <= 100) {
+            $config->extraFieldsWidth = $overlay->extraFieldsWidth;
+        }
+        $config->showSignatureBox = $overlay->showSignatureBox;
+        $config->signatureBoxText = $overlay->signatureBoxText;
+        if ($overlay->signatureBoxHeight >= 5 && $overlay->signatureBoxHeight <= 150) {
+            $config->signatureBoxHeight = $overlay->signatureBoxHeight;
+        }
         if (!empty($overlay->idFooterImage) || trim((string) $overlay->footerImageAsset) !== '') {
             $config->idFooterImage = $overlay->idFooterImage;
             $config->footerImageAsset = $overlay->footerImageAsset;
@@ -241,6 +251,7 @@ class BeplyPdfRenderService
             $config->lineColumnsAlign = $columns['align'];
             $config->lineColumnsType = $columns['type'];
             $config->lineColumnsWidth = $columns['width'];
+            $config->lineColumnsLabel = $columns['label'] ?? [];
             return;
         }
 
@@ -249,6 +260,7 @@ class BeplyPdfRenderService
             $config->lineColumnsAlign = $overlay->lineColumnsAlign;
             $config->lineColumnsType = $overlay->lineColumnsType;
             $config->lineColumnsWidth = $overlay->lineColumnsWidth;
+            $config->lineColumnsLabel = $overlay->lineColumnsLabel;
         }
     }
 

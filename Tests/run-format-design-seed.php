@@ -74,6 +74,10 @@ try {
             $global->{$field} = $value === 'right' ? 'left' : 'right';
         } elseif ($field === 'footer_image_width') {
             $global->{$field} = (int) $value + 17;
+        } elseif ($field === 'extra_fields_width') {
+            $global->{$field} = (int) $value === 55 ? 45 : 55;
+        } elseif ($field === 'signature_box_height') {
+            $global->{$field} = (int) $value === 30 ? 24 : 30;
         } elseif (is_bool($value) || in_array($value, [0, 1, '0', '1', 't', 'f'], true)) {
             $global->{$field} = !(bool) $value;
         } else {

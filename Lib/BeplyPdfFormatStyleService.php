@@ -121,16 +121,42 @@ class BeplyPdfFormatStyleService
         $align = $this->hasField($format, 'linecolalignments') ? $this->csv((string) $format->linecolalignments) : [];
         $types = $this->hasField($format, 'linecoltypes') ? $this->csv((string) $format->linecoltypes) : [];
         if (!empty($columns)) {
-            $validColumns = array_values(array_filter($columns, static function ($col) {
-                return in_array($col, BeplyPdfConfig::COLUMNAS, true);
-            }));
+            $validColumns = [];
+            $validAlign = [];
+            $validTypes = [];
+            $validLabels = [];
+            foreach ($columns as $idx => $rawCol) {
+                $colKey = $rawCol;
+                $customLabel = '';
+                if (strpos($rawCol, '|') !== false) {
+                    [$colKey, $customLabel] = explode('|', $rawCol, 2);
+                    $colKey = trim($colKey);
+                    $customLabel = trim($customLabel);
+                }
+                if ($colKey === 'pvpunitario2') {
+                    $colKey = 'pvpunitario';
+                }
+                if (!BeplyPdfConfig::isSupportedLineColumn($colKey)) {
+                    continue;
+                }
+                $validColumns[] = $colKey;
+                $validLabels[] = $customLabel;
+                $rawAlign = $align[$idx] ?? 'left';
+                $validAlign[] = in_array($rawAlign, ['left', 'center', 'right'], true) ? $rawAlign : 'left';
+                $rawType = $types[$idx] ?? 'text';
+                if (in_array($rawType, ['number0', 'number2'], true)) {
+                    $rawType = 'number';
+                }
+                $validTypes[] = in_array($rawType, BeplyPdfConfig::COLUMN_TYPES, true) ? $rawType : 'text';
+            }
             if (empty($validColumns)) {
                 return;
             }
             $config->lineColumns = $validColumns;
-            $config->lineColumnsAlign = $this->normalizedMeta($align, count($config->lineColumns), ['left', 'center', 'right'], 'left');
-            $config->lineColumnsType = $this->normalizedMeta($types, count($config->lineColumns), BeplyPdfConfig::COLUMN_TYPES, 'text');
+            $config->lineColumnsAlign = $validAlign;
+            $config->lineColumnsType = $validTypes;
             $config->lineColumnsWidth = BeplyPdfConfig::defaultLineColumnWidths($config->lineColumns);
+            $config->lineColumnsLabel = $validLabels;
         }
     }
 

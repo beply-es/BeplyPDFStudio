@@ -4,10 +4,11 @@
 > `references/23-atajos-y-deuda.md` de la skill `beply-fs-plugin-developer`.
 > Cada fila tiene un responsable con nombre. Las filas no se borran: se marcan como pagadas.
 
-**Pendientes: 7** · Vencidas: 0 · Última revisión: 2026-12-29
+**Pendientes: 8** · Vencidas: 0 · Última revisión: 2026-12-31
 
 | ID | Qué falta | Regla o fase | Consecuencia mientras falte | Decidió saltárselo | Fecha y versión | Motivo | Plazo | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D08 | Documentación de ayuda y capturas del diseño `Recuadros` (`bordered`), campos adicionales de documento, recuadro de firma y etiquetas personalizadas de columna (`BEP-6275`) | 16-documentacion, Fase 4 | La ayuda pública no documenta todavía el diseño `Recuadros`, la pestaña `Campos adicionales`, el recuadro de firma ni las etiquetas personalizadas | Tono | 2026-12-31, 7.7 | Fusión urgente de `PlantillasPDFBeply` para desbloquear la migración de `EGEVIDES` (`BEP-6219`, `BEP-6274`); tarjeta creada en `BEP-6275` | Siguiente versión | pendiente |
 | D07 | Documentación de ayuda y capturas de miniaturas de producto en líneas de documentos y listados PDF (`BEP-6148`) | 16-documentacion, Fase 4 | La ayuda pública no documenta todavía la columna `imagen`, los tamaños `product_image_width`/`height` ni las miniaturas al exportar listados | Tono | 2026-12-29, 7.6 | Publicación inmediata junto a `BeplyTheme v8.34` para `NOESTOY` y rollout nocturno; tarjeta creada en `BEP-6148` | Siguiente versión | pendiente |
 | D01 | Ayuda pública y vídeo de «Gestionar plantillas PDF desde Bep» (tools de plantillas, formatos y PDF de documentos) | 16-documentacion | El cliente no encuentra en la ayuda qué puede pedir a Bep sobre sus plantillas; la UI no cambia y su ayuda sigue siendo válida | Tono (lo pidió así el 30-11-2026) | 2026-11-30, 5.6 | Versión no oficial: integración ChatAI de todos los plugins en paralelo | Al promocionar a oficial | pendiente |
 | D02 | Contenido de marketing de las tools IA de PDF Studio en beply.es | 18-landing-producto | La web no cuenta que las plantillas se gestionan desde el chat | Tono (lo pidió así el 30-11-2026) | 2026-11-30, 5.6 | Versión no oficial | Al promocionar a oficial | pendiente |

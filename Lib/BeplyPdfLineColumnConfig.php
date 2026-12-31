@@ -28,8 +28,9 @@ class BeplyPdfLineColumnConfig
      */
     public static function resolve(array $children, array $stored, bool $storedIsCanonical = false): array
     {
-        $children = self::shape($children);
-        $stored = self::shape($stored);
+        $hasLabel = array_key_exists('label', $children) || array_key_exists('label', $stored);
+        $children = self::shape($children, $hasLabel);
+        $stored = self::shape($stored, $hasLabel);
 
         if ($storedIsCanonical && self::isUsable($stored)) {
             return $stored;
@@ -41,12 +42,13 @@ class BeplyPdfLineColumnConfig
     /**
      * Compares two materialized snapshots without losing row order or metadata.
      *
-     * @param array{columns?: array, align?: array, type?: array, width?: array} $current
-     * @param array{columns?: array, align?: array, type?: array, width?: array} $expected
+     * @param array{columns?: array, align?: array, type?: array, width?: array, label?: array} $current
+     * @param array{columns?: array, align?: array, type?: array, width?: array, label?: array} $expected
      */
     public static function matches(array $current, array $expected): bool
     {
-        return self::shape($current) === self::shape($expected);
+        $hasLabel = array_key_exists('label', $current) || array_key_exists('label', $expected);
+        return self::shape($current, $hasLabel) === self::shape($expected, $hasLabel);
     }
 
     private static function isUsable(array $config): bool
@@ -60,8 +62,8 @@ class BeplyPdfLineColumnConfig
         }
 
         $count = count($columns);
-        foreach (['align', 'type', 'width'] as $key) {
-            if ($config[$key] !== [] && count($config[$key]) !== $count) {
+        foreach (['align', 'type', 'width', 'label'] as $key) {
+            if (isset($config[$key]) && $config[$key] !== [] && count($config[$key]) !== $count) {
                 return false;
             }
         }
@@ -69,13 +71,17 @@ class BeplyPdfLineColumnConfig
         return true;
     }
 
-    private static function shape(array $config): array
+    private static function shape(array $config, bool $includeLabel = false): array
     {
-        return [
+        $out = [
             'columns' => array_values((array)($config['columns'] ?? [])),
             'align' => array_values((array)($config['align'] ?? [])),
             'type' => array_values((array)($config['type'] ?? [])),
             'width' => array_values((array)($config['width'] ?? [])),
         ];
+        if ($includeLabel) {
+            $out['label'] = array_values((array)($config['label'] ?? []));
+        }
+        return $out;
     }
 }

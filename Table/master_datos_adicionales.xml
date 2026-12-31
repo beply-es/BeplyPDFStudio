@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Document   : master_datos_adicionales.xml
+    Author     : Beply Technologies S.L.
+    Description: Definición maestra de campos adicionales configurables para documentos PDF.
+-->
+<table>
+    <column>
+        <name>id</name>
+        <type>serial</type>
+        <null>NO</null>
+    </column>
+    <column>
+        <name>titulo</name>
+        <type>character varying(100)</type>
+        <null>NO</null>
+    </column>
+    <column>
+        <name>valor_defecto</name>
+        <type>text</type>
+    </column>
+    <column>
+        <name>pos_col_defecto</name>
+        <type>integer</type>
+        <default>1</default>
+    </column>
+    <column>
+        <name>pos_fila_defecto</name>
+        <type>integer</type>
+        <default>1</default>
+    </column>
+    <constraint>
+        <name>master_datos_adicionales_pkey</name>
+        <type>PRIMARY KEY (id)</type>
+    </constraint>
+    <index>
+        <name>idx_pdf_efm_pos</name>
+        <columns>pos_fila_defecto,pos_col_defecto</columns>
+    </index>
+</table>

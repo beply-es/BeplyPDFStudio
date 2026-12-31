@@ -13,7 +13,7 @@
         <column name="order" title="beplypdf-line-order" numcolumns="2" order="105">
             <widget type="number" fieldname="orden"/>
         </column>
-        <column name="field" title="field" numcolumns="4" order="110">
+        <column name="field" title="field" numcolumns="3" order="110">
             <widget type="select" fieldname="fieldname" translate="true">
                 <values title="line-field-description">descripcion</values>
                 <values title="line-field-line-number">numlinea</values>
@@ -30,6 +30,9 @@
                 <values title="line-field-total-vat">totaliva</values>
             </widget>
         </column>
+        <column name="label" title="beplypdf-line-custom-label" numcolumns="3" order="115">
+            <widget type="text" fieldname="label" maxlength="80"/>
+        </column>
         <column name="align" title="alignment" numcolumns="2" order="120">
             <widget type="select" fieldname="align" translate="true">
                 <values title="align-left">left</values>
@@ -37,7 +40,7 @@
                 <values title="align-right">right</values>
             </widget>
         </column>
-        <column name="coltype" title="type" numcolumns="2" order="130">
+        <column name="coltype" title="type" numcolumns="1" order="130">
             <widget type="select" fieldname="coltype" translate="true">
                 <values title="type-text">text</values>
                 <values title="type-number">number</values>
@@ -45,7 +48,7 @@
                 <values title="type-percentage">percentage</values>
             </widget>
         </column>
-        <column name="width" title="width" numcolumns="2" order="140">
+        <column name="width" title="width" numcolumns="1" order="140">
             <widget type="number" fieldname="width" min="0" step="1"/>
         </column>
     </columns>

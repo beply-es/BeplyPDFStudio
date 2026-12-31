@@ -32,13 +32,23 @@ use FacturaScripts\Core\Template\InitClass;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\PdfStudioDatabaseIndexes;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Core\Where;
+use FacturaScripts\Dinamic\Model\BeplyPdfExtraFieldAlbaran;
+use FacturaScripts\Dinamic\Model\BeplyPdfExtraFieldFactura;
+use FacturaScripts\Dinamic\Model\BeplyPdfExtraFieldMaster;
+use FacturaScripts\Dinamic\Model\BeplyPdfExtraFieldPedido;
+use FacturaScripts\Dinamic\Model\BeplyPdfExtraFieldPresupuesto;
 use FacturaScripts\Dinamic\Model\BeplyPdfInternalFormat;
 use FacturaScripts\Dinamic\Model\BeplyPdfStyle;
 use FacturaScripts\Dinamic\Model\FormatoDocumento;
 use FacturaScripts\Plugins\BeplyPDFStudio\Extension\Controller\EditController;
 use FacturaScripts\Plugins\BeplyPDFStudio\Extension\Controller\EditProducto;
 use FacturaScripts\Plugins\BeplyPDFStudio\Extension\Controller\EditSettings;
+use FacturaScripts\Plugins\BeplyPDFStudio\Extension\Lib\BusinessDocumentGenerator as ExtraFieldsDocumentGenerator;
+use FacturaScripts\Plugins\BeplyPDFStudio\Extension\Model\AlbaranCliente as AlbaranClienteExtension;
 use FacturaScripts\Plugins\BeplyPDFStudio\Extension\Model\AttachedFileRelation as AttachedFileRelationExtension;
+use FacturaScripts\Plugins\BeplyPDFStudio\Extension\Model\FacturaCliente as FacturaClienteExtension;
+use FacturaScripts\Plugins\BeplyPDFStudio\Extension\Model\PedidoCliente as PedidoClienteExtension;
+use FacturaScripts\Plugins\BeplyPDFStudio\Extension\Model\PresupuestoCliente as PresupuestoClienteExtension;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\AjaxForms\BeplyRichDocumentFooterObservationsMod;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\AjaxForms\BeplyRichSalesLineDescriptionMod;
 
@@ -86,6 +96,11 @@ class Init extends InitClass
         'beply_pdf_styles',
         'beply_pdf_columns',
         'beply_pdf_internal_formats',
+        'master_datos_adicionales',
+        'datos_adicionales_presupuesto',
+        'datos_adicionales_pedido',
+        'datos_adicionales_albaran',
+        'datos_adicionales_factura',
     ];
 
     public function init(): void
@@ -94,7 +109,13 @@ class Init extends InitClass
         $this->loadExtension(new EditController());
         $this->loadExtension(new EditProducto());
         $this->loadExtension(new EditSettings());
+        $this->loadExtension(new PresupuestoClienteExtension());
+        $this->loadExtension(new PedidoClienteExtension());
+        $this->loadExtension(new AlbaranClienteExtension());
+        $this->loadExtension(new FacturaClienteExtension());
+        $this->loadExtension(new ExtraFieldsDocumentGenerator());
         Lib\Document\BeplyPdfDocumentExtensionRegistry::addExtension(new Lib\Document\BeplyPdfCertificationExtension());
+        Lib\Document\BeplyPdfDocumentExtensionRegistry::addExtension(new Lib\Document\BeplyPdfExtraFieldsExtension());
 
         SalesLineHTML::addMod(new BeplyRichSalesLineDescriptionMod());
         $footerObservationsMod = new BeplyRichDocumentFooterObservationsMod();
@@ -114,6 +135,11 @@ class Init extends InitClass
 
         if (class_exists(APIModel::class) && method_exists(APIModel::class, 'excludeModel')) {
             APIModel::excludeModel('BeplyPdfInternalFormat');
+            APIModel::excludeModel('BeplyPdfExtraFieldMaster');
+            APIModel::excludeModel('BeplyPdfExtraFieldPresupuesto');
+            APIModel::excludeModel('BeplyPdfExtraFieldPedido');
+            APIModel::excludeModel('BeplyPdfExtraFieldAlbaran');
+            APIModel::excludeModel('BeplyPdfExtraFieldFactura');
         }
 
         $this->completeDeferredSeed();
@@ -131,6 +157,22 @@ class Init extends InitClass
         }
 
         new BeplyPdfInternalFormat();
+        new BeplyPdfExtraFieldMaster();
+        $db = new DataBase();
+        if ($db->connect()) {
+            if ($db->tableExists('presupuestoscli')) {
+                new BeplyPdfExtraFieldPresupuesto();
+            }
+            if ($db->tableExists('pedidoscli')) {
+                new BeplyPdfExtraFieldPedido();
+            }
+            if ($db->tableExists('albaranescli')) {
+                new BeplyPdfExtraFieldAlbaran();
+            }
+            if ($db->tableExists('facturascli')) {
+                new BeplyPdfExtraFieldFactura();
+            }
+        }
         PdfStudioDatabaseIndexes::ensure();
         $this->withSeedLock(function (): void {
             // Antes de sembrar: los estilos nuevos se quedan como están.
@@ -233,6 +275,12 @@ class Init extends InitClass
             'footer_image_asset' => 'VARCHAR(255)',
             'footer_image_width' => 'INTEGER DEFAULT 520',
             'footer_image_align' => "VARCHAR(10) DEFAULT 'center'",
+            'company_extra_text' => 'TEXT',
+            'header_text' => 'TEXT',
+            'extra_fields_width' => 'INTEGER DEFAULT 40',
+            'show_signature_box' => 'BOOLEAN DEFAULT false',
+            'signature_box_text' => 'VARCHAR(255)',
+            'signature_box_height' => 'INTEGER DEFAULT 22',
         ];
 
         foreach ($newColumns as $column => $definition) {
@@ -240,6 +288,15 @@ class Init extends InitClass
                 $db->exec('ALTER TABLE beply_pdf_styles ADD COLUMN ' . $column . ' ' . $definition);
             }
         }
+
+        if ($db->tableExists('beply_pdf_columns')) {
+            $colCols = $db->getColumns('beply_pdf_columns');
+            if (!isset($colCols['label'])) {
+                $db->exec('ALTER TABLE beply_pdf_columns ADD COLUMN label VARCHAR(80)');
+            }
+            Cache::delete('model-fields-BeplyPdfColumn');
+        }
+
         $this->clearStyleModelFieldsCache();
     }
 

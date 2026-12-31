@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ * This file is part of BeplyPDFStudio plugin for FacturaScripts
+ * Copyright (C) 2026 Beply Technologies S.L.
+-->
+<view>
+    <columns>
+        <column name="idpresupuesto" display="none" order="100">
+            <widget type="number" fieldname="idpresupuesto"/>
+        </column>
+        <column name="title" title="beplypdf-extra-field-title" numcolumns="4" order="110">
+            <widget type="text" fieldname="titulo" required="true" maxlength="100"/>
+        </column>
+        <column name="value" title="beplypdf-extra-field-value" numcolumns="4" order="120">
+            <widget type="text" fieldname="valor"/>
+        </column>
+        <column name="row" title="beplypdf-extra-field-row" numcolumns="2" order="130">
+            <widget type="number" fieldname="pos_fila" min="1" step="1" decimal="0"/>
+        </column>
+        <column name="col" title="beplypdf-extra-field-col" numcolumns="2" order="140">
+            <widget type="number" fieldname="pos_col" min="1" step="1" decimal="0"/>
+        </column>
+    </columns>
+</view>

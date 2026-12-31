@@ -13,6 +13,7 @@ namespace FacturaScripts\Plugins\BeplyPDFStudio\Lib;
 
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentContext;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfDocumentExtensionRegistry;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfExtraFieldsService;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfFiscalQrRegistry;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfLineColumn;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfReceiptPaymentInfo;
@@ -164,6 +165,7 @@ class BeplyPdfDocumentCacheService
             'attachments' => $this->attachmentsSignature($model),
             'related' => $this->relatedSignature($model, $receipts),
             'assets' => $this->assetsSignature($config),
+            'extra_fields' => BeplyPdfExtraFieldsService::cacheSignature($model),
             'extensions' => $this->extensionSignature($config, $model, $format, $lines, $receipts),
         ];
     }

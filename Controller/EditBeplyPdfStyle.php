@@ -130,6 +130,7 @@ class EditBeplyPdfStyle extends PanelController
 
         // la pestaña de líneas es un EditListView del modelo hijo: filtramos por estilo
         if ($viewName === 'BpsLineas') {
+            $this->appendExternalLineColumnOptions($view);
             $where = [Where::eq('idstyle', $code)];
             $view->loadData('', $where, ['orden' => 'ASC', 'id' => 'ASC']);
             return;
@@ -166,5 +167,33 @@ class EditBeplyPdfStyle extends PanelController
         if ($format->load((int) $style->idformato)) {
             $this->formatScopedName = (string) ($format->nombre ?: $format->titulo);
         }
+    }
+
+    /**
+     * Añade dinámicamente columnas externas disponibles (p. ej. Características de producto/variante)
+     * al desplegable de columnas de línea sin ensuciar instalaciones que no tengan esos plugins.
+     */
+    private function appendExternalLineColumnOptions($view): void
+    {
+        if (!Plugins::isEnabled('Caracteristicas')) {
+            return;
+        }
+        $resolverClass = '\\FacturaScripts\\Plugins\\Caracteristicas\\Lib\\Pdf\\CaracteristicasLineValueResolver';
+        if (!class_exists($resolverClass) || !method_exists($resolverClass, 'availableColumnOptions')) {
+            return;
+        }
+        $column = $view->columnForField('fieldname');
+        if ($column === null || !isset($column->widget) || !method_exists($column->widget, 'setValuesFromArray')) {
+            return;
+        }
+        $options = $resolverClass::availableColumnOptions();
+        if (empty($options)) {
+            return;
+        }
+        $values = $column->widget->values ?? [];
+        foreach ($options as $key => $title) {
+            $values[] = ['value' => $key, 'title' => $title];
+        }
+        $column->widget->setValuesFromArray($values, false, false);
     }
 }

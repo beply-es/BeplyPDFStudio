@@ -36,7 +36,7 @@ class BeplyPdfPreviewService
     private const SUBDIR = 'beplypdf';
 
     /** Se incrementa cuando cambia la lógica de generación, para invalidar cachés antiguas. */
-    private const VERSION = '72';
+    private const VERSION = '73';
 
     /** Resolución de las miniaturas WebP usadas en galerías y listados. */
     private const THUMBNAIL_DENSITY = 160;
@@ -763,6 +763,16 @@ class BeplyPdfPreviewService
                 $partyY = 180;
                 $tableStyle = 'lines';
                 $totalStyle = 'badge';
+                break;
+
+            case 'bordered':
+                $s .= $this->svgLogo($logoMain, 210, 26, 180, 44, 'xMidYMid');
+                $s .= "<text x='552' y='100' text-anchor='end' fill='$ink' font-family=\"$ff\" font-size='20' font-weight='bold'>FACTURA</text>";
+                $s .= "<rect x='48' y='170' width='160' height='36' rx='4' fill='#fff' stroke='$ink' stroke-width='1'/>";
+                $s .= "<rect x='48' y='170' width='160' height='16' rx='4' fill='$soft' stroke='$ink' stroke-width='1'/>";
+                $partyY = 104;
+                $tableStyle = 'lines';
+                $totalStyle = 'stack';
                 break;
 
             case 'advisory':
