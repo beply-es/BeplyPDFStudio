@@ -27,8 +27,8 @@ final class BeplyPdfReportLayoutTest extends TestCase
             $profiles[] = $profile->key . ':' . $profile->header . ':' . $profile->table;
         }
 
-        $this->assertCount(9, $profiles);
-        $this->assertCount(9, array_unique($profiles));
+        $this->assertCount(10, $profiles);
+        $this->assertCount(10, array_unique($profiles));
     }
 
     public function testExpectedReportIdentityIsDeclaredByEachTemplate(): void
@@ -43,6 +43,7 @@ final class BeplyPdfReportLayoutTest extends TestCase
             'azure' => ['modern', 'modern'],
             'prisma' => ['prisma', 'prisma'],
             'studio_quote' => ['studio', 'studio'],
+            'bordered' => ['bordered', 'boxes'],
         ];
 
         foreach (AbstractBeplyPdfLayout::registry() as $key => $layout) {

@@ -1,5 +1,14 @@
 # Changelog
 
+## v7.7 - 2026-12-31
+
+- **Diseño `Recuadros` (`bordered`), campos adicionales de documento y columnas personalizadas (`BEP-6274`).**
+  - Nuevo diseño `Recuadros` (`bordered`, `Lib/Templates/BeplyBorderedLayout.php` y `Templates/html/bordered.html.twig`): plantilla monocroma con cajas redondeadas, cabecera con texto de aviso, tabla de campos adicionales por documento, recuadro de firma opcional y banner de aviso legal.
+  - Campos adicionales configurables por documento (`master_datos_adicionales` y `datos_adicionales_{presupuesto,pedido,albaran,factura}`): gestión maestra en `AdminBeplyPdf`, pestaña nativa en documentos de venta visible solo cuando existen campos maestros configurados (sin alterar instalaciones que no los usen), herencia automática en conversiones (`Presupuesto -> Pedido -> Albarán -> Factura`), exclusión de `/api/3` (`COD20`), índices compuestos e invalidación automática de caché PDF.
+  - Etiquetas personalizadas de columna (`beply_pdf_columns.label`), posicionamiento inline de columnas externas (`caracteristica_<id>` vía `BeplyPdfLineColumnProviderInterface`) y campos opcionales en estilo/formato (`company_extra_text`, `header_text`, `extra_fields_width`, `show_signature_box`, `signature_box_text`, `signature_box_height`).
+  - Traducciones completas en los 25 idiomas del plugin y tests unitarios (`Tests/BeplyPdfBorderedExtraFieldsTest.php`).
+  - **Documentación pospuesta:** tarjeta `BEP-6275` (`BeplyPDFStudio: documentación v7.7`, deuda `D08`), decidida por Tono al autorizar la publicación inmediata para `EGEVIDES` (`BEP-6219`).
+
 ## v7.6 - 2026-12-29
 
 - **Miniaturas de producto en documentos y listados PDF (`BEP-6147`).**

@@ -6,6 +6,13 @@
             <column name="thanks-title" numcolumns="6" order="100"><widget type="text" fieldname="thanks_title"/></column>
             <column name="thanks-text" numcolumns="6" order="110"><widget type="text" fieldname="thanks_text"/></column>
         </group>
+        <group name="header-and-signature" title="beplypdf-group-header-signature" icon="fa-solid fa-pen-nib" numcolumns="12">
+            <column name="company-extra-text" title="beplypdf-company-extra-text" numcolumns="6" order="100"><widget type="textarea" fieldname="company_extra_text"/></column>
+            <column name="header-text" title="beplypdf-header-text" numcolumns="6" order="110"><widget type="textarea" fieldname="header_text"/></column>
+            <column name="signature-box-text" title="beplypdf-signature-box-text" numcolumns="6" order="120"><widget type="text" fieldname="signature_box_text" maxlength="255"/></column>
+            <column name="extra-fields-width" title="beplypdf-extra-fields-width" numcolumns="3" order="130"><widget type="number" fieldname="extra_fields_width" min="10" max="100" step="1" decimal="0"/></column>
+            <column name="signature-box-height" title="beplypdf-signature-box-height" numcolumns="3" order="140"><widget type="number" fieldname="signature_box_height" min="5" max="150" step="1" decimal="0"/></column>
+        </group>
         <group name="footer-image" title="footer-image" icon="fa-solid fa-image" numcolumns="12">
             <column name="footer-image" numcolumns="12" order="100">
                 <widget type="library" fieldname="id_footer_image" icon="fa-solid fa-image" accept=".gif,.jpg,.png"/>

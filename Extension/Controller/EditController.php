@@ -15,10 +15,36 @@ use Closure;
 use FacturaScripts\Core\Lib\AjaxForms\PurchasesController;
 use FacturaScripts\Core\Lib\AjaxForms\SalesController;
 use FacturaScripts\Core\Response;
+use FacturaScripts\Core\Where;
 use FacturaScripts\Plugins\BeplyPDFStudio\Lib\BeplyPdfAttachmentPrint;
+use FacturaScripts\Plugins\BeplyPDFStudio\Lib\Document\BeplyPdfExtraFieldsService;
 
 class EditController
 {
+    public function createViews(): Closure
+    {
+        return function (): void {
+            if (!$this instanceof SalesController || !method_exists($this, 'getModelClassName')) {
+                return;
+            }
+            $modelClass = (string) $this->getModelClassName();
+            if (!isset(BeplyPdfExtraFieldsService::DOCUMENT_MAP[$modelClass])) {
+                return;
+            }
+            $docId = (int) $this->request->query('code', 0);
+            if (!BeplyPdfExtraFieldsService::hasMasterFields()
+                && !BeplyPdfExtraFieldsService::documentHasFields($modelClass, $docId)) {
+                return;
+            }
+            $meta = BeplyPdfExtraFieldsService::DOCUMENT_MAP[$modelClass];
+            $shortModel = substr((string) strrchr($meta['model'], '\\'), 1);
+            $viewName = 'Edit' . $shortModel;
+            $this->addEditListView($viewName, $shortModel, 'beplypdf-extra-fields', 'fa-solid fa-table-cells');
+            $this->views[$viewName]->setInLine(true);
+            $this->views[$viewName]->disableColumn($meta['fk']);
+        };
+    }
+
     public function execPreviousAction(): Closure
     {
         return function ($action): bool {
@@ -43,6 +69,20 @@ class EditController
                 && $viewName === $this->getMainViewName()
                 && (!isset($this->permissions) || $this->permissions->allowExport !== true)) {
                 $view->settings['btnPrint'] = false;
+            }
+
+            if ($this instanceof SalesController && method_exists($this, 'getModelClassName')) {
+                $modelClass = (string) $this->getModelClassName();
+                if (isset(BeplyPdfExtraFieldsService::DOCUMENT_MAP[$modelClass])) {
+                    $meta = BeplyPdfExtraFieldsService::DOCUMENT_MAP[$modelClass];
+                    $shortModel = substr((string) strrchr($meta['model'], '\\'), 1);
+                    if ($viewName === 'Edit' . $shortModel) {
+                        $docId = (int) $this->getViewModelValue($this->getMainViewName(), $meta['fk']);
+                        if ($docId > 0) {
+                            $view->loadData('', [Where::eq($meta['fk'], $docId)], ['pos_fila' => 'ASC', 'pos_col' => 'ASC', 'id' => 'ASC']);
+                        }
+                    }
+                }
             }
         };
     }

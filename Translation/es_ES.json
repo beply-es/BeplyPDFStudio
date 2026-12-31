@@ -253,5 +253,22 @@
     "beplypdf-layout-prisma": "Cabecera bicolor geométrica y total en caja.",
     "beplypdf-layout-studio_quote": "Presupuesto minimalista con marca tipográfica y firma.",
     "beplypdf-format-style-scope": "Estás editando el diseño visual del formato «%name%». El formato de impresión no cambia.",
-    "beplypdf-encryption-failed": "No se ha podido cifrar el PDF con la contraseña configurada; la exportación se ha cancelado para no exponer el documento sin protección."
+    "beplypdf-encryption-failed": "No se ha podido cifrar el PDF con la contraseña configurada; la exportación se ha cancelado para no exponer el documento sin protección.",
+    "beplypdf-layout-bordered": "Cajas redondeadas monocromas con campos adicionales y firma opcional",
+    "beplypdf-extra-fields": "Campos adicionales",
+    "beplypdf-extra-field-title": "Título",
+    "beplypdf-extra-field-value": "Valor",
+    "beplypdf-extra-field-default-value": "Valor por defecto",
+    "beplypdf-extra-field-row": "Fila",
+    "beplypdf-extra-field-col": "Columna",
+    "beplypdf-extra-field-position": "Posición",
+    "beplypdf-extra-field-title-required": "El título del campo adicional es obligatorio",
+    "beplypdf-line-custom-label": "Etiqueta personalizada",
+    "beplypdf-show-signature-box": "Mostrar recuadro de firma",
+    "beplypdf-group-header-signature": "Cabecera y recuadro de firma",
+    "beplypdf-company-extra-text": "Texto adicional de empresa",
+    "beplypdf-header-text": "Texto de aviso en cabecera",
+    "beplypdf-signature-box-text": "Texto del recuadro de firma",
+    "beplypdf-extra-fields-width": "Ancho campos adicionales (%)",
+    "beplypdf-signature-box-height": "Altura recuadro firma (mm)"
 }

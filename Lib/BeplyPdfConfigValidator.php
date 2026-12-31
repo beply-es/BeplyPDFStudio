@@ -82,6 +82,9 @@ class BeplyPdfConfigValidator
         if ($c->logoSize <= 0 || $c->footerImageWidth < 0 || $c->productImageWidth < 0 || $c->productImageHeight < 0) {
             $e[] = 'dimension-invalida';
         }
+        if ($c->extraFieldsWidth < 10 || $c->extraFieldsWidth > 100 || $c->signatureBoxHeight < 5 || $c->signatureBoxHeight > 150) {
+            $e[] = 'dimension-invalida';
+        }
         return $e;
     }
 
@@ -100,7 +103,7 @@ class BeplyPdfConfigValidator
     {
         $e = [];
         foreach ($c->lineColumns as $col) {
-            if (!in_array($col, BeplyPdfConfig::COLUMNAS, true)) {
+            if (!BeplyPdfConfig::isSupportedLineColumn((string) $col)) {
                 $e[] = 'columna-desconocida:' . $col;
             }
         }
@@ -121,6 +124,9 @@ class BeplyPdfConfigValidator
         }
         if ($c->lineColumnsWidth && count($c->lineColumnsWidth) !== count($c->lineColumns)) {
             $e[] = 'anchos-descuadrados';
+        }
+        if ($c->lineColumnsLabel && count($c->lineColumnsLabel) !== count($c->lineColumns)) {
+            $e[] = 'etiquetas-descuadradas';
         }
         foreach ($c->lineColumnsAlign as $a) {
             if (!in_array($a, ['left', 'center', 'right'], true)) {

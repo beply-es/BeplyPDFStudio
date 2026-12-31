@@ -76,6 +76,12 @@
     <column><name>pdf_password</name><type>character varying(100)</type></column>
     <column><name>product_image_width</name><type>integer</type><default>50</default></column>
     <column><name>product_image_height</name><type>integer</type><default>50</default></column>
+    <column><name>company_extra_text</name><type>text</type></column>
+    <column><name>header_text</name><type>text</type></column>
+    <column><name>extra_fields_width</name><type>integer</type><default>40</default></column>
+    <column><name>show_signature_box</name><type>boolean</type><default>false</default></column>
+    <column><name>signature_box_text</name><type>character varying(255)</type></column>
+    <column><name>signature_box_height</name><type>integer</type><default>22</default></column>
 
     <constraint><name>beply_pdf_styles_pkey</name><type>PRIMARY KEY (id)</type></constraint>
     <constraint><name>ca_beply_pdf_styles_formato</name><type>FOREIGN KEY (idformato) REFERENCES formatos_documentos (id) ON DELETE CASCADE ON UPDATE CASCADE</type></constraint>

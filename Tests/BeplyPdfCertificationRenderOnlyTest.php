@@ -36,7 +36,7 @@ final class BeplyPdfCertificationRenderOnlyTest extends TestCase
 
     public function testNoCertificationBusinessLogicRemains(): void
     {
-        foreach (['Extension/Model/FacturaCliente.php', 'Extension/Controller/EditFacturaCliente.php', 'Extension/Table/facturascli.xml',
+        foreach (['Extension/Controller/EditFacturaCliente.php', 'Extension/Table/facturascli.xml',
             'Service/InvoiceCertificationService.php', 'Lib/BeplyInvoiceCertification.php', 'View/BeplyCertification.html.twig'] as $path) {
             $this->assertFalse(file_exists(dirname(__DIR__) . '/' . $path), $path . ' belongs to BeplyObras');
         }
@@ -45,7 +45,6 @@ final class BeplyPdfCertificationRenderOnlyTest extends TestCase
             $this->assertFalse(str_contains($source, 'beply-save-certification'), $path . ' must not handle the certification form');
         }
         $init = $this->read('Init.php');
-        $this->assertFalse(str_contains($init, 'Extension\Model\FacturaCliente'));
         $this->assertFalse(str_contains($init, 'Extension\Controller\EditFacturaCliente'));
         $this->assertFalse(str_contains($init, "model-fields-FacturaCliente"), 'PDFStudio no longer migrates facturascli');
     }

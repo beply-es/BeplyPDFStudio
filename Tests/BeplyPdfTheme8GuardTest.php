@@ -51,7 +51,7 @@ final class BeplyPdfTheme8GuardTest extends TestCase
                 }
             }
         }
-        foreach (['legacy_standard', 'legacy_summary', 'legacy_boxes', 'legacy_framed', 'legacy_banner', 'corporate', 'azure', 'prisma', 'studio_quote'] as $design) {
+        foreach (['legacy_standard', 'legacy_summary', 'legacy_boxes', 'legacy_framed', 'legacy_banner', 'corporate', 'azure', 'prisma', 'studio_quote', 'bordered'] as $design) {
             $this->assertTrue(isset($es['beplypdf-layout-' . $design]), "falta la descripción del diseño {$design}");
         }
         $this->assertFalse(strpos($this->read('Controller/AdminBeplyPdf.php'), 'Cabecera clásica') !== false, 'descripciones literales en el controlador');

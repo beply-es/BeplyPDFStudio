@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ * This file is part of BeplyPDFStudio plugin for FacturaScripts
+ * Copyright (C) 2026 Beply Technologies S.L.
+-->
+<view>
+    <columns>
+        <column name="title" title="beplypdf-extra-field-title" order="100">
+            <widget type="text" fieldname="titulo"/>
+        </column>
+        <column name="default-value" title="beplypdf-extra-field-default-value" order="110">
+            <widget type="text" fieldname="valor_defecto"/>
+        </column>
+        <column name="row" title="beplypdf-extra-field-row" order="120">
+            <widget type="number" fieldname="pos_fila_defecto" decimal="0"/>
+        </column>
+        <column name="col" title="beplypdf-extra-field-col" order="130">
+            <widget type="number" fieldname="pos_col_defecto" decimal="0"/>
+        </column>
+    </columns>
+</view>

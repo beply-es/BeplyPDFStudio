@@ -50,6 +50,21 @@ class PdfStudioDatabaseIndexes
             'idx_pdf_sty_emp_act_fmt' => ['idempresa', 'activo', 'idformato'],
             'idx_pdf_sty_formato' => ['idformato'],
         ],
+        'datos_adicionales_albaran' => [
+            'idx_pdf_efd_doc_pos' => ['idalbaran', 'pos_fila', 'pos_col'],
+        ],
+        'datos_adicionales_factura' => [
+            'idx_pdf_efi_doc_pos' => ['idfactura', 'pos_fila', 'pos_col'],
+        ],
+        'datos_adicionales_pedido' => [
+            'idx_pdf_efo_doc_pos' => ['idpedido', 'pos_fila', 'pos_col'],
+        ],
+        'datos_adicionales_presupuesto' => [
+            'idx_pdf_efp_doc_pos' => ['idpresupuesto', 'pos_fila', 'pos_col'],
+        ],
+        'master_datos_adicionales' => [
+            'idx_pdf_efm_pos' => ['pos_fila_defecto', 'pos_col_defecto'],
+        ],
     ];
 
     /**

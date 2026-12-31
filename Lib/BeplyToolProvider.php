@@ -65,7 +65,7 @@ class BeplyToolProvider
      * Espejos (tools() no puede cargar otras clases: el kit de ChatAI lee este archivo sin autoload).
      * Un test comprueba que coinciden con el código que usa la UI.
      */
-    public const DESIGNS = ['legacy_standard', 'legacy_summary', 'legacy_boxes', 'legacy_framed', 'legacy_banner', 'corporate', 'azure', 'prisma'];
+    public const DESIGNS = ['legacy_standard', 'legacy_summary', 'legacy_boxes', 'legacy_framed', 'legacy_banner', 'corporate', 'azure', 'prisma', 'bordered'];
     public const DOCUMENT_TYPES = [
         'PresupuestoCliente', 'PedidoCliente', 'AlbaranCliente', 'FacturaCliente',
         'PresupuestoProveedor', 'PedidoProveedor', 'AlbaranProveedor', 'FacturaProveedor',
@@ -73,7 +73,7 @@ class BeplyToolProvider
     public const VISIBLE_FIELDS = [
         'show_customer_code', 'show_customer_phones', 'show_customer_email', 'apply_customer_language',
         'show_number2', 'show_supplier_number', 'show_payment_date', 'show_agent', 'show_draft_warning',
-        'show_parent_docs', 'show_certification_settlement', 'show_total_units', 'hide_company_data', 'hide_shipping_address', 'hide_invoice_number',
+        'show_parent_docs', 'show_certification_settlement', 'show_total_units', 'show_signature_box', 'hide_company_data', 'hide_shipping_address', 'hide_invoice_number',
         'hide_series', 'hide_notes', 'hide_payment_methods', 'hide_receipts', 'hide_due_dates',
         'print_attachments', 'show_without_vat',
     ];

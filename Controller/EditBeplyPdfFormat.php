@@ -120,6 +120,7 @@ class EditBeplyPdfFormat extends PanelController
                     return;
                 }
                 $this->applyLockedFormatUi($this->formatForCurrentCode());
+                $this->appendExternalLineColumnOptions($view);
                 $where = [Where::eq('idstyle', $style->id)];
                 $view->loadData('', $where, ['orden' => 'ASC', 'id' => 'ASC']);
                 if ($this->lockedFormat && method_exists($view, 'setReadOnly')) {
@@ -280,5 +281,29 @@ class EditBeplyPdfFormat extends PanelController
             $this->setSettings($viewName, 'btnSave', false);
             $this->setSettings($viewName, 'btnUndo', false);
         }
+    }
+
+    private function appendExternalLineColumnOptions($view): void
+    {
+        if (!Plugins::isEnabled('Caracteristicas')) {
+            return;
+        }
+        $resolverClass = '\\FacturaScripts\\Plugins\\Caracteristicas\\Lib\\Pdf\\CaracteristicasLineValueResolver';
+        if (!class_exists($resolverClass) || !method_exists($resolverClass, 'availableColumnOptions')) {
+            return;
+        }
+        $column = $view->columnForField('fieldname');
+        if ($column === null || !isset($column->widget) || !method_exists($column->widget, 'setValuesFromArray')) {
+            return;
+        }
+        $options = $resolverClass::availableColumnOptions();
+        if (empty($options)) {
+            return;
+        }
+        $values = $column->widget->values ?? [];
+        foreach ($options as $key => $title) {
+            $values[] = ['value' => $key, 'title' => $title];
+        }
+        $column->widget->setValuesFromArray($values, false, false);
     }
 }

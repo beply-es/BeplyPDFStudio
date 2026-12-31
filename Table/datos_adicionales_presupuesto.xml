@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Document   : datos_adicionales_presupuesto.xml
+    Author     : Beply Technologies S.L.
+    Description: Campos adicionales por presupuesto de cliente para impresión PDF.
+-->
+<table>
+    <column>
+        <name>id</name>
+        <type>serial</type>
+        <null>NO</null>
+    </column>
+    <column>
+        <name>idpresupuesto</name>
+        <type>integer</type>
+        <null>NO</null>
+    </column>
+    <column>
+        <name>titulo</name>
+        <type>character varying(100)</type>
+        <null>NO</null>
+    </column>
+    <column>
+        <name>valor</name>
+        <type>text</type>
+    </column>
+    <column>
+        <name>pos_col</name>
+        <type>integer</type>
+        <default>1</default>
+    </column>
+    <column>
+        <name>pos_fila</name>
+        <type>integer</type>
+        <default>1</default>
+    </column>
+    <constraint>
+        <name>datos_adicionales_presupuesto_pkey</name>
+        <type>PRIMARY KEY (id)</type>
+    </constraint>
+    <constraint>
+        <name>ca_datos_adicionales_presupuesto_presupuestoscli</name>
+        <type>FOREIGN KEY (idpresupuesto) REFERENCES presupuestoscli (idpresupuesto) ON DELETE CASCADE ON UPDATE CASCADE</type>
+    </constraint>
+    <index>
+        <name>idx_pdf_efp_doc_pos</name>
+        <columns>idpresupuesto,pos_fila,pos_col</columns>
+    </index>
+</table>

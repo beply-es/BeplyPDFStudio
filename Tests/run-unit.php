@@ -251,6 +251,7 @@ namespace {
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\Bep5246HideCompanyFooterControlCharsTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfAttachmentFailClosedTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfProductImageTest::class,
+        \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfBorderedExtraFieldsTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\BeplyPdfReportLayoutTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\ChatDocumentAppendConcurrencyTest::class,
         \FacturaScripts\Test\Plugins\BeplyPDFStudio\WeasyPrintWorkerTest::class,

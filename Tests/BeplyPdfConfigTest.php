@@ -63,7 +63,7 @@ final class BeplyPdfConfigTest extends TestCase
     {
         $v = new BeplyPdfConfigValidator();
         $reg = AbstractBeplyPdfLayout::registry();
-        $this->assertCount(9, $reg);
+        $this->assertCount(10, $reg);
         foreach ($reg as $key => $layout) {
             $cfg = $layout->defaultConfig();
             $this->assertSame($key, $cfg->diseno);

@@ -44,6 +44,9 @@ class BeplyPdfColumn extends ModelClass
     public $fieldname;
 
     /** @var string */
+    public $label;
+
+    /** @var string */
     public $align;
 
     /** @var string */
@@ -59,6 +62,7 @@ class BeplyPdfColumn extends ModelClass
     {
         parent::clear();
         $this->fieldname = 'descripcion';
+        $this->label = '';
         $this->align = 'left';
         $this->coltype = 'text';
         $this->width = BeplyPdfConfig::defaultLineColumnWidth($this->fieldname);
@@ -119,8 +123,12 @@ class BeplyPdfColumn extends ModelClass
 
     public function test(): bool
     {
-        if (!in_array($this->fieldname, BeplyPdfConfig::COLUMNAS, true)) {
+        if (!BeplyPdfConfig::isSupportedLineColumn((string) $this->fieldname)) {
             $this->fieldname = 'descripcion';
+        }
+        $this->label = trim((string) Tools::noHtml((string) ($this->label ?? '')));
+        if (mb_strlen($this->label) > 80) {
+            $this->label = mb_substr($this->label, 0, 80);
         }
         if (!in_array($this->align, BeplyPdfConfig::POSICIONES, true)) {
             $this->align = 'left';

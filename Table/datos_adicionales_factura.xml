@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Document   : datos_adicionales_factura.xml
+    Author     : Beply Technologies S.L.
+    Description: Campos adicionales por factura de cliente para impresión PDF.
+-->
+<table>
+    <column>
+        <name>id</name>
+        <type>serial</type>
+        <null>NO</null>
+    </column>
+    <column>
+        <name>idfactura</name>
+        <type>integer</type>
+        <null>NO</null>
+    </column>
+    <column>
+        <name>titulo</name>
+        <type>character varying(100)</type>
+        <null>NO</null>
+    </column>
+    <column>
+        <name>valor</name>
+        <type>text</type>
+    </column>
+    <column>
+        <name>pos_col</name>
+        <type>integer</type>
+        <default>1</default>
+    </column>
+    <column>
+        <name>pos_fila</name>
+        <type>integer</type>
+        <default>1</default>
+    </column>
+    <constraint>
+        <name>datos_adicionales_factura_pkey</name>
+        <type>PRIMARY KEY (id)</type>
+    </constraint>
+    <constraint>
+        <name>ca_datos_adicionales_factura_facturascli</name>
+        <type>FOREIGN KEY (idfactura) REFERENCES facturascli (idfactura) ON DELETE CASCADE ON UPDATE CASCADE</type>
+    </constraint>
+    <index>
+        <name>idx_pdf_efi_doc_pos</name>
+        <columns>idfactura,pos_fila,pos_col</columns>
+    </index>
+</table>

@@ -1,0 +1,473 @@
+{# Slot contract: slots.FISCAL_FOOTER is rendered through _fiscal-landscape-columns-close.html.twig. #}
+<!DOCTYPE html>
+<html lang="{{ html_lang|default('es') }}">
+<head>
+<meta charset="UTF-8">
+<style>
+  {{ font_faces|raw }}
+  @page {
+    size: {{ page_size }};
+    margin: {{ page_mt + 13 }}mm {{ page_mr }}mm {{ page_mb }}mm {{ page_ml }}mm;
+    {% if page_footer_is_long %}
+    @{{ page_footer_box }} {
+      content: element(pageFooter);
+      vertical-align: bottom;
+      width: 100%;
+    }
+    {% elseif page_footer_content %}
+    @{{ page_footer_box }} {
+      content: {{ page_footer_content|raw }};
+      font-family: '{{ font_family }}', Arial, sans-serif;
+      font-size: {{ page_footer_size }}px;
+      color: {{ faint_color }};
+    }
+    {% endif %}
+    @top-left {
+      content: element(contInfo);
+      vertical-align: bottom;
+      width: 100%;
+    }
+  }
+  @page :first {
+    margin-top: {{ page_mt }}mm;
+    @top-left { content: none; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: '{{ font_family }}', 'DejaVu Sans', Arial, sans-serif;
+    color: {{ text_color }};
+    font-size: {{ font_size }}px;
+    line-height: 1.35;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th, td { vertical-align: top; overflow-wrap: break-word; word-break: break-word; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+
+  .l-header, .l-party-row, .l-subbar, .br-box, .br-bottom-card { break-inside: avoid; }
+  .cont-info { position: running(contInfo); display: block; width: 100%; font-size: {{ font_size - 1 }}px; color: {{ muted_color }}; border-bottom: 1px solid {{ color1 }}; padding-bottom: 4px; margin-bottom: {{ page_mt }}mm; }
+  .cont-info b { color: {{ color1 }}; font-weight: 700; }
+  {% if page_footer_is_long %}
+  .page-footer-running { position: running(pageFooter); display: block; width: 100%; font-family: '{{ font_family }}', Arial, sans-serif; font-size: {{ page_footer_size }}px; line-height: 1.22; color: {{ text_color }}; text-align: {{ page_footer_align }}; overflow-wrap: anywhere; }
+  {% endif %}
+
+  .br-rounded { border: 1px solid {{ color1 }}; border-radius: 5px; background: #ffffff; overflow: hidden; }
+  .br-pad-sm { padding: 5px 8px; }
+  .br-pad-md { padding: 8px 10px; }
+
+  /* Logo superior */
+  .l-header { margin-bottom: 8px; }
+  .logo-cell img { width: {{ logo_size }}px; max-width: 100%; height: auto; display: inline-block; }
+  .logo-text { font-weight: 700; font-size: {{ title_font_size + 4 }}px; color: {{ color1 }}; }
+
+  /* Bloque empresa (izq) + titulo y recuadro cliente (der) */
+  .l-party-row { margin-bottom: 8px; }
+  .company-name { font-weight: 700; font-size: {{ font_size }}px; text-transform: uppercase; margin-bottom: 1px; }
+  .company-info { font-size: {{ font_size }}px; line-height: 1.38; color: {{ text_color }}; }
+  .company-extra { margin-top: 2px; font-size: {{ font_size }}px; line-height: 1.35; color: {{ text_color }}; }
+  .company-contact { margin-top: 8px; font-size: {{ font_size }}px; color: {{ text_color }}; }
+  .doc-title-right { text-align: right; font-weight: 700; font-size: {{ title_font_size }}px; text-transform: uppercase; color: {{ color1 }}; margin-bottom: 4px; letter-spacing: .2px; }
+  .customer-name { font-weight: 700; font-size: {{ font_size }}px; text-transform: uppercase; margin-bottom: 2px; }
+  .customer-info { font-size: {{ font_size }}px; line-height: 1.38; color: {{ text_color }}; }
+
+  /* Sub-cabecera: tabla numero/fecha (izq) + aviso de cabecera (der) */
+  .l-subbar { margin-bottom: 8px; }
+  .meta-grid { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: auto; }
+  .meta-grid th { background: {{ color3 }}; color: {{ text_color }}; font-weight: 700; font-size: {{ font_size - 2 }}px; text-transform: uppercase; text-align: left; padding: 4px 7px; border-right: 1px solid {{ color1 }}; border-bottom: 1px solid {{ color1 }}; white-space: nowrap; }
+  .meta-grid th:last-child { border-right: none; }
+  .meta-grid td { font-size: {{ font_size }}px; text-align: left; padding: 4px 7px; border-right: 1px solid {{ color1 }}; white-space: nowrap; }
+  .meta-grid td:last-child { border-right: none; }
+  .header-notice { font-size: {{ font_size }}px; line-height: 1.32; color: {{ text_color }}; text-align: center; padding: 0 4px; }
+
+  /* Tabla de líneas con marco redondeado y separadores verticales */
+  .l-items { border: 1px solid {{ color1 }}; border-radius: 5px; overflow: hidden; margin-bottom: 8px; background: #ffffff; }
+  .desc-table { table-layout: fixed; border-collapse: separate; border-spacing: 0; width: 100%; }
+  .desc-table thead th { background: {{ color3 }}; color: {{ text_color }}; font-weight: 700; font-size: {{ font_size - 1 }}px; text-transform: uppercase; padding: 6px 7px; border-right: 0.6pt solid {{ color1 }}; border-bottom: 1px solid {{ color1 }}; }
+  .desc-table thead th:last-child { border-right: none; }
+  .desc-table tbody td { font-size: {{ font_size - 1 }}px; padding: 5px 7px; border-right: 0.6pt solid {{ color1 }}; color: {{ text_color }}; vertical-align: top; }
+  .desc-table tbody td:last-child { border-right: none; }
+  .desc-table tbody tr.br-filler-row td { padding-top: 0; padding-bottom: 0; border-right: 0.6pt solid {{ color1 }}; }
+  .desc-table tbody tr.br-filler-row td:last-child { border-right: none; }
+
+  /* Bloque inferior: campos adicionales + recuadro firma, forma de pago, totales, recibos, aviso legal */
+  .bottom { {% if not (bottom_anchor_gap > 0 and is_document) %}margin-top: 4px;{% endif %} }
+  .br-bottom-card { margin-bottom: 6px; }
+  .extra-grid-wrap { border: 1px solid {{ color1 }}; border-radius: 5px; overflow: hidden; background: #ffffff; margin-bottom: 6px; break-inside: avoid; }
+  .extra-grid-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .extra-grid-table td { padding: 4px 7px; font-size: {{ font_size - 1 }}px; vertical-align: top; }
+  .extra-label { font-weight: 700; text-transform: uppercase; border-bottom: 0.8pt solid {{ color1 }}; border-right: 0.6pt solid {{ color1 }}; }
+  .extra-value { border-bottom: 0.8pt solid {{ color1 }}; }
+  .extra-col-sep { border-left: 0.8pt solid {{ color1 }}; }
+  .extra-grid-table tr.extra-last-row td.extra-label,
+  .extra-grid-table tr.extra-last-row td.extra-value { border-bottom: none; }
+  .signature-cell { border-left: 1px solid {{ color1 }}; vertical-align: top; text-align: left; padding: 6px 8px; }
+  .signature-cell-only { vertical-align: top; text-align: left; padding: 6px 8px; }
+  .signature-label { font-size: {{ font_size - 2 }}px; font-weight: 700; text-transform: uppercase; }
+
+  .payment-bar-table { width: 100%; border-collapse: collapse; table-layout: auto; }
+  .payment-bar-table td { padding: 0; vertical-align: middle; font-size: {{ font_size }}px; }
+  .payment-bar-label { font-weight: 700; white-space: nowrap; padding-right: 10px; width: 1%; }
+  .payment-bar-value { text-align: center; }
+
+  .totals-layout { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .totals-layout td { vertical-align: middle; }
+  .tax-table { width: 100%; border-collapse: collapse; table-layout: auto; font-size: {{ font_size - 2 }}px; }
+  .tax-table th { border-bottom: 1px solid {{ color1 }}; text-align: center; font-weight: 700; padding: 2px 6px 3px 6px; }
+  .tax-table td { text-align: center; padding: 3px 6px 2px 6px; white-space: nowrap; }
+  .grand-total-line { text-align: right; font-size: {{ title_font_size }}px; font-weight: 700; color: {{ color1 }}; white-space: nowrap; }
+  .units-line { text-align: right; font-size: {{ font_size - 1 }}px; color: {{ muted_color }}; margin-top: 2px; }
+
+  .receipt-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .receipt-table th { background: {{ color3 }}; color: {{ text_color }}; font-weight: 700; font-size: {{ font_size - 2 }}px; padding: 4px 7px; border-bottom: 1px solid {{ color1 }}; text-align: left; }
+  .receipt-table td { font-size: {{ font_size - 1 }}px; padding: 4px 7px; border-bottom: 0.6pt solid {{ color1 }}; }
+  .receipt-table tbody tr:last-child td { border-bottom: none; }
+
+  .obs-box { font-size: {{ font_size - 1 }}px; line-height: 1.4; }
+  .obs-title { font-weight: 700; margin-bottom: 2px; }
+  .notice-banner { border: 1px solid {{ color1 }}; border-radius: 5px; padding: 5px 8px; text-align: center; font-weight: 700; font-size: {{ font_size + 1 }}px; color: {{ color1 }}; margin-bottom: 4px; break-inside: avoid; }
+  .end-text { font-size: {{ footer_font_size }}px; color: {{ text_color }}; text-align: {{ footer_align|default('center') }}; line-height: 1.35; margin-top: 2px; }
+  .thanks-text { font-size: {{ font_size - 1 }}px; color: {{ muted_color }}; text-align: center; margin-top: 3px; }
+</style>
+</head>
+<body>
+{% if page_footer_is_long %}<div class="page-footer-running">{{ page_footer_text }}</div>{% endif %}
+{% include '_draft-warning.html.twig' %}
+<div class="sheet">
+  {% set slot = slots.DOCUMENT_TITLE_BEFORE %}{% include '_slot.html.twig' %}
+
+  <div class="cont-info"><b>{{ doc.title }}{% if doc.code %} {{ doc.code }}{% endif %}</b>{% if doc.date %} · {{ doc.date }}{% endif %}{% if customer.name %} · {{ customer.name }}{% endif %}</div>
+
+  <div class="top">
+
+    {# ---------- LOGO SUPERIOR ---------- #}
+    {% if logo %}
+    <table class="l-header">
+      <tr>
+        <td class="logo-cell" style="width:100%; text-align:{{ logo_position }};">
+          <img src="{{ logo }}" alt=""/>
+        </td>
+      </tr>
+    </table>
+    {% endif %}
+
+    {# ---------- EMPRESA (IZQUIERDA) + TÍTULO Y RECUADRO CLIENTE (DERECHA) ---------- #}
+    <table class="l-party-row">
+      <tr>
+        <td style="width:52%; padding-right:12px; vertical-align:top;">
+          {% if not hide_company_data %}
+          <div class="company-name">{{ company.name }}</div>
+          <div class="company-info">
+            {% for l in company.lines %}{{ l }}<br/>{% endfor %}
+            {% if company.cifnif %}{{ 'cifnif'|trans }}: {{ company.cifnif }}<br/>{% endif %}
+          </div>
+          {% if company_extra_text %}
+          <div class="company-extra">{{ company_extra_text|nl2br }}</div>
+          {% endif %}
+          {% if company.phones or company.email or company.web %}
+          <div class="company-contact">
+            {% if company.phones %}Tel: {{ company.phones }}{% endif %}
+            {% if company.email %}{% if company.phones %}<br/>{% endif %}{{ company.email }}{% endif %}
+            {% if company.web %}{% if company.phones or company.email %}<br/>{% endif %}{{ company.web }}{% endif %}
+          </div>
+          {% endif %}
+          {% endif %}
+          {% set slot = slots.PARTY_COMPANY_AFTER %}{% include '_slot.html.twig' %}
+        </td>
+        <td style="width:48%; vertical-align:top;">
+          <div class="doc-title-right">{{ doc.title }}</div>
+          {% set slot = slots.DOCUMENT_TITLE_AFTER %}{% include '_slot.html.twig' %}
+          {% if is_document %}
+          <div class="br-rounded br-pad-md">
+            {% set slot = slots.PARTY_CUSTOMER_BEFORE %}{% include '_slot.html.twig' %}
+            {% if customer.name %}<div class="customer-name">{{ customer.name }}{% if customer.code %} ({{ customer.code }}){% endif %}</div>{% endif %}
+            <div class="customer-info">
+              {% for l in customer.lines %}{{ l }}<br/>{% endfor %}
+              {% if customer.cifnif %}NIF: {{ customer.cifnif }}<br/>{% endif %}
+              {% include '_shipping-address.html.twig' %}
+              {% set slot = slots.PARTY_SHIPPING_AFTER %}{% include '_slot.html.twig' %}
+              {% if customer.agent %}{{ customer.agent }}<br/>{% endif %}
+              {% if customer.phones %}Tel: {{ customer.phones }}<br/>{% endif %}
+              {% if customer.email %}{{ customer.email }}{% endif %}
+            </div>
+            {% set slot = slots.PARTY_CUSTOMER_AFTER %}{% include '_slot.html.twig' %}
+          </div>
+          {% endif %}
+        </td>
+      </tr>
+    </table>
+
+    {# ---------- SUB-CABECERA: NÚMERO/FECHA (IZQUIERDA) + AVISO DE CABECERA (DERECHA) ---------- #}
+    {% if is_document %}
+    {% set meta_cols = [] %}
+    {% if doc.numero %}
+      {% set meta_cols = meta_cols|merge([{label: 'number'|trans, value: doc.numero}]) %}
+    {% elseif doc.code %}
+      {% set meta_cols = meta_cols|merge([{label: 'code'|trans, value: doc.code}]) %}
+    {% endif %}
+    {% if doc.serie %}
+      {% set meta_cols = meta_cols|merge([{label: 'serie'|trans, value: doc.serie}]) %}
+    {% endif %}
+    {% if doc.numero2 %}
+      {% set meta_cols = meta_cols|merge([{label: 'number2'|trans, value: doc.numero2}]) %}
+    {% endif %}
+    {% if doc.supplier_number %}
+      {% set meta_cols = meta_cols|merge([{label: 'numsupplier'|trans, value: doc.supplier_number}]) %}
+    {% endif %}
+    {% if doc.date %}
+      {% set meta_cols = meta_cols|merge([{label: 'date'|trans, value: doc.date}]) %}
+    {% endif %}
+    {% if doc.payment_date %}
+      {% set meta_cols = meta_cols|merge([{label: 'payment-date'|trans, value: doc.payment_date}]) %}
+    {% endif %}
+
+    {% set meta_w = meta_cols|length <= 2 ? 32 : (meta_cols|length == 3 ? 42 : 52) %}
+    {% set slot = slots.DOCUMENT_META_BEFORE %}{% include '_slot.html.twig' %}
+    <table class="l-subbar">
+      <tr>
+        {% if meta_cols is not empty %}
+        <td style="width:{{ meta_w }}%; padding-right:10px; vertical-align:middle;">
+          <div class="br-rounded">
+            <table class="meta-grid">
+              <thead>
+                <tr>
+                  {% for mc in meta_cols %}<th>{{ mc.label }}</th>{% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  {% for mc in meta_cols %}<td>{{ mc.value }}</td>{% endfor %}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </td>
+        {% endif %}
+        <td style="width:{{ meta_cols is not empty ? (100 - meta_w) : 100 }}%; vertical-align:middle;">
+          {% if header_text %}
+          <div class="header-notice">{{ header_text|nl2br }}</div>
+          {% endif %}
+        </td>
+      </tr>
+    </table>
+    {% set slot = slots.DOCUMENT_META_AFTER %}{% include '_slot.html.twig' %}
+    {% endif %}
+
+    {# ---------- TABLA DE LÍNEAS ---------- #}
+    {% set slot = slots.LINES_BEFORE %}{% include '_slot.html.twig' %}
+    <div class="l-items">
+      <table class="desc-table">
+        <thead>
+          <tr>
+            {% for c in columns %}
+            <th style="text-align:{{ c.align }};width:{{ c.width }}%;{% if c.key == 'descripcion' or c.external|default(false) or not is_document %}white-space:normal;overflow-wrap:anywhere;word-break:break-word;{% else %}white-space:nowrap;word-break:normal;overflow-wrap:normal;{% endif %}">{{ c.label }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in lines %}
+          <tr>
+            {% for cell in row %}
+            {% set c = columns[loop.index0]|default({}) %}
+            <td style="text-align:{{ cell.align }};width:{{ c.width|default(0) }}%;{% if c.key|default('') == 'descripcion' or c.external|default(false) or not is_document %}white-space:normal;overflow-wrap:anywhere;word-break:break-word;{% else %}white-space:nowrap;word-break:normal;overflow-wrap:normal;{% endif %}">{% if cell.html|default(false) %}{{ cell.value|raw }}{% else %}{{ cell.value }}{% endif %}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+          {% if is_document and bottom_anchor_gap > 16 and columns is not empty %}
+          <tr class="br-filler-row">
+            {% for c in columns %}
+            <td style="height:{{ bottom_anchor_gap }}px;">{% if loop.first %}&nbsp;{% endif %}</td>
+            {% endfor %}
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+      {% include '_generic-report-sections.html.twig' %}
+    </div>
+    {% set slot = slots.LINES_AFTER %}{% include '_slot.html.twig' %}
+
+  </div>
+
+  <div class="bottom">
+    {% include '_fiscal-landscape-columns-open.html.twig' %}
+
+    {% if is_document %}
+
+    {# ---------- CAMPOS ADICIONALES + RECUADRO DE FIRMA OPCIONAL ---------- #}
+    {% set has_extra = extra_fields_grid.has_data|default(false) %}
+    {% set has_sig = show_signature_box|default(false) %}
+    {% if has_extra or has_sig %}
+      {% set ef_w = extra_fields_width|default(40) %}
+      {% set sig_h = signature_box_height|default(22) %}
+      {% if has_extra and has_sig %}
+        {% set box_w = 100 %}
+        {% set sig_w = 100 - ef_w %}
+      {% elseif has_extra %}
+        {% set box_w = ef_w %}
+        {% set sig_w = 0 %}
+      {% else %}
+        {% set box_w = 100 %}
+        {% set sig_w = 100 %}
+      {% endif %}
+      <div class="extra-grid-wrap" style="width:{{ box_w }}%;">
+        {% if has_extra %}
+        {% set num_cols = extra_fields_grid.num_cols %}
+        {% set left_share = has_sig ? ef_w : 100 %}
+        {% set label_w = (left_share * 0.45 / num_cols)|round(2) %}
+        {% set value_w = (left_share * 0.55 / num_cols)|round(2) %}
+        {% set row_total = extra_fields_grid.rows|length %}
+        <table class="extra-grid-table">
+          <tbody>
+          {% for erow in extra_fields_grid.rows %}
+            <tr{% if loop.last %} class="extra-last-row"{% endif %}>
+              {% for cell in erow %}
+                <td class="extra-label{% if not loop.first %} extra-col-sep{% endif %}" style="width:{{ label_w }}%;">{{ cell ? cell.label : '' }}</td>
+                <td class="extra-value" style="width:{{ value_w }}%;">{{ cell ? cell.value : '' }}</td>
+              {% endfor %}
+              {% if has_sig and loop.first %}
+                <td class="signature-cell" rowspan="{{ row_total }}" style="width:{{ sig_w }}%; min-height:{{ sig_h }}mm; height:{{ sig_h }}mm;">
+                  {% if signature_box_text %}<div class="signature-label">{{ signature_box_text|nl2br }}</div>{% endif %}
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <table class="extra-grid-table">
+          <tbody>
+            <tr>
+              <td class="signature-cell-only" style="width:100%; min-height:{{ sig_h }}mm; height:{{ sig_h }}mm;">
+                {% if signature_box_text %}<div class="signature-label">{{ signature_box_text|nl2br }}</div>{% endif %}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {# ---------- OBSERVACIONES ---------- #}
+    {% set slot = slots.OBSERVATIONS_BEFORE %}{% include '_slot.html.twig' %}
+    {% if observations %}
+    <div class="br-rounded br-pad-sm br-bottom-card obs-box">
+      <div class="obs-title">{{ observations_title }}:</div>
+      <div>{{ observations|raw }}</div>
+    </div>
+    {% endif %}
+    {% set slot = slots.OBSERVATIONS_AFTER %}{% include '_slot.html.twig' %}
+
+    {# ---------- FORMA DE PAGO ---------- #}
+    {% if not hide_payment_methods and payment_method_text %}
+    <div class="br-rounded br-pad-sm br-bottom-card">
+      <table class="payment-bar-table">
+        <tr>
+          <td class="payment-bar-label">{{ 'payment-method'|trans }}:</td>
+          <td class="payment-bar-value">{{ payment_method_text }}</td>
+        </tr>
+      </table>
+    </div>
+    {% endif %}
+
+    {# ---------- IMPUESTOS Y TOTAL ---------- #}
+    {% if not hide_totals %}
+    {% set slot = slots.TAXES_BEFORE %}{% include '_slot.html.twig' %}
+    {% set slot = slots.TOTALS_BEFORE %}{% include '_slot.html.twig' %}
+    <div class="br-rounded br-pad-md br-bottom-card">
+      <table class="totals-layout">
+        <tr>
+          <td style="width:58%; padding-right:10px;">
+            {% if not show_without_vat and taxes %}
+            {% set hide_pct_col = true %}
+            {% for t in taxes %}
+              {% if t.pct and (t.pct not in t.label) %}{% set hide_pct_col = false %}{% endif %}
+            {% endfor %}
+            <table class="tax-table">
+              <thead>
+                <tr>
+                  <th>{{ 'tax'|trans }}</th>
+                  <th>{{ 'tax-base'|trans }}</th>
+                  {% if not hide_pct_col %}<th>{{ 'percentage'|trans }}</th>{% endif %}
+                  <th>{{ 'amount'|trans }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for t in taxes %}
+                <tr>
+                  <td>{{ t.label }}</td>
+                  <td>{{ t.base }}</td>
+                  {% if not hide_pct_col %}<td>{{ t.pct }}</td>{% endif %}
+                  <td>{{ t.cuota }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% endif %}
+          </td>
+          <td style="width:42%; text-align:right;">
+            <div class="grand-total-line" data-beply-summary-total="true" data-beply-total-euros="true">{{ 'total'|trans }}:&nbsp;&nbsp;{{ totals.total }}</div>
+            {% if totals.units %}
+            <div class="units-line" data-beply-total-units="true">{{ totals.units.label }}: {{ totals.units.value }}</div>
+            {% endif %}
+          </td>
+        </tr>
+      </table>
+    </div>
+    {% set slot = slots.TAXES_AFTER %}{% include '_slot.html.twig' %}
+    {% set slot = slots.TOTALS_AFTER %}{% include '_slot.html.twig' %}
+    {% endif %}
+
+    {# ---------- RECIBOS ---------- #}
+    {% set slot = slots.RECEIPTS_BEFORE %}{% include '_slot.html.twig' %}
+    {% if receipts %}
+    <div class="br-rounded br-bottom-card">
+      <table class="receipt-table">
+        <thead>
+          <tr>
+            <th>{{ 'receipt'|trans }}</th>
+            {% if not hide_payment_methods %}<th>{{ 'payment-method'|trans }}</th>{% endif %}
+            <th style="text-align:right;">{{ 'amount'|trans }}</th>
+            <th style="text-align:right;">{{ 'expiration'|trans }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in receipts %}
+          <tr>
+            <td>{{ r.numero }}</td>
+            {% if not hide_payment_methods %}<td>{{ r.forma|raw }}</td>{% endif %}
+            <td style="text-align:right;">{{ r.importe }}</td>
+            <td style="text-align:right;">{{ r.vencimiento }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    {% set slot = slots.RECEIPTS_AFTER %}{% include '_slot.html.twig' %}
+
+    {% if doc.parent_docs %}
+    <div class="br-rounded br-pad-sm br-bottom-card">
+      {% for parent in doc.parent_docs %}<div>{{ parent }}</div>{% endfor %}
+    </div>
+    {% endif %}
+
+    {% endif %}
+
+    {% include '_fiscal-landscape-columns-close.html.twig' %}
+    {% set slot = slots.FOOTER_BEFORE %}{% include '_slot.html.twig' %}
+    {% if is_document and thanks_title %}
+    <div class="notice-banner">{{ thanks_title }}</div>
+    {% endif %}
+    {% if is_document and footer_text %}
+    <div class="end-text">{{ footer_text|raw }}</div>
+    {% endif %}
+    {% include '_footer-image.html.twig' %}
+    {% if is_document and thanks_text %}
+    <div class="thanks-text">{{ thanks_text }}</div>
+    {% endif %}
+    {% set slot = slots.FOOTER_AFTER %}{% include '_slot.html.twig' %}
+  </div>
+</div>
+</body>
+</html>

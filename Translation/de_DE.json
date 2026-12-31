@@ -253,5 +253,22 @@
     "beplypdf-layout-prisma": "Geometric two-colour header and boxed total.",
     "beplypdf-layout-studio_quote": "Minimalist quote with typographic brand and signature.",
     "beplypdf-format-style-scope": "You are editing the visual design of the «%name%» format. The print format itself does not change.",
-    "beplypdf-encryption-failed": "Das PDF konnte nicht mit dem konfigurierten Passwort verschlüsselt werden; der Export wurde abgebrochen, um das Dokument nicht ungeschützt auszuliefern."
+    "beplypdf-encryption-failed": "Das PDF konnte nicht mit dem konfigurierten Passwort verschlüsselt werden; der Export wurde abgebrochen, um das Dokument nicht ungeschützt auszuliefern.",
+    "beplypdf-layout-bordered": "Monochrome rounded boxes with extra document fields and optional signature box",
+    "beplypdf-extra-fields": "Extra fields",
+    "beplypdf-extra-field-title": "Title",
+    "beplypdf-extra-field-value": "Value",
+    "beplypdf-extra-field-default-value": "Default value",
+    "beplypdf-extra-field-row": "Row",
+    "beplypdf-extra-field-col": "Column",
+    "beplypdf-extra-field-position": "Position",
+    "beplypdf-extra-field-title-required": "Extra field title is required",
+    "beplypdf-line-custom-label": "Custom label",
+    "beplypdf-show-signature-box": "Show signature box",
+    "beplypdf-group-header-signature": "Header and signature box",
+    "beplypdf-company-extra-text": "Extra company text",
+    "beplypdf-header-text": "Header notice text",
+    "beplypdf-signature-box-text": "Signature box text",
+    "beplypdf-extra-fields-width": "Extra fields width (%)",
+    "beplypdf-signature-box-height": "Signature box height (mm)"
 }
