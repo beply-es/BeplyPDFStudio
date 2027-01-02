@@ -80,8 +80,11 @@ try {
     }
     check(BeplyPdfCertificationExtension::settlement($plain) === null && blocksFor($plain, true) === [], 'no settlement and no block for a plain invoice');
 
+    $invoiceDate = \DateTimeImmutable::createFromFormat('!d-m-Y', (string) $invoice->fecha)
+        ?: new \DateTimeImmutable((string) $invoice->fecha);
+    $guaranteeDue = $invoiceDate->modify('+90 days')->format('Y-m-d');
     ObrasCertificationService::save((int) $invoice->id(), ['enabled' => '1', 'previous' => '20000', 'percent' => '5',
-        'base' => '10000', 'due' => '2027-09-28', 'witness' => ObrasCertificationService::witness($invoice)], $user->nick);
+        'base' => '10000', 'due' => $guaranteeDue, 'witness' => ObrasCertificationService::witness($invoice)], $user->nick);
     $invoice->loadFromCode($invoice->id());
 
     $blocks = blocksFor($invoice, true);
@@ -94,7 +97,7 @@ try {
             . htmlspecialchars(Tools::money($amount, $invoice->coddivisa), ENT_QUOTES, 'UTF-8') . '</td>';
         check(str_contains($html, $row), 'row ' . $label);
     }
-    check(str_contains($html, 'Garantía retenida según contrato. Vencimiento: ' . Tools::date('2027-09-28')), 'guarantee due date');
+    check(str_contains($html, 'Garantía retenida según contrato. Vencimiento: ' . Tools::date($guaranteeDue)), 'guarantee due date');
     check(blocksFor($invoice, false) === [], 'the print format can hide the block');
     refuses(static fn() => blocksFor($invoice, true, true), 'the settlement refuses totals printed without VAT');
 
