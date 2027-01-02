@@ -1,0 +1,18 @@
+{
+  "status": "static-text-accepted-only",
+  "reviewer": "independent codex exec",
+  "session": "01a26ba6-1052-7a60-9d00-2d8bb806b04b",
+  "commandRequestedSandbox": "read-only",
+  "reportedSandbox": "danger-full-access",
+  "observedActions": "read-only source review; no reviewer mutations observed",
+  "scope": "13 pages and rich-text variant within documentable scope; annex inclusion/exclusion excluded by D06",
+  "inputs": {
+    "web/core-pages.json": "7a8f1be50fcca10988ab2802d85ce78e279c12db2cb927495f06e3493a6fd4d1",
+    "web/plugin-help-plantillas-pdf.json": "8b4b39184a5787616050d58145c0d7eaf16bc57ce129c2c26db4b6f079a05d5d",
+    "review-text-r7.txt": "f45e2ff2f6ba403c7d57fcb7b9ab2ec70f6cee077cd1bf4585a4fd4f7d836651"
+  },
+  "finalDelivery": "NOT_READY",
+  "audiovisualReview": "pending",
+  "latestReview": "review-text-r7.txt",
+  "previousReviewReceipt": "static-text-review-r5-receipt.json"
+}

@@ -1,0 +1,50 @@
+Warning: this sign-in ends between 2026-12-18 and 2026-12-21 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+La Fase A no puede aprobarse. La parte técnica está bien: hashes, aplicador y logs cuadran. Pero 7 de las 32 capturas no muestran lo que dicen su alt o su caption, otras 3 tienen problemas menores, y una guía pública nombra a Bep.
+
+## Lo que está bien
+
+- **Punto 2, overlay y staging:** hay 32 ficheros, todos .webp. He recalculado los sha256 y los bytes, y coinciden. También coinciden las dimensiones, el hash de 12 caracteres del nombre y el prefijo `core-plantillas-pdf/`. No hay referencias huérfanas ni ficheros sin referenciar. `factura-pdf` y `pdf-diseno` son el mismo fichero con dos nombres distintos; es admisible.
+- **Punto 4, aplicador:**
+  - `missingVideo` solo se pone en las plantillas Tarea y Concepto (`apply-to-web.mjs:222`).
+  - El contador central pasa de 210 a 214 (`apply-to-web.mjs:240-241`).
+  - Exige `READY` y `review-PASS.md` con la línea `PASS` (`apply-to-web.mjs:16-17`) y el cableado del PR #472 (`apply-to-web.mjs:21`).
+- **Punto 5, evidencia del dry-run:** los logs respaldan lo que dice PLAN.md.
+  - `dryrun-build2.log` muestra «1419 page(s) built».
+  - `dryrun-tests-final.log` da 179 tests, 179 pass y 0 fail.
+  - Guardrails: 0 errores de plantilla y 0 de texto.
+  - Prepublish: 989 páginas y 0 incidencias.
+  - Editorial: OK.
+- **Punto 6, defectos:** DEFECTOS.md sigue el formato D-nn con gravedad, evidencia y documentación afectada. Lo pendiente por D06 está marcado en PLAN.md.
+- **Capturas correctas:** el PDF de la factura F2026A4 cuadra (294,00 de neto + 61,74 de IVA + 15,29 de recargo = 371,03 €). También son correctas `formato-resultado`, `informe-*`, `menu-plantillas`, `movil-menu`, `facturas-lista`, `factura-imprimir`, `galeria-empresa`, `empresa-propia`, `empresa-heredada`, `estilo-colores`, `estilo-papel`, `estilo-lineas`, `adjunto-archivos` y `texto-enriquecido-pdf` (341,00 + 71,61 = 412,61 €).
+
+## Qué falla
+
+1. **`formato-visibilidad-2f401dfb7826.webp`** (`web/captures-overlay.json:81`): el alt dice «Pestaña Datos visibles del formato con las casillas…». La captura muestra en cambio la pestaña «Formato de impresión». El recuadro rojo rodea una zona vacía bajo «Título» y la vista previa está en negro.
+2. **`movil-editor-5b9098b11c49.webp`** (`captures-overlay.json:28`): el alt dice «con las pestañas desplazables en horizontal» y el caption «desliza las pestañas». En la captura no se ve ninguna pestaña; el recuadro rodea «Tamaño del logo».
+3. **`formatos-lista-dffabfe6d6a0.webp`** (`captures-overlay.json:71`): el caption dice «pulsa Nuevo o abre un formato». El recuadro rojo queda cortado fuera del encuadre (solo asoma un trozo arriba a la derecha) y no rodea ningún control.
+4. **`formato-datos-cd2e509978bb.webp`** (`:76`) y **`formato-textos-bb14cd92d18b.webp`** (`:86`): la vista previa muestra el aviso en inglés «Password required / This document is password protected». Es un resto de la contraseña de D07, un aviso ajeno en la captura. Además, el alt de `formato-textos` dice «con el título de agradecimiento», pero los dos campos de agradecimiento están vacíos.
+5. **`texto-enriquecido-editor-2d3574118841.webp`** (`:251`): el alt dice «Editor de Observaciones del presupuesto PRE2026A4 con el modo Markdown». El editor sale completamente vacío y no se ve PRE2026A4, así que la captura no demuestra lo que anuncia.
+6. **`estilo-textos-d7f7c7b342a8.webp`** (`:52`): el alt dice «con el texto final y el agradecimiento». Título y Texto de agradecimiento están vacíos.
+7. **`factura-ficha-fe8f9efd53bf.webp`** (`:115`) y **`proteger-control-c097bdfc4e4b.webp`** (`:154`): el navegador grabó en formato de EE. UU. La ficha muestra «Fecha 12/06/2026» y el PDF «06-12-2026»; un lector español leerá «12 de junio». `proteger-control` muestra «12/14/2026, 08:11:43 PM». El caso deja de ser coherente entre la ficha y el PDF.
+8. **`proteger-peticion-6265b62efe26.webp`** (`:164`): el visor está en inglés («Submit») y se ve el nombre de fichero de prueba `proteger-prepare.pdf`, que es un marcador de prueba visible.
+9. **Texto público que menciona a Bep:** en `web/plugin-help-plantillas-pdf.json:295`, la página -977005 («Resolver problemas al imprimir un PDF», plantilla Problemas) dice «Puedes pedir ayuda a Bep…». Choca con la exclusión de IA de la regla 14 y con el punto 3 de la checklist.
+10. **Problemas menores:**
+    - `estilo-logo` (`:18`): el alt habla de «logotipo, posición y tamaño», pero el recuadro rodea solo el tamaño.
+    - `estilo-logo` y `formato-datos` muestran «Logo (ruta en MyFiles)» además de `movil-editor`, la única captura que cita D01.
+    - `formato-avanzado`: el caption dice «elige el formato», pero el desplegable muestra «Por defecto».
+    - `factura-ficha` y `estilo-textos` muestran el botón flotante del asistente.
+
+Para pasar a PASS hay que recapturar los puntos 1–8 con el navegador en `es-ES`, sin la contraseña en el estilo y con los campos rellenos, quitar «Bep» de -977005 y volver a generar el overlay y los hashes. El aplicador y los logs ya están bien.
+
+No he modificado ningún fichero.
+
+VEREDICTO: FAIL
+- `staging/formato-visibilidad-2f401dfb7826.webp` (`web/captures-overlay.json:81`): muestra la pestaña «Formato de impresión», no «Datos visibles», y el recuadro rodea una zona vacía.
+- `staging/movil-editor-5b9098b11c49.webp` (`web/captures-overlay.json:28`): no aparecen las pestañas desplazables que afirman el alt y el caption.
+- `staging/formatos-lista-dffabfe6d6a0.webp` (`web/captures-overlay.json:71`): el recuadro rojo queda fuera del encuadre y no rodea «Nuevo».
+- `staging/formato-datos-cd2e509978bb.webp` (`web/captures-overlay.json:76`) y `staging/formato-textos-bb14cd92d18b.webp` (`web/captures-overlay.json:86`): aviso en inglés «Password required» en la vista previa; en `formato-textos` el agradecimiento está vacío.
+- `staging/texto-enriquecido-editor-2d3574118841.webp` (`web/captures-overlay.json:251`): editor vacío y sin PRE2026A4, en contra del alt.
+- `staging/estilo-textos-d7f7c7b342a8.webp` (`web/captures-overlay.json:52`): el agradecimiento está vacío, en contra del alt.
+- `staging/factura-ficha-fe8f9efd53bf.webp` (`web/captures-overlay.json:115`) y `staging/proteger-control-c097bdfc4e4b.webp` (`web/captures-overlay.json:154`): fechas en formato de EE. UU.; la ficha muestra 12/06/2026 y el PDF 06-12-2026.
+- `staging/proteger-peticion-6265b62efe26.webp` (`web/captures-overlay.json:164`): visor en inglés y nombre de fichero de prueba `proteger-prepare.pdf` visible.
+- `web/plugin-help-plantillas-pdf.json:295` (página -977005): texto público «Puedes pedir ayuda a Bep».

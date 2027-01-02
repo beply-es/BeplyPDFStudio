@@ -1,0 +1,416 @@
+{
+  "status": "planned-not-captured",
+  "captures": [
+    {
+      "name": "menu-plantillas",
+      "guides": [
+        "plantillas-pdf",
+        "disenar-plantilla-pdf",
+        "primeros-pasos"
+      ],
+      "device": "desktop",
+      "ui": "Ajustes abierto",
+      "target": "#menuIconSettings + .dropdown-menu",
+      "requiredProof": "Menú de Ajustes entero, con Plantillas PDF y contexto visible",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "galeria-empresa",
+      "guides": [
+        "plantillas-pdf",
+        "primeros-pasos"
+      ],
+      "device": "desktop",
+      "ui": "Plantillas, empresa seleccionada",
+      "target": "#bpsEmpresa",
+      "requiredProof": "Empresa identificada y tarjeta activa del mismo ámbito",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "empresa-heredada",
+      "guides": [
+        "primeros-pasos",
+        "plantillas-herencia"
+      ],
+      "device": "desktop",
+      "ui": "Galería sin estilo propio",
+      "target": ".bps-card.is-active",
+      "requiredProof": "Heredado y Personalizar para esta empresa",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "empresa-propia",
+      "guides": [
+        "primeros-pasos",
+        "plantillas-herencia"
+      ],
+      "device": "desktop",
+      "ui": "Galería tras personalizar",
+      "target": ".bps-card.is-active",
+      "requiredProof": "En uso y Configurar, empresa correcta",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "estilo-logo",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "desktop",
+      "ui": "Editor BpsLogo",
+      "target": "[name=logo_size]",
+      "requiredProof": "Pestaña real completa y ajuste legible, un solo recuadro rojo",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "estilo-colores",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "desktop",
+      "ui": "Editor BpsColores",
+      "target": "[name=color_primary]",
+      "requiredProof": "Pestaña real completa y ajuste legible, un solo recuadro rojo",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "estilo-papel",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "desktop",
+      "ui": "Editor BpsPagina",
+      "target": "[name=paper_size]",
+      "requiredProof": "Pestaña real completa y ajuste legible, un solo recuadro rojo",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "estilo-datos-visibles",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "desktop",
+      "ui": "Editor BpsDatos",
+      "target": "[name=show_number2]",
+      "requiredProof": "Pestaña real completa y ajuste legible, un solo recuadro rojo",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "estilo-lineas",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "desktop",
+      "ui": "Editor BpsLineas",
+      "target": "[name=width]",
+      "requiredProof": "Pestaña real completa y ajuste legible, un solo recuadro rojo",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "estilo-textos",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "desktop",
+      "ui": "Editor BpsTextos",
+      "target": "[name=footer_text]",
+      "requiredProof": "Pestaña real completa y ajuste legible, un solo recuadro rojo",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "pdf-diseno",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "desktop",
+      "ui": "PDF real de F2026A4",
+      "target": "documento PDF",
+      "requiredProof": "Logo, texto y columnas; número/datos/importes coinciden con ficha",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "formatos-lista",
+      "guides": [
+        "formatos-impresion"
+      ],
+      "device": "desktop",
+      "ui": "Plantillas PDF → Formatos",
+      "target": "tabla de formatos",
+      "requiredProof": "Listado y acción Nuevo",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "formato-datos",
+      "guides": [
+        "formatos-impresion"
+      ],
+      "device": "desktop",
+      "ui": "Formato de impresión guardado",
+      "target": "formulario visible",
+      "requiredProof": "Nombre, título, tipo, empresa, serie y autoaplicación del mismo caso",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "formato-visibilidad",
+      "guides": [
+        "formatos-impresion"
+      ],
+      "device": "desktop",
+      "ui": "Datos visibles de formato",
+      "target": "[name=show_number2]",
+      "requiredProof": "Ajustes efectivos del formato propio",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "formato-textos",
+      "guides": [
+        "formatos-impresion"
+      ],
+      "device": "desktop",
+      "ui": "Textos de formato",
+      "target": "[name=thanks_title]",
+      "requiredProof": "Agradecimiento e imagen de pie del formato si se usan",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "formato-lineas",
+      "guides": [
+        "formatos-impresion"
+      ],
+      "device": "desktop",
+      "ui": "Líneas del formato",
+      "target": "[name=width]",
+      "requiredProof": "Columnas del formato; no reutilizar la captura del estilo",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "formato-resultado",
+      "guides": [
+        "formatos-impresion",
+        "plantillas-herencia"
+      ],
+      "device": "desktop",
+      "ui": "PDF con formato propio",
+      "target": "documento PDF",
+      "requiredProof": "Título del formato y datos de F2026A4 en el mismo archivo",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "facturas-lista",
+      "guides": [
+        "pdf"
+      ],
+      "device": "desktop",
+      "ui": "Ventas → Facturas",
+      "target": "fila F2026A4",
+      "requiredProof": "Mismo número y total que la ficha",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "factura-ficha",
+      "guides": [
+        "pdf"
+      ],
+      "device": "desktop",
+      "ui": "Factura F2026A4",
+      "target": "bloque líneas/totales",
+      "requiredProof": "Cuatro unidades por línea, neto 294, IVA 61.74, RE 15.29 y total 371.03; confirmar otra vez en 2025.71",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "factura-pdf",
+      "guides": [
+        "pdf"
+      ],
+      "device": "desktop",
+      "ui": "PDF descargado",
+      "target": "documento PDF",
+      "requiredProof": "Mismos datos e importes; sin confundir vista previa y factura real",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "adjunto-archivos",
+      "guides": [
+        "pdf-adjuntos"
+      ],
+      "device": "desktop",
+      "ui": "Archivos de F2026A4",
+      "target": "listado Archivos",
+      "requiredProof": "Archivo de condiciones realmente vinculado",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "adjunto-imprimir",
+      "guides": [
+        "pdf-adjuntos"
+      ],
+      "device": "desktop",
+      "ui": "Relación del archivo con factura",
+      "target": "Imprimir en el documento",
+      "requiredProof": "Marca guardada y estilo permite Imprimir adjuntos",
+      "status": "blocked-product-D06",
+      "core": "2025.71",
+      "theme": "8.6",
+      "reason": "La marca no persiste con Biblioteca2.0; no se producirá una captura que aparente éxito."
+    },
+    {
+      "name": "adjunto-pdf",
+      "guides": [
+        "pdf-adjuntos"
+      ],
+      "device": "desktop",
+      "ui": "PDF final de dos páginas",
+      "target": "documento PDF",
+      "requiredProof": "PDF nativo completo revisado; no atribuir inclusión de anexos al flujo bloqueado D06.",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "proteger-control",
+      "guides": [
+        "pdf-proteger"
+      ],
+      "device": "desktop",
+      "ui": "Avanzado antes de introducir clave",
+      "target": "[name=pdf_password]",
+      "requiredProof": "Campo vacío; ninguna contraseña visible",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "proteger-peticion",
+      "guides": [
+        "pdf-proteger"
+      ],
+      "device": "desktop",
+      "ui": "Visor pide clave",
+      "target": "petición nativa de contraseña",
+      "requiredProof": "Petición real sin clave visible; apertura verificada por separado",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "informe-filtro",
+      "guides": [
+        "exportar-informe-pdf"
+      ],
+      "device": "desktop",
+      "ui": "Facturas con filtros",
+      "target": "bloque de filtros",
+      "requiredProof": "Condición aplicada y filas de resultado",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "informe-resultado",
+      "guides": [
+        "exportar-informe-pdf"
+      ],
+      "device": "desktop",
+      "ui": "PDF del listado filtrado",
+      "target": "documento PDF",
+      "requiredProof": "Filas y totales corresponden exactamente al filtro",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "movil-menu",
+      "guides": [
+        "plantillas-pdf",
+        "primeros-pasos"
+      ],
+      "device": "mobile",
+      "ui": "Ajustes móvil",
+      "target": "menú completo",
+      "requiredProof": "Entrada Plantillas PDF, sin scroll horizontal",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "movil-editor",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "mobile",
+      "ui": "Editor móvil, desplazamiento de pestañas",
+      "target": "fila de pestañas y campos",
+      "requiredProof": "Controles accesibles, guardar probado, sin desbordamiento de la página",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "texto-enriquecido-editor",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "desktop",
+      "ui": "Presupuesto editable → Editor de Observaciones",
+      "target": "#beply-rich-desc-modal",
+      "requiredProof": "Editor real, modos Visual/Markdown y Aceptar; sin confundir el documento con una factura emitida.",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    },
+    {
+      "name": "texto-enriquecido-pdf",
+      "guides": [
+        "disenar-plantilla-pdf"
+      ],
+      "device": "desktop",
+      "ui": "PDF del presupuesto editado",
+      "target": "PDF nativo",
+      "requiredProof": "Negrita, lista, saltos y total del mismo presupuesto, tras guardar y reabrir.",
+      "status": "planned-not-captured",
+      "core": "2025.71",
+      "theme": "8.6"
+    }
+  ]
+}

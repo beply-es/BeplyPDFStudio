@@ -1,0 +1,288 @@
+✔ el capturador rechaza catálogos históricos antes de abrir el entorno o crear salidas (147.608436ms)
+✔ el capturador bloquea parámetros y acciones pendientes antes de cargar el entorno (458.886384ms)
+✖ core help publishes the catalog and provider guides: 210 guides in 11 areas, no draft withheld (3.061967ms)
+✔ las guías de correo por proveedor se descubren desde Correo y conservan capturas y fuentes al regenerarse (56.379928ms)
+✔ core guides carry no review banner, marker or local media (27.838692ms)
+✔ every core capture is a hash-named object of the help media manifest (63.379984ms)
+✔ internal core links point to published guides and their anchors (14.455863ms)
+✔ replaced CMS pages leave the build and their aliases follow them to the core guide (6.162427ms)
+✔ the guides withdrawn from the help are gone from every source and answer 301 (906.41444ms)
+✔ related guides come from the same catalog card (0.821276ms)
+✔ the document guides link the Escáner mentions to the core Escáner guides (0.627989ms)
+✔ plantillas: sin anclas repetidas y con el resultado real en su bloque (16.956874ms)
+✔ drops an empty legacy anchor that duplicates a heading id (10.171675ms)
+✔ drops an empty span placed after the heading (core guides) (0.350976ms)
+✔ renames remaining duplicates and keeps the copy-link button in sync (0.543042ms)
+✔ keeps an anchor that is the only owner of its id (0.113828ms)
+✔ the editorial gate passes a clean page (1.623607ms)
+✔ the editorial gate reports duplicates, broken anchors and residues (8.67921ms)
+✔ the editorial gate flags credential-shaped strings (1.365139ms)
+✔ only the documented amount token in code is accepted as a literal (1.608396ms)
+✔ the figure pass reserves space, keeps editorial alt and adds an accessible zoom (7.152788ms)
+✔ every help content image reserves its space (32.552355ms)
+✔ templates never produce a numbered generic alt (22.988282ms)
+✔ wide captures open in the accessible viewer and tables scroll locally (540.44341ms)
+✔ the committed help data passes with the declared allowlist (1610.692151ms)
+✔ a Tarea guide with «Antes de empezar» fails (0.383011ms)
+✔ Tarea needs steps and keeps the contract order (0.143398ms)
+✔ video rules per template (2.206204ms)
+✔ guides without template only warn; unknown templates fail (0.876793ms)
+✔ prototypes are strict: Recorrido with video, Tarea with «before», unmapped prototype (0.186619ms)
+✔ prototype missingVideo lives in its data file, not in help-guardrails.json (2.177493ms)
+✔ markup: arbitrary HTML fails, the renderer subset passes (0.77372ms)
+✔ suite theme provenance exempts only the actual root property (1.932925ms)
+✔ banned terms: Ofasty, double panel, internal notes and secrets (2.592396ms)
+✔ internal plugin and controller names never reach the help text (0.330819ms)
+✔ internal names are also looked for in alt, title, aria-label and meta descriptions (1.7556ms)
+✔ CMS text corrections replace internal names and never introduce one (1.708265ms)
+✔ CMS fill writes a page the CMS still has as a placeholder and never overrides real content (0.587364ms)
+✔ the committed CMS fill pages exist and are publishable text (28.573409ms)
+✔ text check walks every field of a help file with a stable locator (0.328134ms)
+✔ allowlist entries are dated, explained and must be used (0.28922ms)
+✔ los fragmentos con capturas conservan ampliación, dimensiones y anclas al procesarse dos veces (51.918863ms)
+✔ clasifica los encabezados del contrato editorial (6.613953ms)
+✔ crear proveedor: pasos, menú, campos y resultado salen del HTML (10.148423ms)
+✔ crear proveedor conserva las capturas por paso de la guía publicada (31.64518ms)
+✔ recapturar un paso sustituye la imagen anterior y es idempotente (3.030753ms)
+✔ una corrección estructural permanece idempotente al regenerar sus capturas (3.220536ms)
+✔ las capturas rechazadas no se renderizan ni acreditan el paso (26.793827ms)
+✔ las capturas de comprobaciones y variantes conservan su sección y numeración (3.238302ms)
+✔ un paso compuesto conserva solo sus recortes declarados al recapturarlo (0.471703ms)
+✖ Concepto y Problemas conservan imágenes, enlaces, tablas y continuación (14.297184ms)
+✔ las operaciones necesarias de stock y tarifa preceden al resultado (0.754063ms)
+✔ no se pierde ninguna sección: cada H2 cae en un bloque (99.807651ms)
+✔ estados y efectos: la matriz se lee como tabla con 20 filas (0.463122ms)
+✔ ruta de menú admite →, › y &gt; (0.10801ms)
+✔ lista y primera frase (0.076176ms)
+✖ el diseñador conserva sus cinco pasos y las viñetas dentro del cuarto (6.223862ms)
+✔ forma de las capturas (0.154062ms)
+✔ el prototipo no se construye para beply.es (0.17334ms)
+✔ the Citas help suite is complete, linked and documented with the 2.52 tag (12.303184ms)
+✔ every Citas tarea/concepto guide has a video and real captures in the registry (regla 22; WhatsApp sin vídeo por BEP-3836) (31.400571ms)
+✖ every entry declares owners, version, check date, captures decision and status (8.858138ms)
+✔ internal metadata lives in the registry, typed (9.088746ms)
+✔ every published core and module guide is registered (79.426988ms)
+✔ retired and merged guides point to a registered current guide (2.770774ms)
+✔ published help sources carry no internal notes (340.015063ms)
+✔ the core importer refuses internal notes (2.134303ms)
+✔ master outline preserves the ten agreed areas and unique editorial identities (10.222436ms)
+✔ treasury keeps pre-existing cobros-pagos IDs from the editorial design (0.205044ms)
+✔ first steps links to canonical tasks without duplicating articles (1.785811ms)
+✔ the base follows the site: beply.es uses the _PROD value, any other origin the _DEV one (1.61916ms)
+✔ only published, well-formed /help-media paths resolve; the CMS cache stays local (0.441612ms)
+✔ rendered help HTML points captures and video links to the bucket and leaves the rest alone (0.434221ms)
+✔ the committed manifest is well formed and covers every help media reference in the sources (334.720657ms)
+✔ manifest validation rejects wrong content types, hashes and images without size (4.321009ms)
+✔ source collection distinguishes site-relative help references from absolute media URLs (7.975976ms)
+✔ the module index stays visible and links only to CMS paths that exist (16.66399ms)
+✔ the global help tree nests CRM under a synthetic Modules category (3.28039ms)
+✔ editorial contract uses progressive disclosure and neutral product naming (0.595524ms)
+✔ recurrent documents are grouped and link to their tutorial index (1.970768ms)
+✔ CRM keeps all chapter descendants without counting its entry twice (0.913935ms)
+✔ unpublished integration guides are filtered in their original CMS paths (0.174632ms)
+✔ Tickets links only to its canonical guide paths when present (3.051733ms)
+✔ Precursores links only to its canonical guide paths when present (0.343696ms)
+✔ API documentation stays unlinked until its pages are published (1.384786ms)
+✔ Agentes Autónomos remains unlinked without data and exposes its canonical guides when present (0.854252ms)
+✔ Informes Avanzados stays unlinked without pages and uses only its own root (1.342658ms)
+✔ las variantes de correo llegan a la búsqueda y al HTML con capturas y sin metadatos de revisión (13.715849ms)
+✔ las capturas activas de cada guía llegan al HTML construido, incluidos Recorrido y Campos (188.017394ms)
+✔ el recorrido de Configuración conserva sus listas dentro de cada paso y los capítulos marcables (0.967779ms)
+✔ Campos conserva las tablas, el orden de sus anclas y el contexto de los recorridos (1.993608ms)
+✔ every built help page is reachable from /help/ (840.44188ms)
+✔ the home page has a single start entry (5.698815ms)
+✔ home cards count guides, and the number matches the branch (14.468082ms)
+✔ unpublished Stripe and PromoFarma CMS guides cannot reappear under API paths (0.253751ms)
+✔ every OCR draft has a unique owner, route and complete reference structure (4.598863ms)
+✔ cross-area OCR references resolve to their owner without duplicate guides (1.019371ms)
+✔ published canonical destination replaces preview link when available (0.162525ms)
+✔ plain text is escaped and only supported bold markup is rendered (0.476249ms)
+✔ protected and data paths are classified (4.675901ms)
+✔ a documentation-only PR passes without labels (1.133059ms)
+✔ a PR mixing help data and protected components fails, even with the label (0.247543ms)
+✔ a design PR needs the help-design label (0.203511ms)
+✔ the threshold of guides without template can only go down (0.138862ms)
+✔ a clean article passes (8.110733ms)
+✔ editorial markers, credentials and generic alts are reported (1.507736ms)
+✔ internal plugin and controller names are reported anywhere in the page (3.503559ms)
+✔ internal notes are never published in a guide (7.45066ms)
+✔ empty alt is decorative and allowed (1.187372ms)
+✔ internal code is allowed only in the technical reference section (0.382038ms)
+✔ duplicate ids and broken internal links are reported (0.74494ms)
+✔ pages without a registry entry are reported (0.242456ms)
+✔ unused exceptions are reported as stale (0.395627ms)
+✔ registered exceptions carry a reason (0.542841ms)
+✔ WEB-05: GuideShell templates (gsh__doc) are validated for broken links, anchors, markers and internal notes (0.539677ms)
+✔ module declarations resolve both area and exact article contexts (8.3901ms)
+✔ unpublished, private, absent destinations are hidden; duplicates suppressed (4.588269ms)
+✔ invalid ownership and unknown editorial targets fail validation (0.77321ms)
+✔ the battery covers every kind of query the audit asks for (4.644326ms)
+✔ the index holds the full written body of the guides, without video (0.37547ms)
+✔ [tarea] «crear cliente» → top 1 (50.995536ms)
+✔ [tarea] «como hago una factura» → top 3 (12.12618ms)
+✔ [tarea] «cobrar una factura» → top 3 (29.60785ms)
+✔ [tarea] «pagar a un proveedor» → top 3 (26.342593ms)
+✔ [tarea] «he olvidado la contraseña» → top 3 (31.42183ms)
+✔ [tarea] «enviar una factura por email» → top 3 (27.513182ms)
+✔ [tarea] «descargar factura en pdf» → top 3 (27.544616ms)
+✔ [tarea] «cerrar ejercicio» → top 3 (21.097895ms)
+✔ [tarea] «modelo 303» → top 3 (12.273974ms)
+✔ [tarea] «pasar stock de un almacen a otro» → top 3 (54.218466ms)
+✔ [tarea] «crear un usuario» → top 3 (39.091574ms)
+✔ [tarea] «no veo una pantalla» → top 3 (28.540113ms)
+✔ [tarea] «importar productos» → top 3 (28.422611ms)
+✔ [tarea] «cambiar de plan» → top 3 (33.226909ms)
+✔ [titulo] «Crear y configurar un cliente» → top 1 (27.763778ms)
+✔ [titulo] «Registrar un cobro parcial y completar el recibo» → top 1 (26.967607ms)
+✔ [titulo] «Diseñar la plantilla PDF de tus documentos» → top 1 (23.793744ms)
+✔ [titulo] «Consultar el informe de impuestos» → top 1 (20.051496ms)
+✔ [titulo] «Configurar formas de pago y sus vencimientos» → top 1 (30.188295ms)
+✔ [titulo] «Localizar y resolver un asiento descuadrado» → top 1 (26.982277ms)
+✔ [sinonimo] «factura rectificativa» → top 3 (33.744194ms)
+✔ [sinonimo] «hacer un abono» → top 3 (35.154725ms)
+✔ [sinonimo] «nota de crédito» → top 3 (34.031321ms)
+✔ [sinonimo] «dar de alta un artículo» → top 3 (29.158889ms)
+✔ [sinonimo] «consultar existencias» → top 3 (22.193891ms)
+✔ [sinonimo] «contactos de un cliente» → top 3 (25.888443ms)
+✔ [sinonimo] «domiciliación de recibos a clientes» → top 3 (35.534423ms)
+✔ [sinonimo] «cotización para un cliente» → top 3 (32.551353ms)
+✔ [errata] «facutra rectificativa» → top 3 (46.31508ms)
+✖ [errata] «contraseña olvidda» → top 3 (36.194385ms)
+✔ [errata] «asiento descuadardo» → top 3 (20.474542ms)
+✔ [errata] «remesa a proveedroes» → top 3 (40.758561ms)
+✔ [errata] «importar extrato bancario» → top 3 (41.623568ms)
+✔ [errata] «regularizacion del ivaa» → top 3 (14.111868ms)
+✔ [final] «535 Authentication failed» → top 3 (13.014549ms)
+✔ [final] «Connection timed out correo» → top 3 (31.74688ms)
+✔ [final] «remesa fecha festivo TARGET» → top 3 (28.042414ms)
+✔ [final] «importes multiplicados extracto» → top 3 (36.497325ms)
+✔ [final] «asiento supera 255 caracteres» → top 3 (25.38678ms)
+✔ suggested query «crear cliente» finds its guide in the top 3 (26.345307ms)
+✔ suggested query «factura rectificativa» finds its guide in the top 3 (29.914505ms)
+✔ suggested query «cobrar una factura» finds its guide in the top 3 (18.133903ms)
+✔ suggested query «importar extracto bancario» finds its guide in the top 3 (32.617596ms)
+✔ suggested query «modelo 303» finds its guide in the top 3 (9.404914ms)
+✔ suggested query «cerrar ejercicio» finds its guide in the top 3 (17.964869ms)
+✔ five spaces have unique tasks and clear placement (6.693413ms)
+✔ partners hub suppresses videos and its guides come from the template data, not drafts (1.192831ms)
+✔ existing panel URLs are retained and absent targets do not become dead links (0.321274ms)
+✔ no empty planned pages are manufactured, and no module routes are overwritten (0.233994ms)
+✔ production publishes no drafts and keeps the CMS hub indexable (2.340508ms)
+✔ every space article links a written template guide with its captures published (54.230834ms)
+✔ buildHelpSitemapEntries incluye solo portadas indexables de espacios (isPublished: true) sin duplicar docs del CMS (5.189642ms)
+✔ each former Imgur capture points to a published Beply help media file (2.850203ms)
+✔ img src and links to the old Imgur URLs are rewritten, alt text kept (4.152016ms)
+✔ unknown images, near matches, comments and scripts stay byte-exact (0.23137ms)
+✔ plugin pages join the help tree without overwriting CMS pages (6.258891ms)
+✔ resolves an exact page to a local MP4 with captions (0.322767ms)
+✔ rejects external media, traversal and missing subtitles (7.86263ms)
+✔ nested plugin chapters keep their path and reject malformed segments (0.83848ms)
+ℹ tests 179
+ℹ suites 0
+ℹ pass 174
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3004.564652
+
+✖ failing tests:
+
+test at scripts/test-core-help.mjs:64:1
+✖ core help publishes the catalog and provider guides: 210 guides in 11 areas, no draft withheld (3.061967ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  214 !== 210
+
+      at TestContext.<anonymous> (file:///root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf/scripts/test-core-help.mjs:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 214,
+    expected: 210,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/test-help-guide-blocks.mjs:126:1
+✖ Concepto y Problemas conservan imágenes, enlaces, tablas y continuación (14.297184ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  9 !== 8
+
+      at TestContext.<anonymous> (file:///root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf/scripts/test-help-guide-blocks.mjs:129:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 9,
+    expected: 8,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/test-help-guide-blocks.mjs:187:1
+✖ el diseñador conserva sus cinco pasos y las viñetas dentro del cuarto (6.223862ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  7 !== 5
+
+      at TestContext.<anonymous> (file:///root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf/scripts/test-help-guide-blocks.mjs:192:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 7,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/test-help-guide-registry.mjs:18:1
+✖ every entry declares owners, version, check date, captures decision and status (8.858138ms)
+  AssertionError [ERR_ASSERTION]: programa/documentos-correo-archivos/disenar-plantilla-pdf: fecha undefined
+      at TestContext.<anonymous> (file:///root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf/scripts/test-help-guide-registry.mjs:30:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/test-help-search-acceptance.mjs:44:3
+✖ [errata] «contraseña olvidda» → top 3 (36.194385ms)
+  AssertionError [ERR_ASSERTION]: «contraseña olvidda» returned ["/help/programa/documentos-correo-archivos/pdf-proteger/","/help/panel-beply/recuperar-contrasena/","/help/panel-beply/seguridad/","/help/programa/primeros-pasos/recuperar-contrasena/","/help/programa/configuracion-usuarios/api-acceso/"]
+      at TestContext.<anonymous> (file:///root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf/scripts/test-help-search-acceptance.mjs:49:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

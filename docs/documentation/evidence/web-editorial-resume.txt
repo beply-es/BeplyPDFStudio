@@ -1,0 +1,5 @@
+
+> beply-astro@1.0.0 help:editorial /root/beply-infra/apps/_worktrees/bw-try-core-plantillas-pdf
+> node scripts/validate-help-editorial.mjs --dist dist
+
+Help editorial gate: 866 pages, unique ids, resolvable anchors, no placeholders or credentials.

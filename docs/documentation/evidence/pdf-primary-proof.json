@@ -1,0 +1,23 @@
+{
+  "scope": "native-PDF primary flow only",
+  "coreVersion": "2025.71",
+  "productTag": "v6.9",
+  "nativeResponseHTTP": 200,
+  "sha256": "4849e912e033c54078e2773cd7c79e550fc0489ae26409fe5b76b6d5d64c7551",
+  "checks": {
+    "nativeBytesSha256": true,
+    "normalHtmlProducer": true,
+    "onePage": true,
+    "documentNumber": true,
+    "company": true,
+    "recipient": true,
+    "amounts": true,
+    "quantities": true,
+    "savedFooter": true
+  },
+  "textVariants": "pending",
+  "screenshots": "not-produced",
+  "video": "not-produced",
+  "independentFinalReview": "pending",
+  "finalDelivery": "NOT_READY"
+}

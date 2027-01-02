@@ -1,0 +1,22 @@
+{
+  "status": "functional-probe-only",
+  "nativeHTTP": 200,
+  "sha256": "7aa832026c3ca7f205dfb15e484c2dd8d036decc57fcae42a372c5608dc9a5ea",
+  "bytes": 23405,
+  "format": 12,
+  "columns": [
+    "descripcion",
+    "cantidad",
+    "pvpunitario",
+    "pvptotal",
+    "iva"
+  ],
+  "savedAndReopened": true,
+  "document": "F2026A4",
+  "net": "294.00",
+  "vat": "61.74",
+  "surcharge": "15.29",
+  "fiscalTotal": "371.03",
+  "finalScreenshot": false,
+  "finalVideo": false
+}

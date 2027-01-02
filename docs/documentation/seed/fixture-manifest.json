@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "name": "logo-levante.png",
+      "sha256": "668bf155b6626523dbd935d1a90bae3409fb9169125f67aec5ee30ead5e7174a",
+      "bytes": 9896,
+      "purpose": "entrada sintética del caso, no medio final de ayuda",
+      "reproduce": "rsvg-convert a partir del SVG homónimo en seed/"
+    },
+    {
+      "name": "condiciones-suministro.pdf",
+      "sha256": "56944538e8f192bb2a732538bd38f0cc827d1488a6eb6d8285c859eca61305f2",
+      "bytes": 15057,
+      "purpose": "entrada sintética del caso, no medio final de ayuda",
+      "reproduce": "rsvg-convert a partir del SVG homónimo en seed/"
+    }
+  ]
+}

@@ -1,0 +1,1058 @@
+{
+  "route": "EditBeplyPdfFormat?code=12",
+  "url": "http://empresa.beply.es:18502/EditBeplyPdfFormat?code=12",
+  "status": 200,
+  "pdfs": [],
+  "title": "Formato de impresión Factura Levante",
+  "text": "Saltar al contenido\nSuministros Levante\nInicio\nAlmacén\nCompras\nContabilidad\nInformes\nTesorería\nVentas\nAdministrador\nFactura Levante\nBuscar o ir a…\nCtrl K\nCrear\nAyuda\nN\nInfo\nEstás editando el diseño visual del formato «Factura Levante». El formato de impresión no cambia.\nTodos\nVolver a plantillas\nNuevo\nFormato de impresión\n\nFactura Levante\n\nFormato de impresión\nDatos visibles\nTextos\nLíneas\n5\nAñadir\n  Líneas\nOrden\nCampo\n------\nDescripción\nNº línea\nReferencia\nCantidad\nPrecio unitario\nPrecio unitario con IVA\nDto. %\nImporte\nIVA\nRecargo de equivalencia\nIRPF\nTotal con IVA\nDescripción\nAlineación\n------\nIzquierda\nCentro\nDerecha\nIzquierda\nTipo\n------\nTexto\nNúmero\nImporte\nPorcentaje\nTexto\nAncho relativo (%)\nOrden\nCampo\n------\nDescripción\nNº línea\nReferencia\nCantidad\nPrecio unitario\nPrecio unitario con IVA\nDto. %\nImporte\nIVA\nRecargo de equivalencia\nIRPF\nTotal con IVA\nCantidad\nAlineación\n------\nIzquierda\nCentro\nDerecha\nDerecha\nTipo\n------\nTexto\nNúmero\nImporte\nPorcentaje\nNúmero\nAncho relativo (%)\nOrden\nCampo\n------\nDescripción\nNº línea\nReferencia\nCantidad\nPrecio unitario\nPrecio unitario con IVA\nDto. %\nImporte\nIVA\nRecargo de equivalencia\nIRPF\nTotal con IVA\nPrecio unitario\nAlineación\n------\nIzquierda\nCentro\nDerecha\nDerecha\nTipo\n------\nTexto\nNúmero\nImporte\nPorcentaje\nImporte\nAncho relativo (%)\nOrden\nCampo\n------\nDescripción\nNº línea\nReferencia\nCantidad\nPrecio unitario\nPrecio unitario con IVA\nDto. %\nImporte\nIVA\nRecargo de equivalencia\nIRPF\nTotal con IVA\nImporte\nAlineación\n------\nIzquierda\nCentro\nDerecha\nDerecha\nTipo\n------\nTexto\nNúmero\nImporte\nPorcentaje\nImporte\nAncho relativo (%)\nOrden\nCampo\n------\nDescripción\nNº línea\nReferencia\nCantidad\nPrecio unitario\nPrecio unitario con IVA\nDto. %\nImporte\nIVA\nRecargo de equivalencia\nIRPF\nTotal con IVA\nIVA\nAlineación\n------\nIzquierda\nCentro\nDerecha\nDerecha\nTipo\n------\nTexto\nNúmero\nImporte\nPorcentaje\nPorcentaje\nAncho relativo (%)\nVista previa\n\nSe actualiza al guardar los cambios.",
+  "controls": [
+    {
+      "tag": "A",
+      "text": "Saltar al contenido",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#main-content"
+    },
+    {
+      "tag": "A",
+      "text": "Suministros Levante",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Plegar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Inicio",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Almacén",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-warehouse",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Compras",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-purchases",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Contabilidad",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-accounting",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Informes",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-reports",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Tesorería",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-tesoreria",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Ventas",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-sales",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Beply · beply.es",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "https://beply.es"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Personalizar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Buscar o ir a…\nCtrl K",
+      "name": "",
+      "type": "button",
+      "id": "menuIconSearch",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Crear",
+      "name": "",
+      "type": "button",
+      "id": "beplyCreateBtn",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Bep, asistente",
+      "name": "",
+      "type": "",
+      "id": "menuIconChat",
+      "href": "/ChatFullscreen"
+    },
+    {
+      "tag": "A",
+      "text": "Ayuda",
+      "name": "",
+      "type": "",
+      "id": "menuIconHelp",
+      "href": "https://beply.es/help/"
+    },
+    {
+      "tag": "A",
+      "text": "Ajustes",
+      "name": "",
+      "type": "",
+      "id": "menuIconSettings",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "N",
+      "name": "",
+      "type": "",
+      "id": "menuIconUser",
+      "href": "#"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cerrar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Todos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "AdminBeplyPdf?activetab=ListBeplyPdfFormatoDocumento"
+    },
+    {
+      "tag": "A",
+      "text": "Volver a plantillas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/AdminBeplyPdf?activetab=ListBeplyPdfFormatoDocumento"
+    },
+    {
+      "tag": "A",
+      "text": "Nuevo",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditBeplyPdfFormat?code=12"
+    },
+    {
+      "tag": "A",
+      "text": "Formato de impresión",
+      "name": "",
+      "type": "",
+      "id": "EditBeplyPdfFormat-tab",
+      "href": "#EditBeplyPdfFormat"
+    },
+    {
+      "tag": "A",
+      "text": "Datos visibles",
+      "name": "",
+      "type": "",
+      "id": "BpfVisibilidad-tab",
+      "href": "#BpfVisibilidad"
+    },
+    {
+      "tag": "A",
+      "text": "Textos",
+      "name": "",
+      "type": "",
+      "id": "BpfTextos-tab",
+      "href": "#BpfTextos"
+    },
+    {
+      "tag": "A",
+      "text": "Líneas\n5",
+      "name": "",
+      "type": "",
+      "id": "BpsLineas-tab",
+      "href": "#BpsLineas"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Añadir",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "orden",
+      "type": "number",
+      "id": "beply-f-formBpsLineas0-orden",
+      "value": "10",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nDescripción\nNº línea\nReferencia\nCantidad\nPrecio unitario\nPrecio unitario con IVA\nDto. %\nImporte\nIVA\nRecargo de eq",
+      "name": "fieldname",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas0-fieldname",
+      "value": "descripcion",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Descripción",
+          "value": "descripcion"
+        },
+        {
+          "text": "Nº línea",
+          "value": "numlinea"
+        },
+        {
+          "text": "Referencia",
+          "value": "referencia"
+        },
+        {
+          "text": "Cantidad",
+          "value": "cantidad"
+        },
+        {
+          "text": "Precio unitario",
+          "value": "pvpunitario"
+        },
+        {
+          "text": "Precio unitario con IVA",
+          "value": "pvpunitarioiva"
+        },
+        {
+          "text": "Dto. %",
+          "value": "dtopor"
+        },
+        {
+          "text": "Importe",
+          "value": "pvptotal"
+        },
+        {
+          "text": "IVA",
+          "value": "iva"
+        },
+        {
+          "text": "Recargo de equivalencia",
+          "value": "recargo"
+        },
+        {
+          "text": "IRPF",
+          "value": "irpf"
+        },
+        {
+          "text": "Total con IVA",
+          "value": "totaliva"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nIzquierda\nCentro\nDerecha",
+      "name": "align",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas0-align",
+      "value": "left",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Izquierda",
+          "value": "left"
+        },
+        {
+          "text": "Centro",
+          "value": "center"
+        },
+        {
+          "text": "Derecha",
+          "value": "right"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nTexto\nNúmero\nImporte\nPorcentaje",
+      "name": "coltype",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas0-coltype",
+      "value": "text",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Texto",
+          "value": "text"
+        },
+        {
+          "text": "Número",
+          "value": "number"
+        },
+        {
+          "text": "Importe",
+          "value": "money"
+        },
+        {
+          "text": "Porcentaje",
+          "value": "percentage"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "width",
+      "type": "number",
+      "id": "beply-f-formBpsLineas0-width",
+      "value": "50",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "reset",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "orden",
+      "type": "number",
+      "id": "beply-f-formBpsLineas1-orden",
+      "value": "20",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nDescripción\nNº línea\nReferencia\nCantidad\nPrecio unitario\nPrecio unitario con IVA\nDto. %\nImporte\nIVA\nRecargo de eq",
+      "name": "fieldname",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas1-fieldname",
+      "value": "cantidad",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Descripción",
+          "value": "descripcion"
+        },
+        {
+          "text": "Nº línea",
+          "value": "numlinea"
+        },
+        {
+          "text": "Referencia",
+          "value": "referencia"
+        },
+        {
+          "text": "Cantidad",
+          "value": "cantidad"
+        },
+        {
+          "text": "Precio unitario",
+          "value": "pvpunitario"
+        },
+        {
+          "text": "Precio unitario con IVA",
+          "value": "pvpunitarioiva"
+        },
+        {
+          "text": "Dto. %",
+          "value": "dtopor"
+        },
+        {
+          "text": "Importe",
+          "value": "pvptotal"
+        },
+        {
+          "text": "IVA",
+          "value": "iva"
+        },
+        {
+          "text": "Recargo de equivalencia",
+          "value": "recargo"
+        },
+        {
+          "text": "IRPF",
+          "value": "irpf"
+        },
+        {
+          "text": "Total con IVA",
+          "value": "totaliva"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nIzquierda\nCentro\nDerecha",
+      "name": "align",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas1-align",
+      "value": "right",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Izquierda",
+          "value": "left"
+        },
+        {
+          "text": "Centro",
+          "value": "center"
+        },
+        {
+          "text": "Derecha",
+          "value": "right"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nTexto\nNúmero\nImporte\nPorcentaje",
+      "name": "coltype",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas1-coltype",
+      "value": "number",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Texto",
+          "value": "text"
+        },
+        {
+          "text": "Número",
+          "value": "number"
+        },
+        {
+          "text": "Importe",
+          "value": "money"
+        },
+        {
+          "text": "Porcentaje",
+          "value": "percentage"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "width",
+      "type": "number",
+      "id": "beply-f-formBpsLineas1-width",
+      "value": "10",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "reset",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "orden",
+      "type": "number",
+      "id": "beply-f-formBpsLineas2-orden",
+      "value": "30",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nDescripción\nNº línea\nReferencia\nCantidad\nPrecio unitario\nPrecio unitario con IVA\nDto. %\nImporte\nIVA\nRecargo de eq",
+      "name": "fieldname",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas2-fieldname",
+      "value": "pvpunitario",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Descripción",
+          "value": "descripcion"
+        },
+        {
+          "text": "Nº línea",
+          "value": "numlinea"
+        },
+        {
+          "text": "Referencia",
+          "value": "referencia"
+        },
+        {
+          "text": "Cantidad",
+          "value": "cantidad"
+        },
+        {
+          "text": "Precio unitario",
+          "value": "pvpunitario"
+        },
+        {
+          "text": "Precio unitario con IVA",
+          "value": "pvpunitarioiva"
+        },
+        {
+          "text": "Dto. %",
+          "value": "dtopor"
+        },
+        {
+          "text": "Importe",
+          "value": "pvptotal"
+        },
+        {
+          "text": "IVA",
+          "value": "iva"
+        },
+        {
+          "text": "Recargo de equivalencia",
+          "value": "recargo"
+        },
+        {
+          "text": "IRPF",
+          "value": "irpf"
+        },
+        {
+          "text": "Total con IVA",
+          "value": "totaliva"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nIzquierda\nCentro\nDerecha",
+      "name": "align",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas2-align",
+      "value": "right",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Izquierda",
+          "value": "left"
+        },
+        {
+          "text": "Centro",
+          "value": "center"
+        },
+        {
+          "text": "Derecha",
+          "value": "right"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nTexto\nNúmero\nImporte\nPorcentaje",
+      "name": "coltype",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas2-coltype",
+      "value": "money",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Texto",
+          "value": "text"
+        },
+        {
+          "text": "Número",
+          "value": "number"
+        },
+        {
+          "text": "Importe",
+          "value": "money"
+        },
+        {
+          "text": "Porcentaje",
+          "value": "percentage"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "width",
+      "type": "number",
+      "id": "beply-f-formBpsLineas2-width",
+      "value": "15",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "reset",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "orden",
+      "type": "number",
+      "id": "beply-f-formBpsLineas3-orden",
+      "value": "40",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nDescripción\nNº línea\nReferencia\nCantidad\nPrecio unitario\nPrecio unitario con IVA\nDto. %\nImporte\nIVA\nRecargo de eq",
+      "name": "fieldname",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas3-fieldname",
+      "value": "pvptotal",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Descripción",
+          "value": "descripcion"
+        },
+        {
+          "text": "Nº línea",
+          "value": "numlinea"
+        },
+        {
+          "text": "Referencia",
+          "value": "referencia"
+        },
+        {
+          "text": "Cantidad",
+          "value": "cantidad"
+        },
+        {
+          "text": "Precio unitario",
+          "value": "pvpunitario"
+        },
+        {
+          "text": "Precio unitario con IVA",
+          "value": "pvpunitarioiva"
+        },
+        {
+          "text": "Dto. %",
+          "value": "dtopor"
+        },
+        {
+          "text": "Importe",
+          "value": "pvptotal"
+        },
+        {
+          "text": "IVA",
+          "value": "iva"
+        },
+        {
+          "text": "Recargo de equivalencia",
+          "value": "recargo"
+        },
+        {
+          "text": "IRPF",
+          "value": "irpf"
+        },
+        {
+          "text": "Total con IVA",
+          "value": "totaliva"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nIzquierda\nCentro\nDerecha",
+      "name": "align",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas3-align",
+      "value": "right",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Izquierda",
+          "value": "left"
+        },
+        {
+          "text": "Centro",
+          "value": "center"
+        },
+        {
+          "text": "Derecha",
+          "value": "right"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nTexto\nNúmero\nImporte\nPorcentaje",
+      "name": "coltype",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas3-coltype",
+      "value": "money",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Texto",
+          "value": "text"
+        },
+        {
+          "text": "Número",
+          "value": "number"
+        },
+        {
+          "text": "Importe",
+          "value": "money"
+        },
+        {
+          "text": "Porcentaje",
+          "value": "percentage"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "width",
+      "type": "number",
+      "id": "beply-f-formBpsLineas3-width",
+      "value": "17",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "reset",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "orden",
+      "type": "number",
+      "id": "beply-f-formBpsLineas4-orden",
+      "value": "50",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nDescripción\nNº línea\nReferencia\nCantidad\nPrecio unitario\nPrecio unitario con IVA\nDto. %\nImporte\nIVA\nRecargo de eq",
+      "name": "fieldname",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas4-fieldname",
+      "value": "iva",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Descripción",
+          "value": "descripcion"
+        },
+        {
+          "text": "Nº línea",
+          "value": "numlinea"
+        },
+        {
+          "text": "Referencia",
+          "value": "referencia"
+        },
+        {
+          "text": "Cantidad",
+          "value": "cantidad"
+        },
+        {
+          "text": "Precio unitario",
+          "value": "pvpunitario"
+        },
+        {
+          "text": "Precio unitario con IVA",
+          "value": "pvpunitarioiva"
+        },
+        {
+          "text": "Dto. %",
+          "value": "dtopor"
+        },
+        {
+          "text": "Importe",
+          "value": "pvptotal"
+        },
+        {
+          "text": "IVA",
+          "value": "iva"
+        },
+        {
+          "text": "Recargo de equivalencia",
+          "value": "recargo"
+        },
+        {
+          "text": "IRPF",
+          "value": "irpf"
+        },
+        {
+          "text": "Total con IVA",
+          "value": "totaliva"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nIzquierda\nCentro\nDerecha",
+      "name": "align",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas4-align",
+      "value": "right",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Izquierda",
+          "value": "left"
+        },
+        {
+          "text": "Centro",
+          "value": "center"
+        },
+        {
+          "text": "Derecha",
+          "value": "right"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nTexto\nNúmero\nImporte\nPorcentaje",
+      "name": "coltype",
+      "type": "select-one",
+      "id": "beply-f-formBpsLineas4-coltype",
+      "value": "percentage",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Texto",
+          "value": "text"
+        },
+        {
+          "text": "Número",
+          "value": "number"
+        },
+        {
+          "text": "Importe",
+          "value": "money"
+        },
+        {
+          "text": "Porcentaje",
+          "value": "percentage"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "width",
+      "type": "number",
+      "id": "beply-f-formBpsLineas4-width",
+      "value": "8",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "reset",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Vista previa",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/MyFiles/beplypdf/preview_real_format_12.pdf?myft=[redacted]&v=7c5ef39e1a"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Abrir chat",
+      "name": "",
+      "type": "button",
+      "id": "beply-chat-launcher",
+      "href": null
+    }
+  ],
+  "brokenImages": []
+}

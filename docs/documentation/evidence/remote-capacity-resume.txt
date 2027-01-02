@@ -1,0 +1,6 @@
+2026-12-12T18:13:07+00:00
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/sda1      206900281344 192004055040 14879449088  93% /
+               total        used        free      shared  buff/cache   available
+Mem:              23           6           2           1          16          16
+Swap:             49           3          46

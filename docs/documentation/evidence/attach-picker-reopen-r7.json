@@ -1,0 +1,477 @@
+{
+  "route": "EditFacturaCliente?code=8",
+  "url": "http://empresa.beply.es:18502/EditFacturaCliente?code=8",
+  "status": 200,
+  "pdfs": [],
+  "title": "Factura F2026A4",
+  "text": "Saltar al contenido\nSuministros Levante\nInicio\nAlmacén\nCompras\nContabilidad\nInformes\nTesorería\nVentas\nAlbaranes\nClientes\nFacturas\nPedidos\nPresupuestos\nTarifas\nVentas\nFacturas\nF2026A4\nBuscar o ir a…\nCtrl K\nCrear\nAyuda\nN\nTodos\nOpciones\nCopiar\nImprimir\nMás\nNuevo\nFactura\n\nF2026A4\n\nNo editable\nDocumento no editable: su estado no permite cambios\nEmitida\nVence el 6 ene 2027\nFactura\nArchivos\nHistorial\n2\nRecibos\n1\nAsientos\nDevoluciones\nAnticipos\nSuelta archivos o elígelos\nCualquier formato, hasta 99 MB por archivo\nObservaciones\nImprimir en documento\nElegir de Biblioteca\nTIPO\n\tNOMBRE\tOBSERVACIONES\tUSUARIO\tFECHA\tTAMAÑO\t\nACCIONES\n\n\n\tlogo-levante.png\t\nObservaciones\nImprimir en documento\n\tNatalia\t2026-12-12 20:45:52\t9,66 KB\t\nGuardar\nCompartir\nDesvincular\n\nPDF\tcondiciones-suministro.pdf\t\nObservaciones\nImprimir en documento\n\tNatalia\t2026-12-12 20:38:56\t14,70 KB\t\nGuardar\nCompartir\nDesvincular",
+  "controls": [
+    {
+      "tag": "A",
+      "text": "Saltar al contenido",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#main-content"
+    },
+    {
+      "tag": "A",
+      "text": "Suministros Levante",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Plegar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Inicio",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Almacén",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-warehouse",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Compras",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-purchases",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Contabilidad",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-accounting",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Informes",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-reports",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Tesorería",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-tesoreria",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Ventas",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-sales",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Albaranes",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListAlbaranCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Clientes",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Facturas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFacturaCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Pedidos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListPedidoCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Presupuestos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListPresupuestoCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Tarifas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListTarifa"
+    },
+    {
+      "tag": "A",
+      "text": "Beply · beply.es",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "https://beply.es"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Personalizar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Facturas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFacturaCliente"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Añadir a favoritos",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Buscar o ir a…\nCtrl K",
+      "name": "",
+      "type": "button",
+      "id": "menuIconSearch",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Crear",
+      "name": "",
+      "type": "button",
+      "id": "beplyCreateBtn",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Bep, asistente",
+      "name": "",
+      "type": "",
+      "id": "menuIconChat",
+      "href": "/ChatFullscreen"
+    },
+    {
+      "tag": "A",
+      "text": "Ayuda",
+      "name": "",
+      "type": "",
+      "id": "menuIconHelp",
+      "href": "https://beply.es/help/"
+    },
+    {
+      "tag": "A",
+      "text": "Ajustes",
+      "name": "",
+      "type": "",
+      "id": "menuIconSettings",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "N",
+      "name": "",
+      "type": "",
+      "id": "menuIconUser",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "Todos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFacturaCliente"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Opciones",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Copiar",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/CopyModel?model=FacturaCliente&code=8"
+    },
+    {
+      "tag": "A",
+      "text": "Imprimir",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditFacturaCliente?code=8&action=export&option=PDF"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Más",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Nuevo",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditFacturaCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Factura",
+      "name": "",
+      "type": "",
+      "id": "main-tab",
+      "href": "#main"
+    },
+    {
+      "tag": "A",
+      "text": "Archivos",
+      "name": "",
+      "type": "",
+      "id": "docfiles-tab",
+      "href": "#docfiles"
+    },
+    {
+      "tag": "A",
+      "text": "Historial\n2",
+      "name": "",
+      "type": "",
+      "id": "ListLogMessage-tab",
+      "href": "#ListLogMessage"
+    },
+    {
+      "tag": "A",
+      "text": "Recibos\n1",
+      "name": "",
+      "type": "",
+      "id": "ListReciboCliente-tab",
+      "href": "#ListReciboCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Asientos",
+      "name": "",
+      "type": "",
+      "id": "ListAsiento-tab",
+      "href": "#ListAsiento"
+    },
+    {
+      "tag": "A",
+      "text": "Devoluciones",
+      "name": "",
+      "type": "",
+      "id": "refunds-tab",
+      "href": "#refunds"
+    },
+    {
+      "tag": "A",
+      "text": "Anticipos",
+      "name": "",
+      "type": "",
+      "id": "ListAplicacionAnticipo-tab",
+      "href": "#ListAplicacionAnticipo"
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "new-files[]",
+      "type": "file",
+      "id": "",
+      "value": "",
+      "href": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "text": "",
+      "name": "observations",
+      "type": "textarea",
+      "id": "docfiles-new-observations",
+      "value": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "beply_pdf_print",
+      "type": "checkbox",
+      "id": "beplyPdfPrintCheckAdd",
+      "checked": false,
+      "value": "1",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Elegir de Biblioteca",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "logo-levante.png",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/LibraryViewer?code=2&return=EditFacturaCliente%3Fcode%3D8"
+    },
+    {
+      "tag": "TEXTAREA",
+      "text": "",
+      "name": "observations",
+      "type": "textarea",
+      "id": "observations-2",
+      "form": "docfile-2",
+      "value": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "beply_pdf_print",
+      "type": "checkbox",
+      "id": "beplyPdfPrintCheck2",
+      "checked": false,
+      "value": "1",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Guardar",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "form": "docfile-2",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Compartir",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "form": "docfile-2",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Desvincular",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "form": "docfile-2",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "condiciones-suministro.pdf",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/LibraryViewer?code=3&return=EditFacturaCliente%3Fcode%3D8"
+    },
+    {
+      "tag": "TEXTAREA",
+      "text": "",
+      "name": "observations",
+      "type": "textarea",
+      "id": "observations-1",
+      "form": "docfile-1",
+      "value": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "beply_pdf_print",
+      "type": "checkbox",
+      "id": "beplyPdfPrintCheck1",
+      "checked": false,
+      "value": "1",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Guardar",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "form": "docfile-1",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Compartir",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "form": "docfile-1",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Desvincular",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "form": "docfile-1",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Abrir chat",
+      "name": "",
+      "type": "button",
+      "id": "beply-chat-launcher",
+      "href": null
+    }
+  ],
+  "brokenImages": []
+}

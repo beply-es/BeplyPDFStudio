@@ -1,0 +1,956 @@
+{
+  "route": "EditFacturaCliente?code=8",
+  "url": "http://empresa.beply.es:18502/EditFacturaCliente?code=8",
+  "status": 200,
+  "pdfs": [
+    {
+      "file": "probe-b3769023fc0b.pdf",
+      "sha256": "b3769023fc0b86fb9dd970d39984525fb47e7c393ba66b195b9a5af75f256bb8",
+      "bytes": 22919,
+      "status": 200
+    }
+  ],
+  "title": "Factura F2026A4",
+  "text": "Saltar al contenido\nSuministros Levante\nInicio\nAlmacén\nCompras\nContabilidad\nInformes\nTesorería\nVentas\nAlbaranes\nClientes\nFacturas\nPedidos\nPresupuestos\nTarifas\nVentas\nFacturas\nF2026A4\nBuscar o ir a…\nCtrl K\nCrear\nAyuda\nN\nProcesando\nTodos\nOpciones\nCopiar\nImprimir\nMás\nNuevo\nFactura\n\nF2026A4\n\nNo editable\nDocumento no editable: su estado no permite cambios\nEmitida\nVence el 6 ene 2027\nAvanzado\nOpción\nImprimir\nArchivo Excel\nArchivo CSV\nEmail\nFormato\nPor defecto\n------\nFactura cliente\nFactura Levante\nRectificativa\nSimplificada\nIdioma\nPor defecto\n------\nCatalán\nCheco\nAlemán\nInglés\nEspañol (Argentina)\nEspañol (Chile)\nEspañol (Colombia)\nEspañol (Costa Rica)\nEspañol (Rep. Dominicana)\nEspañol (Ecuador)\nEspañol (España)\nEspañol (Guatemala)\nEspañol (México)\nEspañol (Panamá)\nEspañol (Perú)\nEspañol (Uruguay)\nEuskera\nFrancés\nGallego\nItaliano\nPolaco\nPortugués (Brasil)\nPortugués\nValenciano\nlanguages-nl_NL\nlanguages-tr_TR\nCancelar\nAceptar\nFactura\nArchivos\nHistorial\n1\nRecibos\n1\nAsientos\nDevoluciones\nAnticipos\nCliente\nEmpresa/Almacén\nAlmacén central\nSerie\nGeneral\nSimplificadas\nFecha\nNúmero 2\nForma de pago\nAl contado\nPayPal\nTarjeta de crédito\nTransferencia bancaria\nDetalle\nImpagado\nEmitida\nREFERENCIA\nDESCRIPCIÓN\nCANTIDAD\nPRECIO\n% DTO.\nIMPUESTO\nSUBTOTAL\nPAPEL-A4\n4\n24,5\n0\n------\nIGIC 0%\nIGIC 13.5%\nIGIC 15%\nIGIC 20%\nIGIC 3%\nIGIC 6.5%\nIGIC 7%\nIGIC 9.5%\nIPSI 0%\nIPSI 0.5%\nIPSI 1%\nIPSI 10%\nIPSI 2%\nIPSI 4%\nIVA 0%\nIVA 10%\nIVA 21%\nIVA 4%\n123,68\nTONER-BK\n4\n49\n0\n------\nIGIC 0%\nIGIC 13.5%\nIGIC 15%\nIGIC 20%\nIGIC 3%\nIGIC 6.5%\nIGIC 7%\nIGIC 9.5%\nIPSI 0%\nIPSI 0.5%\nIPSI 1%\nIPSI 10%\nIPSI 2%\nIPSI 4%\nIVA 0%\nIVA 10%\nIVA 21%\nIVA 4%\n247,35\nNeto\nSubtotal\nObservaciones\n\nTotales\n\nDto. global\n0,00\nNeto\n294,00\nImpuestos\n61,74\nRE\n15,29\nCoste total\n178,00\nBeneficios\n116,00\nTotal\n371,03 €\nTotal\n371,03 €\nEmitidaVence el 6 ene 2027",
+  "controls": [
+    {
+      "tag": "A",
+      "text": "Saltar al contenido",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#main-content"
+    },
+    {
+      "tag": "A",
+      "text": "Suministros Levante",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Plegar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Inicio",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Almacén",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-warehouse",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Compras",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-purchases",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Contabilidad",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-accounting",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Informes",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-reports",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Tesorería",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-tesoreria",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Ventas",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-sales",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Albaranes",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListAlbaranCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Clientes",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Facturas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFacturaCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Pedidos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListPedidoCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Presupuestos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListPresupuestoCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Tarifas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListTarifa"
+    },
+    {
+      "tag": "A",
+      "text": "Beply · beply.es",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "https://beply.es"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Personalizar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Facturas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFacturaCliente"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Añadir a favoritos",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Buscar o ir a…\nCtrl K",
+      "name": "",
+      "type": "button",
+      "id": "menuIconSearch",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Crear",
+      "name": "",
+      "type": "button",
+      "id": "beplyCreateBtn",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Bep, asistente",
+      "name": "",
+      "type": "",
+      "id": "menuIconChat",
+      "href": "/ChatFullscreen"
+    },
+    {
+      "tag": "A",
+      "text": "Ayuda",
+      "name": "",
+      "type": "",
+      "id": "menuIconHelp",
+      "href": "https://beply.es/help/"
+    },
+    {
+      "tag": "A",
+      "text": "Ajustes",
+      "name": "",
+      "type": "",
+      "id": "menuIconSettings",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "N",
+      "name": "",
+      "type": "",
+      "id": "menuIconUser",
+      "href": "#"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cerrar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Todos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFacturaCliente"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Opciones",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Copiar",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/CopyModel?model=FacturaCliente&code=8"
+    },
+    {
+      "tag": "A",
+      "text": "Imprimir",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditFacturaCliente?code=8&action=export&option=PDF"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Más",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Nuevo",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditFacturaCliente"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cerrar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "Imprimir\nArchivo Excel\nArchivo CSV\nEmail",
+      "name": "option",
+      "type": "select-one",
+      "id": "advancedExportOption",
+      "value": "PDF",
+      "href": null,
+      "options": [
+        {
+          "text": "Imprimir",
+          "value": "PDF"
+        },
+        {
+          "text": "Archivo Excel",
+          "value": "XLS"
+        },
+        {
+          "text": "Archivo CSV",
+          "value": "CSV"
+        },
+        {
+          "text": "Email",
+          "value": "MAIL"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "Por defecto\n------\nFactura cliente\nFactura Levante\nRectificativa\nSimplificada",
+      "name": "idformat",
+      "type": "select-one",
+      "id": "advancedExportFormat",
+      "value": "12",
+      "href": null,
+      "options": [
+        {
+          "text": "Por defecto",
+          "value": ""
+        },
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Factura cliente",
+          "value": "7"
+        },
+        {
+          "text": "Factura Levante",
+          "value": "12"
+        },
+        {
+          "text": "Rectificativa",
+          "value": "1"
+        },
+        {
+          "text": "Simplificada",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "text": "Por defecto\n------\nCatalán\nCheco\nAlemán\nInglés\nEspañol (Argentina)\nEspañol (Chile)\nEspañol (Colombia)\nEspañol (Costa Ric",
+      "name": "langcode",
+      "type": "select-one",
+      "id": "advancedExportLang",
+      "value": "",
+      "href": null,
+      "options": [
+        {
+          "text": "Por defecto",
+          "value": ""
+        },
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "Catalán",
+          "value": "ca_ES"
+        },
+        {
+          "text": "Checo",
+          "value": "cs_CZ"
+        },
+        {
+          "text": "Alemán",
+          "value": "de_DE"
+        },
+        {
+          "text": "Inglés",
+          "value": "en_EN"
+        },
+        {
+          "text": "Español (Argentina)",
+          "value": "es_AR"
+        },
+        {
+          "text": "Español (Chile)",
+          "value": "es_CL"
+        },
+        {
+          "text": "Español (Colombia)",
+          "value": "es_CO"
+        },
+        {
+          "text": "Español (Costa Rica)",
+          "value": "es_CR"
+        },
+        {
+          "text": "Español (Rep. Dominicana)",
+          "value": "es_DO"
+        },
+        {
+          "text": "Español (Ecuador)",
+          "value": "es_EC"
+        },
+        {
+          "text": "Español (España)",
+          "value": "es_ES"
+        },
+        {
+          "text": "Español (Guatemala)",
+          "value": "es_GT"
+        },
+        {
+          "text": "Español (México)",
+          "value": "es_MX"
+        },
+        {
+          "text": "Español (Panamá)",
+          "value": "es_PA"
+        },
+        {
+          "text": "Español (Perú)",
+          "value": "es_PE"
+        },
+        {
+          "text": "Español (Uruguay)",
+          "value": "es_UY"
+        },
+        {
+          "text": "Euskera",
+          "value": "eu_ES"
+        },
+        {
+          "text": "Francés",
+          "value": "fr_FR"
+        },
+        {
+          "text": "Gallego",
+          "value": "gl_ES"
+        },
+        {
+          "text": "Italiano",
+          "value": "it_IT"
+        },
+        {
+          "text": "Polaco",
+          "value": "pl_PL"
+        },
+        {
+          "text": "Portugués (Brasil)",
+          "value": "pt_BR"
+        },
+        {
+          "text": "Portugués",
+          "value": "pt_PT"
+        },
+        {
+          "text": "Valenciano",
+          "value": "va_ES"
+        },
+        {
+          "text": "languages-nl_NL",
+          "value": "nl_NL"
+        },
+        {
+          "text": "languages-tr_TR",
+          "value": "tr_TR"
+        }
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cancelar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Aceptar",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Factura",
+      "name": "",
+      "type": "",
+      "id": "main-tab",
+      "href": "#main"
+    },
+    {
+      "tag": "A",
+      "text": "Archivos",
+      "name": "",
+      "type": "",
+      "id": "docfiles-tab",
+      "href": "#docfiles"
+    },
+    {
+      "tag": "A",
+      "text": "Historial\n1",
+      "name": "",
+      "type": "",
+      "id": "ListLogMessage-tab",
+      "href": "#ListLogMessage"
+    },
+    {
+      "tag": "A",
+      "text": "Recibos\n1",
+      "name": "",
+      "type": "",
+      "id": "ListReciboCliente-tab",
+      "href": "#ListReciboCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Asientos",
+      "name": "",
+      "type": "",
+      "id": "ListAsiento-tab",
+      "href": "#ListAsiento"
+    },
+    {
+      "tag": "A",
+      "text": "Devoluciones",
+      "name": "",
+      "type": "",
+      "id": "refunds-tab",
+      "href": "#refunds"
+    },
+    {
+      "tag": "A",
+      "text": "Anticipos",
+      "name": "",
+      "type": "",
+      "id": "ListAplicacionAnticipo-tab",
+      "href": "#ListAplicacionAnticipo"
+    },
+    {
+      "tag": "A",
+      "text": "Cliente",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditCliente?code=ALAMEDA"
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "",
+      "type": "text",
+      "id": "beply-a11y-field-3",
+      "value": "Clínica Alameda",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Documento no editable",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Empresa/Almacén",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditAlmacen?code=ALG"
+    },
+    {
+      "tag": "SELECT",
+      "text": "Almacén central",
+      "name": "",
+      "type": "select-one",
+      "id": "beply-a11y-field-4",
+      "value": "ALG",
+      "href": null,
+      "options": [
+        {
+          "text": "Almacén central",
+          "value": "ALG"
+        }
+      ]
+    },
+    {
+      "tag": "A",
+      "text": "Serie",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditSerie?code=A"
+    },
+    {
+      "tag": "SELECT",
+      "text": "General\nSimplificadas",
+      "name": "",
+      "type": "select-one",
+      "id": "beply-a11y-field-5",
+      "value": "A",
+      "href": null,
+      "options": [
+        {
+          "text": "General",
+          "value": "A"
+        },
+        {
+          "text": "Simplificadas",
+          "value": "S"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "",
+      "type": "date",
+      "id": "beply-a11y-field-6",
+      "value": "2026-12-06",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "",
+      "type": "text",
+      "id": "beply-a11y-field-7",
+      "value": "OC-2026-7458",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Forma de pago",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditFormaPago?code=TRANS"
+    },
+    {
+      "tag": "SELECT",
+      "text": "Al contado\nPayPal\nTarjeta de crédito\nTransferencia bancaria",
+      "name": "",
+      "type": "select-one",
+      "id": "beply-a11y-field-8",
+      "value": "TRANS",
+      "href": null,
+      "options": [
+        {
+          "text": "Al contado",
+          "value": "CONT"
+        },
+        {
+          "text": "PayPal",
+          "value": "PAYPAL"
+        },
+        {
+          "text": "Tarjeta de crédito",
+          "value": "TARJETA"
+        },
+        {
+          "text": "Transferencia bancaria",
+          "value": "TRANS"
+        }
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Detalle",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Impagado",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Emitida",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "IMPUESTO",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListImpuesto"
+    },
+    {
+      "tag": "A",
+      "text": "PAPEL-A4",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditProducto?code=11"
+    },
+    {
+      "tag": "TEXTAREA",
+      "text": "",
+      "name": "",
+      "type": "textarea",
+      "id": "beply-a11y-field-31",
+      "value": "Caja papel A4 80g (5 paquetes)",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nIGIC 0%\nIGIC 13.5%\nIGIC 15%\nIGIC 20%\nIGIC 3%\nIGIC 6.5%\nIGIC 7%\nIGIC 9.5%\nIPSI 0%\nIPSI 0.5%\nIPSI 1%\nIPSI 10%\nIPSI ",
+      "name": "",
+      "type": "select-one",
+      "id": "beply-a11y-field-35",
+      "value": "IVA21",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "IGIC 0%",
+          "value": "IGIC0"
+        },
+        {
+          "text": "IGIC 13.5%",
+          "value": "IGIC13.5"
+        },
+        {
+          "text": "IGIC 15%",
+          "value": "IGIC15"
+        },
+        {
+          "text": "IGIC 20%",
+          "value": "IGIC20"
+        },
+        {
+          "text": "IGIC 3%",
+          "value": "IGIC3"
+        },
+        {
+          "text": "IGIC 6.5%",
+          "value": "IGIC6.5"
+        },
+        {
+          "text": "IGIC 7%",
+          "value": "IGIC7"
+        },
+        {
+          "text": "IGIC 9.5%",
+          "value": "IGIC9.5"
+        },
+        {
+          "text": "IPSI 0%",
+          "value": "IPSI0"
+        },
+        {
+          "text": "IPSI 0.5%",
+          "value": "IPSI0.5"
+        },
+        {
+          "text": "IPSI 1%",
+          "value": "IPSI1"
+        },
+        {
+          "text": "IPSI 10%",
+          "value": "IPSI10"
+        },
+        {
+          "text": "IPSI 2%",
+          "value": "IPSI2"
+        },
+        {
+          "text": "IPSI 4%",
+          "value": "IPSI4"
+        },
+        {
+          "text": "IVA 0%",
+          "value": "IVA0"
+        },
+        {
+          "text": "IVA 10%",
+          "value": "IVA10"
+        },
+        {
+          "text": "IVA 21%",
+          "value": "IVA21"
+        },
+        {
+          "text": "IVA 4%",
+          "value": "IVA4"
+        }
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "TONER-BK",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditProducto?code=12"
+    },
+    {
+      "tag": "TEXTAREA",
+      "text": "",
+      "name": "",
+      "type": "textarea",
+      "id": "beply-a11y-field-47",
+      "value": "Tóner láser negro alta capacidad",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nIGIC 0%\nIGIC 13.5%\nIGIC 15%\nIGIC 20%\nIGIC 3%\nIGIC 6.5%\nIGIC 7%\nIGIC 9.5%\nIPSI 0%\nIPSI 0.5%\nIPSI 1%\nIPSI 10%\nIPSI ",
+      "name": "",
+      "type": "select-one",
+      "id": "beply-a11y-field-51",
+      "value": "IVA21",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "IGIC 0%",
+          "value": "IGIC0"
+        },
+        {
+          "text": "IGIC 13.5%",
+          "value": "IGIC13.5"
+        },
+        {
+          "text": "IGIC 15%",
+          "value": "IGIC15"
+        },
+        {
+          "text": "IGIC 20%",
+          "value": "IGIC20"
+        },
+        {
+          "text": "IGIC 3%",
+          "value": "IGIC3"
+        },
+        {
+          "text": "IGIC 6.5%",
+          "value": "IGIC6.5"
+        },
+        {
+          "text": "IGIC 7%",
+          "value": "IGIC7"
+        },
+        {
+          "text": "IGIC 9.5%",
+          "value": "IGIC9.5"
+        },
+        {
+          "text": "IPSI 0%",
+          "value": "IPSI0"
+        },
+        {
+          "text": "IPSI 0.5%",
+          "value": "IPSI0.5"
+        },
+        {
+          "text": "IPSI 1%",
+          "value": "IPSI1"
+        },
+        {
+          "text": "IPSI 10%",
+          "value": "IPSI10"
+        },
+        {
+          "text": "IPSI 2%",
+          "value": "IPSI2"
+        },
+        {
+          "text": "IPSI 4%",
+          "value": "IPSI4"
+        },
+        {
+          "text": "IVA 0%",
+          "value": "IVA0"
+        },
+        {
+          "text": "IVA 10%",
+          "value": "IVA10"
+        },
+        {
+          "text": "IVA 21%",
+          "value": "IVA21"
+        },
+        {
+          "text": "IVA 4%",
+          "value": "IVA4"
+        }
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Neto",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Subtotal",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "text": "",
+      "name": "",
+      "type": "textarea",
+      "id": "beply-a11y-field-63",
+      "value": "",
+      "href": null
+    }
+  ],
+  "brokenImages": []
+}

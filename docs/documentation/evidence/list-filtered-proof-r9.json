@@ -1,0 +1,12 @@
+{
+  "nativeStatus": 200,
+  "sha256": "405487d693e41cacb4903361037889cf1e53266b3d69abfb58c87624e2366184",
+  "query": "F2026A4",
+  "rows": [
+    "F2026A4"
+  ],
+  "onlyExpectedRow": true,
+  "amountCorrect": true,
+  "pages": 1,
+  "scope": "filtered table only; no final capture or recording"
+}

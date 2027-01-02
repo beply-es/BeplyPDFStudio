@@ -1,0 +1,538 @@
+{
+ "schema": 1,
+ "module": "core-plantillas-pdf",
+ "prefix": "core-plantillas-pdf/",
+ "guides": {
+  "documentos-correo-archivos.disenar-plantilla-pdf": {
+   "1": {
+    "path": "core-plantillas-pdf/galeria-empresa-5eadc1491664.webp",
+    "alt": "Galería de Plantillas PDF con la empresa Suministros Levante seleccionada y el diseño Resumen En uso.",
+    "caption": "En Ajustes → Plantillas PDF, selecciona tu empresa."
+   },
+   "2": {
+    "path": "core-plantillas-pdf/empresa-propia-30051eb300c7.webp",
+    "alt": "Tarjeta del diseño Resumen con la marca En uso y el botón Configurar.",
+    "caption": "Pulsa Configurar en el diseño activo."
+   },
+   "3": {
+    "path": "core-plantillas-pdf/estilo-logo-fa875aaded21.webp",
+    "alt": "Pestaña Logo del estilo PDF con el tamaño del logo.",
+    "caption": "En Logo, elige logotipo, posición y tamaño.",
+    "additional": [
+     {
+      "path": "core-plantillas-pdf/estilo-colores-f334c1c1eb7c.webp",
+      "alt": "Pestaña Colores del estilo PDF.",
+      "caption": "En Colores, ajusta los colores del documento."
+     },
+     {
+      "path": "core-plantillas-pdf/movil-editor-6dc3a3fb392e.webp",
+      "alt": "Pestaña Logo en el móvil con logotipo, posición y tamaño del logo.",
+      "caption": "En el móvil, la pestaña Logo muestra los mismos ajustes."
+     }
+    ]
+   },
+   "4": {
+    "path": "core-plantillas-pdf/estilo-papel-b5f706067875.webp",
+    "alt": "Pestaña Página y tipografía con tamaño de papel A4 y orientación Vertical.",
+    "caption": "Configura papel, orientación y márgenes en Página y tipografía.",
+    "additional": [
+     {
+      "path": "core-plantillas-pdf/estilo-datos-visibles-d0668e5054c3.webp",
+      "alt": "Pestaña Datos visibles con las casillas de los datos del documento.",
+      "caption": "En Datos visibles, marca solo los datos que quieras imprimir."
+     }
+    ]
+   },
+   "5": {
+    "path": "core-plantillas-pdf/estilo-lineas-d5bf7bd7c638.webp",
+    "alt": "Pestaña Líneas con las columnas Descripción, Cantidad, Precio unitario e Importe y su ancho relativo.",
+    "caption": "En Líneas, ajusta campo, orden, alineación, tipo y ancho de cada columna."
+   },
+   "6": {
+    "path": "core-plantillas-pdf/estilo-textos-e6a2f49537e7.webp",
+    "alt": "Pestaña Textos del estilo PDF con el agradecimiento y el pie escritos.",
+    "caption": "En Textos, prepara el texto final y el agradecimiento."
+   },
+   "7": {
+    "path": "core-plantillas-pdf/pdf-diseno-2dc2f36a4480.webp",
+    "alt": "PDF de la factura F2026A4 con el diseño, logotipo y columnas configurados.",
+    "caption": "Comprueba el resultado en el PDF de una factura guardada.",
+    "additional": [
+     {
+      "path": "core-plantillas-pdf/factura-imprimir-bb67bc98706a.webp",
+      "alt": "Botón Imprimir en la ficha de la factura F2026A4.",
+      "caption": "Abre una factura guardada y pulsa Imprimir."
+     }
+    ]
+   }
+  },
+  "documentos-correo-archivos.formatos-impresion": {
+   "1": {
+    "path": "core-plantillas-pdf/formatos-lista-592a80efeba0.webp",
+    "alt": "Pestaña Formatos de Plantillas PDF con el formato Factura Levante en la lista.",
+    "caption": "En Plantillas PDF → Formatos, pulsa Nuevo o abre un formato."
+   },
+   "2": {
+    "path": "core-plantillas-pdf/formato-datos-c282b0ea8c2c.webp",
+    "alt": "Ficha del formato Factura Levante con Nombre y Título FACTURA LEVANTE.",
+    "caption": "Escribe el Nombre y el Título que aparecerá en el PDF."
+   },
+   "4": {
+    "path": "core-plantillas-pdf/formato-visibilidad-67d593266699.webp",
+    "alt": "Pestaña Datos visibles del formato con las casillas de los datos del documento.",
+    "caption": "Revisa qué bloques se imprimen en Datos visibles.",
+    "additional": [
+     {
+      "path": "core-plantillas-pdf/formato-textos-02807611ef7a.webp",
+      "alt": "Pestaña Textos del formato con el agradecimiento escrito.",
+      "caption": "Prepara el agradecimiento y la imagen de pie en Textos."
+     },
+     {
+      "path": "core-plantillas-pdf/formato-lineas-88f8e833a9dc.webp",
+      "alt": "Pestaña Líneas del formato con sus columnas y anchos relativos.",
+      "caption": "Ajusta las columnas del formato en Líneas."
+     }
+    ]
+   },
+   "5": {
+    "path": "core-plantillas-pdf/formato-avanzado-5101f0f3d2fb.webp",
+    "alt": "Ventana Avanzado al imprimir con Opción Imprimir y Formato Por defecto.",
+    "caption": "Para probarlo manualmente, abre Más → Avanzado y pulsa Aceptar."
+   },
+   "6": {
+    "path": "core-plantillas-pdf/formato-resultado-9eefbc054609.webp",
+    "alt": "PDF de la factura con el título FACTURA LEVANTE del formato aplicado.",
+    "caption": "Comprueba que el PDF muestra el título y las columnas del formato."
+   }
+  },
+  "documentos-correo-archivos.pdf": {
+   "1": {
+    "path": "core-plantillas-pdf/facturas-lista-f535eba99507.webp",
+    "alt": "Listado de facturas con la factura F2026A4 de Clínica Alameda.",
+    "caption": "En Ventas → Facturas, localiza la factura que necesitas."
+   },
+   "2": {
+    "path": "core-plantillas-pdf/factura-ficha-d2f035c59b76.webp",
+    "alt": "Líneas, impuestos y total de la factura F2026A4 guardada.",
+    "caption": "Abre la factura y revisa líneas, impuestos y total antes de imprimir."
+   },
+   "3": {
+    "path": "core-plantillas-pdf/factura-imprimir-bb67bc98706a.webp",
+    "alt": "Botón Imprimir en la ficha de la factura F2026A4.",
+    "caption": "Pulsa Imprimir para abrir el PDF."
+   },
+   "4": {
+    "path": "core-plantillas-pdf/factura-pdf-2dc2f36a4480.webp",
+    "alt": "PDF de la factura F2026A4 con empresa, cliente, líneas e importes.",
+    "caption": "Compara el PDF con la ficha: número, cantidades, precios e importes."
+   }
+  },
+  "documentos-correo-archivos.pdf-adjuntos": {
+   "1": {
+    "path": "core-plantillas-pdf/adjunto-archivos-881f039afaac.webp",
+    "alt": "Pestaña Archivos de la factura F2026A4 con el archivo condiciones-suministro.pdf asociado.",
+    "caption": "Abre el documento guardado y entra en Archivos."
+   },
+   "3": {
+    "path": "core-plantillas-pdf/factura-imprimir-bb67bc98706a.webp",
+    "alt": "Botón Imprimir en la ficha de la factura F2026A4.",
+    "caption": "Pulsa Imprimir para generar un PDF nuevo."
+   },
+   "4": {
+    "path": "core-plantillas-pdf/factura-pdf-2dc2f36a4480.webp",
+    "alt": "PDF de la factura F2026A4 generado desde su ficha.",
+    "caption": "Revisa todas las páginas del PDF y confirma qué archivos aparecen antes de compartirlo."
+   }
+  },
+  "documentos-correo-archivos.pdf-proteger": {
+   "1": {
+    "path": "core-plantillas-pdf/empresa-propia-30051eb300c7.webp",
+    "alt": "Tarjeta del diseño Resumen En uso con el botón Configurar.",
+    "caption": "Si el diseño está En uso, pulsa Configurar."
+   },
+   "2": {
+    "path": "core-plantillas-pdf/proteger-control-ffbfeec582a8.webp",
+    "alt": "Pestaña Avanzado del estilo PDF con el campo Contraseña del PDF, antes de escribir la clave.",
+    "caption": "Escribe la Contraseña del PDF y pulsa Guardar, sin que nadie la vea."
+   },
+   "3": {
+    "path": "core-plantillas-pdf/factura-imprimir-bb67bc98706a.webp",
+    "alt": "Botón Imprimir en la ficha de la factura F2026A4.",
+    "caption": "Abre una factura guardada y pulsa Imprimir."
+   },
+   "4": {
+    "path": "core-plantillas-pdf/proteger-peticion-9eb7c195e42a.webp",
+    "alt": "Ventana del visor que pide la contraseña antes de mostrar el documento.",
+    "caption": "El PDF pide la contraseña antes de mostrar su contenido."
+   },
+   "5": {
+    "path": "core-plantillas-pdf/factura-pdf-2dc2f36a4480.webp",
+    "alt": "Contenido de la factura F2026A4 tras introducir la contraseña correcta.",
+    "caption": "Comprueba que el contenido coincide con el documento guardado."
+   }
+  },
+  "informes-tableros.exportar-informe-pdf": {
+   "1": {
+    "path": "core-plantillas-pdf/informe-filtro-a389b4e7bd0f.webp",
+    "alt": "Listado de facturas con el filtro de búsqueda por número.",
+    "caption": "Selecciona los filtros del listado y comprueba las filas."
+   },
+   "3": {
+    "path": "core-plantillas-pdf/informe-menu-9a59424e9087.webp",
+    "alt": "Menú Exportar o imprimir del listado con la opción Imprimir.",
+    "caption": "Abre Exportar o imprimir y elige Imprimir."
+   },
+   "4": {
+    "path": "core-plantillas-pdf/informe-resultado-09b1ff90c2b7.webp",
+    "alt": "PDF del listado de facturas filtrado por F2026A4.",
+    "caption": "Comprueba que el PDF reproduce las filas del listado filtrado."
+   }
+  },
+  "-977001": {
+   "1": {
+    "path": "core-plantillas-pdf/menu-plantillas-93816474b011.webp",
+    "alt": "Menú de Ajustes abierto con la opción Plantillas PDF.",
+    "caption": "Abre Ajustes → Plantillas PDF.",
+    "additional": [
+     {
+      "path": "core-plantillas-pdf/galeria-empresa-5eadc1491664.webp",
+      "alt": "Galería de Plantillas PDF con la empresa seleccionada.",
+      "caption": "Si gestionas varias empresas, elige la que necesitas."
+     },
+     {
+      "path": "core-plantillas-pdf/movil-menu-51dbf209260e.webp",
+      "alt": "Menú Más del móvil con la opción Plantillas PDF.",
+      "caption": "En el móvil, entra desde Más → Plantillas PDF."
+     }
+    ]
+   },
+   "2": {
+    "path": "core-plantillas-pdf/empresa-heredada-383fe081869e.webp",
+    "alt": "Tarjeta del diseño Resumen con la marca Heredado y el botón Personalizar para esta empresa.",
+    "caption": "Heredado indica que la empresa utiliza el estilo general.",
+    "additional": [
+     {
+      "path": "core-plantillas-pdf/empresa-propia-30051eb300c7.webp",
+      "alt": "Tarjeta del diseño Resumen con la marca En uso y el botón Configurar.",
+      "caption": "En uso identifica un estilo propio de la empresa."
+     }
+    ]
+   },
+   "3": {
+    "path": "core-plantillas-pdf/empresa-heredada-383fe081869e.webp",
+    "alt": "Tarjeta del diseño Resumen con la marca Heredado y el botón Personalizar para esta empresa.",
+    "caption": "Pulsa Personalizar para esta empresa para crear su configuración propia."
+   },
+   "4": {
+    "path": "core-plantillas-pdf/estilo-logo-fa875aaded21.webp",
+    "alt": "Editor del estilo PDF abierto en la pestaña Logo.",
+    "caption": "Ajusta el estilo en el editor y guarda."
+   },
+   "5": {
+    "path": "core-plantillas-pdf/empresa-propia-30051eb300c7.webp",
+    "alt": "Tarjeta del diseño En uso en la galería de la empresa.",
+    "caption": "Vuelve a la galería y verifica el diseño activo.",
+    "additional": [
+     {
+      "path": "core-plantillas-pdf/factura-pdf-2dc2f36a4480.webp",
+      "alt": "PDF de la factura F2026A4 con el diseño elegido.",
+      "caption": "Abre una factura guardada y comprueba su PDF."
+     }
+    ]
+   }
+  }
+ },
+ "embeds": [
+  {
+   "pageId": "documentos-correo-archivos.disenar-plantilla-pdf",
+   "afterHeadingId": "texto-enriquecido",
+   "figures": [
+    {
+     "path": "core-plantillas-pdf/texto-enriquecido-editor-6117f830790c.webp",
+     "alt": "Editor de Observaciones con el modo Markdown y el texto de las condiciones de entrega.",
+     "caption": "Formatea descripciones y observaciones desde el editor del documento."
+    },
+    {
+     "path": "core-plantillas-pdf/texto-enriquecido-pdf-f21cf9c9a5e1.webp",
+     "alt": "PDF del presupuesto PRE2026A4 con la descripción y las condiciones formateadas.",
+     "caption": "El PDF conserva el formato aplicado a la descripción y las observaciones."
+    }
+   ]
+  },
+  {
+   "pageId": "documentos-correo-archivos.plantillas-herencia",
+   "afterHeadingId": "formato",
+   "figures": [
+    {
+     "path": "core-plantillas-pdf/formato-resultado-9eefbc054609.webp",
+     "alt": "PDF de la factura con el título FACTURA LEVANTE de un formato de impresión.",
+     "caption": "Un formato de impresión prevalece sobre la base para los documentos de su ámbito."
+    }
+   ]
+  },
+  {
+   "pageId": "documentos-correo-archivos.plantillas-herencia",
+   "afterHeadingId": "empresa",
+   "figures": [
+    {
+     "path": "core-plantillas-pdf/empresa-propia-30051eb300c7.webp",
+     "alt": "Tarjeta del diseño En uso: la empresa tiene un estilo propio.",
+     "caption": "Si la empresa tiene estilo propio, esa es la base del documento."
+    }
+   ]
+  },
+  {
+   "pageId": "documentos-correo-archivos.plantillas-herencia",
+   "afterHeadingId": "global",
+   "figures": [
+    {
+     "path": "core-plantillas-pdf/empresa-heredada-383fe081869e.webp",
+     "alt": "Tarjeta del diseño Heredado: la empresa usa el estilo general.",
+     "caption": "Si la empresa no tiene estilo propio, se usa el estilo general heredado."
+    }
+   ]
+  },
+  {
+   "pageId": "-977000",
+   "afterHeadingId": "orientarse",
+   "figures": [
+    {
+     "path": "core-plantillas-pdf/menu-plantillas-93816474b011.webp",
+     "alt": "Menú de Ajustes con la opción Plantillas PDF.",
+     "caption": "Las plantillas PDF se configuran desde Ajustes."
+    },
+    {
+     "path": "core-plantillas-pdf/galeria-empresa-5eadc1491664.webp",
+     "alt": "Galería de diseños de Plantillas PDF con la empresa seleccionada.",
+     "caption": "Elige la empresa y revisa el diseño activo."
+    }
+   ]
+  }
+ ],
+ "files": {
+  "core-plantillas-pdf/adjunto-archivos-881f039afaac.webp": {
+   "sha256": "881f039afaac46d4c41355f904dd45406252ad601970be1d2b4a40ed23490611",
+   "bytes": 78346,
+   "contentType": "image/webp",
+   "width": 2708,
+   "height": 906
+  },
+  "core-plantillas-pdf/empresa-heredada-383fe081869e.webp": {
+   "sha256": "383fe081869efe9991a9477780bbe30ec658ad8a5705405e89d1077f8fe79041",
+   "bytes": 26354,
+   "contentType": "image/webp",
+   "width": 464,
+   "height": 833
+  },
+  "core-plantillas-pdf/empresa-propia-30051eb300c7.webp": {
+   "sha256": "30051eb300c794af8afa4eddba74224bbaf85ccba2bdd487fd66ffbce121a34f",
+   "bytes": 23416,
+   "contentType": "image/webp",
+   "width": 464,
+   "height": 833
+  },
+  "core-plantillas-pdf/estilo-colores-f334c1c1eb7c.webp": {
+   "sha256": "f334c1c1eb7c260a522f474148f71bee08abe3e39237037ba17ec34efc340e9e",
+   "bytes": 58466,
+   "contentType": "image/webp",
+   "width": 2664,
+   "height": 734
+  },
+  "core-plantillas-pdf/estilo-datos-visibles-d0668e5054c3.webp": {
+   "sha256": "d0668e5054c365a0afad1a930aef999580a77ab17cf9e04cc201a348e1f6c6ae",
+   "bytes": 121848,
+   "contentType": "image/webp",
+   "width": 2664,
+   "height": 1054
+  },
+  "core-plantillas-pdf/estilo-lineas-d5bf7bd7c638.webp": {
+   "sha256": "d5bf7bd7c6380eca68233af6a03ae5e2276adeb4ecb5f03656ea4b7e8be6e79c",
+   "bytes": 82448,
+   "contentType": "image/webp",
+   "width": 1992,
+   "height": 1665
+  },
+  "core-plantillas-pdf/estilo-logo-fa875aaded21.webp": {
+   "sha256": "fa875aaded2197ac7a1a25af1a6b40923be05b659c75cd82f1def8df69c863b8",
+   "bytes": 56488,
+   "contentType": "image/webp",
+   "width": 2664,
+   "height": 734
+  },
+  "core-plantillas-pdf/estilo-papel-b5f706067875.webp": {
+   "sha256": "b5f70606787503571429a114ed5c09c7ffb8cf2eec11339f8495e75989a4f14f",
+   "bytes": 89916,
+   "contentType": "image/webp",
+   "width": 2664,
+   "height": 1038
+  },
+  "core-plantillas-pdf/estilo-textos-e6a2f49537e7.webp": {
+   "sha256": "e6a2f49537e7856f5f00335c7621fa17a2918c0f29f7feab8fcb9d7c0f4506a2",
+   "bytes": 129408,
+   "contentType": "image/webp",
+   "width": 2664,
+   "height": 1532
+  },
+  "core-plantillas-pdf/factura-ficha-d2f035c59b76.webp": {
+   "sha256": "d2f035c59b76ad20d38d858500b87d14be4631fc572fd8228e412725c23b69a1",
+   "bytes": 63674,
+   "contentType": "image/webp",
+   "width": 2684,
+   "height": 1108
+  },
+  "core-plantillas-pdf/factura-imprimir-bb67bc98706a.webp": {
+   "sha256": "bb67bc98706a73916e62536f289fdab21bc73e4f1aeb64026d9c323c3fbd9463",
+   "bytes": 18122,
+   "contentType": "image/webp",
+   "width": 2664,
+   "height": 144
+  },
+  "core-plantillas-pdf/factura-pdf-2dc2f36a4480.webp": {
+   "sha256": "2dc2f36a4480d73a7098c55afc8eda28e520e48c7ddc365f6da54042c58fe149",
+   "bytes": 62374,
+   "contentType": "image/webp",
+   "width": 1241,
+   "height": 1754
+  },
+  "core-plantillas-pdf/facturas-lista-f535eba99507.webp": {
+   "sha256": "f535eba99507b210d78c678ca93f17165dbeccf677a5a51ba4e5320286319194",
+   "bytes": 27350,
+   "contentType": "image/webp",
+   "width": 2660,
+   "height": 216
+  },
+  "core-plantillas-pdf/formato-avanzado-5101f0f3d2fb.webp": {
+   "sha256": "5101f0f3d2fba2684ccea62b57937d5e2e8a907f620e226ff98ba4fea20b99f2",
+   "bytes": 9098,
+   "contentType": "image/webp",
+   "width": 1052,
+   "height": 597
+  },
+  "core-plantillas-pdf/formato-datos-c282b0ea8c2c.webp": {
+   "sha256": "c282b0ea8c2c268099831a7998fcc6f879bb4da087a84da1a2f021c20b6a53a8",
+   "bytes": 89742,
+   "contentType": "image/webp",
+   "width": 2664,
+   "height": 1176
+  },
+  "core-plantillas-pdf/formato-lineas-88f8e833a9dc.webp": {
+   "sha256": "88f8e833a9dce38f86f34153029bae93605601c14615dc69e58cfc895397adfc",
+   "bytes": 94984,
+   "contentType": "image/webp",
+   "width": 1992,
+   "height": 1796
+  },
+  "core-plantillas-pdf/formato-resultado-9eefbc054609.webp": {
+   "sha256": "9eefbc054609577a849e6663e029ad4e4632e674bad3323516f588b65894c744",
+   "bytes": 65228,
+   "contentType": "image/webp",
+   "width": 1241,
+   "height": 1754
+  },
+  "core-plantillas-pdf/formato-textos-02807611ef7a.webp": {
+   "sha256": "02807611ef7ac82a32203130b8cfa11a48ec3f3fcfc2e65fb79f6f4afacb9646",
+   "bytes": 77952,
+   "contentType": "image/webp",
+   "width": 2664,
+   "height": 966
+  },
+  "core-plantillas-pdf/formato-visibilidad-67d593266699.webp": {
+   "sha256": "67d593266699656979c461edfa914e08640bc926c0e2934d143620cdfa29c5d5",
+   "bytes": 113498,
+   "contentType": "image/webp",
+   "width": 2664,
+   "height": 1054
+  },
+  "core-plantillas-pdf/formatos-lista-592a80efeba0.webp": {
+   "sha256": "592a80efeba0cc2cb0122d14dd247edbd1a59fa4d12ca082967d82e4d2f149c3",
+   "bytes": 127104,
+   "contentType": "image/webp",
+   "width": 2710,
+   "height": 1380
+  },
+  "core-plantillas-pdf/galeria-empresa-5eadc1491664.webp": {
+   "sha256": "5eadc14916643e52e1ada952edd127f2d60c1eb6b486e27f6798fa7bae2e1e33",
+   "bytes": 51120,
+   "contentType": "image/webp",
+   "width": 785,
+   "height": 965
+  },
+  "core-plantillas-pdf/informe-filtro-a389b4e7bd0f.webp": {
+   "sha256": "a389b4e7bd0f759d21122fe30ee7d7e833991c18d5d4f6ea3bf8e170f5d5477e",
+   "bytes": 45740,
+   "contentType": "image/webp",
+   "width": 2662,
+   "height": 388
+  },
+  "core-plantillas-pdf/informe-menu-9a59424e9087.webp": {
+   "sha256": "9a59424e90878a6756cf26fc9c5020e7e9fb1c4e274d6b96389a0fab08f0f378",
+   "bytes": 10908,
+   "contentType": "image/webp",
+   "width": 536,
+   "height": 473
+  },
+  "core-plantillas-pdf/informe-resultado-09b1ff90c2b7.webp": {
+   "sha256": "09b1ff90c2b7f0ce49dacfa3d3ce9a4ece1ad21eb3c337bc63acbf141f7a695f",
+   "bytes": 25744,
+   "contentType": "image/webp",
+   "width": 1754,
+   "height": 1241
+  },
+  "core-plantillas-pdf/menu-plantillas-93816474b011.webp": {
+   "sha256": "93816474b01106ddf1aad41b577b8488e5cbcedae9af25af7a6cda5314911134",
+   "bytes": 24676,
+   "contentType": "image/webp",
+   "width": 536,
+   "height": 1154
+  },
+  "core-plantillas-pdf/movil-editor-6dc3a3fb392e.webp": {
+   "sha256": "6dc3a3fb392ed6fa0240ea8ccd6f77b81823478fc8124e1b7cbe102425296ad5",
+   "bytes": 19078,
+   "contentType": "image/webp",
+   "width": 780,
+   "height": 495
+  },
+  "core-plantillas-pdf/movil-menu-51dbf209260e.webp": {
+   "sha256": "51dbf209260e6389149301d750c45a6b16fca60326231e0963776c9e2ec88262",
+   "bytes": 29238,
+   "contentType": "image/webp",
+   "width": 772,
+   "height": 712
+  },
+  "core-plantillas-pdf/pdf-diseno-2dc2f36a4480.webp": {
+   "sha256": "2dc2f36a4480d73a7098c55afc8eda28e520e48c7ddc365f6da54042c58fe149",
+   "bytes": 62374,
+   "contentType": "image/webp",
+   "width": 1241,
+   "height": 1754
+  },
+  "core-plantillas-pdf/proteger-control-ffbfeec582a8.webp": {
+   "sha256": "ffbfeec582a8b73a10f694286c6da17b0ae5d8487aa1e416149515cd81647999",
+   "bytes": 7008,
+   "contentType": "image/webp",
+   "width": 982,
+   "height": 220
+  },
+  "core-plantillas-pdf/proteger-peticion-9eb7c195e42a.webp": {
+   "sha256": "9eb7c195e42ae539074b29a0ff524289b46f1333265fdae5817217069fcfa909",
+   "bytes": 10082,
+   "contentType": "image/webp",
+   "width": 1120,
+   "height": 513
+  },
+  "core-plantillas-pdf/texto-enriquecido-editor-6117f830790c.webp": {
+   "sha256": "6117f830790cb2d9dbccb6bc39f782fca7ed463f8e838333c04de9e223e576f7",
+   "bytes": 26428,
+   "contentType": "image/webp",
+   "width": 2336,
+   "height": 1175
+  },
+  "core-plantillas-pdf/texto-enriquecido-pdf-f21cf9c9a5e1.webp": {
+   "sha256": "f21cf9c9a5e1eca89fea1177e8464221f8802e3c669f062feb5ac94dce89da4d",
+   "bytes": 63114,
+   "contentType": "image/webp",
+   "width": 1241,
+   "height": 1754
+  }
+ }
+}

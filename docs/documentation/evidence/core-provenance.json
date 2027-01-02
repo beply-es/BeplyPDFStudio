@@ -1,0 +1,10 @@
+{
+  "coreVersion": "2025.71",
+  "source": "NeoRazorX/facturascripts release v2025.71 CORE.zip",
+  "zipSha256": "9b76ba338fb9e25293e3dfe38615da574144198ed83069f796cfc2ebae037f09",
+  "kernelSha256": "a5a8169c1d76e320dd8dd2f97e6f880b2506e9f37cebb35600624fbb8ba729ea",
+  "priorTemplateCore": "2026.72",
+  "databaseSeed": "seeded-clean.dump de plantilla; recorridos por verificar en core 2025.71",
+  "loginHTTP": 200,
+  "debugConfigFalse": true
+}

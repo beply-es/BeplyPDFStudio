@@ -1,0 +1,25 @@
+Warning: this sign-in ends between 2026-12-18 and 2026-12-21 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+La ronda 3 pasa: los cuatro motivos de la ronda 2 están corregidos. No he editado nada ni he usado git o gh. En `devtono-e2e` solo he hecho lecturas (`grep` y `ls`).
+
+**1. `factura-ficha-d2f035c59b76.webp`: corregido.** La captura ya no muestra el campo Fecha. Se ven las líneas PAPEL-A4 y TONER-BK, el bloque de Totales y el total recuadrado de 371,03 €. Ese total coincide con el de F2026A4 en el listado (`evidence/invoices-initial.json`). El caption (`web/captures-overlay.json:117`) es fiel a lo que se ve. El defecto del formato de fecha queda registrado como D08 en `DEFECTOS.md:104`.
+
+**2. Corrector ortográfico: corregido.** No queda ningún subrayado rojo en `texto-enriquecido-editor-6117f830790c`, `formato-textos-02807611ef7a` ni `estilo-textos-e6a2f49537e7`. Los campos están sin foco. `texto-enriquecido-pdf-f21cf9c9a5e1` también se ha recapturado y cuadra con su texto: el PDF de PRE2026A4 muestra «Condiciones de entrega» en negrita y las dos viñetas.
+
+**3. Caption de `formato-textos`: corregido.** Ahora dice «Prepara el agradecimiento y la imagen de pie en Textos.» (`web/captures-overlay.json:88`), que coincide con lo que se ve en la pestaña. El caption antiguo, «texto adicional en Textos», ya no aparece ni en el código fuente ni en la web generada del dry-run.
+
+**4. Evidencia sobre el estado final: corregido.**
+- **Orden de los ficheros:** `plugin-help-plantillas-pdf.json` cambió a las 21:02 y el overlay a las 21:07. El build final terminó a las 21:12 (20:12 UTC en el log), después de los dos cambios.
+- **Build:** 1428 páginas, «Complete!».
+- **Tests:** 179 de 179, sin fallos.
+- **Guardrails:** 0 errores.
+- **Control previo (prepublish):** 0 incidencias.
+- **Revisión editorial:** OK con 998 páginas.
+- **Árbol del dry-run:** el código fuente remoto solo contiene los hashes nuevos, sin los antiguos ni entradas duplicadas. La web generada incluye el texto alternativo y el caption nuevos.
+
+**Overlay contra `staging/`:** hay 32 ficheros `.webp` y 32 referencias, sin huérfanos. Las 32 coinciden en sha256, bytes y dimensiones con lo registrado. `factura-pdf` y `pdf-diseno` son el mismo fichero a propósito. Las capturas no afectadas conservan su hash, así que no las he vuelto a revisar.
+
+Hay dos detalles menores que no bloquean:
+- El texto alternativo de `factura-ficha` nombra «F2026A4», pero el número no se ve en el recorte. Es correcto por el total y por el contexto del paso.
+- No hay un log propio de la segunda pasada del aplicador. Que sea idempotente se deduce de que no hay entradas duplicadas en el código fuente remoto y de los tests 46–47.
+
+VEREDICTO: PASS

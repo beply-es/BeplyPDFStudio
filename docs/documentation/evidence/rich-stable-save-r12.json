@@ -1,0 +1,884 @@
+{
+  "route": "EditPresupuestoCliente?code=4",
+  "url": "http://empresa.beply.es:18502/EditPresupuestoCliente?code=4&action=save-ok",
+  "status": 200,
+  "pdfs": [],
+  "title": "Presupuesto PRE2026A4",
+  "text": "Saltar al contenido\nSuministros Levante\nInicio\nAlmacén\nCompras\nContabilidad\nInformes\nTesorería\nVentas\nAlbaranes\nClientes\nFacturas\nPedidos\nPresupuestos\nTarifas\nVentas\nPresupuestos\nPRE2026A4\nBuscar o ir a…\nCtrl K\nCrear\nAyuda\nN\nÉxito\nRegistro actualizado correctamente.\nTodos\nOpciones\nCopiar\nImprimir\nMás\nNuevo\nPresupuesto\n\nPRE2026A4\n\nAbierto\nPresupuesto\nArchivos\nHistorial\n4\nAnticipos\nCliente\nEmpresa/Almacén\nAlmacén central\nSerie\nGeneral\nSimplificadas\nFecha\nNúmero 2\nForma de pago\nAl contado\nPayPal\nTarjeta de crédito\nTransferencia bancaria\nVencimiento\nDetalle\nAbierto\nREFERENCIA\nDESCRIPCIÓN\nCANTIDAD\nPRECIO\n% DTO.\nIMPUESTO\nSUBTOTAL\nPAPEL-A4\n\nCaja papel A4 80g (5 paquetes)\n\n31\n------\nIGIC 0%\nIGIC 13.5%\nIGIC 15%\nIGIC 20%\nIGIC 3%\nIGIC 6.5%\nIGIC 7%\nIGIC 9.5%\nIPSI 0%\nIPSI 0.5%\nIPSI 1%\nIPSI 10%\nIPSI 2%\nIPSI 4%\nIVA 0%\nIVA 10%\nIVA 21%\nIVA 4%\n296,45\nARCHIV-AZ\n160\n------\nIGIC 0%\nIGIC 13.5%\nIGIC 15%\nIGIC 20%\nIGIC 3%\nIGIC 6.5%\nIGIC 7%\nIGIC 9.5%\nIPSI 0%\nIPSI 0.5%\nIPSI 1%\nIPSI 10%\nIPSI 2%\nIPSI 4%\nIVA 0%\nIVA 10%\nIVA 21%\nIVA 4%\n116,16\nStock\nSin stock\nAñadir línea\nMover líneas\nNeto\nSubtotal\nObservaciones\n\nCondiciones de entrega\n\nEntrega en recepción.\nAviso antes del transporte.\n\nTotales\n\nDto. global\nNeto\n341,00\nImpuestos\n71,61\nCoste total\n212,00\nBeneficios\n129,00\nTotal\n412,61 €\nEliminar\nTotal\n412,61 €\nGuardar",
+  "controls": [
+    {
+      "tag": "A",
+      "text": "Saltar al contenido",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#main-content"
+    },
+    {
+      "tag": "A",
+      "text": "Suministros Levante",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Plegar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Inicio",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Almacén",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-warehouse",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Compras",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-purchases",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Contabilidad",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-accounting",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Informes",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-reports",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Tesorería",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-tesoreria",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Ventas",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-sales",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Albaranes",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListAlbaranCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Clientes",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Facturas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListFacturaCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Pedidos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListPedidoCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Presupuestos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListPresupuestoCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Tarifas",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListTarifa"
+    },
+    {
+      "tag": "A",
+      "text": "Beply · beply.es",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "https://beply.es"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Personalizar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Presupuestos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListPresupuestoCliente"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Añadir a favoritos",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Buscar o ir a…\nCtrl K",
+      "name": "",
+      "type": "button",
+      "id": "menuIconSearch",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Crear",
+      "name": "",
+      "type": "button",
+      "id": "beplyCreateBtn",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Bep, asistente",
+      "name": "",
+      "type": "",
+      "id": "menuIconChat",
+      "href": "/ChatFullscreen"
+    },
+    {
+      "tag": "A",
+      "text": "Ayuda",
+      "name": "",
+      "type": "",
+      "id": "menuIconHelp",
+      "href": "https://beply.es/help/"
+    },
+    {
+      "tag": "A",
+      "text": "Ajustes",
+      "name": "",
+      "type": "",
+      "id": "menuIconSettings",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "N",
+      "name": "",
+      "type": "",
+      "id": "menuIconUser",
+      "href": "#"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cerrar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Todos",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListPresupuestoCliente"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Opciones",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Copiar",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/CopyModel?model=PresupuestoCliente&code=4"
+    },
+    {
+      "tag": "A",
+      "text": "Imprimir",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditPresupuestoCliente?code=4&action=export&option=PDF"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Más",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Nuevo",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditPresupuestoCliente"
+    },
+    {
+      "tag": "A",
+      "text": "Presupuesto",
+      "name": "",
+      "type": "",
+      "id": "main-tab",
+      "href": "#main"
+    },
+    {
+      "tag": "A",
+      "text": "Archivos",
+      "name": "",
+      "type": "",
+      "id": "docfiles-tab",
+      "href": "#docfiles"
+    },
+    {
+      "tag": "A",
+      "text": "Historial\n4",
+      "name": "",
+      "type": "",
+      "id": "ListLogMessage-tab",
+      "href": "#ListLogMessage"
+    },
+    {
+      "tag": "A",
+      "text": "Anticipos",
+      "name": "",
+      "type": "",
+      "id": "ListDocumentoAnticipo-tab",
+      "href": "#ListDocumentoAnticipo"
+    },
+    {
+      "tag": "A",
+      "text": "Cliente",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditCliente?code=ALAMEDA"
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "name": "",
+      "type": "text",
+      "id": "beply-a11y-field-3",
+      "value": "Clínica Alameda",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cambiar cliente",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Empresa/Almacén",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditAlmacen?code=ALG"
+    },
+    {
+      "tag": "SELECT",
+      "text": "Almacén central",
+      "name": "codalmacen",
+      "type": "select-one",
+      "id": "",
+      "value": "ALG",
+      "href": null,
+      "options": [
+        {
+          "text": "Almacén central",
+          "value": "ALG"
+        }
+      ]
+    },
+    {
+      "tag": "A",
+      "text": "Serie",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditSerie?code=A"
+    },
+    {
+      "tag": "SELECT",
+      "text": "General\nSimplificadas",
+      "name": "codserie",
+      "type": "select-one",
+      "id": "",
+      "value": "A",
+      "href": null,
+      "options": [
+        {
+          "text": "General",
+          "value": "A"
+        },
+        {
+          "text": "Simplificadas",
+          "value": "S"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "text": "fecha",
+      "name": "fecha",
+      "type": "date",
+      "id": "",
+      "value": "2026-12-04",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "opcional",
+      "name": "numero2",
+      "type": "text",
+      "id": "",
+      "value": "PR-ALA-02",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Forma de pago",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditFormaPago?code=TRANS"
+    },
+    {
+      "tag": "SELECT",
+      "text": "Al contado\nPayPal\nTarjeta de crédito\nTransferencia bancaria",
+      "name": "codpago",
+      "type": "select-one",
+      "id": "",
+      "value": "TRANS",
+      "href": null,
+      "options": [
+        {
+          "text": "Al contado",
+          "value": "CONT"
+        },
+        {
+          "text": "PayPal",
+          "value": "PAYPAL"
+        },
+        {
+          "text": "Tarjeta de crédito",
+          "value": "TARJETA"
+        },
+        {
+          "text": "Transferencia bancaria",
+          "value": "TRANS"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "text": "finoferta",
+      "name": "finoferta",
+      "type": "date",
+      "id": "",
+      "value": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Detalle",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Abierto",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "IMPUESTO",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "ListImpuesto"
+    },
+    {
+      "tag": "A",
+      "text": "PAPEL-A4",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditProducto?code=11"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "cantidad_3",
+      "name": "cantidad_3",
+      "type": "number",
+      "id": "",
+      "value": "10",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "31",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditProducto?code=11"
+    },
+    {
+      "tag": "INPUT",
+      "text": "pvpunitario_3",
+      "name": "pvpunitario_3",
+      "type": "number",
+      "id": "",
+      "value": "24.5",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "dtopor_3",
+      "name": "dtopor_3",
+      "type": "number",
+      "id": "",
+      "value": "0",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nIGIC 0%\nIGIC 13.5%\nIGIC 15%\nIGIC 20%\nIGIC 3%\nIGIC 6.5%\nIGIC 7%\nIGIC 9.5%\nIPSI 0%\nIPSI 0.5%\nIPSI 1%\nIPSI 10%\nIPSI ",
+      "name": "codimpuesto_3",
+      "type": "select-one",
+      "id": "",
+      "value": "IVA21",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "IGIC 0%",
+          "value": "IGIC0"
+        },
+        {
+          "text": "IGIC 13.5%",
+          "value": "IGIC13.5"
+        },
+        {
+          "text": "IGIC 15%",
+          "value": "IGIC15"
+        },
+        {
+          "text": "IGIC 20%",
+          "value": "IGIC20"
+        },
+        {
+          "text": "IGIC 3%",
+          "value": "IGIC3"
+        },
+        {
+          "text": "IGIC 6.5%",
+          "value": "IGIC6.5"
+        },
+        {
+          "text": "IGIC 7%",
+          "value": "IGIC7"
+        },
+        {
+          "text": "IGIC 9.5%",
+          "value": "IGIC9.5"
+        },
+        {
+          "text": "IPSI 0%",
+          "value": "IPSI0"
+        },
+        {
+          "text": "IPSI 0.5%",
+          "value": "IPSI0.5"
+        },
+        {
+          "text": "IPSI 1%",
+          "value": "IPSI1"
+        },
+        {
+          "text": "IPSI 10%",
+          "value": "IPSI10"
+        },
+        {
+          "text": "IPSI 2%",
+          "value": "IPSI2"
+        },
+        {
+          "text": "IPSI 4%",
+          "value": "IPSI4"
+        },
+        {
+          "text": "IVA 0%",
+          "value": "IVA0"
+        },
+        {
+          "text": "IVA 10%",
+          "value": "IVA10"
+        },
+        {
+          "text": "IVA 21%",
+          "value": "IVA21"
+        },
+        {
+          "text": "IVA 4%",
+          "value": "IVA4"
+        }
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "ARCHIV-AZ",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditProducto?code=14"
+    },
+    {
+      "tag": "TEXTAREA",
+      "text": "",
+      "name": "descripcion_4",
+      "type": "textarea",
+      "id": "",
+      "value": "Archivador palanca folio lomo ancho",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "cantidad_4",
+      "name": "cantidad_4",
+      "type": "number",
+      "id": "",
+      "value": "20",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "160",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditProducto?code=14"
+    },
+    {
+      "tag": "INPUT",
+      "text": "pvpunitario_4",
+      "name": "pvpunitario_4",
+      "type": "number",
+      "id": "",
+      "value": "4.8",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "dtopor_4",
+      "name": "dtopor_4",
+      "type": "number",
+      "id": "",
+      "value": "0",
+      "href": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "------\nIGIC 0%\nIGIC 13.5%\nIGIC 15%\nIGIC 20%\nIGIC 3%\nIGIC 6.5%\nIGIC 7%\nIGIC 9.5%\nIPSI 0%\nIPSI 0.5%\nIPSI 1%\nIPSI 10%\nIPSI ",
+      "name": "codimpuesto_4",
+      "type": "select-one",
+      "id": "",
+      "value": "IVA21",
+      "href": null,
+      "options": [
+        {
+          "text": "------",
+          "value": ""
+        },
+        {
+          "text": "IGIC 0%",
+          "value": "IGIC0"
+        },
+        {
+          "text": "IGIC 13.5%",
+          "value": "IGIC13.5"
+        },
+        {
+          "text": "IGIC 15%",
+          "value": "IGIC15"
+        },
+        {
+          "text": "IGIC 20%",
+          "value": "IGIC20"
+        },
+        {
+          "text": "IGIC 3%",
+          "value": "IGIC3"
+        },
+        {
+          "text": "IGIC 6.5%",
+          "value": "IGIC6.5"
+        },
+        {
+          "text": "IGIC 7%",
+          "value": "IGIC7"
+        },
+        {
+          "text": "IGIC 9.5%",
+          "value": "IGIC9.5"
+        },
+        {
+          "text": "IPSI 0%",
+          "value": "IPSI0"
+        },
+        {
+          "text": "IPSI 0.5%",
+          "value": "IPSI0.5"
+        },
+        {
+          "text": "IPSI 1%",
+          "value": "IPSI1"
+        },
+        {
+          "text": "IPSI 10%",
+          "value": "IPSI10"
+        },
+        {
+          "text": "IPSI 2%",
+          "value": "IPSI2"
+        },
+        {
+          "text": "IPSI 4%",
+          "value": "IPSI4"
+        },
+        {
+          "text": "IVA 0%",
+          "value": "IVA0"
+        },
+        {
+          "text": "IVA 10%",
+          "value": "IVA10"
+        },
+        {
+          "text": "IVA 21%",
+          "value": "IVA21"
+        },
+        {
+          "text": "IVA 4%",
+          "value": "IVA4"
+        }
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "Referencia",
+      "name": "",
+      "type": "text",
+      "id": "findProductInput",
+      "value": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Productos",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Añadir línea",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Mover líneas",
+      "name": "",
+      "type": "button",
+      "id": "sortableBtn",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "Código de barras",
+      "name": "fastli",
+      "type": "text",
+      "id": "",
+      "value": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Neto",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Subtotal",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "INPUT",
+      "text": "dtopor1",
+      "name": "dtopor1",
+      "type": "number",
+      "id": "",
+      "value": "0",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Eliminar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Guardar",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Abrir chat",
+      "name": "",
+      "type": "button",
+      "id": "beply-chat-launcher",
+      "href": null
+    }
+  ],
+  "brokenImages": []
+}

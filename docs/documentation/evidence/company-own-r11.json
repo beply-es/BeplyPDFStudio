@@ -1,0 +1,294 @@
+{
+  "route": "AdminBeplyPdf",
+  "url": "http://empresa.beply.es:18502/AdminBeplyPdf?activetab=ListBeplyPdfStyle&empresa=1",
+  "status": 200,
+  "pdfs": [],
+  "title": "Plantillas PDF",
+  "text": "Saltar al contenido\nSuministros Levante\nInicio\nAlmacén\nCompras\nContabilidad\nInformes\nTesorería\nVentas\nAdministrador\nPlantillas PDF\nBuscar o ir a…\nCtrl K\nCrear\nAyuda\nN\nOpciones\nPlantillas PDF\nPlantillas\n3\nFormatos\n12\nEmpresa\nLevante Servicios\nSuministros Levante\nCada empresa tiene su propio diseño, logo y datos visibles.\nClásico\nCabecera clásica, bloques de cliente y documento y tabla oscura.\nUsar esta plantilla\nResumen\nEn uso\nResumen superior con documento, fecha y total.\nConfigurar\nCajas\nDatos fiscales y totales en cajas tabuladas.\nUsar esta plantilla\nMarco\nDocumento enmarcado con secciones delimitadas.\nUsar esta plantilla\nBanda\nBanda corporativa superior y alto contraste.\nUsar esta plantilla\nCorporativo\nBandas oscuras a sangre, emisor y receptor y totales tabulados.\nUsar esta plantilla\nModerno\nModerno con acento azul, título grande y total destacado.\nUsar esta plantilla\nPrisma\nCabecera bicolor geométrica y total en caja.\nUsar esta plantilla",
+  "controls": [
+    {
+      "tag": "A",
+      "text": "Saltar al contenido",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#main-content"
+    },
+    {
+      "tag": "A",
+      "text": "Suministros Levante",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Plegar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Inicio",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "/Dashboard"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Almacén",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-warehouse",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Compras",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-purchases",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Contabilidad",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-accounting",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Informes",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-reports",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Tesorería",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-tesoreria",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Ventas",
+      "name": "",
+      "type": "button",
+      "id": "beplyAreaBtn-sales",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Beply · beply.es",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "https://beply.es"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Personalizar menú",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Añadir a favoritos",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Buscar o ir a…\nCtrl K",
+      "name": "",
+      "type": "button",
+      "id": "menuIconSearch",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Crear",
+      "name": "",
+      "type": "button",
+      "id": "beplyCreateBtn",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Bep, asistente",
+      "name": "",
+      "type": "",
+      "id": "menuIconChat",
+      "href": "/ChatFullscreen"
+    },
+    {
+      "tag": "A",
+      "text": "Ayuda",
+      "name": "",
+      "type": "",
+      "id": "menuIconHelp",
+      "href": "https://beply.es/help/"
+    },
+    {
+      "tag": "A",
+      "text": "Ajustes",
+      "name": "",
+      "type": "",
+      "id": "menuIconSettings",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "N",
+      "name": "",
+      "type": "",
+      "id": "menuIconUser",
+      "href": "#"
+    },
+    {
+      "tag": "A",
+      "text": "Recargar",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "AdminBeplyPdf"
+    },
+    {
+      "tag": "A",
+      "text": "Marcar como página de inicio",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "AdminBeplyPdf?defaultPage=TRUE"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Opciones",
+      "name": "",
+      "type": "button",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Plantillas\n3",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#ListBeplyPdfStyle"
+    },
+    {
+      "tag": "A",
+      "text": "Formatos\n12",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "#ListBeplyPdfFormatoDocumento"
+    },
+    {
+      "tag": "SELECT",
+      "text": "Levante Servicios\nSuministros Levante",
+      "name": "empresa",
+      "type": "select-one",
+      "id": "bpsEmpresa",
+      "value": "1",
+      "href": null,
+      "options": [
+        {
+          "text": "Levante Servicios",
+          "value": "2"
+        },
+        {
+          "text": "Suministros Levante",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Usar esta plantilla",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "A",
+      "text": "Configurar",
+      "name": "",
+      "type": "",
+      "id": "",
+      "href": "EditBeplyPdfStyle?code=2"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Usar esta plantilla",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Usar esta plantilla",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Usar esta plantilla",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Usar esta plantilla",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Usar esta plantilla",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Usar esta plantilla",
+      "name": "",
+      "type": "submit",
+      "id": "",
+      "href": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Abrir chat",
+      "name": "",
+      "type": "button",
+      "id": "beply-chat-launcher",
+      "href": null
+    }
+  ],
+  "brokenImages": []
+}
